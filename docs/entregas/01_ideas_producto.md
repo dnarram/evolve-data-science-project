@@ -2,14 +2,14 @@
 
 ## Entrega 1 — Propuesta inicial de ideas de producto
 
-| **Campo**               | **Detalle**                                              |
-|-------------------------|----------------------------------------------------------|
-| Autor                   | David Naranjo Ramírez                                    |
-| Programa                | Máster en Data Science e IA — Evolve Academy             |
-| Entrega                 | Entrega 1 — Propuesta inicial de ideas de producto       |
-| Fichero del repositorio | docs/entregas/01_ideas_producto.md                       |
-| Repositorio             | github.com/dnarram/evolve-data-science-project.git       |
-| Fecha                   | Agosto de 2026                                           |
+| **Campo** | **Detalle** |
+|---|---|
+| Autor | David Naranjo Ramírez |
+| Programa | Máster en Data Science e IA — Evolve Academy |
+| Entrega | Entrega 1 — Propuesta inicial de ideas de producto |
+| Fichero del repositorio | docs/entregas/01_ideas_producto.md |
+| Repositorio | github.com/dnarram/evolve-data-science-project.git |
+| Fecha | Agosto de 2026 |
 
 ## Criterio de selección de las ideas
 
@@ -227,19 +227,15 @@ Parcialmente, y esa parte no es el producto. Un asistente generalista compara bi
 
 ## Comparativa y valoración de las tres ideas
 
-| **Criterio**                 | **SiteForge**               | **SentinelaPV**            | **LinguaSafe**           |
-|------------------------------|-----------------------------|----------------------------|--------------------------|
-| Claridad del comprador       | Alta                        | Alta                       | Media-alta               |
-| Disponibilidad de datos      | Muy alta                    | Muy alta                   | Alta                     |
-| Dificultad de la ingeniería  |                             |                            |                          |
-| de datos                     | Alta                        | Muy alta                   | Alta                     |
-| Riqueza metodológica         | Muy alta (ML + optimización)| Media-alta (estadística)   | Alta (PLN multilingüe)   |
-| Originalidad frente al       |                             |                            |                          |
-| mercado                      | Baja (mercado maduro)       | Media                      | Alta                     |
-| Encaje con el perfil del     |                             |                            |                          |
-| autor                        | Muy alto                    | Muy alto                   | Único                    |
-| Riesgo principal             | Normalización de centros    | Duplicados y licencia      | Extracción y validación  |
-|                              |                             | del diccionario multilingüe|                          |
+| **Criterio** | **SiteForge** | **SentinelaPV** | **LinguaSafe** |
+|---|---|---|---|
+| Claridad del comprador | Alta | Alta | Media-alta |
+| Disponibilidad de datos | Muy alta | Muy alta | Alta |
+| Dificultad de la ingeniería de datos | Alta | Muy alta | Alta |
+| Riqueza metodológica | Muy alta (ML + optimización) | Media-alta (estadística) | Alta (PLN multilingüe) |
+| Originalidad frente al mercado | Baja (mercado maduro) | Media | Alta |
+| Encaje con el perfil del autor | Muy alto | Muy alto | Único |
+| Riesgo principal | Normalización de centros | Duplicados y licencia del diccionario multilingüe | Extracción y validación |
 
 ### Recomendación para la Entrega 2
 
@@ -253,23 +249,12 @@ Parcialmente, y esa parte no es el producto. Un asistente generalista compara bi
 
 Se recogen aquí las alternativas consideradas durante la fase de ideación y el motivo de su descarte, para dejar constancia del criterio aplicado.
 
-| **Idea considerada**                | **Motivo del descarte**                                                      |
-|-------------------------------------|------------------------------------------------------------------------------|
-| Tutor personalizado de chino con IA | Alcance difícil de contener y evaluación débil: sin usuarios reales, la      |
-|                                     | personalización solo puede demostrarse con datos simulados. Mercado saturado |
-|                                     | y componente de datos secundario frente al de contenido.                     |
-| Guía turística inteligente          | Existe una aplicación previa del autor sobre la que construir, pero el dato  | 
-| personalizada                       | es escaso y habría que generarlo desde cero. El componente de ciencia de     | 
-|                                     | datos quedaría subordinado al desarrollo web.                                |
-| Motor genérico de composición de    | Requiere datos personales sensibles a los que no hay acceso, obligando a     |
-| equipos a partir de currículums     | trabajar con currículums sintéticos; el mercado de plataformas internas de   |
-|                                     | talento está muy poblado y los sistemas de IA aplicados a selección de       | 
-|                                     | personal son de alto riesgo bajo la normativa europea, lo que añade una      |
-|                                     | carga de cumplimiento desproporcionada para un proyecto académico.           |
-| Motor de composición de equipos     | Mantiene el problema de fondo: sin datos reales de recursos humanos, la      |
-| verticalizado a investigación       | evaluación depende íntegramente de datos sintéticos generados por el propio  |
-| clínica                             | autor, lo que debilita la credibilidad de los resultados frente a las tres   |
-|                                     | ideas seleccionadas, que se apoyan en datos públicos reales.                 |
+| **Idea considerada** | **Motivo del descarte** |
+|---|---|
+| Tutor personalizado de chino con IA | Alcance difícil de contener y evaluación débil: sin usuarios reales, la personalización solo puede demostrarse con datos simulados. Mercado saturado y componente de datos secundario frente al de contenido. |
+| Guía turística inteligente personalizada | Existe una aplicación previa del autor sobre la que construir, pero el dato es escaso y habría que generarlo desde cero. El componente de ciencia de datos quedaría subordinado al desarrollo web. |
+| Motor genérico de composición de equipos a partir de currículums | Requiere datos personales sensibles a los que no hay acceso, obligando a trabajar con currículums sintéticos; el mercado de plataformas internas de talento está muy poblado y los sistemas de IA aplicados a selección de personal son de alto riesgo bajo la normativa europea, lo que añade una carga de cumplimiento desproporcionada para un proyecto académico. |
+| Motor de composición de equipos verticalizado a investigación clínica | Mantiene el problema de fondo: sin datos reales de recursos humanos, la evaluación depende íntegramente de datos sintéticos generados por el propio autor, lo que debilita la credibilidad de los resultados frente a las tres ideas seleccionadas, que se apoyan en datos públicos reales. |
 
 ## Próximos pasos hacia la Entrega 2
 
