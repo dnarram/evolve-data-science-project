@@ -1,12 +1,12 @@
 # Deliverable 1 — Initial Product Ideas
 
-| Field              | Detail                                                                   |
-|--------------------|--------------------------------------------------------------------------|
-| Author             | David Naranjo Ramírez                                                    |
-| Programme          | MSc in Data Science & AI — Evolve Academy                                |
-| Deliverable        | 1 — Initial product ideas                                                |
+| Field | Detail |
+|---|---|
+| Author | David Naranjo Ramírez |
+| Programme | MSc in Data Science & AI — Evolve Academy |
+| Deliverable | 1 — Initial product ideas |
 | Submitted document | [`docs/entregas/01_ideas_producto.md`](../entregas/01_ideas_producto.md) |
-| Date               | August 2026                                                              |
+| Date | August 2026 |
 
 > This is the English version of the coursework document submitted in Spanish. The Spanish file is the graded 
 > deliverable; this version is provided for reference.
@@ -193,17 +193,15 @@ Partially — and that part is not the product. A general-purpose assistant comp
 
 ## Comparison and assessment
 
-| Criterion                   | SiteForge                     | SentinelaPV              | LinguaSafe                 |
-|-----------------------------|-------------------------------|--------------------------|----------------------------|
-| Clarity of the buyer        | High                          | High                     | Medium-high                |
-| Data availability           | Very high                     | Very high                | High                       |
-| Data engineering difficulty | High                          | Very high                | High                       |
-| Methodological richness     | Very high (ML + optimisation) | Medium-high (statistics) | High (multilingual NLP)    |
-| Originality vs. the market  | Low (mature market)           | Medium                   | High                       |
-| Fit with the author's       | Very high                     | Very high                | Unique                     |
-| profile                     |                               |                          |                            |
-| Principal risk              | Site name normalisation       | Duplicates and dictionary| Extraction and multilingual|
-|                             |                               | licensing                | validation                 |
+| Criterion | SiteForge | SentinelaPV | LinguaSafe |
+|---|---|---|---|
+| Clarity of the buyer | High | High | Medium-high |
+| Data availability | Very high | Very high | High |
+| Data engineering difficulty | High | Very high | High |
+| Methodological richness | Very high (ML + optimisation) | Medium-high (statistics) | High (multilingual NLP) |
+| Originality vs. the market | Low (mature market) | Medium | High |
+| Fit with the author's profile | Very high | Very high | Unique |
+| Principal risk | Site name normalisation | Duplicates and dictionary licensing | Extraction and multilingual validation |
 
 ### Recommendation for Deliverable 2
 
@@ -217,23 +215,12 @@ Partially — and that part is not the product. A general-purpose assistant comp
 
 ## Appendix — Ideas considered and rejected
 
-| Idea considered                          | Reason for rejection                                                     |
-|------------------------------------------|--------------------------------------------------------------------------|
-| AI-powered personalised Chinese tutor    | Scope hard to contain and weak evaluation: without real users,           |
-|                                          | personalisation can only be demonstrated on simulated data. Saturated    |
-|                                          | market, and the data component would be secondary to content production. |
-| Personalised intelligent tourist guide   | An existing application by the author could serve as a base, but data is |
-|                                          | scarce and would have to be generated from scratch. The data science     |
-|                                          | component would be subordinate to web development.                       |
-| Generic team composition engine from CVs | Requires sensitive personal data that is not accessible, forcing the use |
-|                                          | of synthetic CVs; the internal talent marketplace space is crowded; and  |
-|                                          | AI systems applied to personnel selection are high-risk under European   |
-|                                          | regulation, adding a compliance burden disproportionate to an academic   |
-|                                          | project.                                                                 |
-| Team composition engine verticalised to  | Retains the underlying problem: without real HR data, evaluation depends |
-| clinical research                        | entirely on synthetic data generated by the author, which weakens        |
-|                                          | credibility relative to the three selected ideas, all grounded in real   |
-|                                          | public data.                                                             |
+| Idea considered | Reason for rejection |
+|---|---|
+| AI-powered personalised Chinese tutor | Scope hard to contain and weak evaluation: without real users, personalisation can only be demonstrated on simulated data. Saturated market, and the data component would be secondary to content production. |
+| Personalised intelligent tourist guide | An existing application by the author could serve as a base, but data is scarce and would have to be generated from scratch. The data science component would be subordinate to web development. |
+| Generic team composition engine from CVs | Requires sensitive personal data that is not accessible, forcing the use of synthetic CVs; the internal talent marketplace space is crowded; and AI systems applied to personnel selection are high-risk under European regulation, adding a compliance burden disproportionate to an academic project. |
+| Team composition engine verticalised to clinical research | Retains the underlying problem: without real HR data, evaluation depends entirely on synthetic data generated by the author, which weakens credibility relative to the three selected ideas, all grounded in real public data. |
 
 ---
 

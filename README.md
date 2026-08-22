@@ -18,12 +18,11 @@ A note on language: coursework deliverables are submitted in Spanish, as require
 
 ## Deliverables
 
-| # | Deliverable           | Status       | Submitted document (ES)              | English version               |
-|---|-----------------------|--------------|--------------------------------------|-------------------------------|
-| 1 | Initial product ideas | Submitted    |[`docs/entregas/01_ideas_producto.md`]|[`docs/en/01_product_ideas.md`]|
-| 2 | Idea selection and    | Pending      | —                                    | —                             |
-|   | data sources          |              | —                                    |                               |
-| 3 | —                     | Pending      | —                                    | —                             |
+| # | Deliverable | Status | Submitted document (ES) | English version |
+|---|---|---|---|---|
+| 1 | Initial product ideas | Submitted | [`docs/entregas/01_ideas_producto.md`] | [`docs/en/01_product_ideas.md`] |
+| 2 | Idea selection and data sources | Pending | — | — |
+| 3 | — | Pending | — | — |
 
 ---
 
@@ -31,14 +30,11 @@ A note on language: coursework deliverables are submitted in Spanish, as require
 
 Three data product proposals, all of them grounded in public, real and large-scale datasets within clinical research and pharmaceutical regulation.
 
-| # | Idea               | Problem it addresses                                                                    |
-|---|--------------------|-----------------------------------------------------------------------------------------|
-| 1 | **SiteForge**      | Investigator site selection for clinical trials, driven by two decades of public trial  |   
-|   |                    |registry history instead of self-reported feasibility questionnaires                     |
-| 2 | **SentinelaPV**    | Detection and prioritisation of drug safety signals from spontaneous adverse event      |
-|   |                    | reporting databases                                                                     |
-| 3 | **LinguaSafe**     | Multilingual quality auditing of medicinal product information published across EU      |
-|   |                    | official languages                                                                      |
+| # | Idea | Problem it addresses |
+|---|---|
+| 1 | **SiteForge** | Investigator site selection for clinical trials, driven by two decades of public trial registry history instead of self-reported feasibility questionnaires |
+| 2 | **SentinelaPV** | Detection and prioritisation of drug safety signals from spontaneous adverse event reporting databases |
+| 3 | **LinguaSafe** | Multilingual quality auditing of medicinal product information published across EU official languages |
 
 Each proposal is assessed against four filters: a real decision with an identifiable owner, data as the core of the work rather than a decoration, public data availability at scale, and a explicit answer to the question *"can a general-purpose assistant already do this?"*.
 
