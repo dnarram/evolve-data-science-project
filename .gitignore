@@ -1,0 +1,54 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+.Python
+env/
+venv/
+.venv/
+.ipynb_checkpoints/
+*.egg-info/
+
+# --- Environments and secrets ---
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+secrets.yaml
+
+# --- Data (do not version large datasets) ---
+data/raw/
+data/interim/
+data/processed/
+*.csv
+*.tsv
+*.parquet
+*.db
+*.sqlite
+*.dump
+*.zip
+*.gz
+!data/**/.gitkeep
+!docs/**/*.csv
+
+# --- Notebooks: heavy outputs ---
+*.nbconvert.ipynb
+
+# --- Operating system ---
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+desktop.ini
+
+# --- Editors ---
+.vscode/
+.idea/
+*.swp
+
+# --- Models and artefacts ---
+models/*.pkl
+models/*.joblib
+mlruns/
