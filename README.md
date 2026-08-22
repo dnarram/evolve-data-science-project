@@ -20,7 +20,7 @@ A note on language: coursework deliverables are submitted in Spanish, as require
 
 | # | Deliverable | Status | Submitted document (ES) | English version |
 |---|---|---|---|---|
-| 1 | Initial product ideas | Submitted | [`docs/entregas/01_ideas_producto.md`](../entregas/01_ideas_producto.md) | [`docs/en/01_product_ideas.md`](../en/01_product_ideas.md) |
+| 1 | Initial product ideas | Submitted | [`docs/entregas/01_ideas_producto.md`](docs/entregas/01_ideas_producto.md) | [`docs/en/01_product_ideas.md`](docs/en/01_product_ideas.md) |
 | 2 | Idea selection and data sources | Pending | — | — |
 | 3 | — | Pending | — | — |
 
