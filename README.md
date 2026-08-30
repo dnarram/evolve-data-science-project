@@ -39,7 +39,7 @@ Everything outside `docs/entregas/` is written in English.
 |---|---|
 | Data source | AACT — the public PostgreSQL distribution of ClinicalTrials.gov, maintained by the Clinical Trials Transformation Initiative (FDA / Duke University) |
 | Cohort | Interventional oncology trials with sites in Spain, started 2010 onwards, with actual reported enrolment |
-| Verified volume | 3,117 trials · 21,089 facility rows · ~4,959 distinct facility names |
+| Verified volume | 3,117 trials · 21,089 facility rows · 5,604 distinct facility names, ~4,959 after basic normalization |
 | Primary target | Recruitment rate per site-month, modelled as a documented proxy with an explicit sensitivity analysis |
 | Secondary target | Binary classification of trials stopped for insufficient recruitment |
 | Core technical contribution | Entity resolution of research sites — a single hospital appears in the registry under ~200 distinct spellings |

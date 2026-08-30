@@ -55,11 +55,18 @@ model but not the primary one, note it and move on.
 
 - how many trials have a non-null, non-empty `why_stopped`;
 - how many **distinct** strings those represent, after trimming and case folding;
-- the twenty most frequent strings with their counts.
+- the twenty most frequent strings with their counts;
+- the full distinct set, normalized and **sorted alphabetically after** the trimming and case
+  folding, so near-duplicates sit adjacent for whoever reads them.
 
 The distinct-string count is what drives the annotation effort, not the trial count. Roughly
 32,663 trials declare a reason AACT-wide, but this cohort holds far fewer. **Report these
 numbers before anyone estimates the work.**
+
+Measured by hand on 2026-08-30, before this script exists: **617 trials with a non-null
+`why_stopped`, 499 distinct raw strings** (ADR-001). Those strings were counted raw, so this
+script's post-normalization count should come out at or below 499. If it comes out higher,
+the normalization is wrong — stop and report.
 
 ### T130.2 — Label loading
 
