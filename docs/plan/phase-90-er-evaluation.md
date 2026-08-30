@@ -27,9 +27,10 @@ the annotation is still in progress. Only the final report run needs the real fi
 
 ## Closed decisions
 
-- The gold standard is a **stratified sample**, not exhaustive: the head of the occurrence
-  distribution plus a sample of the singleton tail. Deduplication fails in the tail, so
-  **metrics are reported by stratum, never only in aggregate** (ADR-006).
+- The gold standard is a **stratified sample**, not exhaustive: the whole head of the
+  occurrence distribution plus samples of the middle (2–9 occurrences) and of the singleton
+  tail. Deduplication fails differently in each, so **metrics are reported by stratum, never
+  only in aggregate** (ADR-006). The strata are `head`, `mid` and `tail`.
 - Two baselines are mandatory: exact raw-name match, and basic normalization only. Every
   reported figure sits next to both (ADR-006).
 - The gold standard is held-out ground truth. It is never used to tune the clustering
@@ -145,6 +146,6 @@ blocked on HUMAN-02 and stop.
 ## Manual verification
 
 Read `reports/er_evaluation.md`. Check that the full resolution beats both baselines in the
-tail stratum, which is where deduplication actually matters — beating them only in the head
-means the method is doing little that normalization alone did not. If it does not beat them,
-that is the finding: report it plainly.
+`mid` and `tail` strata, which is where deduplication actually matters — beating them only in
+the head means the method is doing little that normalization alone did not. If it does not
+beat them, that is the finding: report it plainly.

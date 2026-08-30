@@ -66,22 +66,28 @@ and report its exact output. Do not start any other phase.
 Three items are the author's work, not the agent's. They sit on the critical path, so they
 run in parallel with phases 00–40 rather than blocking the sequence when reached.
 
-| id | Task | Blocks | Target date |
-|----|------|--------|-------------|
-| HUMAN-01 | Verify CNH (Catálogo Nacional de Hospitales) availability, licence, and whether it covers research institutes (VHIO, VHIR, biomedical foundations). If it does not, build the institute-to-parent-hospital dictionary by hand | `phase-50`, `phase-90` | *fill in* |
-| HUMAN-02 | Measure the name-occurrence distribution, choose the head/tail threshold, draw the canonical sample, and annotate it into `data/gold/site_gold_standard.csv` | `phase-90` | *fill in* |
-| HUMAN-03 | Label the distinct `why_stopped` strings in the cohort into `data/gold/why_stopped_labels.csv` | `phase-130` | *fill in* |
+| id | Task | Blocks | Status | Target date |
+|----|------|--------|--------|-------------|
+| HUMAN-01 | Verify CNH (Catálogo Nacional de Hospitales) availability, licence, and whether it covers research institutes (VHIO, VHIR, biomedical foundations). If it does not, build the institute-to-parent-hospital dictionary by hand | `phase-50`, `phase-90` | **Verification done** (2026-08-30, ADR-006): institutes are not in the CNH. The dictionary itself is still to build | *fill in* |
+| HUMAN-02 | Measure the name-occurrence distribution, choose the threshold, draw the canonical sample, and annotate it into `data/gold/site_gold_standard.csv` | `phase-90` | **Distribution measured and threshold chosen** (2026-08-30, ADR-006). Sample and annotation outstanding: 471 names | *fill in* |
+| HUMAN-03 | Label the distinct `why_stopped` strings in the cohort into `data/gold/why_stopped_labels.csv` | `phase-130` | **Scoped** (2026-08-30): 617 trials, 499 distinct raw strings. Annotation outstanding | *fill in* |
 
-HUMAN-02 does not have to wait for any script: the stratification is a `GROUP BY name` over
-`facilities` with a count, so the head size can be measured and the sample drawn in a SQL
-client today. **Whatever is drawn there is canonical.** It is versioned as-is; the script
-written later must reproduce it exactly (same threshold, same recorded seed) or confine
-itself to validating it. It never redraws and never replaces. Annotating in city-sized
-blocks makes 400–500 names tractable across a few sittings.
+HUMAN-02 did not wait for any script: the stratification is a `GROUP BY name` over
+`facilities` with a count, so the distribution was measured in a SQL client and the threshold
+is settled in ADR-006 — 10, giving strata of 271 head, 100 mid and 100 tail, 471 names.
+**Whatever is drawn is canonical.** It is versioned as-is; the script written later must
+reproduce it exactly (same threshold, same stratum sizes, same recorded seed) or confine
+itself to validating it. It never redraws and never replaces. Annotating in city-sized blocks
+makes 471 names tractable across a few sittings.
 
-HUMAN-03 is cheap to scope: one `SELECT DISTINCT why_stopped` over the cohort tells you the
-real size before committing time to it. What drives the effort is the count of *distinct
-strings*, not the count of trials.
+HUMAN-03 is scoped: 617 cohort trials carry a reason, spanning 499 distinct raw strings —
+close to one string per trial, so there is no shortcut through the frequent ones. Two things
+make the work smaller than the number suggests. The count is of *raw* strings, so trimming
+whitespace and folding case will merge some of them before anyone reads a word. And the
+annotation set must be **sorted alphabetically after that trimming and folding**, not before:
+sorted raw, a leading space or a capital letter scatters near-duplicates across the file;
+sorted normalized, they land adjacent and are decided together. Budget three to four hours
+across two or three sittings.
 
 ## Scope line — decided now, not in March
 

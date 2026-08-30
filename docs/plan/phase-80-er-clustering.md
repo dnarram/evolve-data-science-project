@@ -129,7 +129,7 @@ grep -rn "gold" src/siteforge/entity_resolution/cluster.py → no match
 
 The last check enforces that clustering never reads the gold standard.
 
-Report the number of canonical sites produced from the ~4,959 distinct raw cohort names, and
+Report the number of canonical sites produced from the 5,604 distinct raw cohort names, and
 the threshold used. Both go into the report written in the next phase.
 
 ## Manual verification

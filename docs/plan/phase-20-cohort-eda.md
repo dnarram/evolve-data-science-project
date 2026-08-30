@@ -31,7 +31,9 @@ tests/ingestion/test_cohort.py
   the SQL string. All SQL is parametrized; never build a query by f-string, `.format()` or
   concatenation. (`CLAUDE.md`, ADR-002)
 - Enum literals are uppercase (ADR-005). A cohort returning zero rows is usually this.
-- Verified volumes: **3,117 trials, 21,089 facility rows, ~4,959 distinct facility names**
+- Verified volumes: **3,117 trials, 21,089 facility rows, 5,604 distinct raw facility names,
+  ~4,959 of them after basic normalization** — the two name counts measure different things
+  and both are correct (ADR-002)
   (ADR-002).
 - The AACT coordinates are municipal centroids and `city` contains errors. This phase
   measures and reports that; it does not fix it (ADR-004).
@@ -133,12 +135,12 @@ With the database loaded:
 uv run python scripts/run_eda.py
 ```
 
-The printed counts must be **3,117 trials and 21,089 facility rows**, with roughly 4,959
-distinct names. If they differ: **stop and report.** Do not tune the filters until they
-match. The expected counts are tied to a specific dump snapshot recorded in ADR-002 — if the
-snapshot differs, record the new snapshot and its counts in `decisions.md` and report that,
-which is a legitimate outcome. Silently adjusting the query to reproduce the old numbers is
-not.
+The printed counts must be **3,117 trials and 21,089 facility rows**, with 5,604 distinct raw
+names and roughly 4,959 after basic normalization. If they differ: **stop and report.** Do
+not tune the filters until they match. The expected counts are tied to a specific dump
+snapshot recorded in ADR-002 — if the snapshot differs, record the new snapshot and its
+counts in `decisions.md` and report that, which is a legitimate outcome. Silently adjusting
+the query to reproduce the old numbers is not.
 
 Read `reports/eda_data_quality.md` and confirm the coordinate collapse is visible: one
 coordinate pair should carry thousands of rows and hundreds of distinct names.

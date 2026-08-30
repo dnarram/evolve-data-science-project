@@ -23,11 +23,13 @@ data/gold/site_gold_standard_template.csv   (generated)
 - Verifying that the Catálogo Nacional de Hospitales (CNH) exists, is licensed for
   redistribution, and covers research institutes is human work too (HUMAN-01). If the CNH
   file is not present, build everything else and report that `load_cnh` is untested.
-- The sample is stratified: the whole head of the occurrence distribution plus a random
-  sample of the singleton tail, 400–500 names total. Metrics are later reported by stratum,
-  because deduplication fails in the tail (ADR-006).
-- **The occurrence threshold is not fixed at 10.** It is chosen from the measured
-  distribution to fit the annotation budget, and recorded in ADR-006 (ADR-006).
+- The sample is stratified into **three** strata: the whole head of the occurrence
+  distribution, plus random samples of the middle and of the singleton tail, 400–500 names
+  total. Metrics are later reported by stratum, because deduplication fails differently in
+  each (ADR-006).
+- **The occurrence threshold was chosen from the measured distribution, not assumed.** It is
+  **10**: head 271 (all), mid sample 100, tail sample 100, total 471, seed 42 — recorded in
+  ADR-006. This phase reads that decision; it does not remake it (ADR-006).
 - **The hand-drawn sample is canonical.** If a sample was already drawn by hand, it is the
   sample: version it as-is. Scripts reproduce or validate it, never redraw or replace it
   (ADR-006).
@@ -57,24 +59,34 @@ It prints a table and writes nothing. **Report the table.** The human then choos
 threshold so that head size plus tail sample lands in 400–500, and writes the choice, the
 resulting sizes and the seed into ADR-006 in `decisions.md`.
 
-Do not proceed to T50.2 until ADR-006 records a threshold.
+ADR-006 already records a threshold (**10**), measured by hand on 2026-08-30 together with
+the three stratum sizes. T50.1 therefore *verifies* that measurement rather than making the
+decision: if the script's table disagrees with the table in ADR-006, stop and report the
+difference instead of re-choosing the threshold.
 
 ### T50.2 — `scripts/sample_gold_standard.py`
 
 ```python
-def draw_sample(distribution: pd.DataFrame, threshold: int, tail_size: int,
-                seed: int) -> pd.DataFrame:
+def draw_sample(distribution: pd.DataFrame, threshold: int, mid_size: int,
+                tail_size: int, seed: int) -> pd.DataFrame:
     """Return the stratified gold-standard sample.
 
     Takes every name occurring at least `threshold` times as the head stratum, plus
-    `tail_size` names drawn without replacement from the singleton tail.
+    `mid_size` names drawn from those occurring 2 to `threshold` - 1 times, plus
+    `tail_size` names drawn from the singleton tail. Both samples are without
+    replacement.
 
     Returns:
-        Frame with columns name, occurrences and stratum ('head' or 'tail').
+        Frame with columns name, occurrences and stratum ('head', 'mid' or 'tail').
     """
 ```
 
-The CLI takes `--threshold`, `--tail-size`, `--seed` and `--out`, all required, and writes
+The three strata partition the distribution: every name belongs to exactly one, and the
+boundaries follow from `threshold` alone, so a change to the threshold cannot leave a gap or
+an overlap between mid and head.
+
+The CLI takes `--threshold`, `--mid-size`, `--tail-size`, `--seed` and `--out`, all required,
+and writes
 `data/gold/site_gold_standard_template.csv` with columns `name`, `occurrences`, `stratum`,
 `site_id`, `cnh_code`, `note` — the last three **empty**, for the human to fill.
 
@@ -107,7 +119,7 @@ def load_gold_standard(path: Path) -> pd.DataFrame:
     Raises:
         FileNotFoundError: if the file is absent, with a message naming HUMAN-02.
         ValueError: if the schema is wrong, a site_id is empty, or stratum holds
-            a value other than 'head' or 'tail'.
+            a value other than 'head', 'mid' or 'tail'.
     """
 ```
 
@@ -117,9 +129,10 @@ depends on it and a missing column would otherwise surface only at evaluation.
 ### T50.5 — Tests
 
 Unit-test `draw_sample` against a hand-built distribution frame: head selection respects the
-threshold, tail sampling is reproducible under a fixed seed, and two different seeds give
-different tails. Unit-test `load_gold_standard` against small temporary CSVs for each failure
-mode. Assert `draw_sample` refuses to overwrite an existing annotated file.
+threshold, the three strata partition the input with no name in two of them, mid and tail
+sampling are reproducible under a fixed seed, and two different seeds give different samples.
+Unit-test `load_gold_standard` against small temporary CSVs for each failure mode. Assert
+`draw_sample` refuses to overwrite an existing annotated file.
 
 ## Acceptance criteria
 
@@ -141,7 +154,7 @@ outstanding. That is a valid stopping point: report it and stop.
 uv run python scripts/measure_name_distribution.py
 ```
 
-Read the table. Pick the threshold. Record it in ADR-006 with the head and tail sizes and
-the seed. Then either draw the sample with `sample_gold_standard.py`, or, if a sample was
-already drawn by hand, place it at `data/gold/site_gold_standard.csv` and confirm the script
-validates rather than replaces it.
+Read the table and check it against the one in ADR-006. Then draw the sample with
+`sample_gold_standard.py --threshold 10 --mid-size 100 --tail-size 100 --seed 42`, or, if a
+sample was already drawn by hand, place it at `data/gold/site_gold_standard.csv` and confirm
+the script validates rather than replaces it.

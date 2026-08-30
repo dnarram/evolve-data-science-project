@@ -36,6 +36,11 @@ modelled as regression. Four constraints are binding:
 A secondary target is a binary classification of "stopped for insufficient recruitment",
 labelled from `why_stopped`.
 
+Measured scope of that annotation (2026-08-30): **617 cohort trials carry a non-null
+`why_stopped`, spanning 499 distinct raw strings.** The strings were counted raw, before the
+trimming and case folding of phase-130 T130.1, so the set HUMAN-03 actually annotates is at
+most 499 and likely smaller. It is annotated in full: not sampled, and never regex-labelled.
+
 **Consequences.** The uniform allocation of a trial's enrollment across its centres is an
 assumption, not a measurement. It is the weakest link in the whole design, so it is tested
 rather than asserted: phase-140 re-allocates enrollment under alternative schemes and
@@ -62,10 +67,24 @@ facilities.country      = 'Spain'
 Country and indication are **configuration values, not literals in code**, so the scope can
 be widened later without touching the query.
 
-Verified volumes for this cohort: **3,117 trials, 21,089 facility rows, ~4,959 distinct
-facility names.**
+Verified volumes for this cohort: **3,117 trials, 21,089 facility rows, 5,604 distinct raw
+facility names (~4,959 after basic normalization).**
 
 - AACT dump snapshot the counts were measured against: *fill in when phase-10 runs.*
+- The two distinct-name counts in circulation measure different things and are both correct:
+  **5,604 raw distinct names** (`COUNT(DISTINCT name)`) and **~4,959 after basic
+  normalization** (`COUNT(DISTINCT lower(regexp_replace(name, '[^a-zA-Z0-9]', '', 'g')))`).
+  Normalization alone fuses roughly 645 names, ~11% — consistent with the fusion rate
+  measured nationally. Quote the raw count when describing the corpus and the normalized one
+  when describing what normalization alone achieves; never present either as *the* count.
+- The gold-standard sampling of ADR-006 is stratified on the **raw** names, because the
+  normalized count is already the output of one of the two baselines phase-90 is measured
+  against.
+- Provenance: the counts above were measured by hand on 2026-08-30 against the **AACT cloud
+  database** (`aact-db.ctti-clinicaltrials.org`), not a local dump. Phase-20 re-measures both
+  counts against a restored local dump with a recorded snapshot identifier and writes them
+  here. Agreement confirms the restore; disagreement is a snapshot difference to record, not
+  a filter to adjust.
 
 The full AACT dump is loaded; this cohort is the modeling subset carved out of it.
 
@@ -145,9 +164,54 @@ The occurrence threshold separating head from tail is **not fixed at 10 in advan
 has measured how many names sit above any given threshold. The threshold is chosen from the
 measured distribution so the total fits the annotation budget, and recorded here:
 
-- Chosen occurrence threshold: *fill in.*
-- Resulting head size / tail sample size / total: *fill in.*
-- Sampling seed: *fill in.*
+- Measured occurrence distribution (2026-08-30, ADR-002 filters, raw untrimmed names):
+  **5,604 distinct facility names, of which 4,025 occur exactly once.**
+
+  | Threshold | Head (names >= threshold) | Tail (names < threshold) |
+  |---|---|---|
+  | 2  | 1,579 | 4,025 |
+  | 3  | 1,007 | 4,597 |
+  | 5  | 584   | 5,020 |
+  | 10 | 271   | 5,333 |
+  | 15 | 188   | 5,416 |
+  | 20 | 132   | 5,472 |
+
+- Chosen occurrence threshold: **10.** It is the only threshold whose head (271 names) fits
+  inside the 400–500 annotation budget while still leaving room to sample the rest of the
+  distribution. Threshold 5 alone would consume the whole budget with head names and leave
+  the tail — where deduplication actually fails — unmeasured.
+- The sample has **three strata, not two**:
+
+  | Stratum | Definition | Population | Sampled |
+  |---|---|---|---|
+  | `head` | occurrences >= 10 | 271 | 271 (all) |
+  | `mid`  | occurrences 2–9   | 1,308 | 100 |
+  | `tail` | occurrences = 1   | 4,025 | 100 |
+  | | | | **471 total** |
+
+- Sampling seed: **42.** `mid` and `tail` are drawn without replacement.
+
+The middle stratum exists because a name appearing two or three times is neither of the other
+two cases: it has corroborating occurrences the singletons lack, but not the frequency that
+makes a head name easy. Collapsing it into the tail would report one number over two
+populations that fail differently, and the per-stratum reporting this ADR requires would
+then hide exactly what it was introduced to expose.
+
+**CNH coverage and licence — HUMAN-01, resolved 2026-08-30.**
+
+- The Catálogo Nacional de Hospitales covers *hospitals*, meaning centres with inpatient
+  beds. Verified by search against the published catalogue: Hospital Universitari Vall
+  d'Hebron is listed; VHIO, VHIR, CNIO and IDIBAPS are not. Research institutes have no beds
+  and fall outside the catalogue's definition.
+- Consequence: the CNH resolves the hospital head of the distribution. Institutes,
+  foundations and private centres are resolved by a hand-built institute-to-parent-hospital
+  dictionary — which is the merge ADR-003 already mandates, not a new rule.
+- The gold-standard registry key is **CCN** (the normalized REGCESS code), not CODCNH. CCN is
+  unique and stable over time; CODCNH is the legacy six-digit code.
+- Licence: copyright belongs to the Ministerio de Sanidad, which authorises reproduction for
+  non-commercial use with a citation of the full document name, year and institution. The
+  catalogue file is therefore **never committed to this repository**. Only the derived
+  name-to-CCN correspondence table is versioned, and it carries that citation.
 
 **The hand-drawn sample is canonical.** It is versioned as-is at
 `data/gold/site_gold_standard.csv`. Any sampling script must reproduce it exactly, or

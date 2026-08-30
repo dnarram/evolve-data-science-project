@@ -84,6 +84,11 @@ rather than an exhaustive annotation.
 State the AACT snapshot the results were produced from. Without it the numbers are not
 reproducible, whatever else the README says.
 
+Preserve, unchanged in substance: the coursework deliverables table with its links into
+`docs/entregas/` and `docs/en/`, and the note stating that the deliverables are written in
+Spanish while everything outside `docs/entregas/` is in English. This is a submission
+repository as well as a codebase; a rewrite that drops either one loses the academic half.
+
 ### T180.6 — Smoke test
 
 `tests/test_pipeline_smoke.py` runs the pipeline end to end **on the committed fixtures**,
