@@ -1,0 +1,42 @@
+# Dependencies and virtual environments
+.venv/
+venv/
+env/
+__pycache__/
+*.pyc
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Tool caches
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.cache/
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# MLflow experiment tracking artifacts
+mlruns/
+mlartifacts/
+
+# Large / binary data files
+*.csv
+*.tsv
+*.parquet
+*.feather
+*.sql
+*.sql.gz
+*.dump
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+data/
+
+# OS
+.DS_Store
