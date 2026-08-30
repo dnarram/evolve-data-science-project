@@ -1,0 +1,256 @@
+# Architecture decision records
+
+Every decision below is **closed**. A phase may not contradict an entry here. If reality
+turns out to contradict one, stop, report it, and change this file before changing any code.
+
+Format: context, decision, consequences.
+
+---
+
+## ADR-001 — Recruitment target and its leakage constraints
+
+**Context.** AACT publishes enrollment at trial level (`studies.enrollment`) and lists the
+participating centres in `facilities`, but never states how many patients each individual
+centre recruited. A per-site recruitment model therefore has no directly observable target.
+
+**Decision.** The primary target is a per-site recruitment rate proxy:
+
+```
+active_months = months between start_date and primary_completion_date, floor 1
+n_facilities  = the trial's worldwide facility count
+rate          = enrollment / (n_facilities * active_months)
+y             = log1p(rate)
+```
+
+modelled as regression. Four constraints are binding:
+
+1. `enrollment` and `active_months`, and anything derived from either, may **never** appear
+   as a feature.
+2. Site-history features are computed **only** from trials that started strictly before the
+   target trial's `start_date`.
+3. The train/test partition is **temporal, never random**: train `start_date <=
+   2020-12-31`, test `start_date` in `[2021-01-01, 2023-12-31]`.
+4. The historical-activity baseline (ADR-009) is mandatory and every result is reported
+   against it.
+
+A secondary target is a binary classification of "stopped for insufficient recruitment",
+labelled from `why_stopped`.
+
+**Consequences.** The uniform allocation of a trial's enrollment across its centres is an
+assumption, not a measurement. It is the weakest link in the whole design, so it is tested
+rather than asserted: phase-140 re-allocates enrollment under alternative schemes and
+measures how much the site ranking moves. The limitation is stated explicitly in the thesis.
+
+---
+
+## ADR-002 — Modeling cohort scope
+
+**Context.** Entity resolution is the central technical contribution, and it is only
+validatable against a gold standard in a bounded, well-understood domain.
+
+**Decision.** The cohort is Spanish oncology trials:
+
+```
+study_type              = 'INTERVENTIONAL'
+enrollment_type         = 'ACTUAL'
+start_date             >= 2010-01-01
+primary_completion_date IS NOT NULL
+browse_conditions.mesh_term = 'Neoplasms'
+facilities.country      = 'Spain'
+```
+
+Country and indication are **configuration values, not literals in code**, so the scope can
+be widened later without touching the query.
+
+Verified volumes for this cohort: **3,117 trials, 21,089 facility rows, ~4,959 distinct
+facility names.**
+
+- AACT dump snapshot the counts were measured against: *fill in when phase-10 runs.*
+
+The full AACT dump is loaded; this cohort is the modeling subset carved out of it.
+
+**Consequences.** The counts above are tied to a specific dump snapshot. If a later snapshot
+produces different counts, record the new snapshot and its counts here — do not adjust the
+filters to reproduce the old numbers.
+
+The entity-resolution corpus is deliberately **wider** than the labelled set: the censoring
+cap of ADR-012 is applied at labelling, not here. Discarding a trial because its label would
+be censored would also discard perfectly good name variants and would skew the occurrence
+distribution that the gold-standard sampling is stratified on.
+
+---
+
+## ADR-003 — A hospital and its campus institutes are one entity
+
+**Context.** The same physical research site appears in AACT under the hospital name, under
+the names of its research institutes, and under its foundation.
+
+**Decision.** Hospital Universitari Vall d'Hebron, VHIO, VHIR and the Fundació resolve to a
+**single** site identifier. The same rule applies to every equivalent campus.
+
+**Consequences.** They share a campus, investigators and patient population, which is what
+actually determines recruitment capacity — the quantity being predicted. A user looking for
+the institute by name still finds it, because the resolved site carries all of its name
+variants.
+
+---
+
+## ADR-004 — AACT coordinates and `city` are blocking keys, never identity evidence
+
+**Context.** Verified in the cohort: 3,583 facility rows and 777 distinct names share a
+single latitude/longitude pair, coinciding with the municipal centroid of Barcelona. The
+coordinates are geocoded municipality centroids, not building locations. Separately, the
+`city` field contains errors — `Bacelona` for Barcelona, and `Madrid` recorded for a centre
+that is physically in Barcelona.
+
+**Decision.** Coordinates and `city` may be used **only** to generate candidate pairs
+(blocking). They may never be used as evidence that two records are the same site.
+Similarity scoring takes names, and nothing geographic.
+
+**Consequences.** Identical coordinates mean "same municipality", which is a reason to
+compare two records, never a reason to merge them. This is enforced by a test asserting that
+the similarity function's signature accepts no geographic argument at all. The map in the UI
+must carry an explicit caveat that markers are municipal centroids.
+
+---
+
+## ADR-005 — Schema enum literals are uppercase
+
+**Context.** The AACT schema in use stores enumerated values in uppercase.
+
+**Decision.** Compare against `'INTERVENTIONAL'`, `'ACTUAL'`, and so on. Not
+`'Interventional'`.
+
+**Consequences.** A query that silently returns zero rows is usually this. Check the casing
+before checking anything else.
+
+---
+
+## ADR-006 — Gold-standard construction
+
+**Context.** Entity resolution is the central contribution, so it needs real ground truth,
+not a self-referential clustering.
+
+**Decision.** The gold standard links site names to the Catálogo Nacional de Hospitales
+(official Spanish hospital registry) where possible, and is completed by manual annotation
+for the residue — private centres, research institutes, foundations — which is exactly where
+automatic linkage fails.
+
+It is **not exhaustive**. It is a stratified sample of 400–500 names: the whole head of the
+occurrence distribution plus a random sample of the singleton tail. Both strata are required
+because deduplication fails in the tail, and **metrics are reported by stratum, not only in
+aggregate**.
+
+The occurrence threshold separating head from tail is **not fixed at 10 in advance**. Nobody
+has measured how many names sit above any given threshold. The threshold is chosen from the
+measured distribution so the total fits the annotation budget, and recorded here:
+
+- Chosen occurrence threshold: *fill in.*
+- Resulting head size / tail sample size / total: *fill in.*
+- Sampling seed: *fill in.*
+
+**The hand-drawn sample is canonical.** It is versioned as-is at
+`data/gold/site_gold_standard.csv`. Any sampling script must reproduce it exactly, or
+confine itself to validating it. It never redraws and never replaces — otherwise the
+annotation would end up describing a sample that no longer exists.
+
+**Consequences.** Annotation is human work (HUMAN-02) and gates phase-90. Metrics are
+reported against two mandatory baselines: exact name match, and basic normalization only.
+
+---
+
+## ADR-007 — Test fixtures are a documented exception to the no-versioned-data rule
+
+**Context.** `CLAUDE.md` forbids versioning AACT data or derived data files. But the test
+suite must run on a clean clone with no database, or the delegated agent cannot verify its
+own work and CI cannot run at all.
+
+**Decision.** Small JSON fixtures extracted from AACT are committed under `tests/fixtures/`,
+together with the script that generates them.
+
+**Consequences.** The rule targets the multi-gigabyte dump and the pipeline tables. These
+fixtures are kilobyte-scale samples of a public registry containing no personal data, and
+their purpose is reproducibility rather than storage. The gold standard at `data/gold/` is
+committed on the same reasoning. Both need negations in `.gitignore` and `.claudeignore`,
+which otherwise exclude `data/` and `*.csv`.
+
+Fixtures carry an extraction date and dump version in a `_meta` header and are **frozen**:
+they are not regenerated except by conscious decision, so an AACT refresh cannot change test
+expectations silently.
+
+---
+
+## ADR-008 — Temporal split, never random
+
+**Context.** Site recruitment behaviour drifts over time, and the model is meant to predict
+performance on *future* protocols.
+
+**Decision.** Train on `start_date <= 2020-12-31`, test on `start_date` in
+`[2021-01-01, 2023-12-31]`. No random split, no shuffled cross-validation across time. Any
+cross-validation within the training window is time-ordered.
+
+**Consequences.** Test-set size is bounded by what the 2021–2023 window contains, and is not
+adjustable by resampling. See also the short-trial bias in ADR-012.
+
+---
+
+## ADR-009 — The historical-activity baseline is mandatory
+
+**Context.** A site-ranking model is only interesting if it beats the obvious heuristic.
+
+**Decision.** The baseline ranks sites by the count of prior trials the site ran in the
+indication before the target trial's `start_date`. It is implemented alongside the features,
+and **every reported result compares the model against it**.
+
+**Consequences.** A model that does not beat the baseline is a reportable finding, not a
+failure to conceal. Reporting it honestly is worth more in a thesis than a tuned number.
+
+---
+
+## ADR-010 — The target denominator uses the worldwide facility count
+
+**Context.** `studies.enrollment` is the trial's worldwide total, but the cohort restricts
+`facilities` to Spain.
+
+**Decision.** `n_facilities` in the target is the trial's **worldwide** facility count, not
+the count of its Spanish centres.
+
+**Consequences.** Dividing a worldwide enrollment total by a Spain-only centre count would
+inflate the rate by a large and trial-dependent factor, making targets incomparable across
+trials. The Spanish restriction selects which sites are modelled; it does not change how a
+trial's enrollment is apportioned.
+
+---
+
+## ADR-011 — Per-site cost is a caller input
+
+**Context.** The optimizer takes a budget constraint, but AACT contains no cost data of any
+kind.
+
+**Decision.** Per-site cost is supplied by the caller, with a uniform default when it is not
+provided. It is never estimated from AACT.
+
+**Consequences.** With uniform costs the budget constraint degenerates into a second site-
+count cap. That is acceptable and must be stated in the report; the machinery is there for a
+sponsor who does have per-site cost data.
+
+---
+
+## ADR-012 — The censoring cap is applied at labelling, not at cohort selection
+
+**Context.** A trial whose recruitment window is still open has an artificially low
+enrollment, which would corrupt the target.
+
+**Decision.** Labelling restricts to `primary_completion_date <= 2024-06-30`. The cohort
+query (ADR-002) does not carry this cap.
+
+- Labelled row count after the cap: *fill in when phase-100 runs.*
+- Train / test row counts: *fill in when phase-100 runs.*
+
+**Consequences.** Two, both recorded as known limitations of the thesis:
+
+1. A trial starting in 2023 must have completed within roughly 18 months to be labelled, so
+   the test window is **biased toward short trials**. This is a limitation of the evaluation,
+   not a bug to fix.
+2. The entity-resolution corpus stays wider than the labelled set, which is intentional — ER
+   benefits from every name observation.

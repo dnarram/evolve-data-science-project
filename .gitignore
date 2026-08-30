@@ -1,54 +1,68 @@
-# --- Python ---
-__pycache__/
-*.py[cod]
-.Python
-env/
-venv/
-.venv/
-.ipynb_checkpoints/
-*.egg-info/
-
-# --- Environments and secrets ---
+# Environment variables and secrets
 .env
 .env.*
-*.pem
-*.key
-credentials.json
-secrets.yaml
+!.env.example
 
-# --- Data (do not version large datasets) ---
-data/raw/
-data/interim/
-data/processed/
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+eggs/
+wheels/
+pip-wheel-metadata/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# uv
+.uv-cache/
+
+# Testing and type checking
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+
+# Jupyter
+.ipynb_checkpoints/
+
+# MLflow experiment tracking
+mlruns/
+mlartifacts/
+
+# Serialized / trained models
+*.pkl
+*.joblib
+*.pt
+*.pth
+models/*.bin
+models/*.txt
+!models/.gitkeep
+
+# Data (AACT dump and any derived data files — never versioned)
+data/
 *.csv
-*.tsv
 *.parquet
-*.db
-*.sqlite
+*.sql.gz
 *.dump
-*.zip
-*.gz
-!data/**/.gitkeep
-!docs/**/*.csv
 
-# --- Notebooks: heavy outputs ---
-*.nbconvert.ipynb
-
-# --- Operating system ---
-.DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-Thumbs.db
-desktop.ini
-
-# --- Editors ---
+# IDEs
 .vscode/
 .idea/
-*.swp
 
-# --- Models and artefacts ---
-models/*.pkl
-models/*.joblib
-mlruns/
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
