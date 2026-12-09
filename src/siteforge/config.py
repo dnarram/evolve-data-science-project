@@ -13,7 +13,7 @@ class Settings(BaseSettings):
     without touching any query. Enum values are uppercase, as in the AACT schema (ADR-005).
     """
 
-    database_url: str = ""
+    api_base_url: str = "https://clinicaltrials.gov/api/v2"
     study_type: str = "INTERVENTIONAL"
     enrollment_type: str = "ACTUAL"
     start_date_min: date = date(2010, 1, 1)
@@ -21,7 +21,9 @@ class Settings(BaseSettings):
     country: str = "Spain"
     random_seed: int = 42
 
-    model_config = SettingsConfigDict(env_prefix="SITEFORGE_", env_file=".env")
+    # extra="ignore": a .env written for an earlier configuration (for example an unused
+    # SITEFORGE_DATABASE_URL) must not stop the package from loading.
+    model_config = SettingsConfigDict(env_prefix="SITEFORGE_", env_file=".env", extra="ignore")
 
 
 @lru_cache

@@ -23,6 +23,10 @@ def test_enum_defaults_are_uppercase() -> None:
     assert settings.enrollment_type == "ACTUAL"
 
 
-def test_database_url_defaults_to_empty(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.delenv("SITEFORGE_DATABASE_URL", raising=False)
-    assert Settings(_env_file=None).database_url == ""
+def test_api_base_url_defaults_to_the_public_api() -> None:
+    assert Settings(_env_file=None).api_base_url == "https://clinicaltrials.gov/api/v2"
+
+
+def test_unknown_variables_are_ignored(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("SITEFORGE_DATABASE_URL", "postgresql://unused")
+    assert get_settings().country

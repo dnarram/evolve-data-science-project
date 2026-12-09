@@ -1,46 +1,18 @@
-"""The modelling cohort (ADR-002), expressed as parametrized SQL.
+"""The modelling cohort (ADR-002), applied exactly to raw API study records.
 
-Every filter value is a bound parameter fed from :class:`~siteforge.config.Settings`; no
-filter value ever appears as a literal in SQL. Membership in ``facilities`` and
-``browse_conditions`` uses ``EXISTS``, so a trial with several Spanish sites or several
-matching MeSH rows is counted once.
+Every filter value comes from :class:`~siteforge.config.Settings`. The API search only
+fetched a superset; these checks decide membership.
 """
 
+import re
+from collections.abc import Iterable
 from datetime import date
-from typing import Final
-
-from sqlalchemy import Date, String, TextClause, bindparam, text
+from typing import Any, Final
 
 from siteforge.config import Settings
 
-COHORT_PARAMETERS: Final[tuple[str, ...]] = (
-    "study_type",
-    "enrollment_type",
-    "start_date_min",
-    "mesh_term",
-    "country",
-)
-
-COHORT_CTE: Final[str] = """
-WITH cohort AS (
-    SELECT s.nct_id
-    FROM ctgov.studies AS s
-    WHERE s.study_type = :study_type
-      AND s.enrollment_type = :enrollment_type
-      AND s.start_date >= :start_date_min
-      AND s.primary_completion_date IS NOT NULL
-      AND EXISTS (
-          SELECT 1 FROM ctgov.browse_conditions AS bc
-          WHERE bc.nct_id = s.nct_id AND bc.mesh_term = :mesh_term
-      )
-      AND EXISTS (
-          SELECT 1 FROM ctgov.facilities AS f
-          WHERE f.nct_id = s.nct_id AND f.country = :country
-      )
-)
-"""
-
-FUNNEL_COLUMNS: Final[tuple[str, ...]] = (
+FUNNEL_STEPS: Final[tuple[str, ...]] = (
+    "fetched",
     "with_condition_and_country",
     "plus_study_type",
     "plus_enrollment_type",
@@ -48,74 +20,86 @@ FUNNEL_COLUMNS: Final[tuple[str, ...]] = (
     "plus_primary_completion_date",
 )
 
-_FUNNEL_TEXT: Final[str] = """
-WITH base AS (
-    SELECT s.study_type, s.enrollment_type, s.start_date, s.primary_completion_date
-    FROM ctgov.studies AS s
-    WHERE EXISTS (
-          SELECT 1 FROM ctgov.browse_conditions AS bc
-          WHERE bc.nct_id = s.nct_id AND bc.mesh_term = :mesh_term
-      )
-      AND EXISTS (
-          SELECT 1 FROM ctgov.facilities AS f
-          WHERE f.nct_id = s.nct_id AND f.country = :country
-      )
-)
-SELECT
-    COUNT(*) AS with_condition_and_country,
-    COUNT(*) FILTER (WHERE study_type = :study_type) AS plus_study_type,
-    COUNT(*) FILTER (
-        WHERE study_type = :study_type AND enrollment_type = :enrollment_type
-    ) AS plus_enrollment_type,
-    COUNT(*) FILTER (
-        WHERE study_type = :study_type AND enrollment_type = :enrollment_type
-          AND start_date >= :start_date_min
-    ) AS plus_start_date,
-    COUNT(*) FILTER (
-        WHERE study_type = :study_type AND enrollment_type = :enrollment_type
-          AND start_date >= :start_date_min AND primary_completion_date IS NOT NULL
-    ) AS plus_primary_completion_date
-FROM base
-"""
+_DATE: Final[re.Pattern[str]] = re.compile(r"^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?$")
 
 
-def typed(sql: str) -> TextClause:
-    """Wrap cohort SQL in a text clause whose cohort parameters carry explicit types.
-
-    Typing ``start_date_min`` as a date lets each database driver bind it natively.
+def parse_registry_date(value: str | None) -> date | None:
+    """Parse a registry date, which may give only a year or a year and month.
 
     Args:
-        sql: A statement that uses the cohort's named parameters.
+        value: ``YYYY-MM-DD``, ``YYYY-MM`` or ``YYYY``.
 
     Returns:
-        The statement as a SQLAlchemy text clause.
+        The date, taking the first month and day when they are missing, or ``None`` when
+        the value is empty or malformed.
     """
-    clause = text(sql)
-    present = [name for name in COHORT_PARAMETERS if f":{name}" in sql]
-    return clause.bindparams(
-        *(
-            bindparam(name, type_=Date() if name == "start_date_min" else String())
-            for name in present
-        )
+    if not value:
+        return None
+    match = _DATE.match(value.strip())
+    if match is None:
+        return None
+    year, month, day = match.groups()
+    try:
+        return date(int(year), int(month or 1), int(day or 1))
+    except ValueError:
+        return None
+
+
+def _get(record: dict[str, Any], *path: str) -> Any:
+    node: Any = record
+    for key in path:
+        if not isinstance(node, dict):
+            return None
+        node = node.get(key)
+    return node
+
+
+def _has_condition(record: dict[str, Any], term: str) -> bool:
+    browse = _get(record, "derivedSection", "conditionBrowseModule") or {}
+    entries = (browse.get("meshes") or []) + (browse.get("ancestors") or [])
+    return any(entry.get("term") == term for entry in entries)
+
+
+def _has_site_in(record: dict[str, Any], country: str) -> bool:
+    locations = _get(record, "protocolSection", "contactsLocationsModule", "locations") or []
+    return any(location.get("country") == country for location in locations)
+
+
+def _checks(record: dict[str, Any], settings: Settings) -> tuple[bool, ...]:
+    design = _get(record, "protocolSection", "designModule") or {}
+    status = _get(record, "protocolSection", "statusModule") or {}
+    start = parse_registry_date(_get(status, "startDateStruct", "date"))
+    completion = _get(status, "primaryCompletionDateStruct", "date")
+    return (
+        _has_condition(record, settings.mesh_term) and _has_site_in(record, settings.country),
+        design.get("studyType") == settings.study_type,
+        _get(design, "enrollmentInfo", "type") == settings.enrollment_type,
+        start is not None and start >= settings.start_date_min,
+        bool(completion),
     )
 
 
-FUNNEL_SQL: Final[TextClause] = typed(_FUNNEL_TEXT)
-
-
-def cohort_params(settings: Settings) -> dict[str, str | date]:
-    """Return the bound parameters of the cohort definition.
+def filter_cohort(
+    records: Iterable[dict[str, Any]], settings: Settings
+) -> tuple[list[dict[str, Any]], dict[str, int]]:
+    """Keep the records that pass every cohort filter, counting each step.
 
     Args:
+        records: Raw study records from the API.
         settings: Configuration holding the ADR-002 filter values.
 
     Returns:
-        Mapping of parameter name to value, for use with :data:`COHORT_CTE` queries.
+        The cohort's records, and the number of records remaining after each step of
+        :data:`FUNNEL_STEPS`, with filters added cumulatively in that order.
     """
-    return {
-        "study_type": settings.study_type,
-        "enrollment_type": settings.enrollment_type,
-        "start_date_min": settings.start_date_min,
-        "mesh_term": settings.mesh_term,
-        "country": settings.country,
-    }
+    funnel = dict.fromkeys(FUNNEL_STEPS, 0)
+    kept: list[dict[str, Any]] = []
+    for record in records:
+        funnel["fetched"] += 1
+        for step, passed in zip(FUNNEL_STEPS[1:], _checks(record, settings), strict=True):
+            if not passed:
+                break
+            funnel[step] += 1
+        else:
+            kept.append(record)
+    return kept, funnel

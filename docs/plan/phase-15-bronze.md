@@ -34,6 +34,8 @@ data/sample/studies.jsonl      (generated, committed)
   paging, or the extraction fails. Manifest with fingerprint; seeded sample committed under
   `data/sample/` (ADR-014, ADR-007).
 - The HTTP client sends a generic `User-Agent` naming the project, never a person.
+- `Settings.api_base_url` replaces phase 00's `database_url`, and settings ignore unknown
+  variables, so an older `.env` still loads. The `db` test marker is dropped.
 
 ## Out of scope
 
