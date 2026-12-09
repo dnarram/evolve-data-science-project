@@ -200,6 +200,10 @@ def test_report_ends_with_the_memoria_line_and_lists_no_person_name() -> None:
     report = build_report(RECORDS, manifest)
     assert "Feeds the data-quality section of the memoria" in report.splitlines()[-1]
     assert "rosell" not in report.lower()
+    # ClinicalTrials.gov terms: attribute the source, show the processing date, describe changes.
+    assert "Data: ClinicalTrials.gov" in report
+    assert "processed by ClinicalTrials.gov on 2026-12-09T10:00:05" in report
+    assert "no value changed" in report
 
 
 def test_withhold_person_names() -> None:

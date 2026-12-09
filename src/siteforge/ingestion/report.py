@@ -122,6 +122,10 @@ def build_report(records: Sequence[dict[str, Any]], manifest: Mapping[str, Any])
         f"enrollment {manifest['filters']['enrollment_type']}, start on or after "
         f"{manifest['filters']['start_date_min']}, primary completion date present, MeSH term "
         f"{manifest['filters']['mesh_term']}, at least one site in {country}.",
+        "- Data: ClinicalTrials.gov, a United States Government database (U.S. National Library "
+        f"of Medicine), as processed by ClinicalTrials.gov on {manifest['snapshot_id']}. "
+        "Modifications: records restricted to the cohort's trials and to the requested fields; "
+        "no value changed. Used under the ClinicalTrials.gov Terms and Conditions.",
         "",
         "## 1. Cohort funnel",
         "",
