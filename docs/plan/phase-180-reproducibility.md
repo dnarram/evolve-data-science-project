@@ -108,7 +108,7 @@ uv run pytest -q                 → 0 failed
 uv run pytest tests/test_pipeline_smoke.py -v → passes with no database
 make lint                        → passes
 docker compose build api ui      → both images build
-git status --porcelain           → no data file staged beyond tests/fixtures and data/gold
+git status --porcelain           → no data file staged beyond tests/fixtures and data/{annotations,sample,manifests}
 ```
 
 ## Manual verification

@@ -16,11 +16,10 @@ tests/entity_resolution/test_evaluate.py
 
 ## This phase is gated on HUMAN-02
 
-It requires `data/gold/site_gold_standard.csv`, annotated by hand. **If that file is absent,
-or any `site_id` in it is empty, stop and report.** Do not fabricate ground truth, do not
-substitute the clustering output for it, do not generate labels with a heuristic. An
-evaluation against invented labels is worse than no evaluation, because it looks like a
-result.
+It requires `data/annotations/site_gold_standard.csv`, annotated by hand. **If that file is
+absent, or any `site_id` in it is empty, stop and report.** Do not fabricate ground truth,
+substitute the clustering output for it, or generate labels with a heuristic: an evaluation
+against invented labels looks like a result and is worse than none.
 
 The code and its unit tests can be written and verified against small synthetic frames while
 the annotation is still in progress. Only the final report run needs the real file.
@@ -134,7 +133,7 @@ uv run pytest -q              → 0 failed
 uv run pytest tests/entity_resolution/test_evaluate.py -v → every test passes
 ```
 
-If `data/gold/site_gold_standard.csv` exists:
+If `data/annotations/site_gold_standard.csv` exists:
 
 ```
 uv run python scripts/run_er_evaluation.py → writes reports/er_evaluation.md

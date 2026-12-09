@@ -122,7 +122,7 @@ uv run pytest -q               → 0 failed
 uv run pytest tests/test_fixtures.py -v → every assertion above passes
 python -c "import json,pathlib; d=json.loads(pathlib.Path('tests/fixtures/er_cases.json').read_text()); print(len(d['rows']))"
                                → a number, reported
-git check-ignore -v tests/fixtures/er_cases.json → exit code 1 (NOT ignored)
+! git check-ignore -q tests/fixtures/er_cases.json && echo ok → ok (NOT ignored)
 ```
 
 Report the row count. It is not required to hit a particular value beyond the stated floors.
