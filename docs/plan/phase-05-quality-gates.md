@@ -46,8 +46,8 @@ Triggers: `push` to `main` and every `pull_request`. One job on `ubuntu-latest`:
 8. Secret scan: `git ls-files -z | xargs -0 uvx --from detect-secrets detect-secrets-hook
    --baseline .secrets.baseline`.
 
-No step carries `continue-on-error`. A red step makes the run red. Pin action versions to a
-major tag.
+No step carries `continue-on-error`. A red step makes the run red. Pin each action to a tag that
+exists: `astral-sh/setup-uv` publishes only full versions (`v10.4.2`), no major tag.
 
 The coverage threshold starts at 50 %. Raise it once real coverage has been measured; never
 lower it to make a run pass.
