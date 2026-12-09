@@ -13,7 +13,7 @@ scripts/sample_gold_standard.py
 scripts/load_cnh.py
 src/siteforge/entity_resolution/gold.py
 tests/entity_resolution/test_gold.py
-data/gold/site_gold_standard_template.csv   (generated)
+data/annotations/site_gold_standard_template.csv   (generated)
 ```
 
 ## Closed decisions
@@ -33,7 +33,7 @@ data/gold/site_gold_standard_template.csv   (generated)
 - **The hand-drawn sample is canonical.** If a sample was already drawn by hand, it is the
   sample: version it as-is. Scripts reproduce or validate it, never redraw or replace it
   (ADR-006).
-- `data/gold/` is committed on purpose, as a documented exception (ADR-007).
+- `data/annotations/` is committed on purpose, as a documented exception (ADR-007).
 
 ## Out of scope
 
@@ -44,25 +44,14 @@ phase and is blocked until HUMAN-02 delivers the annotated file.
 
 ### T50.1 — Measure the head before sampling anything
 
-Nobody has counted how many names sit above any given occurrence threshold. If the answer at
-threshold 10 is 900 names, then "the whole head plus a tail sample, totalling 400–500" is
-unsatisfiable, and sampling at that threshold would produce an annotation task that cannot
-be finished.
+`scripts/measure_name_distribution.py` reports, for thresholds 5, 10, 15, 20 and 30, the
+head size, the share of facility rows it covers, and the number of names occurring once. It
+prints a table and writes nothing. **Report the table.**
 
-`scripts/measure_name_distribution.py` reports, for thresholds 5, 10, 15, 20 and 30:
-
-- how many distinct raw names occur at least that many times (the head size),
-- what share of all facility rows those names cover,
-- how many names occur exactly once (the tail).
-
-It prints a table and writes nothing. **Report the table.** The human then chooses the
-threshold so that head size plus tail sample lands in 400–500, and writes the choice, the
-resulting sizes and the seed into ADR-006 in `decisions.md`.
-
-ADR-006 already records a threshold (**10**), measured by hand on 2026-08-30 together with
-the three stratum sizes. T50.1 therefore *verifies* that measurement rather than making the
-decision: if the script's table disagrees with the table in ADR-006, stop and report the
-difference instead of re-choosing the threshold.
+ADR-006 already records the threshold (**10**), measured on 2026-08-30. T50.1 *verifies* it
+rather than re-making it. Sizes that differ from August are expected with a later snapshot
+(ADR-002): record them in ADR-006 and continue with threshold 10, unless the head no longer
+fits a 400–500-name budget. In that case stop and report — re-choosing is a human decision.
 
 ### T50.2 — `scripts/sample_gold_standard.py`
 
@@ -87,10 +76,10 @@ an overlap between mid and head.
 
 The CLI takes `--threshold`, `--mid-size`, `--tail-size`, `--seed` and `--out`, all required,
 and writes
-`data/gold/site_gold_standard_template.csv` with columns `name`, `occurrences`, `stratum`,
+`data/annotations/site_gold_standard_template.csv` with columns `name`, `occurrences`, `stratum`,
 `site_id`, `cnh_code`, `note` — the last three **empty**, for the human to fill.
 
-If `data/gold/site_gold_standard.csv` already exists, the script must **refuse to
+If `data/annotations/site_gold_standard.csv` already exists, the script must **refuse to
 overwrite** it and instead compare: same set of names, or a clear diff. It never redraws
 over an annotated file.
 
@@ -142,11 +131,7 @@ uv run ruff format --check .  → no files would be reformatted
 uv run mypy src               → Success: no issues found
 uv run pytest -q              → 0 failed
 uv run pytest tests/entity_resolution/test_gold.py -v → every test passes
-grep -n "threshold" docs/plan/decisions.md → ADR-006 records a chosen threshold, not a placeholder
 ```
-
-If the last check still shows `*fill in*`, T50.1 has been reported but the human decision is
-outstanding. That is a valid stopping point: report it and stop.
 
 ## Manual verification
 
@@ -156,5 +141,5 @@ uv run python scripts/measure_name_distribution.py
 
 Read the table and check it against the one in ADR-006. Then draw the sample with
 `sample_gold_standard.py --threshold 10 --mid-size 100 --tail-size 100 --seed 42`, or, if a
-sample was already drawn by hand, place it at `data/gold/site_gold_standard.csv` and confirm
+sample was already drawn by hand, place it at `data/annotations/site_gold_standard.csv` and confirm
 the script validates rather than replaces it.

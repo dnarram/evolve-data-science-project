@@ -19,7 +19,12 @@ in the phase file — report it instead of guessing.
 ## Execution protocol
 
 - Phases run in **ascending numeric order**. Numbers advance in tens so an intermediate
-  phase can be inserted later without renumbering everything.
+  phase can be inserted later without renumbering everything; phases 05 and 15 were inserted
+  that way. Phase 10 is optional (ADR-002) and is skipped unless working offline.
+- The order after phase 20 is being revised together with the project's scope. Do not start
+  any phase after 20 until this file records the revised order.
+- Every phase file has the same seven sections and stays under 150 lines, so an agent can
+  hold it whole.
 - **Do not start the next phase until every acceptance criterion of the current one passes
   green.** The acceptance criteria are literal commands. Run them. Paste the output.
 - When a command fails, **report the failing command and its output**. Do not modify the
@@ -41,9 +46,11 @@ and report its exact output. Do not start any other phase.
 
 | Phase | Subject |
 |-------|---------|
-| `phase-00-scaffolding.md` | Project skeleton, config, Compose, ignore-file fixes |
-| `phase-10-ingestion.md` | Download and restore the AACT dump |
-| `phase-20-cohort-eda.md` | Parametrized cohort query and the data-quality report |
+| `phase-00-scaffolding.md` | Project skeleton, config, CLI entry point, ignore-file fixes |
+| `phase-05-quality-gates.md` | CI, coverage, dependency audit, secret scan, licence |
+| `phase-10-ingestion.md` | *Optional.* Download and restore the AACT dump locally |
+| `phase-15-bronze.md` | Parametrized cohort extraction to Bronze, manifests, sample |
+| `phase-20-cohort-eda.md` | Data-quality report from the Bronze extract |
 | `phase-30-fixtures.md` | Frozen test fixtures, including the pathological cases |
 | `phase-40-er-normalization.md` | Site-name normalization |
 | `phase-50-gold-standard-tooling.md` | Sampling, CNH loading, gold-standard validation |
@@ -63,14 +70,15 @@ and report its exact output. Do not start any other phase.
 
 ## The human track — starts now, not at phase 50
 
-Three items are the author's work, not the agent's. They sit on the critical path, so they
+These items are the author's work, not the agent's. They sit on the critical path, so they
 run in parallel with phases 00–40 rather than blocking the sequence when reached.
 
 | id | Task | Blocks | Status | Target date |
 |----|------|--------|--------|-------------|
+| HUMAN-00 | With an AACT account: confirm access to the hosted database and put its URL in `.env` as `SITEFORGE_DATABASE_URL`; confirm which tables hold personal data; read the terms of use of AACT and ClinicalTrials.gov. Record the findings in ADR-014 | `phase-15` (live run) | Outstanding | *fill in* |
 | HUMAN-01 | Verify CNH (Catálogo Nacional de Hospitales) availability, licence, and whether it covers research institutes (VHIO, VHIR, biomedical foundations). If it does not, build the institute-to-parent-hospital dictionary by hand | `phase-50`, `phase-90` | **Verification done** (2026-08-30, ADR-006): institutes are not in the CNH. The dictionary itself is still to build | *fill in* |
-| HUMAN-02 | Measure the name-occurrence distribution, choose the threshold, draw the canonical sample, and annotate it into `data/gold/site_gold_standard.csv` | `phase-90` | **Distribution measured and threshold chosen** (2026-08-30, ADR-006). Sample and annotation outstanding: 471 names | *fill in* |
-| HUMAN-03 | Label the distinct `why_stopped` strings in the cohort into `data/gold/why_stopped_labels.csv` | `phase-130` | **Scoped** (2026-08-30): 617 trials, 499 distinct raw strings. Annotation outstanding | *fill in* |
+| HUMAN-02 | Measure the name-occurrence distribution, choose the threshold, draw the canonical sample, and annotate it into `data/annotations/site_gold_standard.csv` | `phase-90` | **Distribution measured and threshold chosen** (2026-08-30, ADR-006). Sample and annotation outstanding: 471 names | *fill in* |
+| HUMAN-03 | Label the distinct `why_stopped` strings in the cohort into `data/annotations/why_stopped_labels.csv` | `phase-130` | **Scoped** (2026-08-30): 617 trials, 499 distinct raw strings. Annotation outstanding | *fill in* |
 
 HUMAN-02 did not wait for any script: the stratification is a `GROUP BY name` over
 `facilities` with a count, so the distribution was measured in a SQL client and the threshold
