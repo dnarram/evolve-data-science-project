@@ -18,7 +18,7 @@ tests/models/test_stop_classifier.py
 
 ## This phase is gated on HUMAN-03
 
-It requires `data/gold/why_stopped_labels.csv`, in which each distinct `why_stopped` string
+It requires `data/annotations/why_stopped_labels.csv`, in which each distinct `why_stopped` string
 in the cohort is hand-labelled as recruitment-related or not. **If that file is absent, stop
 and report.**
 

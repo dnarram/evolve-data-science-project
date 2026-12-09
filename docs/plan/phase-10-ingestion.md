@@ -1,5 +1,15 @@
 # Phase 10 — AACT ingestion
 
+## Status
+
+**Optional since 2026-12-09.** The cohort is extracted from the hosted AACT database by
+phase-15 (ADR-002, ADR-014). Run this phase only to work offline against a local copy. If it
+is run: add `aact_dump_url` to `Settings` and a `postgres:16` service to Compose here, and
+call `pg_restore` **inside the container** (`docker compose exec`), with the dump directory
+bind-mounted read-only. The host's `pg_restore` may be a different major version from the
+server and is not a declared prerequisite. Check free space inside the container, whose disk
+is capped separately from the host's.
+
 ## Goal
 
 Download the static AACT dump and restore it into the PostgreSQL container, with a disk
@@ -21,8 +31,8 @@ tests/ingestion/test_load_aact.py
 - No credentials in code. The database URL and the dump URL come from environment variables
   via `.env`. (`CLAUDE.md`)
 - AACT data is never versioned. Only the code that downloads and loads it. (`CLAUDE.md`)
-- The **full** dump is loaded. The Spanish oncology subset is carved out later, by query,
-  not by restoring a partial dump (ADR-002).
+- If restored, the dump is restored whole; the cohort is still carved out by phase-15's
+  query, which reads only allowlisted tables (ADR-002, ADR-015).
 - Tests that need a live database carry `@pytest.mark.db` and are excluded by default.
 
 ## Out of scope
