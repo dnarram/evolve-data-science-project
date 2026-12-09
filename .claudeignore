@@ -26,6 +26,8 @@ mlartifacts/
 
 # Large / binary data files
 *.csv
+!data/annotations/*.csv
+!data/sample/*.csv
 *.tsv
 *.parquet
 *.feather
@@ -36,7 +38,11 @@ mlartifacts/
 *.tar.gz
 *.tgz
 *.zip
-data/
+data/*
+!data/README.md
+!data/annotations/
+!data/sample/
+!data/manifests/
 
 # OS
 .DS_Store
