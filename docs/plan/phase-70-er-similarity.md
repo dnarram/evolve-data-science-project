@@ -16,7 +16,7 @@ tests/entity_resolution/test_similarity.py
 
 - **Similarity takes names and nothing else** (ADR-004). No latitude, no longitude, no city,
   no country. This is not a style preference: the coordinates in this data are municipal
-  centroids — 3,583 facility rows and 777 distinct names share the single Barcelona centroid
+  centroids — thousands of facility rows and over a thousand names share one municipal centroid (ADR-004)
   — so a geographic term would score hundreds of unrelated hospitals as identical.
 - Typographic errors are this phase's problem, not normalization's. `Universitarsi` and
   `Univesitari` reach here as distinct strings by design and must score high against the
