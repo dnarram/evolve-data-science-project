@@ -18,7 +18,7 @@ SiteForge is a Master's thesis project, built phase by phase from the plan in
 ```bash
 uv sync                      # install the locked dependencies
 uv run pre-commit install    # lint, format, type check and secret scan on every commit
-cp .env.example .env         # only needed to extract data from AACT
+cp .env.example .env         # optional: only to override a default setting
 ```
 
 ## Tests
@@ -29,13 +29,9 @@ Tests live in `tests/`, mirroring the package layout under `src/siteforge/`. Run
 uv run pytest
 ```
 
-The suite needs no database and no data. Two markers select the tests that do, and are
-deselected by default:
-
-| Marker | Needs | Run with |
-|---|---|---|
-| `db` | A live AACT database (`SITEFORGE_DATABASE_URL` in `.env`) | `uv run pytest -m db` |
-| `data` | A local Bronze extract under `data/bronze/` | `uv run pytest -m data` |
+The suite needs no network and no data beyond the committed sample. Tests that need a full
+local extract carry the `data` marker and are deselected by default; run them with
+`uv run pytest -m data` after `uv run python scripts/extract_bronze.py`.
 
 ## Before opening a pull request
 

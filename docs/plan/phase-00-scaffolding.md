@@ -62,15 +62,12 @@ python_version = "3.12"
 strict = true
 
 [tool.pytest.ini_options]
-markers = [
-  "db: requires a live AACT database connection",
-  "data: requires a local Bronze extract under data/bronze/",
-]
-addopts = "-m 'not db and not data'"
+markers = ["data: requires a local Bronze extract under data/bronze/"]
+addopts = "-m 'not data'"
 testpaths = ["tests"]
 ```
 
-The two markers with `addopts` are what let the suite pass with no database and no data.
+The marker with `addopts` is what lets the suite pass with no network and no extract.
 
 ### T00.2 — Package and CLI
 

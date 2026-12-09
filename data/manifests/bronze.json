@@ -1,0 +1,46 @@
+{
+  "extracted_at": "2026-12-09T23:11:52Z",
+  "filters": {
+    "country": "Spain",
+    "enrollment_type": "ACTUAL",
+    "fields": "NCTId,BriefTitle,OverallStatus,StartDate,PrimaryCompletionDate,StudyType,Phase,EnrollmentInfo,ConditionBrowseModule,LocationFacility,LocationStatus,LocationCity,LocationState,LocationZip,LocationCountry,LocationGeoPoint",
+    "mesh_term": "Neoplasms",
+    "start_date_min": "2010-01-01",
+    "study_type": "INTERVENTIONAL"
+  },
+  "fingerprint": "3b19cefd8f0470821cace5be5991d95072329ca11ed00890fa6942159b7e7ff1",
+  "funnel": [
+    {
+      "remaining": 6076,
+      "step": "fetched"
+    },
+    {
+      "remaining": 6046,
+      "step": "with_condition_and_country"
+    },
+    {
+      "remaining": 5361,
+      "step": "plus_study_type"
+    },
+    {
+      "remaining": 3885,
+      "step": "plus_enrollment_type"
+    },
+    {
+      "remaining": 3186,
+      "step": "plus_start_date"
+    },
+    {
+      "remaining": 3185,
+      "step": "plus_primary_completion_date"
+    }
+  ],
+  "records": 3185,
+  "search": "AREA[LocationCountry]\"Spain\" AND (AREA[ConditionMeshTerm]\"Neoplasms\" OR AREA[ConditionAncestorTerm]\"Neoplasms\")",
+  "siteforge_version": "0.1.0",
+  "snapshot_id": "2026-12-09T10:00:05",
+  "source": {
+    "api_base_url": "https://clinicaltrials.gov/api/v2",
+    "api_version": "2.0.5"
+  }
+}

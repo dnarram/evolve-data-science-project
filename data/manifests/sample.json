@@ -1,0 +1,11 @@
+{
+  "files": {
+    "studies.jsonl": {
+      "records": 25,
+      "sha256": "1389b8c1ad5dfe15dd9f0a2b18fad7ec4b145d3a0e76ae66f4257514ffaa77f8"
+    }
+  },
+  "n_trials": 25,
+  "seed": 42,
+  "snapshot_id": "2026-12-09T10:00:05"
+}
