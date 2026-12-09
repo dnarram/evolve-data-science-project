@@ -70,7 +70,8 @@ be widened later without touching the query.
 Verified volumes for this cohort: **3,117 trials, 21,089 facility rows, 5,604 distinct raw
 facility names (~4,959 after basic normalization).**
 
-- AACT dump snapshot the counts were measured against: *fill in when phase-10 runs.*
+- AACT snapshot the counts were measured against: *fill in when phase-15 runs* (the
+  extraction timestamp recorded in `data/manifests/bronze.json`, ADR-014).
 - The two distinct-name counts in circulation measure different things and are both correct:
   **5,604 raw distinct names** (`COUNT(DISTINCT name)`) and **~4,959 after basic
   normalization** (`COUNT(DISTINCT lower(regexp_replace(name, '[^a-zA-Z0-9]', '', 'g')))`).
@@ -82,11 +83,16 @@ facility names (~4,959 after basic normalization).**
   against.
 - Provenance: the counts above were measured by hand on 2026-08-30 against the **AACT cloud
   database** (`aact-db.ctti-clinicaltrials.org`), not a local dump. Phase-20 re-measures both
-  counts against a restored local dump with a recorded snapshot identifier and writes them
-  here. Agreement confirms the restore; disagreement is a snapshot difference to record, not
-  a filter to adjust.
+  counts against the Bronze extract and writes them here, with the extraction timestamp.
+  Disagreement is a snapshot difference to record, not a filter to adjust.
 
-The full AACT dump is loaded; this cohort is the modeling subset carved out of it.
+**Amended 2026-12-09 — where the cohort is read from.** The cohort is extracted from any
+PostgreSQL instance holding the AACT schema, by default the hosted AACT database, with the
+filters above as bound parameters (ADR-014). Restoring the full dump locally is no longer
+required: the dump's size, format and `pg_dump` version cannot be verified without an
+account, the restore needs tens of gigabytes, and it would copy person-level tables the
+project does not use (ADR-015). A local restore (phase-10) remains a supported alternative,
+not a prerequisite.
 
 **Consequences.** The counts above are tied to a specific dump snapshot. If a later snapshot
 produces different counts, record the new snapshot and its counts here — do not adjust the
@@ -214,12 +220,16 @@ then hide exactly what it was introduced to expose.
   name-to-CCN correspondence table is versioned, and it carries that citation.
 
 **The hand-drawn sample is canonical.** It is versioned as-is at
-`data/gold/site_gold_standard.csv`. Any sampling script must reproduce it exactly, or
+`data/annotations/site_gold_standard.csv`. Any sampling script must reproduce it exactly, or
 confine itself to validating it. It never redraws and never replaces — otherwise the
 annotation would end up describing a sample that no longer exists.
 
 **Consequences.** Annotation is human work (HUMAN-02) and gates phase-90. Metrics are
 reported against two mandatory baselines: exact name match, and basic normalization only.
+
+**Amended 2026-12-09 — path.** Hand annotations live under `data/annotations/`, not
+`data/gold/`. The name `gold` is reserved for the Gold data layer (ADR-014), so that "Gold"
+never means two different things in the same repository.
 
 ---
 
@@ -233,10 +243,21 @@ own work and CI cannot run at all.
 together with the script that generates them.
 
 **Consequences.** The rule targets the multi-gigabyte dump and the pipeline tables. These
-fixtures are kilobyte-scale samples of a public registry containing no personal data, and
-their purpose is reproducibility rather than storage. The gold standard at `data/gold/` is
-committed on the same reasoning. Both need negations in `.gitignore` and `.claudeignore`,
-which otherwise exclude `data/` and `*.csv`.
+fixtures are kilobyte-scale samples of a public registry, and their purpose is
+reproducibility rather than storage. They contain no person-level table (ADR-015); some
+facility names do carry a physician's name, as published in the registry, so every committed
+sample is reviewed by eye before it is versioned.
+
+Three directories are committed on the same reasoning:
+
+- `data/annotations/` — the hand-annotated gold standard (ADR-006).
+- `data/sample/` — a seeded sample of whole cohort trials, every raw row untouched, so the
+  pipeline runs on real data from a clean clone. Each file stays under 1 MB.
+- `data/manifests/` — extraction and fingerprint manifests (ADR-014). They contain no data
+  rows.
+
+`.gitignore` and `.claudeignore` exclude `data/*`, not `data/`: git cannot re-include a file
+whose parent directory is excluded, so negations under an excluded `data/` have no effect.
 
 Fixtures carry an extraction date and dump version in a `_meta` header and are **frozen**:
 they are not regenerated except by conscious decision, so an AACT refresh cannot change test
@@ -318,3 +339,64 @@ query (ADR-002) does not carry this cap.
    not a bug to fix.
 2. The entity-resolution corpus stays wider than the labelled set, which is intentional — ER
    benefits from every name observation.
+
+---
+
+*ADR-013 is reserved for the MVP scope decision, which is recorded separately.*
+
+---
+
+## ADR-014 — Data layers, extraction and snapshot pinning
+
+**Context.** The coursework brief asks for a reproducible Bronze → Silver → Gold flow. AACT
+is refreshed daily, so "the same data" has no meaning unless the extraction is pinned. The
+dump itself cannot be committed (`CLAUDE.md`), and downloading it now requires an account.
+
+**Decision.**
+
+| Layer | Content | Location | Versioned |
+|---|---|---|---|
+| Bronze | Raw rows, every column, of an allowlist of AACT tables, restricted to the cohort's trials | `data/bronze/*.parquet` | No |
+| Silver | Typed and cleaned tables | `data/silver/` | No |
+| Gold | The tables the next phase consumes | `data/gold/` | No |
+
+- Bronze is extracted by `scripts/extract_bronze.py` in **one read-only, repeatable-read
+  transaction**, so every table reflects the same instant. Filters are bound parameters fed
+  from `Settings` (ADR-002). The only change to the data is the cohort membership filter.
+- Every extraction writes `data/manifests/bronze.json`, which is committed: source host and
+  database (never the user name or password), UTC extraction timestamp, filter values, row
+  count per table, the number of trials excluded by each cohort filter, and a content
+  fingerprint per table.
+- A **content fingerprint** is the SHA-256 of a canonical serialisation: columns sorted by
+  name, rows sorted, values rendered as text. It does not depend on Parquet metadata.
+- A seeded sample of whole cohort trials is written to `data/sample/` with its own manifest
+  (ADR-007). It is what CI and a reader without an account run the pipeline on.
+
+The extraction timestamp is the snapshot identifier. Results are reproducible exactly from a
+frozen extract with a matching fingerprint, and approximately from a fresh extraction, whose
+counts are expected to differ and are recorded rather than forced to match (ADR-002).
+
+- HUMAN-00 findings (hosted database access, tables holding personal data, terms of use of
+  AACT and ClinicalTrials.gov): *fill in.*
+
+**Consequences.** A third party without an AACT account reproduces the pipeline on the
+committed sample. Publishing the frozen Bronze extract outside git is allowed only after the
+terms of use are verified (HUMAN-00).
+
+---
+
+## ADR-015 — Personal data is never extracted
+
+**Context.** AACT holds tables with the names and contact details of individual people:
+investigators, facility contacts, overall officials. SiteForge works at the level of the
+institution and needs none of them. The coursework brief asks to avoid collecting data that
+adds no value to the product.
+
+**Decision.** Extraction reads only an allowlist of tables, today `ctgov.studies`,
+`ctgov.facilities` and `ctgov.browse_conditions`. Tables about people are never queried,
+copied or joined. A test asserts that every SQL statement in the package names only
+allowlisted tables. Adding a table to the allowlist requires amending this ADR.
+
+**Consequences.** Some facility names contain a physician's name, as published in a public
+registry. They are kept as they appear, counted in the data-quality report, never linked to
+any other source, and reviewed before any sample is committed (ADR-007).
