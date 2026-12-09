@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  quality-gate:
+    name: Quality gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+
+      - name: Install locked dependencies
+        run: uv sync --frozen
+
+      - name: Lint
+        run: uv run ruff check .
+
+      - name: Format check
+        run: uv run ruff format --check .
+
+      - name: Type check
+        run: uv run mypy src
+
+      - name: Tests with coverage
+        run: uv run pytest -q --cov=siteforge --cov-report=term-missing --cov-fail-under=50
+
+      - name: Dependency audit
+        run: |
+          uv export --frozen --no-emit-project --format requirements.txt -o requirements-audit.txt
+          uvx pip-audit --disable-pip --require-hashes -r requirements-audit.txt
+
+      - name: Secret scan
+        run: git ls-files -z | xargs -0 uvx --from detect-secrets detect-secrets-hook --baseline .secrets.baseline
