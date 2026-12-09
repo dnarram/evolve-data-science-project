@@ -1,0 +1,60 @@
+[project]
+name = "siteforge"
+version = "0.1.0"
+description = "Clinical trial site identification and profiling from public registry data (AACT)."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "David Naranjo Ramírez" }]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pandas==3.1.2",
+    "psycopg[binary]==3.3.10",
+    "pyarrow==26.0.1",
+    "pydantic-settings==2.16.4",
+    "sqlalchemy==2.1.10",
+]
+
+[project.scripts]
+siteforge = "siteforge.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/siteforge"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+# Code blocks in the plan documents are illustrative signatures, not source to reformat.
+extend-exclude = ["*.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "UP", "B", "D"]
+pydocstyle.convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["D"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+
+[tool.pytest.ini_options]
+markers = [
+  "db: requires a live AACT database connection",
+  "data: requires a local Bronze extract under data/bronze/",
+]
+addopts = "-m 'not db and not data'"
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "mypy==2.4.1",
+    "pandas-stubs==3.1.2.261202",
+    "pre-commit==4.7.0",
+    "pytest==9.2.0",
+    "pytest-cov==7.1.0",
+    "ruff==0.17.6",
+]
