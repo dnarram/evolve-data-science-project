@@ -18,7 +18,7 @@ tests/ui/test_components.py
 - **Every recommendation shows its supporting NCT identifiers.** The demo's purpose is to
   show that the output is auditable; a table of scores with no evidence defeats it.
 - **The map must carry an explicit caveat that markers are municipal centroids**, not
-  building locations (ADR-004). In this data 3,583 facility rows and 777 distinct names share
+  building locations (ADR-004). In this data thousands of facility rows and distinct names share
   the single Barcelona centroid, so markers will visibly pile up. An unlabelled map here
   would misrepresent the data to exactly the audience being shown it.
 - The uniform-allocation caveat from the API response is displayed, not hidden behind an
