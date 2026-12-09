@@ -37,11 +37,12 @@ target variable, no completion-date ceiling (ADR-012).
 
 ### T20.1 — Loading
 
-`load_bronze(bronze_dir: Path) -> dict[str, pd.DataFrame]` and
-`cohort_frame(tables: Mapping[str, pd.DataFrame]) -> pd.DataFrame`: one row per (trial,
-Spanish facility) with `nct_id`, `facility_id`, `name`, `city`, `state`, `zip`, `country`,
+`load_bronze(path: Path) -> list[dict[str, Any]]` reads `data/bronze/studies.jsonl`.
+`cohort_frame(records, country) -> pd.DataFrame` flattens it to one row per (trial, location
+in the country), with `nct_id`, `location_index`, `name`, `city`, `state`, `zip`, `country`,
 `latitude`, `longitude`, `facility_status`, `start_date`, `primary_completion_date`,
-`phase`, `overall_status`. Raise `ValueError` listing any missing source column.
+`phase`, `overall_status`. Flattening changes the shape, not the values: dates stay as the
+registry wrote them, and a missing field becomes a null, never a default.
 
 ### T20.2 — Measurements
 
@@ -63,15 +64,15 @@ Each a pure function on frames, unit-tested on small hand-built frames:
 - `completeness(df, columns)`: share of null or blank values per column.
 - `city_near_misses(df)`: city spellings very similar to a more frequent spelling.
 - `person_name_count(df)`: facility names that look like they carry a physician's name.
-- `date_type_breakdown(studies)`: if the extract has date-type columns, how many cohort
-  trials have an anticipated rather than actual completion date.
+- `date_precision(df)`: how many start and completion dates are month-only rather than
+  full dates, which ADR-002 reads as the first of the month.
 
 ### T20.3 — `scripts/run_eda.py`
 
 Writes `reports/eda_data_quality.md` with: extraction timestamp; the filter funnel from the
 manifest; the four cohort counts next to the August ones; strata sizes next to ADR-006's;
 masked-name share; completeness; the top coordinate collapses; ambiguous names; city near
-misses; person-name count; date-type breakdown. It ends with the line **"Feeds the
+misses; person-name count; date precision. It ends with the line **"Feeds the
 data-quality section of the memoria"**, listing the tables it contributes.
 
 ### T20.4 — Record the numbers

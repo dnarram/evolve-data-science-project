@@ -70,8 +70,9 @@ be widened later without touching the query.
 Verified volumes for this cohort: **3,117 trials, 21,089 facility rows, 5,604 distinct raw
 facility names (~4,959 after basic normalization).**
 
-- AACT snapshot the counts were measured against: *fill in when phase-15 runs* (the
-  extraction timestamp recorded in `data/manifests/bronze.json`, ADR-014).
+- Snapshot of the current extraction and its counts: *fill in when phase-15 runs* (the data
+  timestamp recorded in `data/manifests/bronze.json`, ADR-014). The counts above are from
+  AACT in August and stay as the reference.
 - The two distinct-name counts in circulation measure different things and are both correct:
   **5,604 raw distinct names** (`COUNT(DISTINCT name)`) and **~4,959 after basic
   normalization** (`COUNT(DISTINCT lower(regexp_replace(name, '[^a-zA-Z0-9]', '', 'g')))`).
@@ -93,6 +94,27 @@ required: the dump's size, format and `pg_dump` version cannot be verified witho
 account, the restore needs tens of gigabytes, and it would copy person-level tables the
 project does not use (ADR-015). A local restore (phase-10) remains a supported alternative,
 not a prerequisite.
+
+**Amended 2026-12-10 — source: the ClinicalTrials.gov API v2.** The hosted AACT database
+rejected the credentials AACT's own account page displays, on five attempts with correctly
+formed URLs (HUMAN-00, ADR-014). AACT is a relational copy of ClinicalTrials.gov, so the
+cohort is now read from the registry's official API (`https://clinicaltrials.gov/api/v2`),
+which needs no account. Each ADR-002 filter maps to an API field:
+
+| ADR-002 filter (AACT) | API v2 field | Exact check applied in code |
+|---|---|---|
+| `study_type = 'INTERVENTIONAL'` | `designModule.studyType` | equals the setting |
+| `enrollment_type = 'ACTUAL'` | `designModule.enrollmentInfo.type` | equals the setting |
+| `start_date >= 2010-01-01` | `statusModule.startDateStruct.date` | `>=` the setting; a month-only date `YYYY-MM` counts as the 1st of the month |
+| `primary_completion_date IS NOT NULL` | `statusModule.primaryCompletionDateStruct.date` | present and non-empty |
+| `browse_conditions.mesh_term = 'Neoplasms'` | `derivedSection.conditionBrowseModule` `meshes[].term` and `ancestors[].term` | the term appears exactly in either list — AACT's `browse_conditions` holds both |
+| `facilities.country = 'Spain'` | `contactsLocationsModule.locations[].country` | at least one location in the country, exactly |
+
+The API's search is token-based, so it is used only to fetch a superset — trials matching the
+condition and the country — and every filter above, including those two, is then applied
+exactly in code. The August counts were measured on AACT, a different copy of the same
+registry, and are kept as a reference; differences are recorded, never tuned away. AACT
+remains the documented equivalent source if database access is restored.
 
 **Consequences.** The counts above are tied to a specific dump snapshot. If a later snapshot
 produces different counts, record the new snapshot and its counts here — do not adjust the
@@ -251,7 +273,7 @@ sample is reviewed by eye before it is versioned.
 Three directories are committed on the same reasoning:
 
 - `data/annotations/` — the hand-annotated gold standard (ADR-006).
-- `data/sample/` — a seeded sample of whole cohort trials, every raw row untouched, so the
+- `data/sample/` — a seeded sample of whole cohort trial records, untouched, so the
   pipeline runs on real data from a clean clone. Each file stays under 1 MB.
 - `data/manifests/` — extraction and fingerprint manifests (ADR-014). They contain no data
   rows.
@@ -348,54 +370,66 @@ query (ADR-002) does not carry this cap.
 
 ## ADR-014 — Data layers, extraction and snapshot pinning
 
-**Context.** The coursework brief asks for a reproducible Bronze → Silver → Gold flow. AACT
-is refreshed daily, so "the same data" has no meaning unless the extraction is pinned. The
-dump itself cannot be committed (`CLAUDE.md`), and downloading it now requires an account.
+**Context.** The coursework brief asks for a reproducible Bronze → Silver → Gold flow. The
+registry is refreshed daily, so "the same data" has no meaning unless the extraction is
+pinned. Registry data is never committed in bulk (`CLAUDE.md`).
 
 **Decision.**
 
 | Layer | Content | Location | Versioned |
 |---|---|---|---|
-| Bronze | Raw rows, every column, of an allowlist of AACT tables, restricted to the cohort's trials | `data/bronze/*.parquet` | No |
+| Bronze | The cohort's study records exactly as the API returns them, one JSON object per line, restricted to an allowlist of fields (ADR-015) | `data/bronze/studies.jsonl` | No |
 | Silver | Typed and cleaned tables | `data/silver/` | No |
 | Gold | The tables the next phase consumes | `data/gold/` | No |
 
-- Bronze is extracted by `scripts/extract_bronze.py` in **one read-only, repeatable-read
-  transaction**, so every table reflects the same instant. Filters are bound parameters fed
-  from `Settings` (ADR-002). The only change to the data is the cohort membership filter.
-- Every extraction writes `data/manifests/bronze.json`, which is committed: source host and
-  database (never the user name or password), UTC extraction timestamp, filter values, row
-  count per table, the number of trials excluded by each cohort filter, and a content
-  fingerprint per table.
-- A **content fingerprint** is the SHA-256 of a canonical serialisation: columns sorted by
-  name, rows sorted, values rendered as text. It does not depend on Parquet metadata.
-- A seeded sample of whole cohort trials is written to `data/sample/` with its own manifest
-  (ADR-007). It is what CI and a reader without an account run the pipeline on.
+- Bronze is extracted by `scripts/extract_bronze.py` from the ClinicalTrials.gov API v2
+  (ADR-002). The search fetches every trial matching the condition and the country; the
+  exact cohort filters are applied in code, and that membership filter is the only change
+  made to the records.
+- The API publishes a data timestamp. It is read before and after paging; if it changed
+  mid-extraction, the extraction is discarded and must be rerun, so every record comes from
+  one snapshot — the role a single database transaction would play.
+- Every extraction writes `data/manifests/bronze.json`, which is committed: API base URL and
+  version, data timestamp, extraction time (UTC), the search expression and field list,
+  filter values, the cohort funnel (trials remaining as each filter is added, computed on the
+  fetched records), record counts and a content fingerprint.
+- A **content fingerprint** is the SHA-256 of a canonical serialisation: records sorted by
+  `nctId`, each rendered as JSON with sorted keys. It does not depend on file layout.
+- A seeded sample of whole cohort records is written to `data/sample/studies.jsonl` with its
+  own manifest (ADR-007). It is what CI and a reader without network access run on.
 
-The extraction timestamp is the snapshot identifier. Results are reproducible exactly from a
+The API's data timestamp is the snapshot identifier. Results are reproducible exactly from a
 frozen extract with a matching fingerprint, and approximately from a fresh extraction, whose
 counts are expected to differ and are recorded rather than forced to match (ADR-002).
 
-- HUMAN-00 findings (hosted database access, tables holding personal data, terms of use of
-  AACT and ClinicalTrials.gov): *fill in.*
+- HUMAN-00 findings: the AACT account page lists host `aact-db.ctti-clinicaltrials.org`,
+  port 5432, database `aact`; the server rejected those credentials on 2026-12-09 and
+  2026-12-10 ("password authentication failed"), including after a password change. The
+  ClinicalTrials.gov API v2 needs no account (`apiVersion` 2.0.5 on 2026-12-10). Terms of use
+  of ClinicalTrials.gov: *fill in.*
 
-**Consequences.** A third party without an AACT account reproduces the pipeline on the
+**Consequences.** A third party without network access reproduces the pipeline on the
 committed sample. Publishing the frozen Bronze extract outside git is allowed only after the
-terms of use are verified (HUMAN-00).
+terms of use are verified.
 
 ---
 
 ## ADR-015 — Personal data is never extracted
 
-**Context.** AACT holds tables with the names and contact details of individual people:
-investigators, facility contacts, overall officials. SiteForge works at the level of the
-institution and needs none of them. The coursework brief asks to avoid collecting data that
-adds no value to the product.
+**Context.** Registry records name individual people: location contacts, central contacts,
+overall officials and the responsible party's investigator, with phone numbers and e-mail
+addresses. SiteForge works at the level of the institution and needs none of them. The
+coursework brief asks to avoid collecting data that adds no value to the product.
 
-**Decision.** Extraction reads only an allowlist of tables, today `ctgov.studies`,
-`ctgov.facilities` and `ctgov.browse_conditions`. Tables about people are never queried,
-copied or joined. A test asserts that every SQL statement in the package names only
-allowlisted tables. Adding a table to the allowlist requires amending this ADR.
+**Decision.** Extraction requests an explicit allowlist of API fields: trial identifier and
+title, status and dates, design (study type, phases, enrollment), condition MeSH terms, and
+each location's facility name, status, city, state, postal code, country and coordinates.
+Contact, official and responsible-party fields are never requested. A test asserts that the
+field list contains no person-level field and that no extracted record contains one.
+Adding a field to the allowlist requires amending this ADR.
+
+When reading AACT (ADR-002), the same rule is a table allowlist: `ctgov.studies`,
+`ctgov.facilities` and `ctgov.browse_conditions` only.
 
 **Consequences.** Some facility names contain a physician's name, as published in a public
 registry. They are kept as they appear, counted in the data-quality report, never linked to

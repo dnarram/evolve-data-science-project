@@ -1,25 +1,30 @@
 # Data
 
-AACT data is **never committed** to this repository. It is extracted from an AACT PostgreSQL
-database, by default the hosted one, which needs a free AACT account
-([aact.ctti-clinicaltrials.org](https://aact.ctti-clinicaltrials.org)). See
-`docs/plan/decisions.md`, ADR-014 for the extraction and ADR-007 for the exceptions below.
+Registry data is **never committed** to this repository, apart from the small documented
+exceptions below. It is extracted from the official
+[ClinicalTrials.gov API v2](https://clinicaltrials.gov/data-api/api), which needs no
+account. See `docs/plan/decisions.md`: ADR-002 for the cohort, ADR-014 for the extraction
+and ADR-007 for the exceptions.
 
 | Directory | Content | Committed |
 |---|---|---|
-| `bronze/` | Raw rows of the cohort's trials, as extracted, one Parquet file per AACT table | No |
+| `bronze/` | The cohort's study records exactly as the API returns them, one JSON object per line | No |
 | `silver/` | Typed and cleaned tables | No |
 | `gold/` | The tables the modelling phase consumes | No |
-| `manifests/` | Extraction metadata: timestamp, source host, filters, row counts, content fingerprints. No data rows | Yes |
-| `sample/` | A seeded sample of whole cohort trials, every raw row untouched, so the pipeline runs on real data from a clean clone. Each file is under 1 MB | Yes |
-| `annotations/` | Hand annotations used to evaluate site identification (ADR-006) | Yes |
+| `manifests/` | Extraction metadata: API version and data timestamp, search, filters, funnel, counts, content fingerprints. No records | Yes |
+| `sample/` | A seeded sample of whole cohort records, untouched, so the pipeline runs on real data from a clean clone. Under 1 MB | Yes |
+| `annotations/` | Hand annotations used to train and evaluate site identification (ADR-006) | Yes |
 
 ## Where the data comes from
 
-AACT (Aggregate Analysis of ClinicalTrials.gov) is a relational copy of the public
-ClinicalTrials.gov registry, maintained by the Clinical Trials Transformation Initiative and
-refreshed daily. Extraction reads only three tables — `studies`, `facilities` and
-`browse_conditions` — and never any table about individual people (ADR-015).
+ClinicalTrials.gov is the public registry of clinical studies run by the U.S. National
+Library of Medicine. Extraction requests only an allowlist of fields — trial identifier,
+title, status, dates, design, condition MeSH terms, and each location's facility name,
+status, city, state, postal code, country and coordinates — and never any field that names a
+person, such as location contacts or study officials (ADR-015).
+
+AACT, the relational copy of the same registry maintained by the Clinical Trials
+Transformation Initiative, is the documented equivalent source (ADR-002).
 
 ## How it is used
 
