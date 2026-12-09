@@ -70,9 +70,12 @@ be widened later without touching the query.
 Verified volumes for this cohort: **3,117 trials, 21,089 facility rows, 5,604 distinct raw
 facility names (~4,959 after basic normalization).**
 
-- Snapshot of the current extraction and its counts: *fill in when phase-15 runs* (the data
-  timestamp recorded in `data/manifests/bronze.json`, ADR-014). The counts above are from
-  AACT in August and stay as the reference.
+- Current extraction (phase 15, ClinicalTrials.gov API v2, data timestamp
+  **2026-12-09T10:00:05**, `data/manifests/bronze.json`): **3,185 trials, 21,511 Spanish
+  facility rows, 5,735 distinct raw facility names, 5,073 after basic normalization**;
+  1,007 rows have a blank name. Measured in `reports/eda_data_quality.md`. The counts above
+  are from AACT in August and stay as the reference; the differences (+68 trials, +2.2 %)
+  come from a later snapshot and a different copy of the registry.
 - The two distinct-name counts in circulation measure different things and are both correct:
   **5,604 raw distinct names** (`COUNT(DISTINCT name)`) and **~4,959 after basic
   normalization** (`COUNT(DISTINCT lower(regexp_replace(name, '[^a-zA-Z0-9]', '', 'g')))`).
@@ -154,6 +157,10 @@ that is physically in Barcelona.
 (blocking). They may never be used as evidence that two records are the same site.
 Similarity scoring takes names, and nothing geographic.
 
+Re-measured 2026-12-10 on the API extract (`reports/eda_data_quality.md`): the Madrid
+centroid carries 5,400 facility rows and 1,457 distinct names, the Barcelona centroid 4,261
+and 1,291. The finding holds and is larger.
+
 **Consequences.** Identical coordinates mean "same municipality", which is a reason to
 compare two records, never a reason to merge them. This is enforced by a test asserting that
 the similarity function's signature accepts no geographic argument at all. The map in the UI
@@ -218,6 +225,10 @@ measured distribution so the total fits the annotation budget, and recorded here
   | | | | **471 total** |
 
 - Sampling seed: **42.** `mid` and `tail` are drawn without replacement.
+- Re-measured 2026-12-10 on the API extract (data timestamp 2026-12-09T10:00:05): 5,735
+  distinct raw names, 4,127 occurring once; strata at threshold 10 are head **276**, mid
+  1,332, tail 4,127. The head still fits the annotation budget (276 + 100 + 100 = 476), so
+  the threshold stays at 10. The sample is drawn from this extraction.
 
 The middle stratum exists because a name appearing two or three times is neither of the other
 two cases: it has corroborating occurrences the singletons lack, but not the frequency that

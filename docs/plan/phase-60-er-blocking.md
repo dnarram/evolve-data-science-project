@@ -15,8 +15,8 @@ tests/entity_resolution/test_blocking.py
 ## Closed decisions
 
 - **Coordinates and `city` may be used only to generate candidates, never as evidence that
-  two records are the same site** (ADR-004). Verified in this data: 3,583 facility rows and
-  777 distinct names share one latitude/longitude pair, the municipal centroid of Barcelona.
+  two records are the same site** (ADR-004). Verified in this data: a single municipal
+  centroid carries thousands of facility rows and over a thousand distinct names (ADR-004).
   The `city` field also contains errors — `Bacelona`, and `Madrid` recorded for a centre
   physically in Barcelona.
 - Identical coordinates mean "same municipality". That is a reason to *compare* two records.
