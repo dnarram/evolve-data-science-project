@@ -1,159 +1,175 @@
-"""Bronze extraction: the cohort's raw rows, as AACT returns them (ADR-014).
+"""Bronze extraction: the cohort's study records as the API returns them (ADR-014).
 
-Only allowlisted tables are read (ADR-015). Every table is extracted inside one read-only,
-repeatable-read transaction, so all of them reflect the same instant of the source database.
-The only change made to the data is the cohort membership filter.
+The only change made to the records is the cohort membership filter (ADR-002). Every record
+comes from one data snapshot: the API's data timestamp must not change while paging.
 """
 
+import json
 import random
-from collections.abc import Mapping
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Final
+from typing import Any, Final
 
-import pandas as pd
-from sqlalchemy import Engine, TextClause
+import httpx
 
 from siteforge.config import Settings
-from siteforge.ingestion.cohort import COHORT_CTE, FUNNEL_COLUMNS, FUNNEL_SQL, cohort_params, typed
+from siteforge.ingestion.api import FIELDS, fetch_data_timestamp, fetch_studies, search_expression
+from siteforge.ingestion.cohort import filter_cohort
 
-BRONZE_TABLES: Final[tuple[str, ...]] = ("studies", "facilities", "browse_conditions")
+# Keys under which registry records name people (ADR-015). None is requested; this guard
+# makes sure none arrives.
+PERSON_KEYS: Final[frozenset[str]] = frozenset(
+    {"contacts", "centralContacts", "overallOfficials", "responsibleParty"}
+)
 
-# Each statement is the cohort CTE followed by a constant SELECT. Both parts are module
-# constants; every filter value is a bound parameter.
-TABLE_QUERIES: Final[Mapping[str, TextClause]] = {
-    "studies": typed(
-        COHORT_CTE + "SELECT s.* FROM ctgov.studies AS s JOIN cohort AS c ON c.nct_id = s.nct_id"
-    ),
-    "facilities": typed(
-        COHORT_CTE
-        + "SELECT f.* FROM ctgov.facilities AS f JOIN cohort AS c ON c.nct_id = f.nct_id "
-        + "WHERE f.country = :country"
-    ),
-    "browse_conditions": typed(
-        COHORT_CTE
-        + "SELECT bc.* FROM ctgov.browse_conditions AS bc "
-        + "JOIN cohort AS c ON c.nct_id = bc.nct_id"
-    ),
-}
 
-_SORT_KEYS: Final[tuple[str, ...]] = ("nct_id", "id")
+class SnapshotChangedError(RuntimeError):
+    """The API's data changed while the extraction was paging through it."""
 
 
 @dataclass(frozen=True)
 class BronzeExtract:
-    """One extraction of the cohort's raw tables.
+    """One extraction of the cohort's records.
 
     Attributes:
-        tables: Raw rows per allowlisted table, sorted by ``nct_id`` and ``id``.
-        funnel: Trial counts as each cohort filter is added, in filter order.
-        extracted_at: UTC time the extraction transaction started.
+        records: The cohort's raw study records, sorted by ``nctId``.
+        funnel: Records remaining after each cohort filter, in filter order.
+        api_version: Version reported by the API.
+        data_timestamp: Timestamp of the data the API served: the snapshot identifier.
+        extracted_at: UTC time the extraction started.
+        search: The ``filter.advanced`` expression used to fetch the superset.
         filters: The cohort filter values used, as text.
     """
 
-    tables: dict[str, pd.DataFrame]
+    records: list[dict[str, Any]]
     funnel: dict[str, int]
+    api_version: str
+    data_timestamp: str
     extracted_at: datetime
+    search: str
     filters: dict[str, str]
 
 
-def sort_rows(df: pd.DataFrame) -> pd.DataFrame:
-    """Return the frame sorted by its ``nct_id`` and ``id`` columns, with a fresh index.
+def nct_id(record: dict[str, Any]) -> str:
+    """Return a record's trial identifier.
 
     Args:
-        df: A raw AACT table.
+        record: A study record from the API.
 
     Returns:
-        The sorted frame. Frames without those columns are returned in their own order.
+        The ``nctId``.
     """
-    keys = [key for key in _SORT_KEYS if key in df.columns]
-    if not keys:
-        return df.reset_index(drop=True)
-    return df.sort_values(keys, kind="mergesort").reset_index(drop=True)
+    return str(record["protocolSection"]["identificationModule"]["nctId"])
 
 
-def extract_bronze(engine: Engine, settings: Settings) -> BronzeExtract:
-    """Extract the cohort funnel and the raw rows of every allowlisted table.
+def assert_no_person_data(record: Any) -> None:
+    """Raise if a record contains a field that names a person, at any depth.
 
     Args:
-        engine: Engine connected to a database holding the AACT ``ctgov`` schema.
+        record: A study record, or any part of one.
+
+    Raises:
+        ValueError: If a key from :data:`PERSON_KEYS` is present.
+    """
+    if isinstance(record, dict):
+        found = PERSON_KEYS.intersection(record)
+        if found:
+            raise ValueError(f"Person-level field(s) in record: {sorted(found)} (ADR-015)")
+        for value in record.values():
+            assert_no_person_data(value)
+    elif isinstance(record, list):
+        for item in record:
+            assert_no_person_data(item)
+
+
+def extract_bronze(client: httpx.Client, settings: Settings) -> BronzeExtract:
+    """Fetch the superset, check the snapshot held still, and keep the exact cohort.
+
+    Args:
+        client: Client for the ClinicalTrials.gov API v2.
         settings: Configuration holding the cohort filters (ADR-002).
 
     Returns:
-        The extraction, with tables sorted deterministically.
+        The extraction, with records sorted by ``nctId``.
+
+    Raises:
+        SnapshotChangedError: If the API's data timestamp changed during the extraction.
     """
-    params = cohort_params(settings)
-    options: dict[str, object] = {}
-    if engine.dialect.name == "postgresql":
-        options = {"isolation_level": "REPEATABLE READ", "postgresql_readonly": True}
     extracted_at = datetime.now(UTC).replace(microsecond=0)
-    with engine.connect().execution_options(**options) as conn, conn.begin():
-        row = conn.execute(FUNNEL_SQL, params).mappings().one()
-        funnel = {name: int(row[name]) for name in FUNNEL_COLUMNS}
-        tables = {
-            name: sort_rows(pd.read_sql(query, conn, params=params))
-            for name, query in TABLE_QUERIES.items()
-        }
+    search = search_expression(settings)
+    api_version, before = fetch_data_timestamp(client)
+    fetched = fetch_studies(client, search)
+    _, after = fetch_data_timestamp(client)
+    if after != before:
+        raise SnapshotChangedError(
+            f"The API data changed from {before} to {after} during extraction; rerun it."
+        )
+    for record in fetched:
+        assert_no_person_data(record)
+    records, funnel = filter_cohort(fetched, settings)
     return BronzeExtract(
-        tables=tables,
+        records=sorted(records, key=nct_id),
         funnel=funnel,
+        api_version=api_version,
+        data_timestamp=before,
         extracted_at=extracted_at,
-        filters={name: str(value) for name, value in params.items()},
+        search=search,
+        filters={
+            "study_type": settings.study_type,
+            "enrollment_type": settings.enrollment_type,
+            "start_date_min": settings.start_date_min.isoformat(),
+            "mesh_term": settings.mesh_term,
+            "country": settings.country,
+            "fields": ",".join(FIELDS),
+        },
     )
 
 
-def write_bronze(extract: BronzeExtract, out_dir: Path) -> dict[str, Path]:
-    """Write one Parquet file per table.
+def write_jsonl(records: Iterable[dict[str, Any]], path: Path) -> Path:
+    """Write records as JSON Lines, one per line, keys sorted.
 
     Args:
-        extract: The extraction to persist.
-        out_dir: Destination directory, created if missing.
+        records: The records to write, in the order given.
+        path: Destination file; its directory is created if missing.
 
     Returns:
-        Mapping of table name to the file written.
+        The path written.
     """
-    out_dir.mkdir(parents=True, exist_ok=True)
-    paths: dict[str, Path] = {}
-    for name, df in extract.tables.items():
-        path = out_dir / f"{name}.parquet"
-        df.to_parquet(path, index=False)
-        paths[name] = path
-    return paths
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="\n") as handle:
+        for record in records:
+            handle.write(json.dumps(record, sort_keys=True, ensure_ascii=False) + "\n")
+    return path
+
+
+def read_jsonl(path: Path) -> list[dict[str, Any]]:
+    """Read a JSON Lines file written by :func:`write_jsonl`.
+
+    Args:
+        path: The file to read.
+
+    Returns:
+        The records, in file order.
+    """
+    with path.open(encoding="utf-8") as handle:
+        return [json.loads(line) for line in handle if line.strip()]
 
 
 def draw_sample(
-    tables: Mapping[str, pd.DataFrame], n_trials: int, seed: int
-) -> dict[str, pd.DataFrame]:
-    """Select whole trials at random and return every one of their raw rows.
+    records: Sequence[dict[str, Any]], n_trials: int, seed: int
+) -> list[dict[str, Any]]:
+    """Draw whole trial records at random.
 
     Args:
-        tables: Raw tables, including ``studies``.
+        records: The cohort's records.
         n_trials: Number of trials to draw; capped at the number available.
         seed: Seed for the draw. The same seed and input give the same sample.
 
     Returns:
-        The rows of the drawn trials from each table, sorted.
+        The drawn records, sorted by ``nctId``.
     """
-    trial_ids = sorted(tables["studies"]["nct_id"].unique())
-    drawn = set(random.Random(seed).sample(trial_ids, min(n_trials, len(trial_ids))))
-    return {name: sort_rows(df[df["nct_id"].isin(drawn)]) for name, df in tables.items()}
-
-
-def write_sample(sample: Mapping[str, pd.DataFrame], out_dir: Path) -> dict[str, Path]:
-    """Write the sample as one CSV file per table.
-
-    Args:
-        sample: Rows per table, as returned by :func:`draw_sample`.
-        out_dir: Destination directory, created if missing.
-
-    Returns:
-        Mapping of table name to the file written.
-    """
-    out_dir.mkdir(parents=True, exist_ok=True)
-    paths: dict[str, Path] = {}
-    for name, df in sample.items():
-        path = out_dir / f"{name}.csv"
-        df.to_csv(path, index=False, lineterminator="\n")
-        paths[name] = path
-    return paths
+    ordered = sorted(records, key=nct_id)
+    drawn = random.Random(seed).sample(ordered, min(n_trials, len(ordered)))
+    return sorted(drawn, key=nct_id)

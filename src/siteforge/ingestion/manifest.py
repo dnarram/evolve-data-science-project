@@ -1,38 +1,35 @@
 """Manifests that pin an extraction: what was read, when, from where, and its fingerprints.
 
-Manifests are committed (ADR-014); the data they describe is not. They never hold the
-database user name or password.
+Manifests are committed (ADR-014); the records they describe are not.
 """
 
 import hashlib
 import json
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from pathlib import Path
-
-import pandas as pd
-from sqlalchemy.engine import make_url
+from typing import Any
 
 from siteforge import __version__
-from siteforge.ingestion.bronze import BronzeExtract
+from siteforge.ingestion.bronze import BronzeExtract, nct_id, read_jsonl
 
 
-def content_fingerprint(df: pd.DataFrame) -> str:
-    """Return a SHA-256 fingerprint of a frame's content.
+def content_fingerprint(records: Iterable[dict[str, Any]]) -> str:
+    """Return a SHA-256 fingerprint of a set of study records.
 
-    The frame is rendered canonically — columns sorted by name, every value as text, rows
-    sorted — so the fingerprint does not depend on row or column order or on file format.
+    Records are sorted by ``nctId`` and rendered as JSON with sorted keys, so the
+    fingerprint depends on content only, not on record order or file layout.
 
     Args:
-        df: The frame to fingerprint.
+        records: Study records.
 
     Returns:
         The hexadecimal SHA-256 digest.
     """
-    canonical = df.reindex(sorted(df.columns), axis=1).astype("string").fillna("<NA>")
-    if len(canonical.columns) > 0:
-        canonical = canonical.sort_values(list(canonical.columns), kind="mergesort")
-    payload = canonical.to_csv(index=False, lineterminator="\n")
-    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+    digest = hashlib.sha256()
+    for record in sorted(records, key=nct_id):
+        digest.update(json.dumps(record, sort_keys=True, ensure_ascii=False).encode("utf-8"))
+        digest.update(b"\n")
+    return digest.hexdigest()
 
 
 def file_sha256(path: Path) -> str:
@@ -51,91 +48,52 @@ def file_sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
-def redact_url(url: str) -> dict[str, str]:
-    """Describe a database URL without its credentials.
-
-    Args:
-        url: A SQLAlchemy database URL.
-
-    Returns:
-        The driver, host and database name. Never the user name or password.
-    """
-    parsed = make_url(url)
-    return {
-        "driver": parsed.drivername,
-        "host": parsed.host or "",
-        "database": parsed.database or "",
-    }
-
-
-def snapshot_id(extract: BronzeExtract) -> str:
-    """Return the identifier of an extraction: its UTC start time.
-
-    Args:
-        extract: The extraction.
-
-    Returns:
-        An ISO 8601 timestamp such as ``2026-12-10T09:30:00Z``.
-    """
-    return extract.extracted_at.strftime("%Y-%m-%dT%H:%M:%SZ")
-
-
-def bronze_manifest(
-    extract: BronzeExtract, paths: Mapping[str, Path], source: Mapping[str, str]
-) -> dict[str, object]:
+def bronze_manifest(extract: BronzeExtract, path: Path, api_base_url: str) -> dict[str, object]:
     """Build the manifest of a Bronze extraction.
 
-    Fingerprints are computed from the written Parquet files, read back, so they can be
-    re-checked later against the files on disk.
+    The fingerprint is computed from the file as written, read back, so it can be checked
+    later against the file on disk.
 
     Args:
         extract: The extraction.
-        paths: Parquet file per table, as written by ``write_bronze``.
-        source: Redacted description of the source database.
+        path: The JSON Lines file written for it.
+        api_base_url: Base URL of the API the records came from.
 
     Returns:
         The manifest, ready to serialise.
     """
-    tables: dict[str, object] = {}
-    for name, path in paths.items():
-        written = pd.read_parquet(path)
-        tables[name] = {
-            "rows": len(written),
-            "columns": len(written.columns),
-            "fingerprint": content_fingerprint(written),
-        }
+    written = read_jsonl(path)
     return {
-        "snapshot_id": snapshot_id(extract),
-        "source": dict(source),
+        "snapshot_id": extract.data_timestamp,
+        "source": {"api_base_url": api_base_url, "api_version": extract.api_version},
+        "extracted_at": extract.extracted_at.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "search": extract.search,
         "filters": extract.filters,
-        "funnel": extract.funnel,
-        "tables": tables,
+        # A list, not a mapping: the steps are cumulative and their order is the meaning.
+        "funnel": [{"step": step, "remaining": n} for step, n in extract.funnel.items()],
+        "records": len(written),
+        "fingerprint": content_fingerprint(written),
         "siteforge_version": __version__,
     }
 
 
-def sample_manifest(
-    snapshot: str, paths: Mapping[str, Path], seed: int, n_trials: int
-) -> dict[str, object]:
+def sample_manifest(snapshot: str, path: Path, seed: int, n_trials: int) -> dict[str, object]:
     """Build the manifest of the committed sample.
 
     Args:
         snapshot: Identifier of the extraction the sample was drawn from.
-        paths: CSV file per table, as written by ``write_sample``.
+        path: The sample's JSON Lines file.
         seed: Seed used for the draw.
-        n_trials: Number of trials drawn.
+        n_trials: Number of trials requested.
 
     Returns:
-        The manifest, with each file's row count and SHA-256 digest.
+        The manifest, with the file's record count and SHA-256 digest.
     """
-    files: dict[str, object] = {}
-    for path in paths.values():
-        files[path.name] = {"rows": len(pd.read_csv(path)), "sha256": file_sha256(path)}
     return {
         "snapshot_id": snapshot,
         "seed": seed,
         "n_trials": n_trials,
-        "files": files,
+        "files": {path.name: {"records": len(read_jsonl(path)), "sha256": file_sha256(path)}},
     }
 
 
