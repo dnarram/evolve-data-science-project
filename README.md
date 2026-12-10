@@ -78,7 +78,7 @@ On the full cohort, data of 2026-12-09 ([manifest](data/manifests/pipeline_bronz
 |---|---|
 | Trials · facility rows | 3,185 · 21,511 |
 | Distinct facility names, as registered | 5,735 |
-| Distinct names after deterministic normalization | 3,608 |
+| Distinct names after deterministic normalization | 3,607 |
 | Coverage: facility rows whose name can be given an identity | 70.6 % |
 | Site–trial participations in the experience table | 15,103 |
 | Sampled names annotated | 276 of 476: the whole frequent stratum. The middle and tail strata have no labels yet |
@@ -182,7 +182,10 @@ uv run siteforge pipeline --source bronze # builds the cohort's Silver and Gold 
 
 The registry is updated daily, so a fresh extraction gives slightly different counts. The
 committed manifest records the data timestamp and fingerprint the reported figures come
-from ([`data/README.md`](data/README.md)).
+from ([`data/README.md`](data/README.md)). A fresh extraction rewrites
+`data/manifests/bronze.json` and `data/manifests/sample.json`, so the tests that compare a
+run with the pinned manifests (`tests/test_pipeline_smoke.py`) fail until
+`git restore data/manifests data/sample` brings the pinned snapshot back.
 
 Development commands:
 

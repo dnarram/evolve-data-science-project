@@ -14,7 +14,12 @@ import pandas as pd
 
 from siteforge.config import Settings
 from siteforge.datasets.contracts import validate
-from siteforge.datasets.gold import build_site_names, build_site_trials, gold_exclusions
+from siteforge.datasets.gold import (
+    build_site_names,
+    build_site_trials,
+    distinct_name_counts,
+    gold_exclusions,
+)
 from siteforge.datasets.io import table_fingerprint, write_table
 from siteforge.datasets.pairs import build_name_pairs, pair_counts
 from siteforge.datasets.silver import build_silver, silver_summary
@@ -129,10 +134,7 @@ def run_pipeline(
         "coverage": round(summary["names_named"] / summary["facility_rows"], 6)
         if summary["facility_rows"]
         else 0.0,
-        "site_names": {
-            "distinct_raw": len(site_names),
-            "distinct_normalized": int(site_names["name_normalized"].nunique()),
-        },
+        "site_names": distinct_name_counts(site_names),
         "exclusions": {"site_trials": gold_exclusions(silver.facility_rows, site_trials)},
         "annotation": {
             "names": {

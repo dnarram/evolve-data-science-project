@@ -10,8 +10,8 @@ ADR-015; it is documented by the API, not here.
 
 ## Silver
 
-Silver changes types, never values: a name stays exactly as registered, and every row is
-kept and flagged rather than dropped.
+Silver keeps a trial's sites in Spain and changes types, never values: a name stays exactly
+as registered, and every such row is kept and flagged rather than dropped.
 
 ### trials
 
@@ -98,7 +98,7 @@ profile. Only rows whose name is `named` enter.
 | Column | Type | Meaning |
 |---|---|---|
 | `site_key` | text | The site, for now its normalized name; the classifier's resolved identity will replace it once the classifier is trained and evaluated |
-| `nct_id` | text | The trial; a site listed twice in one trial counts once |
+| `nct_id` | text | The trial; a site key repeated in one trial counts once |
 | `start_date` | date | The trial's start date |
 | `phase` | text | The trial's phases, or `UNKNOWN` when none is registered |
 

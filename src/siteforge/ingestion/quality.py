@@ -33,7 +33,7 @@ COHORT_COLUMNS: Final[tuple[str, ...]] = (
     "overall_status",
 )
 
-_PERSON_TITLE: Final[re.Pattern[str]] = re.compile(r"\b(?:dr|dra)\.?\s+\w", re.IGNORECASE)
+_PERSON_TITLE: Final[re.Pattern[str]] = re.compile(r"\b(?:dra?|doctora?)\b\.?\s*\w", re.IGNORECASE)
 
 
 def load_bronze(path: Path) -> list[dict[str, Any]]:
@@ -338,7 +338,7 @@ PERSON_NAME_PLACEHOLDER: Final[str] = "[name with a personal title, withheld]"
 
 
 def has_person_title(name: str) -> bool:
-    """Return whether a facility name carries a physician's title, such as ``Dr``.
+    """Return whether a facility name carries a physician's title, such as ``Dr`` or ``Doctor``.
 
     Args:
         name: A raw facility name.
@@ -366,7 +366,7 @@ def withhold_person_names(names: pd.Series) -> pd.Series:
 
 
 def person_name_count(df: pd.DataFrame) -> dict[str, int]:
-    """Count facility names that carry a physician's title, such as ``Dr``.
+    """Count facility names that carry a physician's title, such as ``Dr`` or ``Doctor``.
 
     The names themselves are never listed (ADR-015).
 

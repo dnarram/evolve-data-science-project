@@ -49,11 +49,11 @@ Each extraction is pinned by a committed manifest (data date, search, filters an
 
 ## 3. Use, privacy and personal data
 
-**Terms of use.** ClinicalTrials.gov data are free and open. Its terms (updated on 31 January 2023) ask anyone redistributing them to cite the source, show the date on which the registry processed them, describe any modification and keep them current, and they forbid claiming rights over them. The repository cites source and date in `data/README.md`, in the data-quality report and in every manifest; it modifies only by selection (trials and fields; no value changes); and it applies the MIT licence to the code only. A fixed copy cannot be current: it is presented as a dated snapshot, with the command that regenerates it.
+**Terms of use.** ClinicalTrials.gov data are free and open. Its terms (updated on 31 January 2023) ask anyone redistributing them to cite the source, show the date on which the registry processed them, describe any modification and keep them current, and they forbid claiming rights over them. The repository cites the source in `data/README.md` and in the data-quality report, and the date in every manifest; it modifies only by selection (trials and fields; no value changes); and it applies the MIT licence to the code only. A fixed copy cannot be current: it is presented as a dated snapshot, with the command that regenerates it.
 
-**Personal data.** The registry holds names, telephone numbers and e-mail addresses of contacts and investigators. SiteForge works at the level of the institution, so **they are not requested**: the extraction asks for a closed list of fields, and a test fails if a person-level field appears. Borderline case: 137 rows (88 names) carry a title such as "Dr." because that is the hospital's name; they are kept as the registry publishes them, never linked to other sources nor listed in the reports.
+**Personal data.** The registry holds names, telephone numbers and e-mail addresses of contacts and investigators. SiteForge works at the level of the institution, so **they are not requested**: the extraction asks for a closed list of fields, and a test fails if a person-level field appears. Borderline case: 187 rows (107 names) carry a physician's title because that is the hospital's name; they are kept as the registry publishes them, never linked to other sources nor listed in the reports.
 
-**Minimization.** Enrollment only serves to filter the cohort and does not reach the tables. The hospital catalogue allows non-commercial reproduction with a citation; its file is not committed.
+**Minimization.** The cohort is filtered by the type of enrollment; its figure is not used and does not reach the tables. The hospital catalogue allows non-commercial reproduction with a citation; its file is not committed.
 
 ## 4. From raw data to usable data
 
@@ -71,7 +71,7 @@ flowchart LR
 | **Silver** | `trials`, `facility_rows` and `trial_conditions`: the same data, with types and checks | `data/silver/` | 3,185 · 21,511 · 40,521 |
 | **Gold** | The four tables the modelling phase reads | `data/gold/` | See below |
 
-**Silver changes types, never values, and drops no row: it flags them.** One contract per table (columns, types and allowed values) stops the flow if it is broken; the full cohort passes them all. Name normalization and the merging of repeats happen when Gold is built.
+**Silver keeps the sites in Spain; it changes types, never values, and drops no other row: it flags them.** One contract per table (columns, types and allowed values) stops the flow if it is broken; the cohort passes them all. Name normalization and the merging of repeats happen in Gold.
 
 | Problem | Rule | Measured effect |
 |---|---|---|
@@ -79,13 +79,13 @@ flowchart LR
 | Blank site name | The row is kept, flagged `blank` | 1,007 rows (4.7 %) |
 | A sponsor's placeholder instead of the name ("Research Site") | Flagged `masked` with a closed list of patterns; never matched | 5,323 rows (24.7 %) in 887 trials |
 | Nearly empty columns | Not imputed; the one that always arrives empty does not reach Silver | The region is missing in 77.2 % of rows; the site's recruitment status, in 100 % |
-| Repeats | A site that a trial lists twice counts once | No identical row repeated; 78 repeats under another spelling, merged in `site_trials` |
-| One hospital under hundreds of spellings | Deterministic normalization: apostrophes, sponsor codes, a department added to the name, accents and legal forms | From 5,735 distinct names to 3,608 |
+| Repeats | A name repeated in a trial counts once | No identical row repeated; 78 repeat a name within their trial, some in another city (perhaps different sites); merged in `site_trials` |
+| One hospital under hundreds of spellings | Deterministic normalization: apostrophes, sponsor codes, a department added to the name, accents and legal forms | From 5,735 distinct names to 3,607 |
 | Unreliable city and coordinates | Measured, not corrected, and never proof of identity | A single point in Madrid holds 5,400 rows and 1,457 names |
 
 ![From facility rows to normalized names](img/02_site_names.png)
 
-*Figure 1. The 21,511 facility rows (1,007 with no name) are written under 5,735 distinct names, sponsor placeholders included; normalization reduces them to 3,608. Joining the rest is the classifier's job.*
+*Figure 1. The 21,511 facility rows (1,007 with no name) are written under 5,735 distinct names, sponsor placeholders included; normalization reduces them to 3,607. Joining the rest is the classifier's job.*
 
 | Gold table | One row is… | Main columns | What it will be used for | Rows |
 |---|---|---|---|---|
@@ -94,7 +94,7 @@ flowchart LR
 | `site_trials` | A site's participation in a trial | Site key, NCT, start date, phase | The experience profile | 15,103 |
 | `trial_conditions` | A MeSH term of a trial | NCT, term, origin (the trial's own or a broader one) | Filtering experience by indication | 40,521 |
 
-The site key is, for now, the normalized name; the classifier will replace it with the resolved identity. Of the 21,511 rows, 15,181 have an identifiable name: that is the **coverage**, 70.6 %. The 1,007 with no name and the 5,323 masked ones are left out; counting once the 78 rows in which a trial repeats a site, `site_trials` has 15,103 rows.
+The site key is, for now, the normalized name; the classifier will replace it with the resolved identity. Of the 21,511 rows, 15,181 have an identifiable name: that is the **coverage**, 70.6 %. The 1,007 with no name and the 5,323 masked ones are left out; counting once the 78 rows in which a trial repeats a name, `site_trials` has 15,103 rows.
 
 **Labels and split.** The labels come from a sample of 476 names, stratified by frequency: the 276 that occur 10 times or more, 100 of the 1,332 that occur 2 to 9 times, and 100 of the 4,127 that occur once. The author assigns each name its site; two names of the same site form a positive pair, and two of different sites a negative one. The split is **by site, not by pair**: each site goes whole to training (40 %) or to test (60 %), so that the model is evaluated on sites it has not seen (more test than training: the model is simple and test data is what is scarce). **Current state: 276 of the 476 names annotated, the whole frequent stratum.** 241 name one of 79 sites and form the pairs; 26 are sponsor placeholders and 9 are ambiguous: they stand for more than one site. The split puts 32 sites in training (4,656 pairs, 239 positive) and 47 in test (10,296 pairs, 284 positive). **The middle and tail strata, 200 names, still have no labels**: today an evaluation would cover frequent names only. No model is trained in this deliverable.
 
@@ -102,11 +102,11 @@ The site key is, for now, the normalized name; the classifier will replace it wi
 
 ```bash
 uv sync
-uv run siteforge pipeline --source sample    # no network: 25 committed trials
-uv run python scripts/extract_bronze.py && uv run siteforge pipeline --source bronze    # the full cohort
+uv run siteforge pipeline --source sample    # no network: 25 trials
+uv run python scripts/extract_bronze.py && uv run siteforge pipeline --source bronze    # today's cohort; rewrites the manifests
 ```
 
-Two runs on the same input produce the same manifest, byte for byte; the notebook linked at the end walks through the flow.
+Two runs on the same input produce the same manifest, byte for byte; the notebook walks through the flow.
 
 ## 5. Risks and limitations
 

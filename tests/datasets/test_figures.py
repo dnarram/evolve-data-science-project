@@ -9,7 +9,7 @@ PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 
 def test_writes_a_png_and_creates_its_directory(tmp_path: Path) -> None:
     dest = tmp_path / "img" / "names.png"
-    counts = {"Facility rows": 21511, "Distinct names": 5735, "After normalization": 3608}
+    counts = {"Facility rows": 21511, "Distinct names": 5735, "After normalization": 3607}
     assert plot_name_funnel(counts, dest) == dest
     assert dest.read_bytes().startswith(PNG_SIGNATURE)
 
