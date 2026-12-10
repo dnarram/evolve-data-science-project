@@ -1,127 +1,132 @@
-# Phase 90 — Entity-resolution evaluation
+# Phase 90 — Evaluation on the test side
 
 ## Goal
 
-Measure the resolution against the hand-annotated gold standard, by stratum, versus two
-mandatory baselines, and write the report that becomes the thesis chapter.
+Measure site identification on the test side of the annotation, by pair stratum, against
+three baselines, and write the report that becomes the thesis chapter.
 
 ## Files
 
 ```
 src/siteforge/entity_resolution/evaluate.py
 scripts/run_er_evaluation.py
-reports/er_evaluation.md      (generated output, committed)
+reports/er_evaluation.md      (generated, committed)
 tests/entity_resolution/test_evaluate.py
 ```
 
-## This phase is gated on HUMAN-02
-
-It requires `data/annotations/site_gold_standard.csv`, annotated by hand. **If that file is
-absent, or any `site_id` in it is empty, stop and report.** Do not fabricate ground truth,
-substitute the clustering output for it, or generate labels with a heuristic: an evaluation
-against invented labels looks like a result and is worse than none.
-
-The code and its unit tests can be written and verified against small synthetic frames while
-the annotation is still in progress. Only the final report run needs the real file.
-
 ## Closed decisions
 
-- The gold standard is a **stratified sample**, not exhaustive: the whole head of the
-  occurrence distribution plus samples of the middle (2–9 occurrences) and of the singleton
-  tail. Deduplication fails differently in each, so **metrics are reported by stratum, never
-  only in aggregate** (ADR-006). The strata are `head`, `mid` and `tail`.
-- Two baselines are mandatory: exact raw-name match, and basic normalization only. Every
-  reported figure sits next to both (ADR-006).
-- The gold standard is held-out ground truth. It is never used to tune the clustering
-  threshold or any similarity weight.
+- **Gated on HUMAN-02.** This phase needs the annotation, its split and the trained
+  classifier. If `name_pairs` holds no test-side pair, stop and report. Never fabricate
+  labels. Code and tests are written on synthetic frames meanwhile.
+- The metric is ADR-013's: pairwise precision, recall and F1 on the test-side pairs, by
+  pair stratum (ADR-006), against B1 exact raw name, B2 `normalize_name` equality and B3
+  `baseline_same_site`. The success criterion is stated on **F1**.
+- **The test side is evaluated once.** The sample, the labels, the split, the campus
+  dictionary and the classifier were frozen when phase 75 trained (ADR-006). Nothing here
+  fits or tunes. The script refuses to run when the classifier's `training_fingerprint`
+  differs from the fingerprint of the current train-side pairs: the model would be stale.
+- The annotation may be partial: evaluate what has a side and report the exact counts.
+- Pairs from one site are not independent: intervals come from resampling sites, and every
+  metric sits next to its count of positive pairs. The test pairs enumerate every pair
+  of test-side names, so they hide what candidate generation drops: blocking recall on
+  the positive test pairs is reported too (ADR-006).
 
 ## Out of scope
 
-No changes to normalization, similarity or clustering. If the metrics are poor, that is a
-finding to report, not a licence to retune against the test set from inside this phase.
+No change to normalization, features, classifier, threshold, guard, dictionary or labels:
+poor metrics are a finding to report, not a licence to retune against the test side.
 
 ## Tasks
 
-### T90.1 — Pairwise metrics
+### T90.1 — The four systems and their metrics
 
 ```python
-def pairwise_prf(predicted: dict[str, str],
-                 truth: dict[str, str]) -> tuple[float, float, float]:
-    """Return pairwise precision, recall and F1 of a clustering against ground truth.
-
-    Both arguments map a name to its cluster identifier. Compares the set of
-    within-cluster pairs in each.
-    """
+def predict_systems(test_pairs: pd.DataFrame, classifier: PairClassifier) -> pd.DataFrame:
+    """Return the test-side pairs with a boolean column per system: b1, b2, b3 and model."""
+def pairwise_prf(predicted: pd.Series, truth: pd.Series,
+                 weights: pd.Series | None = None) -> tuple[float, float, float]:
+    """Return precision, recall and F1 of boolean pair predictions against the labels."""
 ```
 
-The split matters: recall alone is satisfied by merging everything, precision by merging
-nothing.
+`b1` is equality of the raw names, `b2` of the normalized names, `b3` is
+`baseline_same_site`, `model` is the classifier's probability at or above its threshold.
+The annotation's unit is the distinct raw name, so `b1` links nothing: recall 0 by
+construction; it stays because it states what doing nothing achieves. A metric whose
+denominator is zero is `nan`, never 0.
 
-### T90.2 — Cluster-level metric
+### T90.2 — By stratum, with intervals
 
 ```python
-def adjusted_rand(predicted: dict[str, str], truth: dict[str, str]) -> float:
-    """Return the Adjusted Rand Index between two clusterings of the same names."""
+def evaluate_by_stratum(pairs: pd.DataFrame, system: str) -> pd.DataFrame:
+    """Return precision, recall, f1, n_pairs and n_positive per pair stratum and for 'all'."""
+def site_bootstrap(pairs: pd.DataFrame, systems: Sequence[str], n_resamples: int,
+                   seed: int) -> pd.DataFrame:
+    """Return 2.5 and 97.5 percentiles per stratum, resampling sites with replacement."""
 ```
 
-Use `sklearn.metrics.adjusted_rand_score`; the work is aligning the label vectors.
+In a resample, a pair's weight is the product of the draw counts of its two sites, or the
+draw count of its site when both names share one. Use 1,000 resamples and
+`Settings.random_seed`. From the **same** resamples, return the interval of each system's
+precision, recall and F1, and of the difference in F1 between `model` and each baseline:
+separate intervals cannot settle a comparison made on the same pairs. A resample where a
+metric is `nan` is left out of that metric's percentiles; report how many were.
 
-### T90.3 — The two baselines
+### T90.3 — What the enumeration hides
 
 ```python
-def exact_name_baseline(raw_names: list[str]) -> dict[str, str]:
-    """Cluster names by exact string equality of the raw name."""
-
-
-def normalized_name_baseline(raw_names: list[str]) -> dict[str, str]:
-    """Cluster names by exact equality after normalization only, with no matching."""
+def blocking_recall_by_stratum(test_pairs: pd.DataFrame, records: pd.DataFrame,
+                               candidates: set[tuple[int, int]]) -> pd.DataFrame:
+    """Return, per pair stratum, the share of positive test pairs kept by blocking."""
+def system_same_site(test_pairs: pd.DataFrame, clusters: dict[str, str]) -> pd.Series:
+    """Return whether the full pipeline put both names of each pair in one site."""
 ```
 
-The second is the honest bar to clear: it is what a careful practitioner gets with an
-afternoon of string cleaning and no entity resolution at all.
+`records` and `candidates` are phase 60's frame and pairs over the whole cohort; a pair
+whose two names normalize to one string counts as kept. `clusters` is `resolve_sites` from
+phase 80. Evaluate it three times: as it is, which is the end-to-end result; with
+`aliases={}`, because the dictionary is knowledge looked up, not learned; and with
+`guard=False`. A pair lost by blocking can still be recovered by the dictionary.
 
-### T90.4 — Per-stratum evaluation
+### T90.4 — Names without a site
 
-```python
-def evaluate_by_stratum(predicted: dict[str, str], gold: pd.DataFrame) -> pd.DataFrame:
-    """Evaluate a clustering overall and within each occurrence stratum.
-
-    Args:
-        predicted: Mapping of name to predicted site identifier.
-        gold: Gold standard with name, site_id and stratum columns.
-
-    Returns:
-        Frame with one row per stratum plus an 'all' row, and columns
-        precision, recall, f1, ari, n_names.
-    """
-```
-
-Restrict every comparison to the names present in the gold standard. Scoring a predicted
-cluster against names nobody annotated is meaningless.
+`masked_detection(gold: pd.DataFrame) -> pd.DataFrame` returns, per name stratum, the
+precision and recall of `is_masked` against `site_id == "MASKED"`, with the counts, over
+every annotated name: masked names have no side. ADR-016's review read head names, so the
+head figures are in-sample and the report says so; mid and tail names were not seen.
+Report also the names annotated `AMBIGUOUS` per stratum: coverage does not subtract them.
 
 ### T90.5 — The report
 
-`scripts/run_er_evaluation.py` writes `reports/er_evaluation.md` containing: the gold
-standard's size, threshold and strata; a table of the three systems (exact, normalized, full
-resolution) by stratum; the count of canonical sites the full system produces from the
-cohort's distinct raw names; and a short list of the worst residual errors, with the actual
-names, split into false merges and missed merges.
+`scripts/run_er_evaluation.py` writes `reports/er_evaluation.md`:
 
-The named error examples show what the method still cannot do, which is what a reader wants.
+1. Counts: annotated, pending, masked and ambiguous names per stratum; sites and names per
+   side; pairs and positive pairs per stratum and side, with the share of positives on each
+   side; the largest site's share of the test positives.
+2. The classifier: coefficients, threshold and `out_of_fold`, read from the artifact.
+3. `b1`, `b2`, `b3` and `model` by pair stratum, with intervals, and the F1 differences.
+4. Blocking recall on the positive test pairs, and the three end-to-end rows.
+5. Names without a site (T90.4) and the coverage of ADR-013, from the pipeline manifest.
+6. The worst residual errors, false merges and missed merges, with the actual names passed
+   through `withhold_person_names`.
 
-The report ends with the line **"Feeds the entity-resolution section of the memoria"**,
-listing the tables and figures it contributes.
+The script refuses to overwrite an existing report unless `--rerun "<reason>"` is given,
+and writes that reason into the report. The report ends with **"Feeds the
+site-identification section of the memoria"** and the list of tables it contributes.
 
 ### T90.6 — Tests
 
-With synthetic clusterings, no gold standard file needed:
-
-- `pairwise_prf` returns `(1.0, 1.0, 1.0)` for a perfect clustering.
-- A clustering that merges everything into one cluster gets recall `1.0` and precision below
-  `1.0` — the test that makes the negative-case reasoning explicit.
-- A clustering that splits everything gets precision `1.0` and low recall.
-- `evaluate_by_stratum` raises a clear error when the `stratum` column is missing.
-- `load_gold_standard` on a missing file raises `FileNotFoundError` naming HUMAN-02.
+- Synthetic frames only; no annotation needed.
+- `pairwise_prf` is `(1.0, 1.0, 1.0)` for perfect predictions; linking everything gives
+  recall 1.0 and precision below 1.0; linking nothing gives recall 0.0 and `nan` precision.
+- `evaluate_by_stratum` counts positives per stratum, and raises a clear error when
+  `pair_stratum` is missing.
+- `site_bootstrap` is reproducible under a seed; on a balanced synthetic set its interval
+  contains the point estimate; the interval of a system's difference with itself is zero.
+- `blocking_recall_by_stratum` is 1.0 when every positive pair is a candidate, and drops
+  by the right fraction when one is removed. `masked_detection` gives the expected
+  precision and recall on a hand-built frame.
+- The script refuses a stale `training_fingerprint`, and an existing report without `--rerun`.
 
 ## Acceptance criteria
 
@@ -131,20 +136,15 @@ uv run ruff format --check .  → no files would be reformatted
 uv run mypy src               → Success: no issues found
 uv run pytest -q              → 0 failed
 uv run pytest tests/entity_resolution/test_evaluate.py -v → every test passes
-```
-
-If `data/annotations/site_gold_standard.csv` exists:
-
-```
+grep -nE "\.fit\(" src/siteforge/entity_resolution/evaluate.py → no match
 uv run python scripts/run_er_evaluation.py → writes reports/er_evaluation.md
 ```
 
-Report the full per-stratum table. If the file does not exist, report that this phase is
-blocked on HUMAN-02 and stop.
+The last command needs test-side pairs in `name_pairs` and `models/pair_classifier.joblib`:
+with both, report the full table; otherwise report the block on HUMAN-02 and stop.
 
 ## Manual verification
 
-Read `reports/er_evaluation.md`. Check that the full resolution beats both baselines in the
-`mid` and `tail` strata, which is where deduplication actually matters — beating them only in
-the head means the method is doing little that normalization alone did not. If it does not
-beat them, that is the finding: report it plainly.
+Read `reports/er_evaluation.md`. ADR-013's criterion is that the model beats `b1`, `b2` and
+`b3` on F1 in the `mid` and `tail` strata: read the intervals of the F1 differences and the
+count of positives beside each. If the model does not beat them, that is the finding.
