@@ -28,12 +28,13 @@ each site's experience together with the NCT identifiers of the trials that supp
 ## Coursework deliverables
 
 This repository is also the submission repository for the MSc project. Deliverables are
-written in Spanish, as required by the programme.
+written in Spanish, as required by the programme; English versions are provided alongside
+them.
 
 | # | Deliverable | Status | Submitted (ES) | English |
 |---|---|---|---|---|
 | 1 | Initial product ideas | Submitted | [`docs/entregas/01_ideas_producto.md`](docs/entregas/01_ideas_producto.md) | [`docs/en/01_product_ideas.md`](docs/en/01_product_ideas.md) |
-| 2 | Data and preparation | In progress | — | — |
+| 2 | Data and preparation | Ready for submission | [`docs/entregas/02_datos_y_preparacion.md`](docs/entregas/02_datos_y_preparacion.md) | [`docs/en/02_data_and_preparation.md`](docs/en/02_data_and_preparation.md) |
 
 Everything outside `docs/entregas/` is written in English.
 
@@ -60,9 +61,25 @@ Every decision is recorded as a short ADR in
 | Reproducible extraction of the cohort, with a committed manifest and a small real sample | Built |
 | Data-quality report: volumes, masked sites, completeness, coordinates, name distribution | Built — [`reports/eda_data_quality.md`](reports/eda_data_quality.md) |
 | Quality gate in CI: lint, types, tests with coverage, dependency audit, secret scan | Built |
-| Typed tables, name normalization and the labelled table of name pairs | Next |
-| Hand annotation of 476 site names | Pending |
+| Bronze → Silver → Gold in one command, with a contract per table and pinned manifests | Built — `siteforge pipeline`, [data dictionary](docs/data/data_dictionary.md), [notebook](notebooks/01_bronze_to_gold.ipynb) |
+| Deterministic name normalization, the baseline the model must beat | Built |
+| Annotation sample, guide and train/test split by site | Built — [guide](data/annotations/README.md) |
+| Hand annotation of the 476 sampled names | Pending |
 | Pair classifier and its evaluation | After the annotation |
+
+### Measured so far
+
+On the full cohort, data of 2026-12-09 ([manifest](data/manifests/pipeline_bronze.json)):
+
+| Measure | Value |
+|---|---|
+| Trials · facility rows | 3,185 · 21,511 |
+| Distinct facility names, as registered | 5,735 |
+| Distinct names after deterministic normalization | 3,608 |
+| Coverage: facility rows whose name can be given an identity | 70.6 % |
+| Site–trial participations in the experience table | 15,103 |
+| Sampled names annotated | 0 of 476 |
+| Labelled name pairs | 0 — the table fills as the annotation proceeds |
 
 ### Known limitations, stated up front
 
@@ -110,11 +127,13 @@ Deliberately left out of the MVP, so that one decision can be demonstrated prope
 ├── src/siteforge/         # Application code
 ├── tests/                 # Test suite; runs with no network and no local data
 ├── scripts/               # Thin command-line entry points
+├── notebooks/             # A narrated walkthrough from Bronze to Gold
 ├── data/                  # Ignored by git, except manifests, a small sample and annotations
 ├── reports/               # Generated reports
 └── docs/
     ├── entregas/          # Coursework deliverables (Spanish, as submitted)
     ├── en/                # English versions of deliverables
+    ├── data/              # Data dictionary
     └── plan/              # Phase-by-phase plan and architecture decision records
 ```
 
@@ -139,14 +158,19 @@ and no credentials are needed.
 git clone https://github.com/dnarram/evolve-data-science-project.git
 cd evolve-data-science-project
 uv sync
-uv run pytest -q                          # the suite runs offline, on the committed sample
+uv run siteforge pipeline --source sample # Bronze → Silver → Gold on 25 real trials, offline
+uv run pytest -q                          # the suite runs offline too
 ```
+
+The demo writes its tables and a manifest to `data/sample_run/`. The
+[notebook](notebooks/01_bronze_to_gold.ipynb) walks through the same flow step by step.
 
 To rebuild the data from the registry (about ten requests):
 
 ```bash
 uv run python scripts/extract_bronze.py   # writes data/bronze/ and refreshes the manifests
 uv run python scripts/run_eda.py          # rebuilds reports/eda_data_quality.md
+uv run siteforge pipeline --source bronze # builds the cohort's Silver and Gold tables
 ```
 
 The registry is updated daily, so a fresh extraction gives slightly different counts. The

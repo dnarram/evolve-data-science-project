@@ -34,6 +34,11 @@ jobs:
       - name: Tests with coverage
         run: uv run pytest -q --cov=siteforge --cov-report=term-missing --cov-fail-under=50
 
+      - name: Notebook runs on the committed sample
+        run: uv run pytest -q --nbmake notebooks/01_bronze_to_gold.ipynb
+        env:
+          SITEFORGE_SOURCE: sample
+
       - name: Dependency audit
         run: |
           uv export --frozen --no-emit-project --format requirements.txt -o requirements-audit.txt
