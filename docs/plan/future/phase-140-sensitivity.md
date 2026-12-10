@@ -32,7 +32,7 @@ tests/models/test_sensitivity.py
 - Ranking stability is the right quantity, not target error. The product ranks sites; if the
   ranking barely moves under a different allocation, the uniform assumption is harmless for
   the intended use even though it is certainly wrong in detail.
-- Deterministic seeds throughout (`CLAUDE.md`).
+- Deterministic seeds throughout (`CONTRIBUTING.md`).
 
 ## Out of scope
 
@@ -110,7 +110,7 @@ test metrics; the Kendall tau and top-k overlap matrices; the sites whose rank m
 across schemes, named; and a plain-language paragraph stating whether the recommendations
 are robust to the assumption.
 
-The report ends with the line **"Feeds the limitations section of the memoria"**, listing the
+The report ends with the line **"Feeds the limitations section of the thesis report"**, listing the
 tables it contributes.
 
 ### T140.5 — Tests

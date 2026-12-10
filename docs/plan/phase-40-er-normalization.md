@@ -25,7 +25,7 @@ tests/entity_resolution/test_normalize.py
   punctuation and is kept for the data-quality report.
 - Coordinates and `city` are never identity evidence (ADR-004). This module takes a name and
   returns a name; it accepts no geographic argument at all.
-- Every public function has type hints and a concise docstring (`CLAUDE.md`).
+- Every public function has type hints and a concise docstring (`CONTRIBUTING.md`).
 
 ## Out of scope
 
@@ -111,7 +111,7 @@ Empty or whitespace-only input returns an empty string rather than raising.
 - **Accents fold.** For every `accent variant` row, the output contains `hebron`.
 - **Typos do not collapse.** Rows tagged `misspelling` (`Universitarsi`,
   `Univesitari`) normalize to something *different* from the clean form. This is the
-  assertion that stops the agent from turning normalization into fuzzy matching.
+  assertion that stops normalization from turning into fuzzy matching.
 - **The negative case stays separate.** The two hospitals tagged
   `negative - must not merge` normalize to different strings.
 - Each helper has at least one direct unit test with a hand-written input and expected

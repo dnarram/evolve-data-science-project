@@ -112,7 +112,7 @@ Report also the names annotated `AMBIGUOUS` per stratum: coverage does not subtr
 
 The script refuses to overwrite an existing report unless `--rerun "<reason>"` is given,
 and writes that reason into the report. The report ends with **"Feeds the
-site-identification section of the memoria"** and the list of tables it contributes.
+site-identification section of the thesis report"** and the list of tables it contributes.
 
 ### T90.6 — Tests
 

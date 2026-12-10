@@ -42,6 +42,7 @@ uv run ruff check .
 uv run ruff format --check .
 uv run mypy src
 uv run pytest --cov=siteforge --cov-fail-under=90
+uv run pytest --nbmake notebooks/01_bronze_to_gold.ipynb
 ```
 
 CI also audits the locked dependencies with `pip-audit` and scans every tracked file with
@@ -49,14 +50,52 @@ CI also audits the locked dependencies with `pip-audit` and scans every tracked 
 with `uvx --from detect-secrets detect-secrets scan --baseline .secrets.baseline` and
 explain why in the pull request.
 
-## Rules that are not negotiable
+## Project rules
 
-The full list is in [`CLAUDE.md`](CLAUDE.md). In short: no credentials in code, all SQL
-parametrized, every public function typed and documented, business logic only under
-`src/siteforge/`, no personal data, registry data never committed except the documented
-exceptions in [`data/README.md`](data/README.md), and the test side of the annotation
-never used to train or tune anything.
+These rules hold for every change. The plan in `docs/plan/` cites them by name.
+
+- **Dependencies are managed with `uv`.** Never use a bare `pip install`. A library enters
+  `pyproject.toml` in the phase that first uses it, never earlier, and versions are pinned.
+- **No credentials in code.** All secrets (passwords, tokens, API keys) come from
+  environment variables loaded via `.env`, which is never committed. Never hardcode a
+  connection string, token or password, including in tests or scripts.
+- **Business logic never lives in notebooks or scripts.** Notebooks under `notebooks/`
+  narrate and explore; scripts under `scripts/` are thin entry points. Any logic that is
+  reused, tested or run in production lives in an importable module under `src/siteforge/`,
+  with tests under `tests/` that mirror the package layout.
+- **All SQL is parametrized.** The project currently runs no SQL. If any is added, it uses
+  bound parameters, never an f-string, `.format()` or concatenation with user- or
+  protocol-derived values. The same discipline applies to registry search expressions:
+  they are built only by `siteforge.ingestion.api.search_expression`, which rejects values
+  that could alter the expression's structure.
+- **Every public function has type hints and a docstring.** This applies to any function
+  or method not prefixed with `_`. Docstrings describe purpose, parameters and return
+  value, concisely.
+- **English everywhere**: source code, comments, docstrings, commit messages, names of
+  variables, functions, tables and columns, and general documentation. The only exception
+  is `docs/entregas/`, which holds the Spanish-language academic deliverables. A submitted
+  deliverable is immutable: it is not translated, edited or renamed. A new deliverable is
+  created there only when a phase file orders it.
+- **Registry data is never versioned.** Extracts and derived data files (CSV, Parquet,
+  JSONL, archives) are never committed; only the code that downloads and builds them is.
+  The documented exceptions are small and listed in ADR-007: `data/annotations/`,
+  `data/sample/`, `data/manifests/` and `tests/fixtures/`
+  ([`data/README.md`](data/README.md)).
+- **No personal data.** Extraction requests only the allowlisted fields of ADR-015 and
+  never a field that names a person. A facility name that carries a physician's title is
+  an institution's name as the registry publishes it: it is kept as published, never
+  linked to any other source, withheld from generated reports, and reviewed by eye before
+  any file that contains it is committed.
+- **The test side of the annotation never trains or tunes anything.** The annotation is
+  split by site; only the train side may fit a model, a weight or a threshold, and the test
+  side is evaluated once (ADR-006).
+- **Reproducibility is required.** Anyone must be able to clone the repository, follow the
+  README and reproduce the results: pinned dependencies, deterministic seeds and documented
+  steps, never an ad hoc local setup.
+- **Abstractions stay minimal**: no premature generalization, no unused feature flag, no
+  speculative configuration for a hypothetical future requirement.
 
 The scope of the project is fixed by ADR-013 in
 [`docs/plan/decisions.md`](docs/plan/decisions.md). A change that widens it starts by
-amending that decision.
+amending that decision. The plan's phases under `docs/plan/future/` are out of scope and
+are not implemented.

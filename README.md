@@ -46,8 +46,8 @@ Everything outside `docs/entregas/` is written in English.
 |---|---|
 | Core decision | Identify and profile the sites with relevant experience for a protocol ([ADR-013](docs/plan/decisions.md)) |
 | Data source | The official ClinicalTrials.gov API v2, which needs no account. Extraction is pinned to the registry's data timestamp and fingerprinted |
-| Cohort | Interventional oncology trials with sites in Spain, started 2010 onwards, with actual reported enrolment |
-| Verified volume | 3,185 trials · 21,511 facility rows · 5,735 distinct facility names, 5,073 after basic normalization (data of 2026-12-09; [data-quality report](reports/eda_data_quality.md)) |
+| Cohort | Interventional oncology trials with sites in Spain, started 2010 onwards, with actual reported enrollment. "Oncology" is the registry's MeSH tree *Neoplasms*, which also holds a few benign tumours |
+| Verified volume | 3,185 trials · 21,511 facility rows · 5,735 distinct facility names (data of 2026-12-09; [data-quality report](reports/eda_data_quality.md)) |
 | Model | A supervised pair classifier — "are these two names the same site?" — trained on a hand annotation that is split by site, so no site is seen in both training and test |
 | How it is measured | Pairwise precision, recall and F1 on the test side, by stratum, against three baselines: exact name, normalization only, and untrained similarity. Plus the share of facility rows that can be given an identity at all |
 
@@ -62,11 +62,13 @@ Every decision is recorded as a short ADR in
 | Data-quality report: volumes, masked sites, completeness, coordinates, name distribution | Built — [`reports/eda_data_quality.md`](reports/eda_data_quality.md) |
 | Quality gate in CI: lint, types, tests with coverage, dependency audit, secret scan | Built |
 | Bronze → Silver → Gold in one command, with a contract per table and pinned manifests | Built — `siteforge pipeline`, [data dictionary](docs/data/data_dictionary.md), [notebook](notebooks/01_bronze_to_gold.ipynb) |
-| Deterministic name normalization, the baseline the model must beat | Built |
+| Deterministic name normalization, one of the three baselines the model must beat | Built |
 | Candidate generation: which pairs of names are worth comparing | Built |
+| Name similarities, and the untrained baseline built on them | Built |
 | Annotation sample, guide and train/test split by site | Built — [guide](data/annotations/README.md) |
+| Pair classifier, clustering into sites and evaluation against the baselines | Code built and tested on synthetic pairs; not yet run on real labels |
 | Hand annotation of the 476 sampled names | Pending |
-| Pair classifier and its evaluation | After the annotation |
+| A trained model and its measured results | After the annotation |
 
 ### Measured so far
 
@@ -84,7 +86,7 @@ On the full cohort, data of 2026-12-09 ([manifest](data/manifests/pipeline_bronz
 
 ### Known limitations, stated up front
 
-- **Experience is not performance.** The registry publishes enrolment per trial, not per
+- **Experience is not performance.** The registry publishes enrollment per trial, not per
   site. SiteForge reports where a site has worked and in which trials; it does not say how
   many patients the site will recruit.
 - **More than a quarter of facility rows cannot be identified by anyone.** Sponsors mask
@@ -92,7 +94,7 @@ On the full cohort, data of 2026-12-09 ([manifest](data/manifests/pipeline_bronz
   are counted, not guessed.
 - **The cohort keeps about half of the registry's Spanish oncology trials** (3,185 of
   6,046): it leaves out non-interventional studies, trials before 2010 and, above all,
-  trials whose enrolment figure is still an estimate. Ongoing experience is therefore
+  trials whose enrollment figure is still an estimate. Ongoing experience is therefore
   missing.
 - **Coordinates are municipal centroids**, not site locations: the Madrid centroid alone
   carries 5,400 rows and 1,457 distinct names. They may suggest which names to compare,
@@ -142,11 +144,11 @@ Directories appear as the corresponding phase is implemented.
 
 ### How the work is organised
 
-Implementation is delegated phase by phase to a coding agent. `docs/plan/` holds one
-self-contained file per phase, each with explicit tasks, closed decisions it may not
-revisit, and acceptance criteria expressed as runnable commands rather than prose.
-[`docs/plan/README.md`](docs/plan/README.md) describes the execution protocol and the
-tasks that require human annotation and therefore cannot be delegated.
+The work proceeds phase by phase. `docs/plan/` holds one self-contained file per phase,
+each with explicit tasks, closed decisions it may not revisit, and acceptance criteria
+expressed as runnable commands rather than prose.
+[`docs/plan/README.md`](docs/plan/README.md) describes the execution protocol and the tasks
+that rest on the author's own judgement, above all the hand annotation.
 
 ---
 
@@ -187,7 +189,28 @@ uv run mypy src               # type checking
 uv run pytest -q              # tests
 ```
 
-See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the branch and pull-request workflow.
+The scripts under `scripts/` are thin entry points; all logic is in the package:
+
+| Script | What it does |
+|---|---|
+| `extract_bronze.py` | Extracts the cohort from the registry and writes the manifests and the sample |
+| `run_eda.py` | Rebuilds the data-quality report from the Bronze extract |
+| `make_figures.py` | Redraws the figures of Deliverable 2 from the pipeline manifest |
+| `sample_gold_standard.py` | Draws the annotation sample; it refuses to overwrite the committed template |
+| `split_gold_standard.py` | Assigns annotated sites to train or test. A dry run unless `--round N` is given |
+| `train_pair_classifier.py` | Trains the pair classifier. It refuses to run without `--annotation-final`, because training freezes the annotation |
+| `run_er_evaluation.py` | Evaluates once on the test side. It refuses to replace an existing report without `--rerun "reason"` |
+| `build_fixtures.py` | Built the frozen test fixture; it refuses to rebuild it without `--refreeze` |
+
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the project's rules and the pull-request
+workflow.
+
+---
+
+## Author
+
+SiteForge was conceived, designed and directed by **David Naranjo Ramírez**, as the final
+project of the MSc in Data Science & AI at Evolve Academy.
 
 ---
 

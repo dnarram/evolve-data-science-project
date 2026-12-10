@@ -97,7 +97,7 @@ profile. Only rows whose name is `named` enter.
 
 | Column | Type | Meaning |
 |---|---|---|
-| `site_key` | text | The site, for now its normalized name; the classifier's resolved identity replaces it after phase 80 |
+| `site_key` | text | The site, for now its normalized name; the classifier's resolved identity will replace it once the classifier is trained and evaluated |
 | `nct_id` | text | The trial; a site listed twice in one trial counts once |
 | `start_date` | date | The trial's start date |
 | `phase` | text | The trial's phases, or `UNKNOWN` when none is registered |
