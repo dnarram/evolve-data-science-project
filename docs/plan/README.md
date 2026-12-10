@@ -70,7 +70,7 @@ and report its exact output. Do not start any other phase.
 | 4 | `phase-20-cohort-eda.md` | Data-quality report from the Bronze extract | Done |
 | 5 | `phase-35-silver.md` | Typed Silver tables, contracts, masked sites (ADR-016) | Done |
 | 6 | `phase-50-gold-standard-tooling.md` | Annotation sample, template, guide and validation | Done |
-| 7 | `phase-30-fixtures.md` | Frozen test fixture with the name pathologies | |
+| 7 | `phase-30-fixtures.md` | Frozen test fixture with the name pathologies | Done |
 | 8 | `phase-40-er-normalization.md` | Deterministic site-name normalization | |
 | 9 | `phase-55-annotation-split.md` | Train/test split of the annotation by site, in rounds | |
 | 10 | `phase-104-gold.md` | Gold tables, labelled name pairs, data dictionary, pipeline command | |

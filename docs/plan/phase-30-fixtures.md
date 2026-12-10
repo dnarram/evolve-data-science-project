@@ -85,12 +85,12 @@ Measured on the extract of data timestamp 2026-12-09T10:00:05 (distinct raw name
 | Case | What goes in | Measured |
 |---|---|---|
 | The family | **Every** name whose folded text contains `hebron`; `_entity: "vall-d-hebron"` (ADR-003: hospital, VHIO, VHIR and foundation are one site) | 300 names, 1,111 rows |
-| `clean` | `Hospital Universitari Vall d'Hebron`, exactly | 249 rows |
+| `clean` | `Hospital Universitari Vall d'Hebron`, exactly; only its row with its most frequent city | 249 rows |
 | `accent variant` | Family names written `Hebrón` | 38 names |
 | `apostrophe variant` | `d?Hebron`, a mojibake apostrophe | 1 name |
 | `html entity` | `d&#39;Hebron` | 1 name |
 | `misspelling` | `Universitarsi` or `Univesitari` **in a family name** | 1 and 1 names |
-| `sponsor code` | Five patterns: `( Site 3716)`, `/ID# 265290`, a leading `724-01 -`, `- PPDS`, `- EPON`. Every family name that has one, plus three other names per pattern with `_entity: null` | 51, 34, 1, 2 and 2 family names |
+| `sponsor code` | At least five patterns: `( Site 3716)`, `/ID# 265290`, a leading `724-01 -`, `- PPDS`, `- EPON`. Every family name that has one, plus three other names per pattern with `_entity: null` | 51, 34, 1, 2 and 2 family names |
 | `department suffix` | A family name followed by a service or unit | 25 candidates |
 | `campus institute` | Names with the token `VHIO` or `VHIR` and no `hebron`; same `_entity` | 2 names |
 | `wrong city` | One **extra** row per family name and city other than `Barcelona`, tagged `wrong city` besides its other cases | Sant Andreu de la Barca 13 rows, Madrid 2, Bacelona 1 |
