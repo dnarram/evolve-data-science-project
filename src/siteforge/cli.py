@@ -6,7 +6,7 @@ from collections.abc import Sequence
 from siteforge import __version__
 
 DESCRIPTION = (
-    "SiteForge identifies and profiles clinical trial sites from the public AACT registry. "
+    "SiteForge identifies and profiles clinical trial sites from the ClinicalTrials.gov registry. "
     "See the README for the data pipeline and the scripts/ directory for operational steps."
 )
 

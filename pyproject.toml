@@ -1,7 +1,7 @@
 [project]
 name = "siteforge"
 version = "0.1.0"
-description = "Clinical trial site identification and profiling from public registry data (AACT)."
+description = "Clinical trial site identification and profiling from ClinicalTrials.gov data."
 readme = "README.md"
 license = "MIT"
 authors = [{ name = "David Naranjo Ramírez" }]
