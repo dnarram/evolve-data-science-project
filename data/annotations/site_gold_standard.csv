@@ -1,0 +1,477 @@
+name;occurrences;stratum;cities;site_id;cnh_code;note
+Centro Oncologico de Galicia;12;head;"A Coruña; Galicia";centro-oncologico-galicia;;"Private oncology foundation hospital in A Coruña; not part of the CHUAC complex."
+Centro Oncológico de Galicia;10;head;A Coruña;centro-oncologico-galicia;;"Private oncology foundation hospital in A Coruña; not part of the CHUAC complex."
+Complejo Hospitalario Universitario A Coruna;12;head;"A Coruña; A Coru?a";chuac;;
+Complejo Hospitalario Universitario A Coruña;25;head;A Coruña;chuac;;
+Complejo Hospitalario Universitario A Coruña (CHUAC);17;head;A Coruña;chuac;;
+Complejo Hospitalario Universitario A Coruña (CHUAC, Materno Infantil), Oncología;10;head;A Coruña;chuac;;Materno Infantil is a member hospital of the CHUAC complex. A complex with one management is treated as one site.
+Complexo Hospitalario Universitario A Coruña;11;head;A Coruña;chuac;;
+Hosp Univ A Coruna;12;head;"A Coruña; La Coruña (A Coruña)";chuac;;Hospital Universitario A Coruña is the main hospital of the CHUAC complex: same site.
+Hospital Universitario A Coruña;11;head;A Coruña;chuac;;Hospital Universitario A Coruña is the main hospital of the CHUAC complex: same site.
+Complejo Hospitalario Universitario de Albacete;10;head;Albacete;albacete;;
+Hospital Universitario Fundación Alcorcón;19;head;"Alcorcón; Madrid; Alcorcón (Madrid)";fundacion-alcorcon;;Fundación' is part of this hospital's own name.
+Hospital General de Alicante;10;head;Alicante;general-alicante;;Shorter form of Hospital General Universitario de Alicante.
+Hospital General Universitario de Alicante;42;head;Alicante;general-alicante;;
+Hospital Infanta Cristina;14;head;"Badajoz; Madrid; Parla";AMBIGUOUS;;Two hospitals carry this name: Badajoz (now Hospital Universitario de Badajoz) and Parla, Madrid. The cities show both.
+Hospital Universitario de Badajoz;11;head;Badajoz;badajoz;;Current name of the Badajoz hospital formerly called Infanta Cristina.
+Hospital Universitario Infanta Cristina;10;head;"Badajoz; Parla; Madrid";AMBIGUOUS;;Two hospitals carry this name: Badajoz (now Hospital Universitario de Badajoz) and Parla, Madrid. The cities show both.
+Hosp. Univ. Germans Trias I Pujol;17;head;"Badalona; Barcelona";germans-trias-i-pujol;;
+Hospital Germans Trias i Pujol;37;head;"Badalona; Barcelona";germans-trias-i-pujol;;
+Hospital Universitari Germans Trias i Pujol;59;head;"Badalona; Barcelona; Badalona (Barcelona); Badalona Barcelona";germans-trias-i-pujol;;
+"Hospital Universitari Germans Trias i Pujol; Servicio de Oncologia";16;head;"Badalona; Barcelona";germans-trias-i-pujol;;
+Hospital Universitario Germans Trias i Pujol;31;head;"Badalona; Barcelona";germans-trias-i-pujol;;
+ICO Badalona;27;head;"Badalona; Barcelona";germans-trias-i-pujol;;ICO Badalona is housed inside Hospital Germans Trias i Pujol and is its oncology service: same site (ADR-003).
+Hospital Universitario de Cruces;11;head;"Barakaldo; Barakaldo (Bilbao); Barakaldo (Vizcaya); Bilbao";cruces;;
+Clinical Trial Site;27;head;"Barcelona; Madrid; Seville; Valencia; Granada; A Coruña; Alicante; Castelló; Córdoba; Lleida; Manresa; San Cristóbal de La Laguna; Zaragoza";MASKED;;Sponsor placeholder: names no site.
+Hosp Clinic de Barcelona;27;head;Barcelona;clinic-barcelona;;
+Hosp Univ Vall D Hebron;33;head;Barcelona;vall-d-hebron;;
+Hosp. de La Santa Creu I Sant Pau;13;head;Barcelona;sant-pau;;
+Hosp. Univ. Quiron Dexeus;11;head;Barcelona;dexeus;;Hospital Universitari Dexeus, of the Quirónsalud group: both names are the same hospital.
+Hospital Clinic;19;head;Barcelona;clinic-barcelona;;Bare 'Hospital Clinic', but every row is in Barcelona.
+Hospital Clinic Barcelona;37;head;Barcelona;clinic-barcelona;;
+Hospital Clínic Barcelona;11;head;Barcelona;clinic-barcelona;;
+Hospital Clinic de Barcelona;126;head;"Barcelona; Badalona";clinic-barcelona;;
+Hospital Clínic de Barcelona;73;head;Barcelona;clinic-barcelona;;
+Hospital Clinic I Provincial;18;head;Barcelona;clinic-barcelona;;
+Hospital Clinic i Provincial;15;head;Barcelona;clinic-barcelona;;
+Hospital Clínic i Provincial;11;head;Barcelona;clinic-barcelona;;
+Hospital Clinic I Provincial de Barcelona;10;head;Barcelona;clinic-barcelona;;
+Hospital Clinic i Provincial de Barcelona;49;head;Barcelona;clinic-barcelona;;
+Hospital Clínic i Provincial de Barcelona;19;head;Barcelona;clinic-barcelona;;
+"Hospital Clínic i Provincial; Servicio de Hematología y Oncología";16;head;Barcelona;clinic-barcelona;;
+Hospital De La Santa Creu I Sant Pau;13;head;Barcelona;sant-pau;;
+Hospital de La Santa Creu I Sant Pau;20;head;Barcelona;sant-pau;;
+Hospital de La Santa Creu i Sant Pau;16;head;Barcelona;sant-pau;;
+Hospital de la Santa Creu i Sant Pau;158;head;Barcelona;sant-pau;;
+Hospital Del Mar;24;head;Barcelona;del-mar;;
+Hospital del Mar;156;head;Barcelona;del-mar;;
+"Hospital del Mar; Servicio de Oncologia";21;head;Barcelona;del-mar;;
+Hospital Duran i Reynals;28;head;"Barcelona; L'Hospitalet de Llobregat; Sabadell";duran-i-reynals;;
+"Hospital Duran i Reynals; Oncologia";10;head;Barcelona;duran-i-reynals;;
+Hospital General de Catalunya;11;head;"Barcelona; Sant Cugat del Vallès";general-catalunya;;Hospital Universitari General de Catalunya, in Sant Cugat del Vallès.
+Hospital General Universitario Vall D Hebron;11;head;Barcelona;vall-d-hebron;;
+Hospital Sant Joan de Deu;11;head;"Barcelona; Esplugues de Llobregat";sant-joan-de-deu-barcelona;;Paediatric hospital in Esplugues de Llobregat. City added because other hospitals share the name.
+Hospital Santa Creu i Sant Pau;18;head;Barcelona;sant-pau;;
+"Hospital Univ Vall d'Hebron; Servicio de Oncologia";50;head;"Barcelona; Sant Andreu de la Barca";vall-d-hebron;;
+Hospital Universitari Dexeus;20;head;Barcelona;dexeus;;Hospital Universitari Dexeus, of the Quirónsalud group: both names are the same hospital.
+Hospital Universitari Vall d Hebron;22;head;Barcelona;vall-d-hebron;;
+Hospital Universitari Vall D'Hebron;21;head;Barcelona;vall-d-hebron;;
+Hospital Universitari Vall d'Hebron;249;head;"Barcelona; la Vall d'Hebron";vall-d-hebron;;
+Hospital Universitari Vall d'Hebrón;23;head;Barcelona;vall-d-hebron;;
+Hospital Universitario Vall d'Hebron;92;head;Barcelona;vall-d-hebron;;
+Hospital Universitario Vall d'Hebrón;12;head;Barcelona;vall-d-hebron;;
+Hospital Universitario Vall d'Hebron - PPDS;15;head;Barcelona;vall-d-hebron;;PPDS' is a suffix added by a contract research organisation, not part of the name.
+Hospital Universitario Vall Dhebron;16;head;Barcelona;vall-d-hebron;;
+Hospital Vall d'Hebron;56;head;Barcelona;vall-d-hebron;;
+Inst. Cat. Doncologia-H Duran I Reynals;11;head;"Barcelona; L'Hospitalet de Llobregat";duran-i-reynals;;ICO L'Hospitalet runs Hospital Duran i Reynals: same hospital. Kept apart from Hospital de Bellvitge, a different hospital on the same campus.
+Institut Catala d Oncologia Hospital Duran i Reynals;21;head;"Barcelona; L'Hospitalet de LLobegat";duran-i-reynals;;ICO L'Hospitalet runs Hospital Duran i Reynals: same hospital. Kept apart from Hospital de Bellvitge, a different hospital on the same campus.
+Institut Catala d'Oncologia;20;head;"Barcelona; L'Hospitalet de Llobregat; Girona; Badalona";AMBIGUOUS;;ICO has hospitals in L'Hospitalet, Badalona and Girona, and the cities show all three.
+Institut Català d'Oncologia;21;head;"Barcelona; L'Hospitalet de Llobregat; Girona; Badalona";AMBIGUOUS;;ICO has hospitals in L'Hospitalet, Badalona and Girona, and the cities show all three.
+Investigational Site Number 724001;10;head;"Barcelona; Madrid; Valencia";MASKED;;Sponsor placeholder: names no site.
+Investigational Site Number : 7240002;12;head;"Barcelona; Madrid; Santander; Valencia; Madrid / Madrid; Pamplona";MASKED;;Sponsor placeholder: names no site.
+Investigational Site Number : 7240004;10;head;"Barcelona; Madrid / Madrid; Madrid; Salamanca; Seville; Valencia";MASKED;;Sponsor placeholder: names no site.
+MedSIR investigative site;20;head;"Barcelona; Madrid; Bilbao; Castelló; Cáceres; Córdoba; Girona; Huelva; Oviedo; Palma de Mallorca; Pamplona; Santiago de Compostela; Seville; Tarragona; Valencia; Zaragoza";MASKED;;A research company named in place of a site.
+Momenta Investigational Site;18;head;"Barcelona; Madrid; Donostia / San Sebastian; L'Hospitalet de Llobregat; Seville; Valencia; Badalona";MASKED;;Sponsor placeholder: names no site.
+Pfizer Investigational Site;14;head;"Barcelona; Málaga; Seville; Elche; L'Hospitalet de Llobregat; Las Palmas de Gran Canaria; Madrid; Valencia";MASKED;;Sponsor placeholder: names no site.
+Site ES34002;10;head;"Barcelona; Madrid; Valencia; Badalona; Cáceres";MASKED;;Sponsor placeholder: names no site.
+Site ES34003;11;head;"Barcelona; Madrid; Cataluna; Murcia; Oviedo; Pamplona; Santander";MASKED;;Sponsor placeholder: names no site.
+Site ES34004;11;head;"Barcelona; Seville; Cataluna; Llobregat; Madrid; Ourense; Pamplona; Santander";MASKED;;Sponsor placeholder: names no site.
+Site ES34005;11;head;"Barcelona; Seville; A Coruña; L'Hospitalet de Llobregat; Lleida; Lugo; Sabadell; Valencia";MASKED;;Sponsor placeholder: names no site.
+Site ES34010;11;head;"Barcelona; Badajoz; Madrid; Málaga; Ávila";MASKED;;Sponsor placeholder: names no site.
+Vall d'Hebron Institute of Oncology;13;head;Barcelona;vall-d-hebron;;VHIO is the oncology institute of the Vall d'Hebron campus: same site (ADR-003).
+Vall d'Hebron University Hospital;18;head;Barcelona;vall-d-hebron;;
+Vall d?Hebron Institute of Oncology (VHIO), Barcelona;16;head;Barcelona;vall-d-hebron;;VHIO is the oncology institute of the Vall d'Hebron campus: same site (ADR-003).
+Hospital de Basurto;21;head;Bilbao;basurto;;
+Hospital Universitario de Basurto;10;head;Bilbao;basurto;;
+Hospital Universitario de Burgos;19;head;Burgos;burgos;;
+Hospital San Pedro de Alcantara;31;head;Cáceres;san-pedro-de-alcantara;;Cáceres.
+Hospital San Pedro de Alcántara;22;head;Cáceres;san-pedro-de-alcantara;;Cáceres.
+Hospital Universitario Puerta del Mar;10;head;"Cadiz; Seville";puerta-del-mar;;Cádiz. The Seville row is a location error: no hospital of this name there.
+Consorcio Hospitalario Provincial de Castellon;13;head;"Castellon; Castellon de LA Plana/castello de LA Plana; Castèllo; Las Palmas de Gran Canaria";provincial-castellon;;Hospital Provincial de Castellón, run by the Consorcio Hospitalario Provincial. Not the Hospital General Universitario de Castellón.
+Hospital Provincial de Castellón;16;head;"Castellon; Castelló; Castillón";provincial-castellon;;Hospital Provincial de Castellón, run by the Consorcio Hospitalario Provincial. Not the Hospital General Universitario de Castellón.
+Hospital Reina Sofia;11;head;Córdoba;reina-sofia-cordoba;;Córdoba. City added because a hospital of the same name exists in Murcia.
+Hospital Universitario Reina Sofia;55;head;Córdoba;reina-sofia-cordoba;;Córdoba. City added because a hospital of the same name exists in Murcia.
+Hospital Universitario Reina Sofía;38;head;"Córdoba; Valencia";reina-sofia-cordoba;;Córdoba. City added because a hospital of the same name exists in Murcia.
+"Hospital Universitario Reina Sofia; Servicio de Oncologia";19;head;Córdoba;reina-sofia-cordoba;;Córdoba. City added because a hospital of the same name exists in Murcia.
+Hospital de Donostia;11;head;"Donostia / San Sebastian; San Sebastián; Guipuzcoa";donostia;;
+Hospital Universitario Donostia;26;head;"Donostia / San Sebastian; San Sebastián; Donostia (Gipuzkoa); Guipúzcoa";donostia;;
+Onkologikoa;20;head;"Donostia / San Sebastian; San Sebastián";onkologikoa;;"Oncology hospital beside Hospital Donostia. An independent foundation with its own staff during the cohort period; joined the public network in 2025. Kept as its own site."
+Hospital Clinico Universitario Virgen de la Arrixaca;12;head;"El Palmar; Murcia; Madrid";virgen-de-la-arrixaca;;
+Hospital Clínico Universitario Virgen de la Arrixaca;17;head;"El Palmar; Murcia";virgen-de-la-arrixaca;;
+Hospital General Universitario de Elche;52;head;"Elche; Alicante; Valencia";general-elche;;
+Hospital Universitario de Fuenlabrada;23;head;"Fuenlabrada; Madrid";fuenlabrada;;
+Hospital Universitario Virgen de las Nieves;27;head;Granada;virgen-de-las-nieves;;
+Complejo Hospitalario de Jaen;25;head;Jaén;jaen;;Complejo Hospitalario de Jaén and Hospital Universitario de Jaén are the same institution under two names.
+Complejo Hospitalario de Jaén;21;head;Jaén;jaen;;Complejo Hospitalario de Jaén and Hospital Universitario de Jaén are the same institution under two names.
+Hospital Universitario de Jaén;10;head;Jaén;jaen;;Complejo Hospitalario de Jaén and Hospital Universitario de Jaén are the same institution under two names.
+Hosp. de Jerez de La Frontera;10;head;Jerez de la Frontera;jerez;;Hospital Universitario de Jerez de la Frontera.
+ICO Hospitalet;19;head;"L'Hospitalet de Llobregat; Barcelona; Hospitalet Del Llobregat";duran-i-reynals;;ICO L'Hospitalet runs Hospital Duran i Reynals: same hospital. Kept apart from Hospital de Bellvitge, a different hospital on the same campus.
+ICO l'Hospitalet - Hospital Duran i Reynals;25;head;"L'Hospitalet de Llobregat; Barcelona; Córdoba";duran-i-reynals;;ICO L'Hospitalet runs Hospital Duran i Reynals: same hospital. Kept apart from Hospital de Bellvitge, a different hospital on the same campus.
+Institut Català d'Oncologia - L'Hospitalet;12;head;"L'Hospitalet de Llobregat; Barcelona; L'Hospitalet Del Llobregat";duran-i-reynals;;ICO L'Hospitalet runs Hospital Duran i Reynals: same hospital. Kept apart from Hospital de Bellvitge, a different hospital on the same campus.
+Hospital Universitario Insular de Gran Canaria;13;head;Las Palmas de Gran Canaria;insular-gran-canaria;;
+Hospital Universitario Severo Ochoa;10;head;"Leganés; Madrid";severo-ochoa;;
+Hospital de León;11;head;León;leon;;Complejo Asistencial Universitario de León.
+Hospital Arnau de Vilanova;28;head;"Lleida; Valencia";AMBIGUOUS;;Two hospitals carry this name, in Lleida and in Valencia, and the cities show both.
+Hospital Universitari Arnau de Vilanova;26;head;Lleida;arnau-de-vilanova-lleida;;
+Hospital Universitari Arnau de Vilanova de Lleida;19;head;Lleida;arnau-de-vilanova-lleida;;
+Hospital Universitario Arnau de Vilanova de Lleida;14;head;Lleida;arnau-de-vilanova-lleida;;
+Hospital Lucus Augusti;10;head;Lugo;lucus-augusti;;
+Hospital Universitario Lucus Augusti;38;head;Lugo;lucus-augusti;;
+Ascendis Investigational Site;28;head;"Madrid; Barcelona; Valencia; Málaga; Pamplona; El Palmar; L'Hospitalet de Llobregat; Lugo; Murcia; Seville; Terrassa; Zaragoza";MASKED;;Sponsor placeholder: names no site.
+Ascendis Pharma Investigational Site;17;head;"Madrid; Barcelona; Seville; Valencia; L'Hospitalet de Llobregat; Murcia; Málaga; Oviedo; Pamplona";MASKED;;Sponsor placeholder: names no site.
+Centro Integral Oncologico Clara Campal;34;head;Madrid;hm-sanchinarro;;CIOCC is the cancer centre of the HM group, annexed to HM Sanchinarro: same site (ADR-003).
+Centro Integral Oncológico Clara Campal;13;head;Madrid;hm-sanchinarro;;CIOCC is the cancer centre of the HM group, annexed to HM Sanchinarro: same site (ADR-003).
+"Centro Integral Oncologico Clara Campal (CIOCC); Dirección Médica";11;head;Madrid;hm-sanchinarro;;CIOCC is the cancer centre of the HM group, annexed to HM Sanchinarro: same site (ADR-003).
+For additional information regarding investigative sites for this trial, contact 1-877-CTLILLY (1-877-285-4559, 1-317-615-4559) Mon - Fri from 9 AM to 5 PM Eastern Time (UTC/GMT - 5 hours, EST), or speak with your personal physician.;117;head;"Madrid; Barcelona; Seville; Valencia; Pamplona; Girona; Málaga; Badajoz; Pozuelo de Alarcón; Badalona; L'Hospitalet de Llobregat; Majadahonda; Mataró; Oviedo; Santander; A Coruña; Donostia / San Sebastian; Las Palmas de Gran Canaria; Lleida; Palma de Mallorca; Sabadell; Zaragoza";MASKED;;Sponsor contact text: names no site.
+Fundacion Jimenez Diaz;28;head;Madrid;fundacion-jimenez-diaz;;
+Fundación Jiménez Díaz;18;head;"Madrid; Pamplona";fundacion-jimenez-diaz;;
+GSK Investigational Site;426;head;"Madrid; Barcelona; Málaga; Valencia; Seville; Badalona; Pamplona; Pozuelo de AlarcOn Madr; Salamanca; Santander; Zaragoza; PamplonaNavarra; Girona; A Coruña; Murcia; Córdoba; Las Palmas de Gran Canar; Santiago de Compostela; Badajoz; Jaén; L'Hospitalet de Llobrega; Oviedo; Cáceres; Granada; L'Hospitalet de Llobregat; Palma de Mallorca; Pozuelo de Alarcón/Madrid; Burgos; Gijón; Lleida; Lugo; MOstoles Madrid; Majadahonda (Madrid); Albacete; Aravaca; BaracaldoVizcaya; Castellon; Donostia / San Sebastian; Elche Alicante; Hospitalet de Llobregat, Barcelona; Jerez de la Frontera; Majadahonda; MÃ¡ga; Pamplona Navarra; San Sebastián; Terrassa - Barcelona; Toledo; Valladolid; Vigo; Ávila";MASKED;;Sponsor placeholder: names no site.
+Hosp Univ Fund Jimenez Diaz;24;head;Madrid;fundacion-jimenez-diaz;;
+Hosp Univ Hm Sanchinarro;10;head;Madrid;hm-sanchinarro;;
+Hosp. Gral. Univ. Gregorio Maranon;18;head;Madrid;gregorio-maranon;;
+Hosp. Univ. 12 de Octubre;34;head;Madrid;12-de-octubre;;
+Hosp. Univ. La Paz;12;head;Madrid;la-paz;;
+Hosp. Univ. Ramon Y Cajal;18;head;Madrid;ramon-y-cajal;;
+Hospital 12 de Octubre;48;head;"Madrid; Córdoba";12-de-octubre;;
+Hospital Clinico San Carlos;84;head;"Madrid; Madroñera";clinico-san-carlos;;
+Hospital Clínico San Carlos;73;head;Madrid;clinico-san-carlos;;
+"HOSPITAL DE MADRID NORTE SANCHINARRO- CENTRO INTEGRAL ONCOLOGICO CLARA CAMPAL; Servicio de Oncologia";11;head;Madrid;hm-sanchinarro;;CIOCC is the cancer centre of the HM group, annexed to HM Sanchinarro: same site (ADR-003).
+Hospital General Universitario Gregorio Maranon;73;head;Madrid;gregorio-maranon;;
+Hospital General Universitario Gregorio Marañon;96;head;Madrid;gregorio-maranon;;
+Hospital General Universitario Gregorio Marañón;61;head;Madrid;gregorio-maranon;;
+"Hospital General Universitario Gregorio Marañon; Servicio de Oncologia";23;head;Madrid;gregorio-maranon;;
+Hospital Gregorio Marañon;11;head;Madrid;gregorio-maranon;;
+Hospital La Paz;27;head;Madrid;la-paz;;
+Hospital Madrid Norte Sanchinarro;14;head;Madrid;hm-sanchinarro;;Earlier name of HM Sanchinarro.
+Hospital Puerta de Hierro;22;head;"Madrid; Majadahonda; Majadahonda (Madrid)";puerta-de-hierro;;
+Hospital Ramon y Cajal;36;head;Madrid;ramon-y-cajal;;
+Hospital Ramón y Cajal;40;head;Madrid;ramon-y-cajal;;
+"Hospital Ramon y Cajal; Servicio de Oncologia";35;head;Madrid;ramon-y-cajal;;
+Hospital Ruber Internacional;14;head;Madrid;ruber-internacional;;
+Hospital Universitario 12 De Octubre;12;head;Madrid;12-de-octubre;;
+Hospital Universitario 12 de Octubre;382;head;"Madrid; Alicante; Barcelona; Córdoba";12-de-octubre;;
+"Hospital Universitario 12 de Octubre; Servicio de Oncologia";34;head;Madrid;12-de-octubre;;
+Hospital Universitario Clinico San Carlos;14;head;Madrid;clinico-san-carlos;;
+Hospital Universitario Clínico San Carlos;13;head;Madrid;clinico-san-carlos;;
+"Hospital Universitario Clínico San Carlos; Servicio de Oncologia";13;head;Madrid;clinico-san-carlos;;
+Hospital Universitario de La Princesa;16;head;Madrid;la-princesa;;
+Hospital Universitario de la Princesa;14;head;Madrid;la-princesa;;
+Hospital Universitario Fundacion Jimenez Diaz;55;head;Madrid;fundacion-jimenez-diaz;;
+Hospital Universitario Fundación Jiménez Díaz;57;head;"Madrid; Alcorcón";fundacion-jimenez-diaz;;
+Hospital Universitario Gregorio Marañón;16;head;Madrid;gregorio-maranon;;
+Hospital Universitario HM Sanchinarro;55;head;Madrid;hm-sanchinarro;;
+Hospital Universitario Infanta Leonor;16;head;Madrid;infanta-leonor;;
+Hospital Universitario La Paz;218;head;"Madrid; La Paz";la-paz;;
+"Hospital Universitario La Paz; Servicio de Oncologia";19;head;Madrid;la-paz;;
+Hospital Universitario La Princesa;17;head;Madrid;la-princesa;;
+Hospital Universitario Madrid Sanchinarro;23;head;Madrid;hm-sanchinarro;;Earlier name of HM Sanchinarro.
+Hospital Universitario Puerta de Hierro - Majadahonda;19;head;"Madrid; Majadahonda; Majadahonda-Madrid";puerta-de-hierro;;
+Hospital Universitario Ramon Y Cajal;27;head;Madrid;ramon-y-cajal;;
+Hospital Universitario Ramon y Cajal;128;head;"Madrid; Pozuelo de Alarcón";ramon-y-cajal;;
+Hospital Universitario Ramón y Cajal;107;head;Madrid;ramon-y-cajal;;
+ImClone Investigational Site;33;head;"Madrid; Barcelona; Ávila; Majadahonda; Palma de Mallorca; Seville; Valencia; Burgos; Girona; Jerez de la Frontera; L'Hospitalet de Llobregat; Ourense; Pamplona - Navarra; Sabadell; Sabadell - Barcelona; Terrassa";MASKED;;Sponsor placeholder: names no site.
+Investigational Site Number : 7240001;16;head;"Madrid; Barcelona; Pamplona; Badalona; L'Hospitalet de Llobregat; Murcia; Salamanca";MASKED;;Sponsor placeholder: names no site.
+Investigational Site Number : 7240003;10;head;"Madrid; Badalona; Barcelona; Girona; L'Hospitalet de Llobregat; Madrid / Madrid; Valencia";MASKED;;Sponsor placeholder: names no site.
+Local Institution;153;head;"Madrid; Barcelona; Valencia; Pamplona; Málaga; Seville; Salamanca; A Coruña; Donostia / San Sebastian; Majadahonda; Oviedo; Toledo; Badalona-Barcelona; Majadahonda - Madrid; Murcia; Santiago Compostela; Santiago de Compostela; Zaragoza; Albacete; Badajoz; Badalona-barcelona; Benidorm-Alicante; Benidorm-alicante; Bilbao; Castellon; Esplugues de Llobregat- Barcelona; Granada; Haddon Heights; Hospitalet Llobregat- Barcelona; Hospitalet de Llobregat - Barcelona; Jaén; L'Hospitalet de Llobregat; Las Palmas de Gran Canaria; Lleida; Navarra; Palma de Mallorca; San Sabastian Gipuzkoa; Santiago de Comp-coruna";MASKED;;Sponsor placeholder: names no site.
+MD Anderson Cancer Center;39;head;Madrid;md-anderson-madrid;;Every row is in Madrid: the Madrid hospital, not the centre in the United States.
+MD Anderson Cancer Center Madrid;26;head;Madrid;md-anderson-madrid;;
+MD Anderson Cancer Centre;13;head;Madrid;md-anderson-madrid;;Every row is in Madrid: the Madrid hospital, not the centre in the United States.
+MorphoSys Research Site;36;head;"Madrid; Seville; Barcelona; Girona; Pamplona; Salamanca; Valencia; Vitoria-Gasteiz; Badalona; Cadiz; Cáceres; Jerez de la Frontera; L'Hospitalet de Llobregat; Lugo; Palma de Mallorca; Pozuelo de Alarcón; Sabadell";MASKED;;Sponsor placeholder: names no site.
+Mural Oncology Investigational Site;15;head;"Madrid; Valencia; Badalona; Barcelona; Córdoba; Málaga";MASKED;;Sponsor placeholder: names no site.
+Novartis Investigative Site;1116;head;"Madrid; Barcelona; Valencia; Seville; L'Hospitalet de Llobregat; Málaga; Pamplona; Salamanca; Badalona; A Coruña; Oviedo; Córdoba; Granada; Palma de Mallorca; San Cristóbal de La Laguna; Zaragoza; Alicante; Donostia / San Sebastian; Santiago de Compostela; El Palmar; Sabadell; Santander; Las Palmas de Gran Canaria; Badajoz; Castellon; Jaén; Toledo; Bilbao; Cáceres; Elche; Murcia; Las Palmas de Gran Canarias; Santiago Compostela; Tarragona; Barakaldo; Esplugues de Llobregat; Girona; Jerez de la Frontera; Lleida; Ourense; Pozuelo de Alarcón; Alcorcón; Alzira; Burgos; Granollers; Huelva; León; Lugo; Majadahonda; Mataró; Pontevedra; Reus; San Sebastián de los Reyes; Sant Joan Despí; Santa Cruz de Tenerife; Terrassa; Vigo; Vitoria-Gasteiz; Almería; Benidorm; Dos Hermanas (Sevilla); Esplugues; Esplugues de Llobregat. Barcelona; Fuenlabrada; Hospitalet de Llobregat (Barcelona); Hospitalet de Llobregat, Barcelona; Las Palmas GC; Las Palmas de Gran C; Majadahonda (Madrid); Manresa; MÃ¡laga; Palma; Pozuelo de AlarcÃ³n/Madrid; Pozuelo de Alarcón/Madrid; Santa Cruz; Valladolid";MASKED;;Sponsor placeholder: names no site.
+Research Site;1556;head;"Madrid; Barcelona; Valencia; Seville; Málaga; Pamplona; Zaragoza; Badalona; Córdoba; A Coruña; L'Hospitalet de Llobregat; Santander; Majadahonda; Oviedo; Salamanca; Girona; Palma de Mallorca; Donostia / San Sebastian; Granada; Santiago de Compostela; Sabadell; Alicante; El Palmar; Jaén; Lleida; Vigo; Badajoz; Barakaldo; Pozuelo de Alarcón; Castellon; Las Palmas de Gran Canaria; Murcia; Bilbao (Vizcaya); Hospitalet deLlobregat; Lugo; San Sebastián; Cáceres; Ourense; Elche(Alicante); León; Marbella; Elche; Gijón; Toledo; A CoruÃ±a; Alcorcón; Badalona (Barcelona); Cadiz; CÃ³rdoba; Fuenlabrada; Huelva; La Laguna (Tenerife); Manresa; Marbella (Málaga); MÃ¡laga; Navarra; Palma; Reus; Sabadell (Barcelona); Sabadell(Barcelona); Sant Joan Despí; Santiago de Compostela (A Coruña); Santiago de Compostela-Coruña; Terrassa(Barcelona); Valladolid; Albacete; Alcalá de Henares; AlcorcÃ³n; Asturias; Boadilla del Monte; Burgos; CÃ¡diz; Esplugues de Llobregat; Guadalajara; Hosp de Llobregat(Barcelona); JaÃ©n; Jerez de la Frontera; La Laguna Tenerife; Mallorca; Palma deMallorca; Pamplona Madrid; Pontevedra; San Cristóbal de La Laguna; San SebastiÃ¡n; San Sebastián de los Reyes; San Sebastián(Guipuzcoa); Sant Cugat del Vallès; Santa Cruz de Tenerife; Servilla; Terrassa; Vigo(Pontevedra); Vitoria-Gasteiz; Ávila";MASKED;;Sponsor placeholder: names no site.
+Sandoz Investigational Site;21;head;"Madrid; Santiago de Compostela; Barcelona; Oviedo; Valencia; A Coruña; Badalona; Cáceres; Córdoba; Murcia; Málaga; Santander; Seville; Zaragoza";MASKED;;Sponsor placeholder: names no site.
+Hospital Puerta de Hierro Majadahonda;13;head;"Majadahonda; Madrid";puerta-de-hierro;;
+Hospital Universitario Puerta de Hierro;40;head;"Majadahonda; Madrid";puerta-de-hierro;;
+Hospital Universitario Puerta de Hierro de Majadahonda;11;head;"Majadahonda; Madrid";puerta-de-hierro;;
+Hospital Universitario Puerta de Hierro Majadahonda;41;head;"Majadahonda; Madrid; Majadahonda, Madrid";puerta-de-hierro;;
+Hosp Virgen de La Victoria;16;head;Málaga;virgen-de-la-victoria;;
+Hospital Clinico Universitario Virgen de la Victoria;30;head;Málaga;virgen-de-la-victoria;;A different hospital from the Regional (formerly Carlos Haya), also in Málaga.
+"Hospital Clinico Universitario Virgen de la Victoria; Servicio de Oncologia";15;head;Málaga;virgen-de-la-victoria;;
+Hospital Regional Universitario Carlos Haya;11;head;Málaga;regional-malaga;;Earlier name of Hospital Regional Universitario de Málaga.
+Hospital Regional Universitario de Malaga;46;head;"Málaga; Rincón de la Victoria";regional-malaga;;
+Hospital Regional Universitario de Málaga;27;head;Málaga;regional-malaga;;
+Hospital Universitario Virgen de la Victoria;59;head;Málaga;virgen-de-la-victoria;;
+Hospital Virgen de la Victoria;15;head;Málaga;virgen-de-la-victoria;;
+SB Investigative Site;10;head;"Málaga; A Coruña; Jaén; Leganés; Ourense; Oviedo; Santiago de Compostela; Seville; Valencia";MASKED;;Sponsor placeholder: names no site.
+Hospital Costa del Sol;15;head;"Marbella; Málaga";costa-del-sol;;
+Hospital General Universitario Morales Meseguer;26;head;"Murcia; Pamplona";morales-meseguer;;
+Hospital Universitario Virgen de la Arrixaca;18;head;"Murcia; El Palmar; El Palmar Murcia";virgen-de-la-arrixaca;;
+Complexo Hospitalario Universitario de Ourense;10;head;Ourense;chuo;;
+Hospital Central de Asturias;17;head;Oviedo;central-de-asturias;;
+Hospital Universitario Central de Asturias;78;head;"Oviedo; Asturias";central-de-asturias;;
+Hospital Son Espases;23;head;"Palma de Mallorca; Palma";son-espases;;
+Hospital Son Llatzer;44;head;"Palma de Mallorca; Palma; Palma Mallorca; Baleares; Illes Balears";son-llatzer;;
+Hospital Son Llàtzer;14;head;"Palma de Mallorca; Palma";son-llatzer;;
+Hospital Universitari Son Espases;34;head;"Palma de Mallorca; Palma; Illes Balears";son-espases;;
+Hospital Universitario Son Espases;47;head;"Palma de Mallorca; Palma";son-espases;;
+Clinica Univ. de Navarra;39;head;"Pamplona; Madrid";AMBIGUOUS;;The clinic has two hospitals, in Pamplona and in Madrid (opened November 2017), and the cities show both. Review: if the Madrid rows are location errors, this name is cun-pamplona.
+Clinica Universidad de Navarra;101;head;"Pamplona; Madrid; Navarra; Navarro; Pamplona/iruña";AMBIGUOUS;;The clinic has two hospitals, in Pamplona and in Madrid (opened November 2017), and the cities show both. Review: if the Madrid rows are location errors, this name is cun-pamplona.
+Clínica Universidad de Navarra;55;head;"Pamplona; Madrid";AMBIGUOUS;;The clinic has two hospitals, in Pamplona and in Madrid (opened November 2017), and the cities show both. Review: if the Madrid rows are location errors, this name is cun-pamplona.
+Clinica Universitaria de Navarra;43;head;"Pamplona; Madrid; Pamplona/iruña";AMBIGUOUS;;The clinic has two hospitals, in Pamplona and in Madrid (opened November 2017), and the cities show both. Review: if the Madrid rows are location errors, this name is cun-pamplona.
+"Clinica Universitaria de Navarra; Servicio de Oncologia";14;head;Pamplona;cun-pamplona;;Every row is in Pamplona.
+Complejo Hospitalario de Navarra;61;head;"Pamplona; Navarra; Navarro; Pamplona/ Navarra";navarra;;Hospital de Navarra, Complejo Hospitalario de Navarra and Hospital Universitario de Navarra are successive names of the public hospital of Pamplona: one site. Not the Clínica Universidad de Navarra.
+Hospital de Navarra;23;head;"Pamplona; Navarra; Navarro";navarra;;Hospital de Navarra, Complejo Hospitalario de Navarra and Hospital Universitario de Navarra are successive names of the public hospital of Pamplona: one site. Not the Clínica Universidad de Navarra.
+Hospital Universitario de Navarra;11;head;Pamplona;navarra;;Hospital de Navarra, Complejo Hospitalario de Navarra and Hospital Universitario de Navarra are successive names of the public hospital of Pamplona: one site. Not the Clínica Universidad de Navarra.
+Hosp. Quiron Madrid Pozuelo;15;head;Pozuelo de Alarcón;quironsalud-madrid;;Hospital Universitario Quirónsalud Madrid, in Pozuelo de Alarcón.
+Hospital Universitario Quironsalud Madrid;27;head;"Pozuelo de Alarcón; Madrid";quironsalud-madrid;;Hospital Universitario Quirónsalud Madrid, in Pozuelo de Alarcón.
+Hospital Universitari Sant Joan de Reus;15;head;"Reus; Tarragona";sant-joan-de-reus;;
+Corporacio Sanitaria Parc Tauli;29;head;"Sabadell; Sabadell Barcelona; Sabadell(Barcelona); Sabadell, Barcelona";parc-tauli;;
+"Corporacio Sanitaria Parc Tauli; Servicio de Oncologia";15;head;Sabadell;parc-tauli;;
+Hosp Clinico Univ de Salamanca;23;head;Salamanca;salamanca;;Hospital Clínico is the main hospital of the Salamanca university complex: same site.
+Hospital Clinico Universitario de Salamanca;36;head;Salamanca;salamanca;;Hospital Clínico is the main hospital of the Salamanca university complex: same site.
+Hospital Clínico Universitario de Salamanca;17;head;Salamanca;salamanca;;Hospital Clínico is the main hospital of the Salamanca university complex: same site.
+Hospital Universitario de Salamanca;99;head;Salamanca;salamanca;;
+Hospital Universitario de Canarias;63;head;"San Cristóbal de La Laguna; Santa Cruz de Tenerife; La Laguna (Tenerife); Las Palmas de Gran Canaria; S. Cristobal de La Laguna; La Laguna Santa Cruz de Tenerife; La Laguna Tenerife";canarias;;Hospital Universitario de Canarias, in La Laguna, Tenerife. The Las Palmas row is a location error.
+Hosp. Univ. Marques de Valdecilla;20;head;Santander;marques-de-valdecilla;;
+Hospital Universitario Marques de Valdecilla;52;head;Santander;marques-de-valdecilla;;
+Hospital Universitario Marqués de Valdecilla;44;head;"Santander; Cantabria";marques-de-valdecilla;;
+Complejo Hospitalario Universitario de Santiago;20;head;"Santiago de Compostela; A Coruña; Santiago";chus;;
+Complejo Hospitalario Universitario de Santiago (CHUS);10;head;"Santiago de Compostela; A Coruña";chus;;
+"Complejo Hospitalario Universitario de Santiago (CHUS) ; Servicio de Oncologia";16;head;Santiago de Compostela;chus;;
+Hospital Clinico Universitario de Santiago;12;head;"Santiago de Compostela; Santiago";chus;;Hospital Clínico is the main hospital of the CHUS complex: same site.
+Hosp. Virgen Del Rocio;18;head;Seville;virgen-del-rocio;;
+Hospital Universitario Virgen de la Macarena;17;head;Seville;virgen-macarena;;
+Hospital Universitario Virgen de Valme;20;head;Seville;virgen-de-valme;;
+Hospital Universitario Virgen Del Rocio;44;head;Seville;virgen-del-rocio;;
+Hospital Universitario Virgen del Rocio;136;head;Seville;virgen-del-rocio;;
+Hospital Universitario Virgen del Rocío;89;head;"Seville; Madrid";virgen-del-rocio;;
+"Hospital Universitario Virgen del Rocio; Servicio de Oncologia";17;head;Seville;virgen-del-rocio;;
+Hospital Universitario Virgen Macarena;99;head;Seville;virgen-macarena;;
+"Hospital Universitario Virgen Macarena; Servicio de Oncologia";12;head;Seville;virgen-macarena;;
+Hospital Virgen del Rocio;19;head;Seville;virgen-del-rocio;;
+Hospital Virgen del Rocío;25;head;Seville;virgen-del-rocio;;
+Consorci Sanitari de Terrassa;11;head;"Terrassa; Barcelona";consorci-sanitari-terrassa;;Hospital de Terrassa. Not Mútua Terrassa.
+Hospital Virgen de la Salud;22;head;Toledo;toledo;;Main hospital of the Toledo complex until it moved to the new Hospital Universitario de Toledo: treated as the same site.
+Consorcio Hospital General Universitario de Valencia;13;head;Valencia;general-valencia;;
+Fundacion Instituto Valenciano de Oncologia;15;head;Valencia;ivo;;
+Fundación Instituto Valenciano de Oncología;22;head;Valencia;ivo;;
+Hospital Arnau de Vilanova de Valencia;14;head;Valencia;arnau-de-vilanova-valencia;;
+Hospital Clínico de Valencia;17;head;Valencia;clinico-valencia;;
+Hospital Clinico Universitario De Valencia;10;head;Valencia;clinico-valencia;;
+Hospital Clinico Universitario de Valencia;116;head;"Valencia; Ibáñez";clinico-valencia;;
+Hospital Clínico Universitario de Valencia;75;head;"Valencia; Barcelona";clinico-valencia;;
+"Hospital Clinico Universitario de Valencia; Servicio de Onco-hematologia";19;head;Valencia;clinico-valencia;;
+Hospital General de Valencia;12;head;Valencia;general-valencia;;
+Hospital General Universitario de Valencia;52;head;Valencia;general-valencia;;
+"Hospital General Universitario de Valencia; Servicio de oncologia";10;head;Valencia;general-valencia;;
+Hospital La Fe;24;head;Valencia;la-fe;;
+Hospital Universitari I Politecnic La Fe;10;head;Valencia;la-fe;;
+Hospital Universitari i Politecnic La Fe;56;head;Valencia;la-fe;;
+Hospital Universitari i Politècnic La Fe;27;head;Valencia;la-fe;;
+Hospital Universitari i Politecnic La Fe de Valencia;33;head;Valencia;la-fe;;
+Hospital Universitario Doctor Peset;14;head;Valencia;doctor-peset;;
+Hospital Universitario Dr. Peset;10;head;Valencia;doctor-peset;;
+Hospital Universitario La Fe;21;head;Valencia;la-fe;;
+Hospital Universitario y Politécnico La Fe;21;head;Valencia;la-fe;;
+Instituto Valenciano de Oncologia;28;head;Valencia;ivo;;
+Instituto Valenciano de Oncología;33;head;Valencia;ivo;;
+"Instituto Valenciano Oncologia; Oncologia Medica";12;head;Valencia;ivo;;
+Hospital Clínico Universitario de Valladolid;15;head;Valladolid;clinico-valladolid;;
+Complejo Hospitalario Universitario de Vigo;11;head;Vigo;chuvi;;
+Hospital Alvaro Cunqueiro;15;head;Vigo;chuvi;;"Main hospital of the Vigo complex (CHUVI) since 2015; the complex has a single oncology service: same site."
+Hospital Clinico Universitario Lozano Blesa;14;head;Zaragoza;lozano-blesa;;
+Hospital Clínico Universitario Lozano Blesa;25;head;Zaragoza;lozano-blesa;;
+Hospital Miguel Servet;29;head;Zaragoza;miguel-servet;;
+Hospital Universitario Miguel Servet;101;head;"Zaragoza; Pamplona";miguel-servet;;
+"Hospital Universitario Miguel Servet; Servicio Oncologia";14;head;Zaragoza;miguel-servet;;
+Hospital Teresa Herrera - Materno Infantil;4;mid;A Coruña;;;
+Local Institution - 0086;3;mid;"A Coruña; Madrid; Santander";;;
+"Hospital General Univ. de Alicante; Servicio de Oncologia";5;mid;Alicante;;;
+Hospital Nuestra Senora de Sonsoles;2;mid;Ávila;;;
+Hospital Universitari Germans Trias I Pujol;8;mid;"Badalona; Badalona-barcelona";;;
+Exelixis Clinical Site #43;2;mid;"Barcelona; Valencia";;;
+Facility 2;3;mid;"Barcelona; Madrid; Málaga";;;
+H. Clinic de Barcelona;2;mid;Barcelona;;;
+"Hospital Clinic de Barcelona. Unidad de Nuevas Terapias;Oncology Department";2;mid;Barcelona;;;
+Hospital HM Nou Delfos;2;mid;Barcelona;;;
+Hospital Universitari de la Vall d'Hebron;2;mid;Barcelona;;;
+"Hospital Universitari Vall d'Hebron; Servicio de Hematologia";8;mid;Barcelona;;;
+Hospital Universitario Vall D'Hebron;2;mid;Barcelona;;;
+Hospital Vall D'Hebron;6;mid;Barcelona;;;
+Local Institution - 0123;4;mid;"Barcelona; Córdoba; Madrid; Valencia";;;
+Local Institution - 0172;3;mid;"Barcelona; Las Palmas de Gran Canaria; Málaga";;;
+Research Site 2;3;mid;"Barcelona; Madrid; Valencia";;;
+Vall d'hebron university hospital;2;mid;Barcelona;;;
+Clinica IMQ Zorrotzaurre;2;mid;Bilbao;;;
+Hospital de San Pedro de Alcantara;6;mid;Cáceres;;;
+C.H. Regional Reina Sofia - PPDS;4;mid;"Córdoba; L'Hospitalet de Llobregat";;;
+Córdoba,H.Reina Sofía,Oncología;2;mid;Córdoba;;;
+H. Clínico San Cecilio de Granada;2;mid;Granada;;;
+Hospital Universitario Virgen de Las Nieves;5;mid;Granada;;;
+Local Institution - 0103;3;mid;"Granada; Madrid; Salamanca";;;
+Hospital Universitario de Guadalajara;2;mid;Guadalajara;;;
+Hospital Juan Ramon Jimenez;2;mid;Huelva;;;
+Hospital Universitario Juan Ramón Jiménez;3;mid;Huelva;;;
+Local Institution - 0062;2;mid;"Jaén; Pamplona";;;
+Hospital Jerez de la Frontera;3;mid;"Jerez de la Frontera; Cadiz";;;
+Hospital Universitario de Jerez;3;mid;Jerez de la Frontera;;;
+Hospital Universitario de Jerez de La Frontera;2;mid;Jerez de la Frontera;;;
+ICO lHospitalet Hospital Duran i Reynals;4;mid;"L'Hospitalet de Llobregat; LHospitalet de Llobregat";;;
+Institut Catala D'Oncologia;3;mid;"L'Hospitalet de Llobregat; Barcelona";;;
+Institut Catala d'Oncologia - Hospital Duran i Reynals (ICO L'Hospitalet);4;mid;"L'Hospitalet de Llobregat; Barcelona";;;
+"Hospital Severo Ochoa; Servicio de Oncologia";2;mid;Leganés;;;
+"Complejo Hospitalario San Millan - San Pedro; Servicio Hematologia";2;mid;Logroño;;;
+Local Institution - 0113;3;mid;"Lugo; Madrid; Palma de Mallorca";;;
+"Clinica Universidad de Navarra Madrid; Servicio de Oncología";6;mid;Madrid;;;
+Clinica Universitaria Navarra;2;mid;"Madrid; Pamplona";;;
+Exelixis Clinical Site #34;2;mid;Madrid;;;
+"Fundacion Jimenez Diaz; Servicio de Oncologia";5;mid;Madrid;;;
+H. Universitario La Paz Oncología Médica;2;mid;Madrid;;;
+Hosp. Univ. Hm Sanchinarro;2;mid;Madrid;;;
+"Hospital Clinico San Carlos; Servicio de Oncologia";8;mid;Madrid;;;
+Hospital Gregorio Maranon;3;mid;Madrid;;;
+Hospital HM Universitario Sanchinarro;2;mid;Madrid;;;
+Hospital MD Anderson;2;mid;Madrid;;;
+Hospital Quirón Madrid;3;mid;Madrid;;;
+Hospital Universitario Fundación Jiménez Diaz;2;mid;Madrid;;;
+Hospital Universitario Gregorio Maranon;6;mid;Madrid;;;
+"Hospital Universitario Puerta de Hierro; Servicio de Hematologia";3;mid;Madrid;;;
+Hospital Universitario QuironSalud Madrid;3;mid;"Madrid; Pozuelo de Alarcon (madrid); Pozuelo de Alarcón";;;
+Investigational Site Number :7240004;5;mid;"Madrid; Badalona; Barcelona; Madrid / Madrid";;;
+La Paz University Hospital;5;mid;Madrid;;;
+Local Institution - 0067;4;mid;"Madrid; A Coruña; Barcelona";;;
+Local Institution - 401;6;mid;"Madrid; Barcelona; Pamplona; Santander; Valencia";;;
+Local Institution - 802;2;mid;"Madrid; Valencia";;;
+M.D. Anderson Center Madrid;2;mid;Madrid;;;
+PellePharm Investigative Site;4;mid;"Madrid; Barcelona; Seville";;;
+Site 13;2;mid;"Madrid; Seville";;;
+Spanish Cooperative Group for Gastrointestinal Tumour Therapy;3;mid;Madrid;;;
+University General Hospital Gregorio Maranon;2;mid;Madrid;;;
+Hospital Carlos Haya;5;mid;Málaga;;;
+Hospital Universitario Regional de Malaga;2;mid;Málaga;;;
+Hospital Son Dureta;2;mid;"Mallorca; Palma de Mallorca";;;
+Hospital de Mataró;5;mid;Mataró;;;
+Palobiofarma S.L. (molecule owner);2;mid;Mataró;;;
+H.U.V.Arrixaca;2;mid;Murcia;;;
+Hospital General Universitario Jose Maria Morales Meseguer;2;mid;Murcia;;;
+Hospital Univ. Central de Asturias;3;mid;Oviedo;;;
+Clinica Universidad Navarra;9;mid;"Pamplona; Madrid";;;
+University Clinic of Navarra;2;mid;Pamplona;;;
+University Hospital of Navarra;2;mid;Pamplona;;;
+Corporacion Sanitaria Parc Tauli;2;mid;Sabadell;;;
+Hospital Parc Tauli ( Site 0335);2;mid;Sabadell;;;
+"Hospital de Sagunto; Servicio de Oncologia";2;mid;Sagunto;;;
+"Hospital Infanta Sofia; Servico de Oncologia";2;mid;San Sebastián de los Reyes;;;
+"Complejo Hospitalario Nuestra Señora de la Candelaria; Servicio de Oncologia";5;mid;Santa Cruz de Tenerife;;;
+Complejo Hospitalario Universitario de Santiago de Compostela;2;mid;Santiago de Compostela;;;
+Hospital Quirónsalud Sagrado Corazón;2;mid;Seville;;;
+Hospital Universitario Virgen De La Macarena;5;mid;Seville;;;
+"Hospital Universitario Virgen Macarena; Servicio de Hematologia";2;mid;Seville;;;
+Hospital Virgen de La Macrena;3;mid;Seville;;;
+University Hospital Virgen de Valme;2;mid;Seville;;;
+Virgen del Rocío University Hospital;2;mid;Seville;;;
+Hospital Universitari Joan Xxiii de Tarragona;2;mid;Tarragona;;;
+Hosp. Mutua Terrassa;2;mid;Terrassa;;;
+"Hospital Mutua de Terrassa; Servicio de Hematologia";2;mid;Terrassa;;;
+Consorci Hospital General Universitari de València;2;mid;Valencia;;;
+Fundación IVO;2;mid;Valencia;;;
+H La Fe de Valencia;2;mid;Valencia;;;
+Hospital Clinico Universitario;6;mid;"Valencia; Barcelona; Santiago de Compostela";;;
+Hospital La Fe de Valencia;3;mid;Valencia;;;
+Hospital Universitario Y Politecnic La Fe;2;mid;Valencia;;;
+Inst. Valenciano de Oncologia;3;mid;Valencia;;;
+IVO;2;mid;Valencia;;;
+Valencia,H.C.U.Valencia,Oncología;2;mid;Valencia;;;
+Hospital Clinico Universitario de Valladolid;4;mid;Valladolid;;;
+Hospital Txagorritxu;7;mid;"Vitoria-Gasteiz; Alava";;;
+"Complejo Hospitalario Universitario A Coruna, Hospital ""Teresa Herrera,"" Site #554";1;tail;A Coruña;;;
+Complexo Hospital Universitario A Coruña;1;tail;A Coruña;;;
+Fundacin Oncolgico de Galicia Jos Antonio Quiroga y Pieyro;1;tail;A Coruña;;;
+Hospital Modelo;1;tail;A Coruña;;;
+Hospital Teresa Herrera (Chuac);1;tail;A Coruña;;;
+Hospital Universitario A Coruña - CHUAC /ID# 135108;1;tail;A Coruña;;;
+"Complejo Hospitalario Universitario de Albacete; Servicio de Oncologia";1;tail;Albacete;;;
+Complejo Hospitalario La Mancha Centro;1;tail;Alcázar de San Juan;;;
+Hospital Universitario Fundación Alcorcon;1;tail;Alcorcón;;;
+Hospital San Agustin;1;tail;Avilés;;;
+Exelixis Clinical Site #113;1;tail;Badalona;;;
+Hospital Universitario Germans Trias i Pujol (Site # 194);1;tail;Badalona;;;
+Site 349;1;tail;Badalona;;;
+1199.82.3401 Boehringer Ingelheim Investigational Site;1;tail;Barcelona;;;
+Exelixis Clinical Site #9;1;tail;Barcelona;;;
+H. Duran i Reynals-ICO;1;tail;Barcelona;;;
+HOSPITAL CLÍNIC DE BARCELONA ( Site 0707);1;tail;Barcelona;;;
+Hospital Clínic. Barcelona;1;tail;Barcelona;;;
+Hospital De La Santa Creu Sant Pau;1;tail;Barcelona;;;
+Hospital Parc de Salut del Mar /ID# 229371;1;tail;Barcelona;;;
+Hospital Santa Creu i Sant Pau /ID# 124963;1;tail;Barcelona;;;
+Hospital Univeritario Vall d'Hebron;1;tail;Barcelona;;;
+Hospital Universitari Vall d Hebrón;1;tail;Barcelona;;;
+Hospital Universitari Vall d Hebron ( Site 0634);1;tail;Barcelona;;;
+Hospital Universitari Vall d'Hebron, Vall d'Hebron Institute of Oncology;1;tail;Barcelona;;;
+Hospital Universitari Vll D' Hebron;1;tail;Barcelona;;;
+Hospital Universitario Vall d´hebron;1;tail;Barcelona;;;
+Jordi Gol Foundation;1;tail;Barcelona;;;
+L´Hospitalet de Llobregat (Barcelona);1;tail;Barcelona;;;
+Local Institution - 206;1;tail;Barcelona;;;
+Local Institution - 2113;1;tail;Barcelona;;;
+Local Institution - 776;1;tail;Barcelona;;;
+Radiodiagnostic CETIR - Clinica del Pilar;1;tail;Barcelona;;;
+Servicio de Oncologia Hospital del Mar;1;tail;Barcelona;;;
+Site 78;1;tail;Barcelona;;;
+UOMI Cancer Center - Clinica Mi Tres Torres;1;tail;Barcelona;;;
+Vall dHebron Institute of Oncology (VHIO);1;tail;Barcelona;;;
+Clínica Universitaria IMQ;1;tail;Bilbao;;;
+Hospital Alfredo Espinosa;1;tail;Bilbao;;;
+Complejo Hospitalario de Castellón;1;tail;Castellon;;;
+"""Hospital Uni. Reina Sofía - Hospital Provincial Departamento de Oncología Médica""";1;tail;Córdoba;;;
+Local Institution - 010-621;1;tail;Córdoba;;;
+IInstituto Oncologico de San Sebastian, Oncologikoa;1;tail;Donostia / San Sebastian;;;
+ICO-H.U.Dr.J.Trueta;1;tail;Girona;;;
+Institut Català d'Oncologia (ICO) - Girona ( Site 0321);1;tail;Girona;;;
+Institut Catala d'Oncologia - Hospital Doctor Josep Trueta;1;tail;Girona;;;
+Complejo Hospitalario Regional Virgen de las Nieves;1;tail;Granada;;;
+Hospital Universitario Guadalajara;1;tail;Guadalajara;;;
+Unitat d'Assajos Clinics Servei de Farmacia;1;tail;L'Hospitaler de Llobregat;;;
+Avinguda Granvia de l'Hospitalet de Llobregat, Hospital de Bellvitge, Gynaecology;1;tail;L'Hospitalet de Llobregat;;;
+Institut Catala d'Oncologia - ICO L'Hospitalet;1;tail;L'Hospitalet de Llobregat;;;
+Institut Català d'Oncologia de l'Hospitalet;1;tail;L'Hospitalet de Llobregat;;;
+9495;1;tail;Madrid;;;
+"Fundacion Jimenez Diaz; Servicio de Hematologia";1;tail;Madrid;;;
+H. Uni. Madrid Sanchinarro - CIOCC Servicio de Oncología;1;tail;Madrid;;;
+H.U. Ramon y Cajal;1;tail;Madrid;;;
+Hosp Univ Madrid Sanchinarro /ID# 161644;1;tail;Madrid;;;
+Hospital de Fuenlabrada de Madrid;1;tail;Madrid;;;
+Hospital de Madrid Norte Sanchinarro Centro Integral Oncológico Clara Campal (CIOCC);1;tail;Madrid;;;
+Hospital General Universitario Gregorio Maranon /ID# 215107;1;tail;Madrid;;;
+Hospital Gregorio Maranon, Site #536;1;tail;Madrid;;;
+Hospital Univ. Hm Sanchinarro Start Ciocc Early Phase;1;tail;Madrid;;;
+Hospital Universitario 12 de Octubre /ID# 225977;1;tail;Madrid;;;
+HOSPITAL Universitario 12 de Octubre y Fundación de Investigación Biomédica Hospital 12 de Octubre Departamento de Ginecología;1;tail;Madrid;;;
+Hospital Universitario del Sureste de Madrid;1;tail;Madrid;;;
+Hospital Universitario Fundación Jiménez Díaz Site #703;1;tail;Madrid;;;
+"Hospital Universitario La Paz;Hematología";1;tail;Madrid;;;
+Hospital Universitario Ramon y Cajal ( Site 0691);1;tail;Madrid;;;
+"Hospital Universitario Ramón y Cajal; Pharmacy";1;tail;Madrid;;;
+Hospital Unviersitario Gregorio Marañon Servicio de Oncología Médica;1;tail;Madrid;;;
+Investigational Site Number 3420;1;tail;Madrid;;;
+Local Institution - 2127;1;tail;Madrid;;;
+Local Institution - 4101;1;tail;Madrid;;;
+Local Institution - 5551;1;tail;Madrid;;;
+Shelter San Isidro;1;tail;Madrid;;;
+Universitary Hospital La Princesa;1;tail;Madrid;;;
+"Hospital Regional Universitario de Malaga; Oncologia";1;tail;Málaga;;;
+Hospital Universitario Virgen de la Victoria ( Site 1504);1;tail;Málaga;;;
+Site 38;1;tail;Málaga;;;
+Althaia Xarxa Asistencial de Manresa;1;tail;Manresa;;;
+H. Morales Meseguer.;1;tail;Murcia;;;
+Complexo Hospitalario Universitario;1;tail;Ourense;;;
+Clinica Universidad de Navarra, Dept of Oncology;1;tail;Pamplona;;;
+"COMPLEJO HOSPITALARIO DE NAVARRA;Servicio de Hematología";1;tail;Pamplona;;;
+Hospital Clinico Universitario de Navarra;1;tail;Pamplona;;;
+Parc Taulí Sabadell;1;tail;Sabadell;;;
+1202;1;tail;San Sebastián;;;
+Complejo Hospitalario de Santiago;1;tail;Santiago de Compostela;;;
+University Hospital Virgen del Rocio (HUVR);1;tail;Seville;;;
+Hospital Sant Pau i Santa Tecla;1;tail;Tarragona;;;
+Hosptial de Sant Pau i Santa Tecla de Tarragona;1;tail;Tarragona;;;
+Dept. of Radiation Oncology, Hospital Universitario y Politecnico La Fe,;1;tail;Valencia;;;
+Fundacion Instituto Valenciano de Oncologia, Servicio de Oncologia;1;tail;Valencia;;;
+Hospital Clínico de Valencia;1;tail;Valencia;;;
+Hospital Clínico Universitario de;1;tail;Valencia;;;
+Instituto Valenciano de Oncologia ( Site 0331);1;tail;Valencia;;;
+Instituto Valenciano de Oncologia (IVO-FINCIVO);1;tail;Valencia;;;
+Complejo Hospitalario Universitario Vigo;1;tail;Vigo;;;
+H Miguel Servet;1;tail;Zaragoza;;;
+H. Quiron Zaragoza;1;tail;Zaragoza;;;
