@@ -1,127 +1,120 @@
-# Phase 50 — Gold-standard tooling
+# Phase 50 — Annotation sample and its validation
 
 ## Goal
 
-Build the tooling around the gold standard — measure the name distribution, draw the sample,
-load the hospital registry, validate the annotated file — without performing any annotation.
+Draw the canonical annotation sample, give the annotator a template and a guide, and
+validate whatever comes back — without annotating anything.
 
 ## Files
 
 ```
-scripts/measure_name_distribution.py
+src/siteforge/entity_resolution/__init__.py
+src/siteforge/entity_resolution/annotation.py
 scripts/sample_gold_standard.py
-scripts/load_cnh.py
-src/siteforge/entity_resolution/gold.py
-tests/entity_resolution/test_gold.py
-data/annotations/site_gold_standard_template.csv   (generated)
+tests/entity_resolution/{__init__,test_annotation}.py
+data/annotations/README.md                          (the annotation guide)
+data/annotations/site_gold_standard_template.csv    (generated, committed)
 ```
 
 ## Closed decisions
 
-- **Annotation is human work, not agent work (HUMAN-02).** This phase builds tools. It never
-  fills in a site identifier, never guesses a cluster, never fabricates ground truth.
-- Verifying that the Catálogo Nacional de Hospitales (CNH) exists, is licensed for
-  redistribution, and covers research institutes is human work too (HUMAN-01). If the CNH
-  file is not present, build everything else and report that `load_cnh` is untested.
-- The sample is stratified into **three** strata: the whole head of the occurrence
-  distribution, plus random samples of the middle and of the singleton tail, 400–500 names
-  total. Metrics are later reported by stratum, because deduplication fails differently in
-  each (ADR-006).
-- **The occurrence threshold was chosen from the measured distribution, not assumed.** It is
-  **10**: head 271 (all), mid sample 100, tail sample 100, total 471, seed 42 — recorded in
-  ADR-006. This phase reads that decision; it does not remake it (ADR-006).
-- **The hand-drawn sample is canonical.** If a sample was already drawn by hand, it is the
-  sample: version it as-is. Scripts reproduce or validate it, never redraw or replace it
-  (ADR-006).
-- `data/annotations/` is committed on purpose, as a documented exception (ADR-007).
+- Everything here is ADR-006 unless noted. This phase reads it; it does not remake it.
+- **Annotation is human work (HUMAN-02).** This phase builds tools. It never fills in a
+  site identifier, never guesses, never fabricates ground truth.
+- The sample has three strata by raw-name occurrences, threshold 10: the whole head (276
+  names) plus 100 from the middle and 100 from the singleton tail, 476 names, seed 42.
+- Once drawn, the sample is canonical. Scripts validate it; they never redraw or replace
+  it, and **no script writes to the annotated file**.
+- `site_id`: empty means *not annotated yet*; `MASKED` is a sponsor placeholder;
+  `AMBIGUOUS` is an institution whose site cannot be told; anything else is a site and
+  matches `^[a-z0-9]+(-[a-z0-9]+)*$`.
+- The module is `annotation.py`: the word `gold` names the Gold data layer only.
+- `data/annotations/` is committed on purpose (ADR-007). It distributes registry names, so
+  its guide carries the attribution the registry's terms ask for (ADR-014).
+- A facility name that contains a physician's title is an institution's name as the
+  registry publishes it. It stays in the template, after the review below (ADR-015).
+- The masked-site patterns are closed in ADR-016 (phase 35) **before** this phase draws the
+  sample, so that list is fixed before the sampled names are seen.
 
 ## Out of scope
 
-No matching, no clustering, no metrics. Evaluation against the gold standard is a later
-phase and is blocked until HUMAN-02 delivers the annotated file.
+No split (phase 55), no pair table (phase 104), no matching, no metrics. No parser for the
+Catálogo Nacional de Hospitales: its file has not been inspected, and the annotator looks
+codes up by hand.
 
 ## Tasks
 
-### T50.1 — Measure the head before sampling anything
-
-`scripts/measure_name_distribution.py` reports, for thresholds 5, 10, 15, 20 and 30, the
-head size, the share of facility rows it covers, and the number of names occurring once. It
-prints a table and writes nothing. **Report the table.**
-
-ADR-006 already records the threshold (**10**), measured on 2026-08-30. T50.1 *verifies* it
-rather than re-making it. Sizes that differ from August are expected with a later snapshot
-(ADR-002): record them in ADR-006 and continue with threshold 10, unless the head no longer
-fits a 400–500-name budget. In that case stop and report — re-choosing is a human decision.
-
-### T50.2 — `scripts/sample_gold_standard.py`
+### T50.1 — Sampling, in `annotation.py`
 
 ```python
 def draw_sample(distribution: pd.DataFrame, threshold: int, mid_size: int,
                 tail_size: int, seed: int) -> pd.DataFrame:
-    """Return the stratified gold-standard sample.
-
-    Takes every name occurring at least `threshold` times as the head stratum, plus
-    `mid_size` names drawn from those occurring 2 to `threshold` - 1 times, plus
-    `tail_size` names drawn from the singleton tail. Both samples are without
-    replacement.
-
-    Returns:
-        Frame with columns name, occurrences and stratum ('head', 'mid' or 'tail').
-    """
+    """Return name, occurrences and stratum: every head name plus seeded mid and tail draws."""
 ```
 
-The three strata partition the distribution: every name belongs to exactly one, and the
-boundaries follow from `threshold` alone, so a change to the threshold cannot leave a gap or
-an overlap between mid and head.
+`distribution` comes from `siteforge.ingestion.quality.name_occurrence_distribution`, which
+already excludes blank names. Head is `occurrences >= threshold`, mid is 2 to
+`threshold - 1`, tail is 1: the three partition the names. Mid is drawn first, then tail,
+both from one `random.Random(seed)`, without replacement, over names sorted alphabetically.
 
-The CLI takes `--threshold`, `--mid-size`, `--tail-size`, `--seed` and `--out`, all required,
-and writes
-`data/annotations/site_gold_standard_template.csv` with columns `name`, `occurrences`, `stratum`,
-`site_id`, `cnh_code`, `note` — the last three **empty**, for the human to fill.
+### T50.2 — `scripts/sample_gold_standard.py`
 
-If `data/annotations/site_gold_standard.csv` already exists, the script must **refuse to
-overwrite** it and instead compare: same set of names, or a clear diff. It never redraws
-over an annotated file.
+Thin CLI: `--bronze`, `--out`, and `--threshold`, `--mid-size`, `--tail-size`, `--seed`,
+which default to ADR-006's values. It writes the template, every field quoted, with columns
+`name`, `occurrences`, `stratum`, `cities`, `site_id`, `cnh_code`, `note`; the last three
+are **empty**, for the human. `cities` lists the cities the name was registered with, most
+frequent first: a hint for the annotator, never evidence for the model (ADR-004). Rows are
+ordered by stratum, then first city, then name, so annotation proceeds in city-sized blocks.
+It refuses to overwrite an existing template or `site_gold_standard.csv`.
 
-### T50.3 — `scripts/load_cnh.py`
-
-```python
-def load_cnh(path: Path) -> pd.DataFrame:
-    """Parse the Catálogo Nacional de Hospitales into a lookup table.
-
-    Returns:
-        Frame with columns cnh_code, cnh_name, municipality, province.
-    """
-```
-
-The path is a CLI argument. **Do not download it and do not hardcode a URL** — availability
-and licence are HUMAN-01's job. If the file is absent, exit with a message naming HUMAN-01.
-The parser tolerates the encoding and delimiter the real file uses; determine both by
-inspection rather than assuming UTF-8 and comma.
-
-### T50.4 — `src/siteforge/entity_resolution/gold.py`
+### T50.3 — Loading and validating
 
 ```python
-def load_gold_standard(path: Path) -> pd.DataFrame:
-    """Load and validate the annotated gold standard.
+def load_gold_standard(path: Path, template: Path | None = None) -> pd.DataFrame:
+    """Load and validate the annotated gold standard; an empty site_id is valid.
 
     Raises:
         FileNotFoundError: if the file is absent, with a message naming HUMAN-02.
-        ValueError: if the schema is wrong, a site_id is empty, or stratum holds
-            a value other than 'head', 'mid' or 'tail'.
+        ValueError: on any of the failures listed below, naming the offending rows.
     """
+
+def annotation_status(gold: pd.DataFrame) -> pd.Series:
+    """Return 'pending', 'masked', 'ambiguous' or 'site' for each row, from its site_id."""
 ```
 
-The `stratum` column is mandatory and load-time validated, because per-stratum reporting
-depends on it and a missing column would otherwise surface only at evaluation.
+`site_id` and `cnh_code` are stripped of surrounding whitespace on load. It is a
+`ValueError` when: a column is missing; a name is duplicated; a stratum is not `head`,
+`mid` or `tail`; the names differ from the template's; a `site_id` is neither empty, nor a
+reserved value, nor a match of the pattern above; two `site_id` values share a `cnh_code`;
+or one `site_id` carries two different codes. These last checks stop a typing variant from
+becoming a second site.
+
+### T50.4 — `data/annotations/README.md`
+
+The annotator's guide, in English:
+
+- what each column means, and that `cities` is only a hint;
+- one `site_id` per physical site, shared by a hospital and its campus institutes
+  (ADR-003), written as a lowercase slug such as `vall-d-hebron`;
+- `MASKED` for sponsor placeholders, `AMBIGUOUS` for an institution whose site cannot be
+  told, and an empty cell for "not done yet";
+- `cnh_code` is the CCN when the site is in the Catálogo Nacional de Hospitales;
+- the campus dictionary (HUMAN-01): `campus_dictionary.csv` with columns `institute_token`,
+  `hospital_token` and `campus`, one row per institute or foundation, such as
+  `vhio,hebron,Vall d'Hebron`;
+- how to save progress: copy the template to `site_gold_standard.csv`, fill it, commit it;
+- the annotator never looks at an output of the model while annotating;
+- source and terms: the names come from ClinicalTrials.gov, processed on the date in
+  `data/manifests/bronze.json`; they are a sample, unchanged.
 
 ### T50.5 — Tests
 
-Unit-test `draw_sample` against a hand-built distribution frame: head selection respects the
-threshold, the three strata partition the input with no name in two of them, mid and tail
-sampling are reproducible under a fixed seed, and two different seeds give different samples.
-Unit-test `load_gold_standard` against small temporary CSVs for each failure mode. Assert
-`draw_sample` refuses to overwrite an existing annotated file.
+- Hand-built frames and temporary files only.
+- `draw_sample`: the head respects the threshold; the strata partition the input; a fixed
+  seed reproduces the draw and another seed changes it.
+- `load_gold_standard`: one test per failure of T50.3; an empty `site_id` loads; `MASKED`
+  and `AMBIGUOUS` load; `Masked` and `vall d hebron` are rejected.
+- `annotation_status` returns the four values correctly.
 
 ## Acceptance criteria
 
@@ -130,16 +123,19 @@ uv run ruff check .           → All checks passed!
 uv run ruff format --check .  → no files would be reformatted
 uv run mypy src               → Success: no issues found
 uv run pytest -q              → 0 failed
-uv run pytest tests/entity_resolution/test_gold.py -v → every test passes
+uv run pytest tests/entity_resolution/test_annotation.py -v → every test passes
+grep -c "^## ADR-016" docs/plan/decisions.md → 1
+uv run python scripts/sample_gold_standard.py → writes the template; prints each stratum's size
+test -f data/annotations/site_gold_standard_template.csv && echo ok → ok
+uv run python scripts/sample_gold_standard.py → refuses to overwrite, non-zero exit
 ```
+
+Report the stratum sizes: 276, 100 and 100 on the extract fingerprinted in
+`data/manifests/bronze.json`. A later extract changes them: record them in ADR-006 and go
+on, unless the head no longer fits a 400–500-name budget. Then stop: that is a human call.
 
 ## Manual verification
 
-```
-uv run python scripts/measure_name_distribution.py
-```
-
-Read the table and check it against the one in ADR-006. Then draw the sample with
-`sample_gold_standard.py --threshold 10 --mid-size 100 --tail-size 100 --seed 42`, or, if a
-sample was already drawn by hand, place it at `data/annotations/site_gold_standard.csv` and confirm
-the script validates rather than replaces it.
+Read the template's names by eye before committing it. Report to the author every name
+that carries a physician's title, so that keeping it is a decision and not an oversight
+(ADR-015). The head rows must be the data-quality report's most frequent names.
