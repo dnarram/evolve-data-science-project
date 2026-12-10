@@ -14,6 +14,7 @@ from siteforge.entity_resolution.annotation import (
     TEMPLATE_FILE,
     append_split,
     assign_split,
+    development_sites,
     empty_split,
     names_with_side,
     read_split,
@@ -79,6 +80,15 @@ def test_development_sites_go_to_train_within_the_share(gold: pd.DataFrame) -> N
     tail = split[split["stratum"] == "tail"].set_index("site_id")["split"]
     assert tail["t-3"] == "train"
     assert (tail == "train").sum() == 2
+
+
+def test_a_development_name_is_matched_once_normalized(gold: pd.DataFrame) -> None:
+    # "t 3" and "T 3" are one name to normalize_name; so is a blank-only difference.
+    assert development_sites(gold, {"t  3"}) == {"t-3"}
+    assert development_sites(gold, {"T 3 "}) == {"t-3"}
+    assert development_sites(gold, {"", "   "}) == set()
+    split = assign_split(gold, empty_split(), {"t  3"}, 0.4, seed=42)
+    assert split.set_index("site_id")["split"]["t-3"] == "train"
 
 
 def test_development_sites_all_go_to_train_beyond_the_share(gold: pd.DataFrame) -> None:
