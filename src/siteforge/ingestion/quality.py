@@ -13,6 +13,7 @@ from typing import Any, Final
 
 import pandas as pd
 
+from siteforge.datasets.masked import MASKED_NAME_PATTERNS, is_masked
 from siteforge.ingestion.bronze import read_jsonl
 
 COHORT_COLUMNS: Final[tuple[str, ...]] = (
@@ -30,18 +31,6 @@ COHORT_COLUMNS: Final[tuple[str, ...]] = (
     "primary_completion_date",
     "phase",
     "overall_status",
-)
-
-# Provisional: sponsor placeholders that stand in for a real site name. The rule for these
-# sites is decided later, with the numbers this report produces (phase 35).
-MASKED_NAME_PATTERNS: Final[tuple[str, ...]] = (
-    r"\bresearch site\b",
-    r"\binvestigative site\b",
-    r"\binvestigational site\b",
-    r"^local institution\b",
-    r"^(clinical )?(study|trial|research|investigator) site\b",
-    r"^site\s*(number|no\.?|#|ref(erence)?)?\s*[-:#]?\s*\d+\s*$",
-    r"for additional information",
 )
 
 _PERSON_TITLE: Final[re.Pattern[str]] = re.compile(r"\b(?:dr|dra)\.?\s+\w", re.IGNORECASE)
@@ -191,19 +180,6 @@ def strata_sizes(
         "tail": int((occurrences == 1).sum()),
     }
     return table, strata
-
-
-def is_masked(name: str, patterns: Sequence[str] = MASKED_NAME_PATTERNS) -> bool:
-    """Return whether a facility name is a sponsor placeholder rather than a site name.
-
-    Args:
-        name: A raw facility name.
-        patterns: Regular expressions, matched case-insensitively.
-
-    Returns:
-        ``True`` when any pattern matches.
-    """
-    return any(re.search(pattern, name.strip(), re.IGNORECASE) for pattern in patterns)
 
 
 def masked_name_share(
