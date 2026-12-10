@@ -1,5 +1,11 @@
 # Phase 160 — FastAPI service
 
+> **Status: reduced by ADR-013 — to be rewritten before it runs.** Three things stay in
+> scope: resolving a name to a site, listing the sites with experience in an indication
+> with their NCT identifiers, and returning one site. `/recommend`, predicted rates, the
+> portfolio and cost inputs described below are future work. Do not execute this file as
+> written.
+
 ## Goal
 
 Expose site recommendations over HTTP, with every recommendation justified by the historical

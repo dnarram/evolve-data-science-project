@@ -1,5 +1,9 @@
 # Phase 140 — Sensitivity of the uniform-allocation assumption
 
+> **Status: future work (ADR-013).** This phase is outside the MVP and must not be
+> implemented. It is kept as it was designed in August 2026, before the scope was cut,
+> so paths, counts and cross-references in it may be out of date.
+
 ## Goal
 
 Test, rather than assert, the weakest assumption in the whole design: that a trial's

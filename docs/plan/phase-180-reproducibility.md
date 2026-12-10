@@ -1,5 +1,10 @@
 # Phase 180 — End-to-end reproducibility
 
+> **Status: reduced by ADR-013 — to be rewritten before it runs.** Packaging covers the
+> reduced API only: a `Dockerfile`, a Compose file with the `api` service, and the README.
+> There is no database, no UI service and no AACT download. Do not execute this file as
+> written.
+
 ## Goal
 
 Make the whole project runnable from a clean clone by someone who has never seen it, and
