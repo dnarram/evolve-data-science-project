@@ -1,4 +1,6 @@
-# SiteForge — Investigator site selection for clinical trials
+# SiteForge — Which sites have proven experience for a clinical trial?
+
+[![CI](https://github.com/dnarram/evolve-data-science-project/actions/workflows/ci.yml/badge.svg)](https://github.com/dnarram/evolve-data-science-project/actions/workflows/ci.yml)
 
 **MSc in Data Science & AI — Evolve Academy** · David Naranjo Ramírez
 
@@ -9,25 +11,29 @@ against their actual track record, and a large share of activated sites end up
 enrolling zero or one patient — after the sponsor has already paid the fixed cost of
 contracts, ethics approval, training and site initiation.
 
-SiteForge replaces that guess with evidence. It reads two decades of the public
-clinical trial registry, resolves the identity of research sites recorded under
-hundreds of inconsistent names, predicts recruitment performance per site for a given
-protocol, and selects the optimal portfolio of sites under count, budget and
-geographic constraints — justifying every recommendation with the historical trial
-identifiers that support it.
+The public trial registry records which sites took part in which trials, but it has no
+site identifier: the same hospital appears under hundreds of spellings, so its track
+record cannot simply be counted. SiteForge works on that gap, and answers one question
+with evidence:
+
+> Given a protocol (indication and phase), which Spanish sites have demonstrable
+> experience in similar trials, and which trials prove it?
+
+It extracts a cohort of trials from ClinicalTrials.gov, identifies which facility names
+refer to the same site — with a classifier trained on hand-annotated names — and reports
+each site's experience together with the NCT identifiers of the trials that support it.
 
 ---
 
 ## Coursework deliverables
 
 This repository is also the submission repository for the MSc project. Deliverables are
-written in Spanish, as required by the programme; English versions are provided
-alongside them.
+written in Spanish, as required by the programme.
 
 | # | Deliverable | Status | Submitted (ES) | English |
 |---|---|---|---|---|
 | 1 | Initial product ideas | Submitted | [`docs/entregas/01_ideas_producto.md`](docs/entregas/01_ideas_producto.md) | [`docs/en/01_product_ideas.md`](docs/en/01_product_ideas.md) |
-| 2 | Idea selection and data sources | In progress | — | — |
+| 2 | Data and preparation | In progress | — | — |
 
 Everything outside `docs/entregas/` is written in English.
 
@@ -37,33 +43,63 @@ Everything outside `docs/entregas/` is written in English.
 
 | Aspect | Decision |
 |---|---|
-| Data source | AACT — the public PostgreSQL distribution of ClinicalTrials.gov, maintained by the Clinical Trials Transformation Initiative (FDA / Duke University) |
+| Core decision | Identify and profile the sites with relevant experience for a protocol ([ADR-013](docs/plan/decisions.md)) |
+| Data source | The official ClinicalTrials.gov API v2, which needs no account. Extraction is pinned to the registry's data timestamp and fingerprinted |
 | Cohort | Interventional oncology trials with sites in Spain, started 2010 onwards, with actual reported enrolment |
-| Verified volume | 3,185 trials · 21,511 facility rows · 5,735 distinct facility names, 5,073 after basic normalization (ClinicalTrials.gov API, data of 2026-12-09; [data-quality report](reports/eda_data_quality.md)) |
-| Primary target | Recruitment rate per site-month, modelled as a documented proxy with an explicit sensitivity analysis |
-| Secondary target | Binary classification of trials stopped for insufficient recruitment |
-| Core technical contribution | Entity resolution of research sites — a single hospital appears in the registry under ~200 distinct spellings |
+| Verified volume | 3,185 trials · 21,511 facility rows · 5,735 distinct facility names, 5,073 after basic normalization (data of 2026-12-09; [data-quality report](reports/eda_data_quality.md)) |
+| Model | A supervised pair classifier — "are these two names the same site?" — trained on a hand annotation that is split by site, so no site is seen in both training and test |
+| How it is measured | Pairwise precision, recall and F1 on the test side, by stratum, against three baselines: exact name, normalization only, and untrained similarity. Plus the share of facility rows that can be given an identity at all |
 
-Every modelling decision is recorded as a short ADR in
-[`docs/plan/decisions.md`](docs/plan/decisions.md), including the ones that constrain
-what the model may learn from: no target leakage, point-in-time features only, temporal
-train/test split, and a mandatory historical-activity baseline that every result is
-reported against.
+Every decision is recorded as a short ADR in
+[`docs/plan/decisions.md`](docs/plan/decisions.md).
+
+### What exists today
+
+| Step | State |
+|---|---|
+| Reproducible extraction of the cohort, with a committed manifest and a small real sample | Built |
+| Data-quality report: volumes, masked sites, completeness, coordinates, name distribution | Built — [`reports/eda_data_quality.md`](reports/eda_data_quality.md) |
+| Quality gate in CI: lint, types, tests with coverage, dependency audit, secret scan | Built |
+| Typed tables, name normalization and the labelled table of name pairs | Next |
+| Hand annotation of 476 site names | Pending |
+| Pair classifier and its evaluation | After the annotation |
 
 ### Known limitations, stated up front
 
-- AACT publishes enrolment per trial, not per site. The site-level target is a proxy
-  under a uniform-allocation assumption, which is tested rather than asserted.
-- The latitude and longitude fields in AACT are municipal centroids, not site
-  coordinates: the Madrid centroid alone carries 5,400 rows and 1,457 distinct names. They are
-  usable for candidate blocking, never as evidence of identity.
-- Restricting the labelled set to completed recruitment windows biases the evaluation
-  period toward shorter trials.
+- **Experience is not performance.** The registry publishes enrolment per trial, not per
+  site. SiteForge reports where a site has worked and in which trials; it does not say how
+  many patients the site will recruit.
+- **More than a quarter of facility rows cannot be identified by anyone.** Sponsors mask
+  23.2 % of them behind placeholders such as "Research Site", and 4.7 % have no name. They
+  are counted, not guessed.
+- **The cohort keeps about half of the registry's Spanish oncology trials** (3,185 of
+  6,046): it leaves out non-interventional studies, trials before 2010 and, above all,
+  trials whose enrolment figure is still an estimate. Ongoing experience is therefore
+  missing.
+- **Coordinates are municipal centroids**, not site locations: the Madrid centroid alone
+  carries 5,400 rows and 1,457 distinct names. They may suggest which names to compare,
+  never that two names are the same site.
+- **Labels are few.** The annotation is a stratified sample of 476 names, and rare
+  spellings yield few positive pairs, so the results for them will carry wide intervals.
 
 Commercial platforms already address site selection using proprietary curated data
 behind expensive licences. This project does not claim to outperform them. It asks a
-different question: how much of that performance is reachable with public data alone,
-using a method anyone can reproduce.
+different question: how much is reachable with public data alone, using a method anyone
+can reproduce.
+
+---
+
+## Future work
+
+Deliberately left out of the MVP, so that one decision can be demonstrated properly
+([ADR-013](docs/plan/decisions.md)). Their designs are kept in
+[`docs/plan/future/`](docs/plan/future/).
+
+- **Recruitment performance per site.** It needs a target that varies between the sites of
+  one trial, which the registry does not provide.
+- **A classifier of trials stopped for insufficient recruitment.**
+- **Choosing a set of sites under count, budget and geographic constraints.**
+- **A demo interface.**
 
 ---
 
@@ -71,15 +107,15 @@ using a method anyone can reproduce.
 
 ```
 .
-├── docs/
-│   ├── entregas/          # Coursework deliverables (Spanish, as submitted)
-│   ├── en/                # English versions of the deliverables
-│   └── plan/              # Phased implementation plan + architecture decision records
 ├── src/siteforge/         # Application code
-├── tests/                 # Test suite, with committed fixtures
-├── scripts/               # Data download, fixture generation, sampling
-├── data/gold/             # Manually annotated ground truth (versioned)
-└── reports/               # Generated analysis reports
+├── tests/                 # Test suite; runs with no network and no local data
+├── scripts/               # Thin command-line entry points
+├── data/                  # Ignored by git, except manifests, a small sample and annotations
+├── reports/               # Generated reports
+└── docs/
+    ├── entregas/          # Coursework deliverables (Spanish, as submitted)
+    ├── en/                # English versions of deliverables
+    └── plan/              # Phase-by-phase plan and architecture decision records
 ```
 
 Directories appear as the corresponding phase is implemented.
@@ -89,40 +125,53 @@ Directories appear as the corresponding phase is implemented.
 Implementation is delegated phase by phase to a coding agent. `docs/plan/` holds one
 self-contained file per phase, each with explicit tasks, closed decisions it may not
 revisit, and acceptance criteria expressed as runnable commands rather than prose.
-`docs/plan/README.md` describes the execution protocol and the tasks that require human
-annotation and therefore cannot be delegated.
+[`docs/plan/README.md`](docs/plan/README.md) describes the execution protocol and the
+tasks that require human annotation and therefore cannot be delegated.
 
 ---
 
 ## Getting started
 
-Prerequisites: Python 3.12, [uv](https://docs.astral.sh/uv/), Docker, and roughly 60 GB
-of free disk space for the AACT database.
+Prerequisites: Python 3.12 and [uv](https://docs.astral.sh/uv/). No database, no account
+and no credentials are needed.
 
 ```bash
 git clone https://github.com/dnarram/evolve-data-science-project.git
 cd evolve-data-science-project
 uv sync
-cp .env.example .env          # set SITEFORGE_AACT_DUMP_URL and the database URL
-docker compose up -d          # PostgreSQL 16
-uv run python scripts/download_aact.py
+uv run pytest -q                          # the suite runs offline, on the committed sample
 ```
 
-The AACT dump is not versioned here. Registration for access is free at
-[aact.ctti-clinicaltrials.org](https://aact.ctti-clinicaltrials.org).
+To rebuild the data from the registry (about ten requests):
+
+```bash
+uv run python scripts/extract_bronze.py   # writes data/bronze/ and refreshes the manifests
+uv run python scripts/run_eda.py          # rebuilds reports/eda_data_quality.md
+```
+
+The registry is updated daily, so a fresh extraction gives slightly different counts. The
+committed manifest records the data timestamp and fingerprint the reported figures come
+from ([`data/README.md`](data/README.md)).
 
 Development commands:
 
 ```bash
-uv run pytest -q              # test suite (database tests deselected by default)
 uv run ruff check .           # linter
 uv run ruff format --check .  # formatter
 uv run mypy src               # type checking
+uv run pytest -q              # tests
 ```
+
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the branch and pull-request workflow.
 
 ---
 
-## Licence
+## Licence and data
 
-Academic work. Content is original unless stated otherwise. AACT data is public and
-subject to the terms of the Clinical Trials Transformation Initiative.
+The code is released under the [MIT licence](LICENSE). The licence covers the code only.
+
+The data come from **ClinicalTrials.gov**, a database of the U.S. National Library of
+Medicine, and are used under its
+[Terms and Conditions](https://clinicaltrials.gov/about-site/terms-conditions). No
+proprietary right is claimed over them. The date the data were processed and the
+modifications applied are stated in [`data/README.md`](data/README.md).
