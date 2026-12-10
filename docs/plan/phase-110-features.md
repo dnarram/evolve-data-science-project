@@ -1,5 +1,10 @@
 # Phase 110 — Point-in-time features and the activity baseline
 
+> **Status: reduced by ADR-013 — to be rewritten before it runs.** Only the experience
+> profile stays in scope: the trials each resolved site took part in, by indication, with
+> their NCT identifiers (ADR-009). The recruitment-model features described below are
+> future work. Do not execute this file as written.
+
 ## Goal
 
 Build the feature matrix with no leakage from the target and no information from the future,

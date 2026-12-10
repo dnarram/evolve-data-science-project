@@ -1,13 +1,21 @@
 # Architecture decision records
 
-Every decision below is **closed**. A phase may not contradict an entry here. If reality
-turns out to contradict one, stop, report it, and change this file before changing any code.
+Every decision below is **closed**, unless its status line says *deferred*. A phase may not
+contradict an entry here. If reality turns out to contradict one, stop, report it, and change
+this file before changing any code.
+
+ADR-013 sets the scope of the MVP. Read it first: it says which of the other decisions are
+in force and which are deferred.
 
 Format: context, decision, consequences.
 
 ---
 
 ## ADR-001 — Recruitment target and its leakage constraints
+
+**Status: deferred — future work (ADR-013).** Recruitment prediction is outside the MVP. The
+text below is kept as designed and binds nothing until ADR-013's conditions for resuming it
+are met.
 
 **Context.** AACT publishes enrollment at trial level (`studies.enrollment`) and lists the
 participating centres in `facilities`, but never states how many patients each individual
@@ -143,6 +151,12 @@ actually determines recruitment capacity — the quantity being predicted. A use
 the institute by name still finds it, because the resolved site carries all of its name
 variants.
 
+**Amended 2026-12-10.** Under ADR-013 nothing is predicted. The rule stands for the same
+underlying reason: a campus shares investigators and patients, so the trials run under any of
+its names are one site's experience. The annotation follows it — an institute and its
+hospital carry the same `site_id`. The institutes and their parent hospitals are listed by
+hand in `data/annotations/campus_dictionary.csv` (HUMAN-01), which clustering applies.
+
 ---
 
 ## ADR-004 — AACT coordinates and `city` are blocking keys, never identity evidence
@@ -163,8 +177,9 @@ and 1,291. The finding holds and is larger.
 
 **Consequences.** Identical coordinates mean "same municipality", which is a reason to
 compare two records, never a reason to merge them. This is enforced by a test asserting that
-the similarity function's signature accepts no geographic argument at all. The map in the UI
-must carry an explicit caveat that markers are municipal centroids.
+the similarity function's signature accepts no geographic argument at all. Any map of sites
+must carry an explicit caveat that markers are municipal centroids (the demo UI is future
+work, ADR-013).
 
 ---
 
@@ -215,7 +230,8 @@ measured distribution so the total fits the annotation budget, and recorded here
   inside the 400–500 annotation budget while still leaving room to sample the rest of the
   distribution. Threshold 5 alone would consume the whole budget with head names and leave
   the tail — where deduplication actually fails — unmeasured.
-- The sample has **three strata, not two**:
+- The sample has **three strata, not two**. The populations below are August's; the
+  re-measurement after the table gives the sizes actually drawn:
 
   | Stratum | Definition | Population | Sampled |
   |---|---|---|---|
@@ -252,17 +268,77 @@ then hide exactly what it was introduced to expose.
   catalogue file is therefore **never committed to this repository**. Only the derived
   name-to-CCN correspondence table is versioned, and it carries that citation.
 
+*Superseded in part by the amendment of 2026-12-10: no sample was drawn by hand; phase 50
+draws it once, and from then on it is canonical in the sense of this paragraph.*
 **The hand-drawn sample is canonical.** It is versioned as-is at
 `data/annotations/site_gold_standard.csv`. Any sampling script must reproduce it exactly, or
 confine itself to validating it. It never redraws and never replaces — otherwise the
 annotation would end up describing a sample that no longer exists.
 
 **Consequences.** Annotation is human work (HUMAN-02) and gates phase-90. Metrics are
-reported against two mandatory baselines: exact name match, and basic normalization only.
+reported against two mandatory baselines: exact name match, and basic normalization only
+(three since the amendment of 2026-12-10, below).
 
 **Amended 2026-12-09 — path.** Hand annotations live under `data/annotations/`, not
 `data/gold/`. The name `gold` is reserved for the Gold data layer (ADR-014), so that "Gold"
 never means two different things in the same repository.
+
+**Amended 2026-12-10 — the annotation also trains a model (ADR-013).** The gold standard was
+held-out ground truth only. ADR-013 adopts a supervised pair classifier, so part of it now
+trains that model. Where a rule below differs from the text above, the rule below holds.
+
+- **The sample is drawn by phase 50** from the Bronze extract, with the threshold, sizes and
+  seed above: 276 + 100 + 100 = 476 names. Once drawn it is the canonical sample: no script
+  redraws it, replaces it or writes to the annotated file.
+- **Labels.** Two annotated names form a positive pair when they carry the same `site_id`,
+  and a negative pair otherwise. No pair is labelled by hand. A `site_id` is a lowercase slug
+  or a registry code, matching `^[a-z0-9]+(-[a-z0-9]+)*$`, so that a typing variant cannot
+  create a second site unnoticed.
+- **Reserved values.** `MASKED` marks a sponsor placeholder such as "Research Site": the name
+  states no institution. `AMBIGUOUS` marks a name that states an institution but not which
+  of its sites, such as a group with hospitals in several cities. Both belong to no site, no
+  side and no pair. `MASKED` names serve to evaluate the detection of masked sites;
+  `AMBIGUOUS` names are counted and reported. An empty `site_id` means *not annotated yet*.
+- **Split by site, never by pair.** Each annotated site goes whole, with all its names, to
+  `train` or to `test`: 40 % of sites to train and 60 % to test, stratified by the stratum
+  of the site's rarest name (tail before mid before head), seed 42. A pair whose names fall
+  on different sides is discarded. The test side never fits a model, a weight or a
+  threshold.
+- **Development sites go to train.** The test fixture of phase 30 holds real names, the Vall
+  d'Hebron family above all, and normalization, blocking and clustering are developed against
+  it. A site with any name in that fixture is therefore placed in `train`, within its
+  stratum's 40 %, before the draw. Otherwise the test side could hold names the system was
+  built on.
+- **Where the split lives.** `data/annotations/site_split.csv`, one row per `site_id` with
+  its side and the round that assigned it. Keyed by site, it cannot put a site on both
+  sides, and no script ever writes to the hand-annotated file.
+- **Rounds: partial annotation and late names.** The split is assigned in rounds and is
+  append-only. Round 1 runs when annotation is finished or at the deliverable's cut-off,
+  whichever comes first, and assigns every site annotated by then. Names still without a
+  `site_id` have no side, enter no pair, and are counted in every report. A later round
+  assigns only the sites absent from the split file, by the same stratified draw among
+  those new sites, with seed 42 + (round − 1). A name annotated later into a site that
+  already has a side inherits that side. No assigned site ever changes side. If a
+  correction renames or merges a site that already has a side, the script stops and
+  reports; it does not choose. A round is a decision of the author, never a side effect.
+- **Extending the sample.** The sample grows only by appending names drawn, with a recorded
+  seed, from names not yet in it; existing rows are never redrawn. Whether to add 100 tail
+  names is decided from the label counts per stratum once the 476 are annotated, never from
+  a model result.
+- **Freeze.** The sample, the labels, the split and the campus dictionary (ADR-003) are
+  frozen before phase 75 trains on real pairs, and the annotator sees no output of the model
+  before then. A labelling error found afterwards may be corrected, but phases 75 to 90 are
+  then rerun, and the evaluation report states the correction and its reason.
+- **Pair stratum.** A pair's stratum is that of its rarer name. Defined inside one stratum
+  only, the tail would hold almost no positive pair: a rare spelling usually pairs with its
+  hospital's frequent name.
+- **Three baselines**, measured on the same test pairs and by pair stratum: exact raw name
+  (B1), deterministic normalization only (B2), and unsupervised similarity with a fixed
+  threshold (B3). B3 is the unweighted mean of the three name similarities of phase 70,
+  linked at 0.85. Both values are fixed here, before any name has been annotated.
+- **Uncertainty.** Pairs from one site are not independent, and a single large site can
+  supply a large share of the positive pairs. Intervals are computed by resampling sites,
+  and every metric is reported next to its count of positive pairs.
 
 ---
 
@@ -283,7 +359,8 @@ sample is reviewed by eye before it is versioned.
 
 Three directories are committed on the same reasoning:
 
-- `data/annotations/` — the hand-annotated gold standard (ADR-006).
+- `data/annotations/` — the hand-annotated gold standard, its split and the campus
+  dictionary (ADR-006, ADR-003).
 - `data/sample/` — a seeded sample of whole cohort trial records, untouched, so the
   pipeline runs on real data from a clean clone. Each file stays under 1 MB.
 - `data/manifests/` — extraction and fingerprint manifests (ADR-014). They contain no data
@@ -296,9 +373,18 @@ Fixtures carry an extraction date and dump version in a `_meta` header and are *
 they are not regenerated except by conscious decision, so an AACT refresh cannot change test
 expectations silently.
 
+**Amended 2026-12-10.** Fixtures are built from the local Bronze extract (ADR-014), not
+from a database. Their `_meta` header carries the extraction date and the API data timestamp
+in place of a dump version. Raw whole records are already covered by `data/sample/`, so the
+only fixture file is the one holding the name pathologies (phase 30).
+
 ---
 
 ## ADR-008 — Temporal split, never random
+
+**Status: deferred — future work (ADR-013).** The recruitment model this split belongs to is
+outside the MVP. The text below is kept as designed and binds nothing until ADR-013's
+conditions for resuming it are met.
 
 **Context.** Site recruitment behaviour drifts over time, and the model is meant to predict
 performance on *future* protocols.
@@ -323,9 +409,19 @@ and **every reported result compares the model against it**.
 **Consequences.** A model that does not beat the baseline is a reportable finding, not a
 failure to conceal. Reporting it honestly is worth more in a thesis than a tuned number.
 
+**Amended 2026-12-10 — it is the experience profile (ADR-013).** With recruitment prediction
+deferred, there is no model for this count to be the baseline of. The same quantity is now
+the product's output: the trials a resolved site took part in, in the requested indication,
+with their NCT identifiers. It states where a site has worked, not how it performed. The
+`start_date` cut-off above returns with ADR-001, if prediction is ever resumed.
+
 ---
 
 ## ADR-010 — The target denominator uses the worldwide facility count
+
+**Status: deferred — future work (ADR-013).** The recruitment target is outside the MVP. The
+text below is kept as designed and binds nothing until ADR-013's conditions for resuming it
+are met.
 
 **Context.** `studies.enrollment` is the trial's worldwide total, but the cohort restricts
 `facilities` to Spain.
@@ -342,6 +438,10 @@ trial's enrollment is apportioned.
 
 ## ADR-011 — Per-site cost is a caller input
 
+**Status: deferred — future work (ADR-013).** Portfolio optimization is outside the MVP. The
+text below is kept as designed and binds nothing until ADR-013's conditions for resuming it
+are met.
+
 **Context.** The optimizer takes a budget constraint, but AACT contains no cost data of any
 kind.
 
@@ -355,6 +455,10 @@ sponsor who does have per-site cost data.
 ---
 
 ## ADR-012 — The censoring cap is applied at labelling, not at cohort selection
+
+**Status: deferred — future work (ADR-013).** The recruitment labelling this cap belongs to is
+outside the MVP. The text below is kept as designed and binds nothing until ADR-013's
+conditions for resuming it are met.
 
 **Context.** A trial whose recruitment window is still open has an artificially low
 enrollment, which would corrupt the target.
@@ -375,7 +479,91 @@ query (ADR-002) does not carry this cap.
 
 ---
 
-*ADR-013 is reserved for the MVP scope decision, which is recorded separately.*
+## ADR-013 — MVP scope: one core decision, its metric and its model
+
+**Context.** The plan covered site identification, recruitment prediction, a stop-reason
+classifier, portfolio optimization and a demo UI. The supervisor's feedback on Deliverable 1
+(December 2026) was that this is several projects: choose a single decision as the core of
+the MVP, demonstrate a minimal part of it solidly and measurably, keep a substantial data
+component, and do not fall back on a solution that is only generative AI. He later added
+that he prefers the project to include a component trained with labels.
+
+Three candidate decisions were compared:
+
+| | Decision | Can it be measured? | Is the label valid? |
+|---|---|---|---|
+| D1 | Identify and profile the sites with relevant experience for a protocol | Yes: pairwise metrics on hand-annotated names, against baselines | Yes: identity annotated by hand (ADR-006) |
+| D2 | Predict recruitment per site | Not at site level: ADR-001's rate is one value per trial, so it cannot rank the sites of a trial | Weak: a proxy under uniform allocation |
+| D3 | Select a portfolio under constraints | No: there is no ground truth for a portfolio | There is none |
+
+**Decision.**
+
+- **Core decision: D1.** *Given a protocol (indication and phase), which Spanish sites have
+  demonstrable experience in similar trials, and which trials prove it?*
+- **Demonstration metric.**
+  1. *Site identification:* pairwise precision, recall and F1 on the test side of the
+     annotation, by pair stratum, against three baselines (ADR-006).
+  2. *Coverage:* the share of facility rows whose name can be given an identity at all, that
+     is, rows whose name is neither blank nor a sponsor placeholder.
+- **Success criterion.** The classifier beats the three baselines on F1 in the `mid` and
+  `tail` strata. If it does not, that is the result, and it is reported as it is.
+- **Model: a supervised pair classifier** that answers "do these two names refer to the same
+  site?".
+
+  | Element | Decision |
+  |---|---|
+  | Unit | A pair of annotated names, labelled from the annotation (ADR-006) |
+  | Features | The three name similarities of phase 70, computed on normalized names. Nothing geographic (ADR-004) |
+  | Model | Logistic regression with a fixed seed |
+  | Threshold | Chosen by cross-validation folded by site, inside the train side |
+  | A more complex model | Considered only if, in that same cross-validation, it beats logistic regression by more than the spread between folds. The test side is evaluated once |
+  | Sites | Links above the threshold are added in descending probability and their components merged. Chain guard: a link below 0.95 never joins two components that each already hold 10 names or more. Both constants are fixed here, before any name has been annotated. The campus dictionary is applied last (ADR-003) |
+
+- **What the MVP does not claim.** Experience is not performance. The profile states where a
+  site has worked and in which trials; it does not state how many patients the site will
+  recruit.
+- **Discarded.** Predicting a trial-level rate, because it changes the core decision; and
+  the `why_stopped` classifier, because it does not serve D1.
+
+Classification of the phases:
+
+| Phases | Class |
+|---|---|
+| 00, 05, 15, 20, 30, 35, 40, 50, 55, 104, 108; HUMAN-01, HUMAN-02 | Core — data and labels |
+| 60, 70, 75, 80, 90 | Core — the model and its evaluation |
+| 110, 160, 180 | Reduced support: the experience profile; an API that resolves a name, lists sites by indication with their NCT identifiers and returns one site; packaging for that API. Each is rewritten before it runs |
+| 100, 120, 130, 140, 150, 170; HUMAN-03 | Future work, moved to `docs/plan/future/` |
+
+ADR-001, ADR-008, ADR-010, ADR-011 and ADR-012 are deferred. ADR-009 becomes the experience
+profile. LightGBM, OR-Tools and Streamlit leave the stack; PostgreSQL and SQLAlchemy left it
+with the 2026-12-10 amendment of ADR-002.
+
+**Resuming recruitment prediction** requires solving three problems first:
+
+1. *A constant target.* ADR-001's rate is identical for every site of a trial, so a ranking
+   metric within a trial is undefined.
+2. *Look-ahead in site history.* The cohort keeps only trials with actual enrollment and a
+   primary completion date (ADR-002). A site's "history before a start date" would be built
+   from trials selected by how they later ended.
+3. *A leak through the denominator.* `n_facilities` defines the target, and it is not among
+   the names forbidden as a feature.
+
+**Consequences.**
+
+- The project makes one claim it can measure. `README.md`, `CLAUDE.md`, `AGENTS.md` and
+  `docs/plan/README.md` promise nothing else, except under "future work".
+- The cohort filters of ADR-002 are kept, so the cohort and the annotation sample stay as
+  measured. Their cost to the profile is stated wherever a profile is shown. Applied in
+  order (`data/manifests/bronze.json`, data of 2026-12-09): of 6,046 trials with the condition
+  and a Spanish site, 685 are not interventional, 1,476 have no actual enrollment yet, 699
+  started before 2010 or have no start date, and 1 has no primary completion date. The
+  profile is built from the remaining 3,185, about half, and it misses ongoing trials.
+- Coverage has a ceiling that no model moves. Measured provisionally in phase 20
+  (`reports/eda_data_quality.md`): 23.2 % of facility rows carry a sponsor placeholder and
+  4.7 % a blank name. The rule for those rows is fixed in ADR-016, when phase 35 runs.
+  Names annotated `AMBIGUOUS` are not subtracted from coverage, because no rule finds them
+  across the cohort; their share among the annotated names is reported beside it.
+- The pair classifier is the model that later phases track, register and serve.
 
 ---
 
