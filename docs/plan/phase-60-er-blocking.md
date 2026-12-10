@@ -57,7 +57,9 @@ Generate multiple key families and union them:
   `universitario`, `de`, `del`, `la`) — this is the family that survives a wrong city;
 - the first four characters of the longest significant token, paired with the normalized
   city — a cheap sorted-neighbourhood key;
-- a phonetic or character-trigram key on the longest significant token.
+- the character trigrams of every significant token longer than a trigram. Taking them
+  from the longest token only lost 261 of the fixture family's 7,750 pairs: the longest
+  token is often a generic word, and the distinctive one arrives glued (`dhebron`).
 
 A record with no significant token after stopword removal still yields at least one key,
 falling back to the whole normalized string. It must never yield an empty set, or the record
@@ -110,8 +112,9 @@ a name seen in two cities carries both. The rest runs against
 `tests/fixtures/er_cases.json`, with names passed through `normalize_name`:
 
 - **Recall on the known entity.** Every pair of `vall-d-hebron` rows is present in
-  `candidate_pairs`, leaving out the rows tagged `campus institute`. Print how many pairs
-  those rows lose: they are lost by design and recovered by the campus dictionary.
+  `candidate_pairs`, leaving out the names that, once normalized, hold `vhio` or `vhir`
+  and no `hebron`: the `campus institute` rows and one name normalization reduces to its
+  institute. Print how many pairs they lose: lost by design, recovered by the dictionary.
 - **The wrong city does not lose the pair.** A row tagged `wrong city` whose city is
   `Madrid` is still a candidate against its Barcelona twins.
 - **Coordinates alone do not create identity.** Two rows that share the collapsed Barcelona

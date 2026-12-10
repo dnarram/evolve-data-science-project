@@ -63,6 +63,7 @@ Every decision is recorded as a short ADR in
 | Quality gate in CI: lint, types, tests with coverage, dependency audit, secret scan | Built |
 | Bronze → Silver → Gold in one command, with a contract per table and pinned manifests | Built — `siteforge pipeline`, [data dictionary](docs/data/data_dictionary.md), [notebook](notebooks/01_bronze_to_gold.ipynb) |
 | Deterministic name normalization, the baseline the model must beat | Built |
+| Candidate generation: which pairs of names are worth comparing | Built |
 | Annotation sample, guide and train/test split by site | Built — [guide](data/annotations/README.md) |
 | Hand annotation of the 476 sampled names | Pending |
 | Pair classifier and its evaluation | After the annotation |
