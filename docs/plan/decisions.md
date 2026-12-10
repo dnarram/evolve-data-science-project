@@ -416,12 +416,27 @@ counts are expected to differ and are recorded rather than forced to match (ADR-
 - HUMAN-00 findings: the AACT account page lists host `aact-db.ctti-clinicaltrials.org`,
   port 5432, database `aact`; the server rejected those credentials on 2026-12-09 and
   2026-12-10 ("password authentication failed"), including after a password change. The
-  ClinicalTrials.gov API v2 needs no account (`apiVersion` 2.0.5 on 2026-12-10). Terms of use
-  of ClinicalTrials.gov: *fill in.*
+  ClinicalTrials.gov API v2 needs no account (`apiVersion` 2.0.5 on 2026-12-10).
+- Terms of use, read 2026-12-10 (ClinicalTrials.gov "Terms and Conditions", last updated
+  2023-01-31): the data are available to anyone at no charge, and the terms apply to every
+  format and method of acquisition. Any publication or distribution should attribute the
+  source as ClinicalTrials.gov, keep the data current, clearly display the date the data
+  were processed by ClinicalTrials.gov, and describe every modification. Users shall not
+  assert proprietary rights over the data or present them as anything other than a United
+  States Government database, and shall not use e-mail addresses from it for marketing. The
+  data carry an international copyright outside the United States, and some may be subject
+  to third-party copyright.
+- The processing date to display is the API's `dataTimestamp`, which the API documentation
+  defines as "the date when the ClinicalTrials.gov dataset was posted" — the snapshot
+  identifier above.
 
 **Consequences.** A third party without network access reproduces the pipeline on the
-committed sample. Publishing the frozen Bronze extract outside git is allowed only after the
-terms of use are verified.
+committed sample. The committed sample and the data-quality report are a distribution, so
+both carry the attribution, the processing date and a description of the modifications
+(a subset of trials and fields; no value changed). The MIT licence covers the code only;
+the data keep ClinicalTrials.gov's terms. A frozen Bronze extract may be published outside
+git on the same conditions, labelled as a dated snapshot and pointing to the live registry
+and to the command that refreshes it, since a frozen copy cannot itself stay current.
 
 ---
 
