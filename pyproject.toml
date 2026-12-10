@@ -9,6 +9,8 @@ requires-python = ">=3.12,<3.13"
 dependencies = [
     "httpx==0.29.0",
     "pandas==3.1.2",
+    "pandera==0.36.0",
+    "pyarrow==26.0.1",
     "pydantic-settings==2.16.4",
 ]
 
