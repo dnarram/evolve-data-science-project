@@ -2,12 +2,15 @@ import json
 from datetime import UTC, datetime
 from pathlib import Path
 
+import pytest
+
 from siteforge.ingestion.bronze import BronzeExtract, write_jsonl
 from siteforge.ingestion.manifest import (
     bronze_manifest,
     content_fingerprint,
     file_sha256,
     sample_manifest,
+    verify_pinned,
     write_manifest,
 )
 
@@ -49,9 +52,20 @@ def test_bronze_manifest_fingerprints_the_written_file(tmp_path: Path) -> None:
 
 def test_sample_manifest_and_writer(tmp_path: Path) -> None:
     path = write_jsonl(RECORDS, tmp_path / "studies.jsonl")
-    manifest = sample_manifest("snap", path, seed=42, n_trials=3)
+    manifest = sample_manifest("snap", path, seed=42, n_trials=3, filters={"country": "Spain"})
     assert manifest["files"] == {"studies.jsonl": {"records": 3, "sha256": file_sha256(path)}}
+    assert manifest["fingerprint"] == content_fingerprint(RECORDS)
+    assert manifest["filters"] == {"country": "Spain"}
     out = tmp_path / "m" / "sample.json"
     write_manifest(manifest, out)
     assert json.loads(out.read_text()) == manifest
     assert out.read_text().endswith("}\n")
+
+
+def test_verify_pinned() -> None:
+    pinned = {"fingerprint": content_fingerprint(RECORDS)}
+    assert verify_pinned(list(reversed(RECORDS)), pinned) == pinned["fingerprint"]
+    with pytest.raises(ValueError, match="do not match"):
+        verify_pinned(RECORDS[:2], pinned)
+    with pytest.raises(ValueError, match="no fingerprint"):
+        verify_pinned(RECORDS, {"snapshot_id": "x"})

@@ -75,7 +75,7 @@ def test_category_outside_the_closed_domain_is_rejected(tables: SilverTables) ->
         validate("facility_rows", frame)
 
 
-@pytest.mark.parametrize("table", ["trials", "facility_rows"])
+@pytest.mark.parametrize("table", ["trials", "facility_rows", "trial_conditions"])
 def test_duplicate_key_is_rejected(tables: SilverTables, table: str) -> None:
     frame = getattr(tables, table).copy()
     frame = pd.concat([frame, frame.iloc[[0]]], ignore_index=True)

@@ -41,7 +41,7 @@ These are the commands CI runs, and all of them must pass:
 uv run ruff check .
 uv run ruff format --check .
 uv run mypy src
-uv run pytest --cov=siteforge --cov-fail-under=50
+uv run pytest --cov=siteforge --cov-fail-under=90
 ```
 
 CI also audits the locked dependencies with `pip-audit` and scans every tracked file with

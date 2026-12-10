@@ -32,6 +32,27 @@ def content_fingerprint(records: Iterable[dict[str, Any]]) -> str:
     return digest.hexdigest()
 
 
+def verify_pinned(records: Iterable[dict[str, Any]], manifest: Mapping[str, Any]) -> str:
+    """Check that study records are the ones a manifest pins, and return their fingerprint.
+
+    Args:
+        records: Study records read from disk.
+        manifest: The Bronze or sample manifest that should describe them.
+
+    Returns:
+        The records' content fingerprint.
+
+    Raises:
+        ValueError: If the manifest carries no fingerprint, or the records do not match it.
+    """
+    if "fingerprint" not in manifest:
+        raise ValueError("the manifest carries no fingerprint: the records cannot be verified")
+    fingerprint = content_fingerprint(records)
+    if manifest["fingerprint"] != fingerprint:
+        raise ValueError("the records do not match their manifest: re-extract or re-pin")
+    return fingerprint
+
+
 def file_sha256(path: Path) -> str:
     """Return the SHA-256 digest of a file's bytes.
 
@@ -77,7 +98,9 @@ def bronze_manifest(extract: BronzeExtract, path: Path, api_base_url: str) -> di
     }
 
 
-def sample_manifest(snapshot: str, path: Path, seed: int, n_trials: int) -> dict[str, object]:
+def sample_manifest(
+    snapshot: str, path: Path, seed: int, n_trials: int, filters: Mapping[str, object]
+) -> dict[str, object]:
     """Build the manifest of the committed sample.
 
     Args:
@@ -85,15 +108,20 @@ def sample_manifest(snapshot: str, path: Path, seed: int, n_trials: int) -> dict
         path: The sample's JSON Lines file.
         seed: Seed used for the draw.
         n_trials: Number of trials requested.
+        filters: The cohort filters of that extraction.
 
     Returns:
-        The manifest, with the file's record count and SHA-256 digest.
+        The manifest, with the file's record count and SHA-256 digest and the records'
+        content fingerprint.
     """
+    written = read_jsonl(path)
     return {
         "snapshot_id": snapshot,
         "seed": seed,
         "n_trials": n_trials,
-        "files": {path.name: {"records": len(read_jsonl(path)), "sha256": file_sha256(path)}},
+        "filters": dict(filters),
+        "fingerprint": content_fingerprint(written),
+        "files": {path.name: {"records": len(written), "sha256": file_sha256(path)}},
     }
 
 

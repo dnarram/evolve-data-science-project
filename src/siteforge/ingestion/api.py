@@ -3,6 +3,7 @@
 Only the fields in :data:`FIELDS` are ever requested. None of them names a person (ADR-015).
 """
 
+import time
 from typing import Any, Final
 
 import httpx
@@ -32,6 +33,8 @@ FIELDS: Final[tuple[str, ...]] = (
 )
 
 USER_AGENT: Final[str] = f"siteforge/{__version__}"
+# Statuses worth asking again for: rate limiting and server-side failures.
+_TRANSIENT_STATUSES: Final[frozenset[int]] = frozenset({429, 500, 502, 503, 504})
 _FORBIDDEN_IN_SEARCH_VALUES: Final[tuple[str, ...]] = ('"', "[", "]")
 
 
@@ -97,34 +100,85 @@ def fetch_data_timestamp(client: httpx.Client) -> tuple[str, str]:
     return str(body["apiVersion"]), str(body["dataTimestamp"])
 
 
+class IncompleteExtractionError(RuntimeError):
+    """The API did not return exactly the studies it announced."""
+
+
+def _get_json(
+    client: httpx.Client,
+    path: str,
+    params: dict[str, str | int] | None,
+    attempts: int,
+    backoff_s: float,
+) -> dict[str, Any]:
+    for attempt in range(1, attempts + 1):
+        try:
+            response = client.get(path, params=params)
+        except httpx.TransportError:
+            if attempt == attempts:
+                raise
+        else:
+            if response.status_code not in _TRANSIENT_STATUSES or attempt == attempts:
+                response.raise_for_status()
+                body: dict[str, Any] = response.json()
+                return body
+        time.sleep(backoff_s * attempt)
+    raise AssertionError("unreachable: the last attempt returns or raises")
+
+
 def fetch_studies(
-    client: httpx.Client, expression: str, page_size: int = 1000
+    client: httpx.Client,
+    expression: str,
+    page_size: int = 1000,
+    attempts: int = 3,
+    backoff_s: float = 2.0,
 ) -> list[dict[str, Any]]:
     """Fetch every study matching a search, following the API's page tokens.
+
+    The first page states how many studies match; the extraction is refused unless exactly
+    that many distinct studies arrive.
 
     Args:
         client: Client from :func:`make_client`.
         expression: A ``filter.advanced`` expression.
         page_size: Records per page; the API accepts at most 1000.
+        attempts: How many times a request is tried when the API is rate-limiting or failing.
+        backoff_s: Seconds waited after the first failed try; each further wait is longer.
 
     Returns:
         The study records, in the order the API returned them.
 
     Raises:
-        httpx.HTTPStatusError: If the API answers with an error status.
+        httpx.HTTPError: If the API still answers with an error after the last try.
+        IncompleteExtractionError: If the studies received are not the ones announced: a
+            different count, a repeated study or a repeated page token.
     """
     params: dict[str, str | int] = {
         "filter.advanced": expression,
         "fields": ",".join(FIELDS),
         "pageSize": page_size,
+        "countTotal": "true",
     }
     records: list[dict[str, Any]] = []
+    tokens: set[str] = set()
+    total: int | None = None
     while True:
-        response = client.get("/studies", params=params)
-        response.raise_for_status()
-        body = response.json()
+        body = _get_json(client, "/studies", params, attempts, backoff_s)
+        if total is None:
+            # The API states the total on the first page only.
+            total = int(body["totalCount"])
         records.extend(body.get("studies", []))
         token = body.get("nextPageToken")
         if not token:
-            return records
+            break
+        if token in tokens:
+            raise IncompleteExtractionError(f"the API repeated the page token {token!r}")
+        tokens.add(token)
         params["pageToken"] = token
+    identifiers = [record["protocolSection"]["identificationModule"]["nctId"] for record in records]
+    if len(records) != total or len(set(identifiers)) != len(identifiers):
+        raise IncompleteExtractionError(
+            f"the API announced {total} studies and returned {len(records)}, "
+            f"{len(set(identifiers))} of them distinct"
+        )
+    return records

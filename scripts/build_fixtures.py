@@ -19,8 +19,8 @@ from typing import Any, Final
 
 import pandas as pd
 
-from siteforge.config import get_settings
 from siteforge.datasets.masked import is_masked
+from siteforge.ingestion.manifest import verify_pinned
 from siteforge.ingestion.quality import cohort_frame, has_person_title, load_bronze
 
 FAMILY: Final[str] = "vall-d-hebron"
@@ -249,7 +249,9 @@ def main() -> None:
         sys.exit(f"Refused: {args.out} is frozen (ADR-007); pass --refreeze to rebuild it")
 
     manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
-    frame = cohort_frame(load_bronze(args.bronze), get_settings().country)
+    records = load_bronze(args.bronze)
+    verify_pinned(records, manifest)
+    frame = cohort_frame(records, manifest["filters"]["country"])
     rows = select_cases(frame)
     count = write_fixture(rows, args.out, manifest["snapshot_id"], manifest["extracted_at"])
     print(f"Wrote {count} rows to {args.out}")
