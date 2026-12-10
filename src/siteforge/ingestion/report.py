@@ -8,6 +8,7 @@ from typing import Any, Final
 import pandas as pd
 
 from siteforge.ingestion import quality
+from siteforge.ingestion.manifest import verify_pinned
 
 # August 2026 measurements on AACT, kept as the reference (ADR-002, ADR-006).
 AUGUST_COUNTS: Final[Mapping[str, int]] = {
@@ -81,7 +82,11 @@ def build_report(records: Sequence[dict[str, Any]], manifest: Mapping[str, Any])
 
     Returns:
         The report as Markdown.
+
+    Raises:
+        ValueError: If the records are not the ones the manifest pins.
     """
+    verify_pinned(records, manifest)
     country = str(manifest["filters"]["country"])
     df = quality.cohort_frame(records, country)
     counts = quality.summarize_cohort(df)
@@ -94,6 +99,8 @@ def build_report(records: Sequence[dict[str, Any]], manifest: Mapping[str, Any])
     near_misses = quality.city_near_misses(df)
     persons = quality.person_name_count(df)
     singletons = int((distribution["occurrences"] == 1).sum())
+    n_with_status = int(df["facility_status"].notna().sum())
+    with_status = f"{n_with_status:,} locations" if n_with_status else "no location"
 
     funnel = pd.DataFrame(manifest["funnel"])[["step", "remaining"]]
     strata_table = pd.DataFrame(
@@ -170,7 +177,7 @@ def build_report(records: Sequence[dict[str, Any]], manifest: Mapping[str, Any])
         "## 5. Completeness",
         "",
         "Share of facility rows with a null or blank value. `facility_status` is requested "
-        "(ADR-015) but the API returned it for no location in the cohort.",
+        f"(ADR-015) but the API returned it for {with_status} in the cohort.",
         "",
         markdown_table(quality.completeness(df, COMPLETENESS_COLUMNS), {"missing_share": ".1%"}),
         "",

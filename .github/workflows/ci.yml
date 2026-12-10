@@ -32,7 +32,7 @@ jobs:
         run: uv run mypy src
 
       - name: Tests with coverage
-        run: uv run pytest -q --cov=siteforge --cov-report=term-missing --cov-fail-under=50
+        run: uv run pytest -q --cov=siteforge --cov-report=term-missing --cov-fail-under=90
 
       - name: Notebook runs on the committed sample
         run: uv run pytest -q --nbmake notebooks/01_bronze_to_gold.ipynb

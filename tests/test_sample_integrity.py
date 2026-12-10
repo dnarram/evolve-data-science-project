@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 from siteforge.ingestion.bronze import assert_no_person_data, read_jsonl
-from siteforge.ingestion.manifest import file_sha256
+from siteforge.ingestion.manifest import content_fingerprint, file_sha256
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "data" / "manifests" / "sample.json"
@@ -24,5 +24,6 @@ def test_sample_matches_manifest() -> None:
         records = read_jsonl(path)
         assert len(records) == expected["records"]
         assert path.stat().st_size < 1 << 20, f"{name} exceeds 1 MB"
+        assert content_fingerprint(records) == manifest["fingerprint"]
         for record in records:
             assert_no_person_data(record)

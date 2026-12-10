@@ -22,7 +22,9 @@ def _check(manifest: dict, reference: Path, out: Path) -> None:
         read_valid_table(table.split("/")[1], out / f"{table}.parquet")
         if table != "gold/name_pairs":  # changes whenever the annotation advances
             assert manifest["tables"][table] == pinned["tables"][table], table
-    assert manifest["source"] == pinned["source"]
+    # Everything but the annotation's progress is a function of the source alone.
+    for section in ("source", "silver_summary", "coverage", "site_names", "exclusions"):
+        assert manifest[section] == pinned[section], section
 
 
 def test_pipeline_on_the_committed_sample(tmp_path: Path) -> None:
@@ -40,13 +42,52 @@ def test_pipeline_on_the_committed_sample(tmp_path: Path) -> None:
     assert second == first
 
 
-def test_a_source_that_does_not_match_its_manifest_is_refused(tmp_path: Path) -> None:
-    manifest = tmp_path / "bronze.json"
-    manifest.write_text(json.dumps({"snapshot_id": "x", "fingerprint": "0" * 64}))
-    with pytest.raises(ValueError, match="does not match"):
-        run_pipeline(
-            ROOT / "data/sample/studies.jsonl", manifest, ANNOTATIONS, tmp_path / "o", SETTINGS
-        )
+SAMPLE = ROOT / "data" / "sample" / "studies.jsonl"
+SAMPLE_MANIFEST = ROOT / "data" / "manifests" / "sample.json"
+
+
+def _manifest(tmp_path: Path, **changes: object) -> Path:
+    pinned = json.loads(SAMPLE_MANIFEST.read_text(encoding="utf-8")) | changes
+    path = tmp_path / "pinned.json"
+    path.write_text(json.dumps({k: v for k, v in pinned.items() if v is not None}))
+    return path
+
+
+@pytest.mark.parametrize(
+    ("changes", "message"),
+    [({"fingerprint": "0" * 64}, "do not match"), ({"fingerprint": None}, "no fingerprint")],
+)
+def test_a_source_its_manifest_does_not_pin_is_refused(
+    tmp_path: Path, changes: dict[str, object], message: str
+) -> None:
+    with pytest.raises(ValueError, match=message):
+        run_pipeline(SAMPLE, _manifest(tmp_path, **changes), ANNOTATIONS, tmp_path / "o", SETTINGS)
+
+
+def test_an_altered_sample_is_refused(tmp_path: Path) -> None:
+    lines = SAMPLE.read_text(encoding="utf-8").splitlines()
+    altered = tmp_path / "studies.jsonl"
+    altered.write_text("\n".join(lines[:-1]) + "\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="do not match"):
+        run_pipeline(altered, SAMPLE_MANIFEST, ANNOTATIONS, tmp_path / "o", SETTINGS)
+
+
+def test_another_country_than_the_extraction_is_refused(tmp_path: Path) -> None:
+    france = Settings(_env_file=None, country="France")
+    with pytest.raises(ValueError, match="extracted for 'Spain'"):
+        run_pipeline(SAMPLE, SAMPLE_MANIFEST, ANNOTATIONS, tmp_path / "o", france)
+
+
+def test_a_broken_contract_writes_nothing(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    def validate(table: str, frame: object) -> None:
+        if table == "name_pairs":  # the fifth of seven tables
+            raise ValueError("contract broken")
+
+    monkeypatch.setattr("siteforge.pipeline.validate", validate)
+    with pytest.raises(ValueError, match="contract broken"):
+        run_pipeline(SAMPLE, SAMPLE_MANIFEST, ANNOTATIONS, tmp_path / "o", SETTINGS)
+    assert not list((tmp_path / "o").rglob("*.parquet"))
+    assert not (tmp_path / "o" / "manifest.json").exists()
 
 
 @pytest.mark.data

@@ -1,7 +1,8 @@
 """Contracts of the Silver and Gold tables: columns, types, nullability, domains and keys.
 
-A contract is checked every time a table is built or read, so a change in what the registry
-returns fails loudly here instead of surfacing later as a wrong number.
+The pipeline checks a contract every time it builds a table, and ``read_valid_table`` every
+time one is read back, so a change in what the registry returns fails loudly here instead
+of surfacing later as a wrong number.
 """
 
 from pathlib import Path
@@ -81,6 +82,7 @@ CONTRACTS: Final[dict[str, pa.DataFrameSchema]] = {
         },
         strict=True,
         ordered=True,
+        unique=["nct_id", "source", "mesh_term"],
     ),
     # Gold. Its trial_conditions table is a copy of Silver's and shares that contract.
     "site_names": pa.DataFrameSchema(

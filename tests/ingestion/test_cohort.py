@@ -43,11 +43,12 @@ def test_each_filter_excludes_its_case_and_the_funnel_counts_them() -> None:
         study("TOO_EARLY", start="2009-12"),
         study("NO_START", start=None),
         study("NO_COMPLETION", completion=None),
+        study("BLANK_COMPLETION", completion="  "),
     ]
     kept, funnel = filter_cohort(records, SETTINGS)
     assert _ids(kept) == {"KEEP"}
     assert list(funnel) == list(FUNNEL_STEPS)
-    assert list(funnel.values()) == [9, 7, 6, 4, 2, 1]
+    assert list(funnel.values()) == [10, 8, 7, 5, 3, 1]
 
 
 def test_condition_matches_exact_term_in_meshes_or_ancestors() -> None:
