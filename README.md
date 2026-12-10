@@ -144,11 +144,11 @@ Directories appear as the corresponding phase is implemented.
 
 ### How the work is organised
 
-Implementation is delegated phase by phase to a coding agent. `docs/plan/` holds one
-self-contained file per phase, each with explicit tasks, closed decisions it may not
-revisit, and acceptance criteria expressed as runnable commands rather than prose.
-[`docs/plan/README.md`](docs/plan/README.md) describes the execution protocol and the
-tasks that require human annotation and therefore cannot be delegated.
+The work proceeds phase by phase. `docs/plan/` holds one self-contained file per phase,
+each with explicit tasks, closed decisions it may not revisit, and acceptance criteria
+expressed as runnable commands rather than prose.
+[`docs/plan/README.md`](docs/plan/README.md) describes the execution protocol and the tasks
+that rest on the author's own judgement, above all the hand annotation.
 
 ---
 

@@ -32,7 +32,7 @@ tests/api/test_routes.py
   carries its name variants so a caller searching for an institute by name still finds it
   (ADR-003).
 - Map-facing coordinates are municipal centroids and must be labelled as such (ADR-004).
-- No credentials in code; configuration comes from the environment (`CLAUDE.md`).
+- No credentials in code; configuration comes from the environment (`CONTRIBUTING.md`).
 
 ## Out of scope
 

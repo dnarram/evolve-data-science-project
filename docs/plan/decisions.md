@@ -352,9 +352,9 @@ trains that model. Where a rule below differs from the text above, the rule belo
 
 ## ADR-007 — Test fixtures are a documented exception to the no-versioned-data rule
 
-**Context.** `CLAUDE.md` forbids versioning AACT data or derived data files. But the test
-suite must run on a clean clone with no database, or the delegated agent cannot verify its
-own work and CI cannot run at all.
+**Context.** The project rules (`CONTRIBUTING.md`) forbid versioning AACT data or derived
+data files. But the test suite must run on a clean clone with no database, or no change can
+be verified and CI cannot run at all.
 
 **Decision.** Small JSON fixtures extracted from AACT are committed under `tests/fixtures/`,
 together with the script that generates them.
@@ -374,7 +374,7 @@ Three directories are committed on the same reasoning:
 - `data/manifests/` — extraction and fingerprint manifests (ADR-014). They contain no data
   rows.
 
-`.gitignore` and `.claudeignore` exclude `data/*`, not `data/`: git cannot re-include a file
+`.gitignore` excludes `data/*`, not `data/`: git cannot re-include a file
 whose parent directory is excluded, so negations under an excluded `data/` have no effect.
 
 Fixtures carry an extraction date and dump version in a `_meta` header and are **frozen**:
@@ -558,7 +558,7 @@ with the 2026-12-10 amendment of ADR-002.
 
 **Consequences.**
 
-- The project makes one claim it can measure. `README.md`, `CLAUDE.md`, `AGENTS.md` and
+- The project makes one claim it can measure. `README.md`, `CONTRIBUTING.md` and
   `docs/plan/README.md` promise nothing else, except under "future work".
 - The cohort filters of ADR-002 are kept, so the cohort and the annotation sample stay as
   measured. Their cost to the profile is stated wherever a profile is shown. Applied in
@@ -579,7 +579,7 @@ with the 2026-12-10 amendment of ADR-002.
 
 **Context.** The coursework brief asks for a reproducible Bronze → Silver → Gold flow. The
 registry is refreshed daily, so "the same data" has no meaning unless the extraction is
-pinned. Registry data is never committed in bulk (`CLAUDE.md`).
+pinned. Registry data is never committed in bulk (`CONTRIBUTING.md`).
 
 **Decision.**
 

@@ -18,11 +18,12 @@ CONTRIBUTING.md
 ## Closed decisions
 
 - Lint, format check, type check and tests run before any change is considered complete
-  (`CLAUDE.md`). CI runs exactly those commands, nothing weaker.
+  (`CONTRIBUTING.md`). CI runs exactly those commands, nothing weaker.
 - The suite runs with no database and no data: tests marked `db` or `data` are deselected
   by default (phase-00).
 - Licence: MIT for the code. Data keeps the terms of its source (ADR-014, ADR-006).
-- No credentials in code or in CI configuration (`CLAUDE.md`). CI needs no secret at all.
+- No credentials in code or in CI configuration (`CONTRIBUTING.md`). CI needs no secret at
+  all.
 
 ## Out of scope
 
@@ -73,7 +74,7 @@ Keep the existing hooks. Add the `Yelp/detect-secrets` hook with
   phase, named `<type>/<phase>-<subject>`. Merge only with CI green.
 - Where tests live (`tests/`, mirroring `src/siteforge/`), how to run them, and what the
   `db` and `data` markers mean.
-- The commands that must pass before a pull request, copied from `CLAUDE.md`.
+- The commands that must pass before a pull request.
 - Commit messages in English, conventional prefixes (`feat:`, `fix:`, `docs:`, `test:`,
   `ci:`).
 
