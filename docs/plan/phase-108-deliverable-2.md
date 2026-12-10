@@ -15,6 +15,7 @@ docs/en/02_data_and_preparation.md            (new, the English version)
 docs/en/img/02_site_names.png                 (generated, committed)
 notebooks/01_bronze_to_gold.ipynb
 src/siteforge/datasets/figures.py
+scripts/make_figures.py                        (thin: draws both figures from the manifest)
 tests/datasets/test_figures.py
 tests/test_docs.py
 README.md                                      (modify)
