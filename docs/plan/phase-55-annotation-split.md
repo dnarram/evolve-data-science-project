@@ -121,7 +121,7 @@ message naming HUMAN-02.
 
 ## Manual verification
 
-None for the agent. The round itself is run later, by the author's decision: when the
+None in this phase. The round itself is run later, by the author's decision: when the
 annotation is finished, or at a deliverable's cut-off, run the dry run, read the counts
 with the author, then run `--round 1` and commit `data/annotations/site_split.csv` in a
 pull request of its own.

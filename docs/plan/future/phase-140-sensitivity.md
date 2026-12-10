@@ -32,7 +32,7 @@ tests/models/test_sensitivity.py
 - Ranking stability is the right quantity, not target error. The product ranks sites; if the
   ranking barely moves under a different allocation, the uniform assumption is harmless for
   the intended use even though it is certainly wrong in detail.
-- Deterministic seeds throughout (`CLAUDE.md`).
+- Deterministic seeds throughout (`CONTRIBUTING.md`).
 
 ## Out of scope
 

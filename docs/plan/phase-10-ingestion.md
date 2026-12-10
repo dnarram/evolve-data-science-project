@@ -30,8 +30,9 @@ tests/ingestion/test_load_aact.py
 ## Closed decisions
 
 - No credentials in code. The database URL and the dump URL come from environment variables
-  via `.env`. (`CLAUDE.md`)
-- AACT data is never versioned. Only the code that downloads and loads it. (`CLAUDE.md`)
+  via `.env`. (`CONTRIBUTING.md`)
+- AACT data is never versioned. Only the code that downloads and loads it.
+  (`CONTRIBUTING.md`)
 - If restored, the dump is restored whole; the cohort is still carved out by phase-15's
   query, which reads only allowlisted tables (ADR-002, ADR-015).
 - Tests that need a live database carry `@pytest.mark.db` and are excluded by default.

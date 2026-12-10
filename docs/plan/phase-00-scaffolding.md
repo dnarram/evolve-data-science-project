@@ -15,20 +15,19 @@ src/siteforge/ingestion/__init__.py
 tests/{__init__,test_config,test_cli}.py
 data/README.md
 .gitignore            (modify)
-.claudeignore         (modify)
 ```
 
 ## Closed decisions
 
-- Dependency management is `uv`. Never `pip install`. (`CLAUDE.md`)
+- Dependency management is `uv`. Never `pip install`. (`CONTRIBUTING.md`)
 - No credentials in code. Everything comes from environment variables via `.env`, which is
-  never committed. (`CLAUDE.md`)
+  never committed. (`CONTRIBUTING.md`)
 - Country and indication are configuration values, not literals in code (ADR-002).
 - Schema enum literals are uppercase: `'INTERVENTIONAL'`, `'ACTUAL'` (ADR-005).
 - `data/annotations/`, `data/sample/`, `data/manifests/` and `tests/fixtures/` are committed
   on purpose; everything else under `data/` is ignored (ADR-007, ADR-014).
 - Declare only what this phase uses; later phases add their own dependencies and packages
-  (`CLAUDE.md`: no speculative configuration).
+  (`CONTRIBUTING.md`: no speculative configuration).
 
 ## Out of scope
 
@@ -108,7 +107,7 @@ password. `data/README.md`: what each subdirectory holds, which ones are committ
 
 ### T00.5 — Ignore files
 
-`.gitignore` and `.claudeignore` must exclude `data/*`, **not** `data/`: git cannot
+`.gitignore` must exclude `data/*`, **not** `data/`: git cannot
 re-include a file whose parent directory is excluded. Then negate `data/README.md`,
 `data/annotations/`, `data/sample/`, `data/manifests/`, and — because `*.csv` is excluded
 globally — `data/annotations/*.csv` and `data/sample/*.csv`.

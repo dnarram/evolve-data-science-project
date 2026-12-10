@@ -24,13 +24,13 @@ tests/test_pipeline_smoke.py
 ## Closed decisions
 
 - Reproducibility is a requirement, not a preference: anyone must be able to clone the repo,
-  follow the README, and reproduce the results (`CLAUDE.md`).
-- Dependencies are pinned and seeds are deterministic (`CLAUDE.md`).
+  follow the README, and reproduce the results (`CONTRIBUTING.md`).
+- Dependencies are pinned and seeds are deterministic (`CONTRIBUTING.md`).
 - AACT data is never versioned. The repository contains the code that downloads and loads it,
-  never the data (`CLAUDE.md`).
+  never the data (`CONTRIBUTING.md`).
 - The committed fixtures and the gold standard are the documented exceptions (ADR-007).
 - The academic deliverables under `docs/entregas/` are Spanish-language and must not be
-  translated, edited or renamed (`CLAUDE.md`).
+  translated, edited or renamed (`CONTRIBUTING.md`).
 
 ## Out of scope
 
