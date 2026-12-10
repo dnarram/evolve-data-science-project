@@ -69,7 +69,7 @@ and report its exact output. Do not start any other phase.
 | 3 | `phase-15-bronze.md` | Cohort extraction from the registry API to Bronze, manifests, sample | Done |
 | 4 | `phase-20-cohort-eda.md` | Data-quality report from the Bronze extract | Done |
 | 5 | `phase-35-silver.md` | Typed Silver tables, contracts, masked sites (ADR-016) | Done |
-| 6 | `phase-50-gold-standard-tooling.md` | Annotation sample, template, guide and validation | |
+| 6 | `phase-50-gold-standard-tooling.md` | Annotation sample, template, guide and validation | Done |
 | 7 | `phase-30-fixtures.md` | Frozen test fixture with the name pathologies | |
 | 8 | `phase-40-er-normalization.md` | Deterministic site-name normalization | |
 | 9 | `phase-55-annotation-split.md` | Train/test split of the annotation by site, in rounds | |
@@ -109,7 +109,7 @@ run in parallel with the phases rather than blocking the sequence when reached.
 |----|------|--------|--------|
 | HUMAN-00 | Confirm access to the data source and read its terms of use | `phase-15` | **Done** (2026-12-10, ADR-014): the registry's API needs no account; the terms are recorded |
 | HUMAN-01 | Write by hand the campus dictionary, `data/annotations/campus_dictionary.csv`: each research institute or foundation and its parent hospital | `phase-75` (real training) | Verification done (2026-08-30, ADR-006): institutes are not in the Catálogo Nacional de Hospitales. The dictionary itself is outstanding |
-| HUMAN-02 | Annotate the sampled names into `data/annotations/site_gold_standard.csv` | `phase-75`, `phase-90` | Outstanding: 476 names (ADR-006). The template comes from `phase-50` |
+| HUMAN-02 | Annotate the sampled names into `data/annotations/site_gold_standard.csv` | `phase-75`, `phase-90` | Template drawn 2026-12-10: 476 names (276 head, 100 mid, 100 tail). Annotation outstanding; guide in `data/annotations/README.md` |
 
 **HUMAN-02.** Phase 50 draws the sample once — 276 head names, 100 middle, 100 tail, seed
 42 — and writes a template with the three columns the author fills in. Whatever is drawn is

@@ -289,7 +289,9 @@ trains that model. Where a rule below differs from the text above, the rule belo
 
 - **The sample is drawn by phase 50** from the Bronze extract, with the threshold, sizes and
   seed above: 276 + 100 + 100 = 476 names. Once drawn it is the canonical sample: no script
-  redraws it, replaces it or writes to the annotated file.
+  redraws it, replaces it or writes to the annotated file. Drawn on 2026-12-10 from the
+  extract fingerprinted in `data/manifests/bronze.json` (data timestamp
+  2026-12-09T10:00:05), into `data/annotations/site_gold_standard_template.csv`.
 - **Labels.** Two annotated names form a positive pair when they carry the same `site_id`,
   and a negative pair otherwise. No pair is labelled by hand. A `site_id` is a lowercase slug
   or a registry code, matching `^[a-z0-9]+(-[a-z0-9]+)*$`, so that a typing variant cannot
