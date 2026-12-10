@@ -1,0 +1,76 @@
+import logging
+from pathlib import Path
+
+import pytest
+
+from siteforge.entity_resolution.campus_aliases import (
+    apply_campus_aliases,
+    load_campus_dictionary,
+    tokens,
+)
+
+
+def test_tokens() -> None:
+    assert tokens("hospital universitario vall d'hebron (vhio)") == {
+        "hospital", "universitario", "vall", "d", "hebron", "vhio"
+    }  # fmt: skip
+
+
+def test_a_missing_dictionary_is_empty_and_names_the_human_task(
+    tmp_path: Path, caplog: pytest.LogCaptureFixture
+) -> None:
+    with caplog.at_level(logging.WARNING):
+        assert load_campus_dictionary(tmp_path / "campus_dictionary.csv") == {}
+    assert "HUMAN-01" in caplog.text
+
+
+def test_loading_the_dictionary(tmp_path: Path) -> None:
+    path = tmp_path / "campus_dictionary.csv"
+    path.write_text(
+        "institute_token,hospital_token,campus\n"
+        " VHIO ,hebron,Vall d'Hebron\n"
+        "vhir,hebron,Vall d'Hebron\n",
+        encoding="utf-8",
+    )
+    assert load_campus_dictionary(path) == {"vhio": "hebron", "vhir": "hebron"}
+
+
+@pytest.mark.parametrize(
+    ("content", "message"),
+    [
+        ("institute_token,campus\nvhio,x\n", "missing columns"),
+        ("institute_token,hospital_token,campus\nvhio,,x\n", "needs"),
+        ("institute_token,hospital_token,campus\nvhio,hebron,x\nvhio,paz,y\n", "repeat"),
+    ],
+)
+def test_a_malformed_dictionary_raises(tmp_path: Path, content: str, message: str) -> None:
+    path = tmp_path / "campus_dictionary.csv"
+    path.write_text(content, encoding="utf-8")
+    with pytest.raises(ValueError, match=message):
+        load_campus_dictionary(path)
+
+
+def test_institutes_take_their_hospitals_identifier() -> None:
+    clusters = {
+        "hospital universitario vall d'hebron": "hebron",
+        "hospital vall d hebron": "hebron",
+        "vhio": "vhio",
+        "vall d'heborn university hospital vhio": "heborn",
+        "hospital del mar": "mar",
+    }
+    out = apply_campus_aliases(clusters, {"vhio": "hebron"})
+    assert out["vhio"] == out["vall d'heborn university hospital vhio"] == "hebron"
+    assert out["hospital del mar"] == "mar"
+    assert clusters["vhio"] == "vhio"  # the input is left as it was
+
+
+def test_the_target_is_the_site_with_most_hospital_names() -> None:
+    clusters = {"a hebron": "big", "b hebron": "big", "c hebron": "small", "vhio": "vhio"}
+    assert apply_campus_aliases(clusters, {"vhio": "hebron"})["vhio"] == "big"
+    tie = {"a hebron": "zeta", "b hebron": "alfa", "vhio": "vhio"}
+    assert apply_campus_aliases(tie, {"vhio": "hebron"})["vhio"] == "alfa"
+
+
+def test_an_entry_with_no_target_changes_nothing() -> None:
+    clusters = {"vhio": "vhio", "hospital del mar": "mar"}
+    assert apply_campus_aliases(clusters, {"vhio": "hebron"}) == clusters
