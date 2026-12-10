@@ -26,7 +26,7 @@ def _api(records: list[dict[str, Any]], timestamps: list[str]) -> httpx.Client:
     def handler(request: httpx.Request) -> httpx.Response:
         if request.url.path.endswith("/version"):
             return httpx.Response(200, json={"apiVersion": "2.0.5", "dataTimestamp": next(stamps)})
-        return httpx.Response(200, json={"studies": records})
+        return httpx.Response(200, json={"studies": records, "totalCount": len(records)})
 
     return httpx.Client(base_url="https://api.test/v2", transport=httpx.MockTransport(handler))
 

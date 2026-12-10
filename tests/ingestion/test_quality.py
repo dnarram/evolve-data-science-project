@@ -4,6 +4,7 @@ import pandas as pd
 import pytest
 
 from siteforge.ingestion import quality
+from siteforge.ingestion.manifest import content_fingerprint
 from siteforge.ingestion.report import build_report, markdown_table
 
 
@@ -168,7 +169,7 @@ def test_report_ends_with_the_memoria_line_and_lists_no_person_name() -> None:
         "source": {"api_version": "2.0.5"},
         "snapshot_id": "2026-12-09T10:00:05",
         "extracted_at": "2026-12-10T09:30:00Z",
-        "fingerprint": "abc",
+        "fingerprint": content_fingerprint(RECORDS),
         "filters": {
             "country": "Spain",
             "study_type": "INTERVENTIONAL",
@@ -185,6 +186,8 @@ def test_report_ends_with_the_memoria_line_and_lists_no_person_name() -> None:
     assert "Data: ClinicalTrials.gov" in report
     assert "processed by ClinicalTrials.gov on 2026-12-09T10:00:05" in report
     assert "no value changed" in report
+    with pytest.raises(ValueError, match="do not match"):
+        build_report(RECORDS[:-1], manifest)
 
 
 def test_withhold_person_names() -> None:
