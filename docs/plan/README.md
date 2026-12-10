@@ -75,7 +75,7 @@ and report its exact output. Do not start any other phase.
 | 9 | `phase-55-annotation-split.md` | Train/test split of the annotation by site, in rounds | Done |
 | 10 | `phase-104-gold.md` | Gold tables, labelled name pairs, data dictionary, pipeline command | Done |
 | 11 | `phase-108-deliverable-2.md` | Deliverable 2 document and its English version, notebook, README | Done |
-| 12 | `phase-60-er-blocking.md` | Candidate generation | |
+| 12 | `phase-60-er-blocking.md` | Candidate generation | Done |
 | 13 | `phase-70-er-similarity.md` | Name-similarity features and the unsupervised baseline | |
 | 14 | `phase-75-pair-classifier.md` | The pair classifier, trained on the train side | Needs HUMAN-01 and HUMAN-02 |
 | 15 | `phase-80-er-clustering.md` | Canonical site identifiers | |
