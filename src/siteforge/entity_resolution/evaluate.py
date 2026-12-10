@@ -7,7 +7,7 @@ resampling sites, because pairs from one site are not independent.
 """
 
 import math
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from typing import Any, Final
 
 import numpy as np
@@ -15,7 +15,12 @@ import pandas as pd
 
 from siteforge.datasets.masked import is_masked
 from siteforge.datasets.pairs import PAIR_STRATA
-from siteforge.entity_resolution.annotation import AMBIGUOUS, MASKED, annotation_status
+from siteforge.entity_resolution.annotation import (
+    AMBIGUOUS,
+    MASKED,
+    annotation_status,
+    names_with_side,
+)
 from siteforge.entity_resolution.classifier import PairClassifier, training_fingerprint
 from siteforge.entity_resolution.similarity import baseline_same_site
 from siteforge.ingestion.quality import withhold_person_names
@@ -23,7 +28,6 @@ from siteforge.ingestion.report import markdown_table
 
 TEST: Final[str] = "test"
 SYSTEMS: Final[tuple[str, ...]] = ("b1", "b2", "b3", "model")
-BASELINES: Final[tuple[str, ...]] = ("b1", "b2", "b3")
 STRATA_AND_ALL: Final[tuple[str, ...]] = (*PAIR_STRATA, "all")
 RESAMPLES: Final[int] = 1000
 
@@ -60,6 +64,23 @@ def check_fingerprint(classifier: PairClassifier, name_pairs: pd.DataFrame) -> N
         raise ValueError("the model was trained on other train-side pairs: it is stale")
 
 
+def check_frozen(classifier: PairClassifier, current: Mapping[str, str]) -> None:
+    """Refuse to evaluate if a file frozen at training time has changed since (ADR-006).
+
+    Args:
+        classifier: The trained classifier.
+        current: Output of :func:`siteforge.entity_resolution.annotation.frozen_inputs` now.
+
+    Raises:
+        ValueError: naming the files whose content differs from the one the model recorded.
+    """
+    changed = sorted(
+        name for name, digest in classifier.frozen_inputs.items() if current.get(name) != digest
+    )
+    if changed:
+        raise ValueError(f"changed since the model was trained, against the freeze: {changed}")
+
+
 def predict_systems(test_pairs: pd.DataFrame, classifier: PairClassifier) -> pd.DataFrame:
     """Return the test-side pairs with a boolean column per system: b1, b2, b3 and model.
 
@@ -83,11 +104,9 @@ def predict_systems(test_pairs: pd.DataFrame, classifier: PairClassifier) -> pd.
 def _prf(tp: float, predicted: float, actual: float) -> tuple[float, float, float]:
     precision = tp / predicted if predicted else math.nan
     recall = tp / actual if actual else math.nan
-    if math.isnan(precision) or math.isnan(recall):
-        return precision, recall, math.nan
-    if precision + recall == 0:
-        return precision, recall, 0.0
-    return precision, recall, 2 * precision * recall / (precision + recall)
+    # 2TP / (predicted + actual): 0, not undefined, for a system that links nothing.
+    f1 = 2 * tp / (predicted + actual) if actual else math.nan
+    return precision, recall, f1
 
 
 def pairwise_prf(
@@ -101,7 +120,8 @@ def pairwise_prf(
         weights: Optional weight of each pair.
 
     Returns:
-        Precision, recall and F1; ``nan``, never 0, where a denominator is zero.
+        Precision, recall and F1; ``nan``, never 0, where a denominator is zero. F1 is
+        ``2TP / (predicted + actual)``, so it is ``nan`` only when no pair is positive.
     """
     p = predicted.to_numpy(dtype=bool)
     t = truth.to_numpy(dtype=bool)
@@ -403,12 +423,18 @@ def build_report(
         .astype(int)
         .reset_index()
     )
-    sides = split.groupby("split").size().rename("sites").reset_index()
+    sides = (
+        names_with_side(gold, split)
+        .groupby("split")
+        .agg(sites=("site_id", "nunique"), names=("name", "size"))
+        .reset_index()
+    )
     by_side = (
         name_pairs.groupby(["split", "pair_stratum"], observed=True)["same_site"]
         .agg(pairs="size", positive="sum")
         .reset_index()
     )
+    by_side["positive_share"] = by_side["positive"] / by_side["pairs"]
     test_positive = pairs.loc[pairs["same_site"].astype(bool)]
     largest = test_positive["site_a"].value_counts()
     largest_share = largest.iloc[0] / len(test_positive) if len(test_positive) else math.nan
@@ -417,7 +443,6 @@ def build_report(
         [evaluate_by_stratum(pairs, s).assign(system=s) for s in systems], ignore_index=True
     )
     intervals = site_bootstrap(pairs, systems, n_resamples, seed)
-    f1 = intervals.loc[intervals["quantity"].str.endswith("_f1")]
     coefficients = dict(zip(classifier.feature_names, classifier.model.coef_[0], strict=True))
     false_merges, missed = worst_errors(pairs)
 
@@ -437,7 +462,7 @@ def build_report(
         "",
         markdown_table(sides),
         "",
-        markdown_table(by_side),
+        markdown_table(by_side, {"positive_share": ".1%"}),
         "",
         f"The largest test site supplies {_format(largest_share)} of the test positives.",
         "",
@@ -459,10 +484,11 @@ def build_report(
             results[["system", "stratum", "precision", "recall", "f1", "n_pairs", "n_positive"]]
         ),
         "",
-        f"F1 intervals from {n_resamples} site resamples (2.5–97.5 %); `model_minus_*` is the "
-        "difference on the same resamples.",
+        f"Intervals from {n_resamples} site resamples (2.5–97.5 %); `model_minus_*` is the F1 "
+        "difference on the same resamples, and `n_nan` counts the resamples left out because "
+        "the quantity was undefined.",
         "",
-        markdown_table(f1),
+        markdown_table(intervals),
         "",
         "## 4. Blocking recall on the positive test pairs",
         "",

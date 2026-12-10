@@ -103,6 +103,11 @@ word with its hospital, so that clustering can join them (ADR-003, phase 80). Co
 
 It is needed before the classifier is trained (phase 75), not before you start annotating.
 
+One institute token maps to one hospital. An institute with several sites, such as the
+Institut Català d'Oncologia (Bellvitge, Badalona, Girona), cannot be expressed and must not
+be listed: its row would pull every one of its sites into a single hospital. Annotate each
+of its sites as its own `site_id` instead.
+
 ## Source and terms
 
 The names come from **ClinicalTrials.gov**, a database of the U.S. National Library of

@@ -51,9 +51,9 @@ def pairwise_prf(predicted: pd.Series, truth: pd.Series,
 
 `b1` is equality of the raw names, `b2` of the normalized names, `b3` is
 `baseline_same_site`, `model` is the classifier's probability at or above its threshold.
-The annotation's unit is the distinct raw name, so `b1` links nothing: recall 0 by
-construction; it stays because it states what doing nothing achieves. A metric whose
-denominator is zero is `nan`, never 0.
+The annotation's unit is the distinct raw name, so `b1` links nothing: recall and F1 are 0
+by construction; it stays as the floor. A metric whose denominator is zero is `nan`, never
+0; F1 is `2TP / (predicted + actual)`, so it is `nan` only when no pair is positive.
 
 ### T90.2 — By stratum, with intervals
 
@@ -118,7 +118,7 @@ site-identification section of the thesis report"** and the list of tables it co
 
 - Synthetic frames only; no annotation needed.
 - `pairwise_prf` is `(1.0, 1.0, 1.0)` for perfect predictions; linking everything gives
-  recall 1.0 and precision below 1.0; linking nothing gives recall 0.0 and `nan` precision.
+  recall 1.0 and precision below 1.0; linking nothing gives `nan` precision and F1 0.0.
 - `evaluate_by_stratum` counts positives per stratum, and raises a clear error when
   `pair_stratum` is missing.
 - `site_bootstrap` is reproducible under a seed; on a balanced synthetic set its interval
@@ -126,7 +126,7 @@ site-identification section of the thesis report"** and the list of tables it co
 - `blocking_recall_by_stratum` is 1.0 when every positive pair is a candidate, and drops
   by the right fraction when one is removed. `masked_detection` gives the expected
   precision and recall on a hand-built frame.
-- The script refuses a stale `training_fingerprint`, and an existing report without `--rerun`.
+- The script refuses a stale model, a changed frozen input, and a report without `--rerun`.
 
 ## Acceptance criteria
 
