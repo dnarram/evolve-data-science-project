@@ -190,6 +190,23 @@ def test_report_ends_with_the_thesis_line_and_lists_no_person_name() -> None:
         build_report(RECORDS[:-1], manifest)
 
 
+@pytest.mark.parametrize(
+    ("name", "titled"),
+    [
+        ("Instituto Dr Rosell", True),
+        ("Hospital Dra. Example", True),
+        ("Hospital Universitario Doctor Peset", True),
+        ("Centro Doctora Example", True),
+        ("ICO-H.U.Dr.J.Trueta", True),
+        ("Hospital Clinic", False),
+        ("Hospital Doctoral", False),
+        ("Centro Drago", False),
+    ],
+)
+def test_has_person_title(name: str, titled: bool) -> None:
+    assert quality.has_person_title(name) is titled
+
+
 def test_withhold_person_names() -> None:
     out = quality.withhold_person_names(pd.Series(["Instituto Dr Rosell", "Hospital Clinic", None]))
     assert out.tolist()[:2] == [quality.PERSON_NAME_PLACEHOLDER, "Hospital Clinic"]

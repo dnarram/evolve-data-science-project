@@ -70,7 +70,7 @@ def build_site_names(facility_rows: pd.DataFrame) -> pd.DataFrame:
 def build_site_trials(facility_rows: pd.DataFrame, trials: pd.DataFrame) -> pd.DataFrame:
     """Return one row per site key and trial, from the rows whose name status is 'named'.
 
-    The site key is the normalized name. A site listed twice in one trial counts once; a
+    The site key is the normalized name. A site key repeated in one trial counts once; a
     trial without a phase gets ``"UNKNOWN"``.
 
     Args:
@@ -92,6 +92,25 @@ def build_site_trials(facility_rows: pd.DataFrame, trials: pd.DataFrame) -> pd.D
     joined["phase"] = joined["phase"].fillna(UNKNOWN_PHASE).astype("string")
     ordered = joined.sort_values(["site_key", "nct_id"], ignore_index=True)
     return ordered[list(SITE_TRIAL_COLUMNS)]
+
+
+def distinct_name_counts(site_names: pd.DataFrame) -> dict[str, int]:
+    """Count the distinct names of `site_names`, as registered and after normalization.
+
+    A name that normalizes to nothing is not a normalized name, so the empty string is not
+    counted.
+
+    Args:
+        site_names: Output of :func:`build_site_names`.
+
+    Returns:
+        ``distinct_raw`` and ``distinct_normalized``.
+    """
+    normalized = site_names["name_normalized"]
+    return {
+        "distinct_raw": len(site_names),
+        "distinct_normalized": int(normalized[normalized != ""].nunique()),
+    }
 
 
 def gold_exclusions(facility_rows: pd.DataFrame, site_trials: pd.DataFrame) -> dict[str, int]:

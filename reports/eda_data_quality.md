@@ -178,7 +178,7 @@ City spellings that look like a variant of a more frequent spelling. These are c
 
 ## 8. Personal data
 
-137 facility rows (88 distinct names) carry a physician's title such as `Dr`, usually the public name of an institution. They are counted, never listed, and never linked to another source (ADR-015). No field naming a person was requested or received.
+187 facility rows (107 distinct names) carry a physician's title, `Dr` or `Doctor`, usually the public name of an institution. They are counted, never listed, and never linked to another source (ADR-015). No field naming a person was requested or received.
 
 ---
 

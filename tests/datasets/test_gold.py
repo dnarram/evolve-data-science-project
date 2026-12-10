@@ -11,6 +11,7 @@ from siteforge.datasets.gold import (
     SITE_TRIAL_COLUMNS,
     build_site_names,
     build_site_trials,
+    distinct_name_counts,
     gold_exclusions,
     stratum_of,
 )
@@ -110,6 +111,13 @@ def test_a_name_that_normalizes_to_nothing_is_excluded() -> None:
     trials = build_site_trials(silver.facility_rows, silver.trials)
     assert trials["site_key"].tolist() == ["hospital a"]
     assert gold_exclusions(silver.facility_rows, trials)["empty_after_normalization"] == 1
+
+
+def test_a_name_that_normalizes_to_nothing_is_not_a_normalized_name() -> None:
+    silver = build_silver([_trial("NCT00000001", ["Hospital A", "Hospital A.", "- -"])], SETTINGS)
+    names = build_site_names(silver.facility_rows)
+    assert sorted(names["name_normalized"]) == ["", "hospital a", "hospital a"]
+    assert distinct_name_counts(names) == {"distinct_raw": 3, "distinct_normalized": 1}
 
 
 def test_gold_trial_conditions_is_silvers(silver: SilverTables) -> None:
