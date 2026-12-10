@@ -9,7 +9,7 @@ and ADR-007 for the exceptions.
 | Directory | Content | Committed |
 |---|---|---|
 | `bronze/` | The cohort's study records exactly as the API returns them, one JSON object per line | No |
-| `silver/` | Typed and cleaned tables | No |
+| `silver/` | Typed tables: types change, values never do; rows are flagged, never dropped | No |
 | `gold/` | The tables the modelling phase consumes | No |
 | `sample_run/` | Silver and Gold built from the sample by `siteforge pipeline --source sample` | No |
 | `manifests/` | Extraction metadata: API version and data timestamp, search, filters, funnel, counts, content fingerprints. No records | Yes |

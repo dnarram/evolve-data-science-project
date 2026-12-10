@@ -29,7 +29,7 @@ from siteforge.entity_resolution.annotation import (
 )
 from siteforge.entity_resolution.normalize import normalize_name
 from siteforge.ingestion.bronze import read_jsonl
-from siteforge.ingestion.manifest import content_fingerprint
+from siteforge.ingestion.manifest import verify_pinned
 
 # Primary key of each table, which also orders its rows for fingerprinting.
 TABLE_KEYS: Final[dict[str, tuple[str, ...]]] = {
@@ -69,15 +69,23 @@ def run_pipeline(
         The manifest written to ``<out>/manifest.json``.
 
     Raises:
-        ValueError: if the Bronze records do not match their manifest's fingerprint, or the
-            annotation or the split is invalid.
-        pandera.errors.SchemaErrors: if a table breaks its contract.
+        ValueError: if the Bronze records do not match their manifest's fingerprint, the
+            manifest carries none, ``settings.country`` is not the country the records were
+            extracted for, or the annotation or the split is invalid.
+        pandera.errors.SchemaErrors: if a table breaks its contract; nothing is written.
     """
     records = read_jsonl(source)
     pinned = json.loads(source_manifest.read_text(encoding="utf-8"))
-    fingerprint = content_fingerprint(records)
-    if "fingerprint" in pinned and pinned["fingerprint"] != fingerprint:
-        raise ValueError(f"{source} does not match {source_manifest}: re-extract or re-pin")
+    try:
+        fingerprint = verify_pinned(records, pinned)
+    except ValueError as error:
+        raise ValueError(f"{source} and {source_manifest}: {error}") from error
+    extracted_for = pinned["filters"]["country"]
+    if settings.country != extracted_for:
+        raise ValueError(
+            f"{source} was extracted for {extracted_for!r}, but the configured country is "
+            f"{settings.country!r}"
+        )
 
     silver = build_silver(records, settings)
     gold, split = _annotation(annotations)
@@ -95,9 +103,12 @@ def run_pipeline(
         "gold/site_trials": site_trials,
         "gold/trial_conditions": silver.trial_conditions,
     }
-    manifest_tables: dict[str, dict[str, Any]] = {}
+    # Every contract is checked before any file is written, so a failed run cannot leave new
+    # tables next to an old manifest.
     for path, frame in tables.items():
         validate(path.split("/")[1], frame)
+    manifest_tables: dict[str, dict[str, Any]] = {}
+    for path, frame in tables.items():
         write_table(frame, out / f"{path}.parquet")
         manifest_tables[path] = {
             "rows": len(frame),

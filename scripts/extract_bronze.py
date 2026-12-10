@@ -38,7 +38,11 @@ def main() -> None:
     sample_path = write_jsonl(sample, args.sample_dir / "studies.jsonl")
     write_manifest(
         sample_manifest(
-            extract.data_timestamp, sample_path, settings.random_seed, args.sample_trials
+            extract.data_timestamp,
+            sample_path,
+            settings.random_seed,
+            args.sample_trials,
+            extract.filters,
         ),
         args.manifest_dir / "sample.json",
     )

@@ -75,7 +75,7 @@ def _checks(record: dict[str, Any], settings: Settings) -> tuple[bool, ...]:
         design.get("studyType") == settings.study_type,
         _get(design, "enrollmentInfo", "type") == settings.enrollment_type,
         start is not None and start >= settings.start_date_min,
-        bool(completion),
+        isinstance(completion, str) and bool(completion.strip()),
     )
 
 

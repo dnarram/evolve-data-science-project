@@ -39,7 +39,7 @@ Triggers: `push` to `main` and every `pull_request`. One job on `ubuntu-latest`:
 3. `uv run ruff check .`
 4. `uv run ruff format --check .`
 5. `uv run mypy src`
-6. `uv run pytest -q --cov=siteforge --cov-report=term-missing --cov-fail-under=50`
+6. `uv run pytest -q --cov=siteforge --cov-report=term-missing --cov-fail-under=90`
 7. Dependency audit:
    `uv export --frozen --no-emit-project --format requirements.txt -o requirements-audit.txt`
    then `uvx pip-audit --disable-pip --require-hashes -r requirements-audit.txt`.
@@ -49,7 +49,7 @@ Triggers: `push` to `main` and every `pull_request`. One job on `ubuntu-latest`:
 No step carries `continue-on-error`. A red step makes the run red. Pin each action to a tag that
 exists: `astral-sh/setup-uv` publishes only full versions (`v10.4.2`), no major tag.
 
-The coverage threshold starts at 50 %. Raise it once real coverage has been measured; never
+The coverage threshold started at 50 % and is 90 % since real coverage was measured (99 %); never
 lower it to make a run pass.
 
 ### T05.2 — `.secrets.baseline`
@@ -89,7 +89,7 @@ evidence; the pull request number goes in this phase's report.
 uv run ruff check .                 → All checks passed!
 uv run ruff format --check .        → no files would be reformatted
 uv run mypy src                     → Success: no issues found
-uv run pytest -q --cov=siteforge --cov-fail-under=50
+uv run pytest -q --cov=siteforge --cov-fail-under=90
                                     → 0 failed; report the coverage figure
 uv export --frozen --no-emit-project --format requirements.txt -o /tmp/sf-req.txt && uvx pip-audit --disable-pip --require-hashes -r /tmp/sf-req.txt
                                     → No known vulnerabilities found
