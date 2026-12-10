@@ -1,5 +1,9 @@
 # Phase 170 — Streamlit demo
 
+> **Status: future work (ADR-013).** This phase is outside the MVP and must not be
+> implemented. It is kept as it was designed in August 2026, before the scope was cut,
+> so paths, counts and cross-references in it may be out of date.
+
 ## Goal
 
 A demo interface where a user describes a protocol and sees the ranked sites, the selected

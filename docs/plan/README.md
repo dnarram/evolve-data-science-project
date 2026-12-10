@@ -16,23 +16,41 @@ files:
 Nothing else. If a phase file seems to depend on knowledge you do not have, that is a defect
 in the phase file — report it instead of guessing.
 
+## Scope
+
+The MVP answers one question (ADR-013): *given a protocol (indication and phase), which
+Spanish sites have demonstrable experience in similar trials, and which trials prove it?*
+
+It is demonstrated with one metric: pairwise precision, recall and F1 of a supervised pair
+classifier ("are these two names the same site?") on the test side of a hand annotation, by
+stratum, against three baselines — plus the share of facility rows that can be given an
+identity at all.
+
+Recruitment prediction, the stop-reason classifier, portfolio optimization and the demo UI
+are **future work**. Their phase files are kept in `docs/plan/future/` and are not executed.
+Widening the scope means amending ADR-013 first.
+
 ## Execution protocol
 
-- Phases run in **ascending numeric order**. Numbers advance in tens so an intermediate
-  phase can be inserted later without renumbering everything; phases 05 and 15 were inserted
-  that way. Phase 10 is optional (ADR-002) and is skipped unless working offline.
-- The order after phase 20 is being revised together with the project's scope. Do not start
-  any phase after 20 until this file records the revised order.
-- Every phase file has the same seven sections and stays under 150 lines, so an agent can
-  hold it whole.
+- Phases run **in the order of the table below**, which is not purely numeric: the masked-
+  site rule is fixed first, and the annotation template comes right after it, because the
+  annotation is the critical path. Numbers advance in tens so that a phase can be inserted
+  without renumbering.
+- Every phase file in the execution order has the same seven sections and stays within 150
+  lines, so an agent can hold it whole.
 - **Do not start the next phase until every acceptance criterion of the current one passes
   green.** The acceptance criteria are literal commands. Run them. Paste the output.
 - When a command fails, **report the failing command and its output**. Do not modify the
   acceptance criteria to make them pass.
-- When reality contradicts `decisions.md` — the schema differs, a count does not match, a
-  data source is unavailable — **stop and report**. Do not improvise a workaround. A
-  decision recorded in `decisions.md` can only change by editing `decisions.md` first.
+- When reality contradicts `decisions.md` — a field differs, a count does not match, a data
+  source is unavailable — **stop and report**. Do not improvise a workaround. A decision
+  recorded in `decisions.md` can only change by editing `decisions.md` first.
 - Never invent data. If a phase needs a hand-annotated file that does not exist yet, stop.
+- **The test side of the annotation never trains or tunes anything** (ADR-006). It is
+  evaluated once, in phase 90. The sample, the labels, the split and the campus dictionary
+  are frozen from the moment phase 75 trains on real pairs.
+- **A split round is the author's decision.** No phase assigns sides to the real
+  annotation as a side effect (ADR-006, phase 55).
 
 ## Prompt template
 
@@ -44,78 +62,80 @@ and report its exact output. Do not start any other phase.
 
 ## Phase order
 
-| Phase | Subject |
-|-------|---------|
-| `phase-00-scaffolding.md` | Project skeleton, config, CLI entry point, ignore-file fixes |
-| `phase-05-quality-gates.md` | CI, coverage, dependency audit, secret scan, licence |
-| `phase-10-ingestion.md` | *Optional.* Download and restore the AACT dump locally |
-| `phase-15-bronze.md` | Parametrized cohort extraction to Bronze, manifests, sample |
-| `phase-20-cohort-eda.md` | Data-quality report from the Bronze extract |
-| `phase-30-fixtures.md` | Frozen test fixtures, including the pathological cases |
-| `phase-40-er-normalization.md` | Site-name normalization |
-| `phase-50-gold-standard-tooling.md` | Sampling, CNH loading, gold-standard validation |
-| `phase-60-er-blocking.md` | Candidate generation |
-| `phase-70-er-similarity.md` | Pairwise name similarity |
-| `phase-80-er-clustering.md` | Canonical site identifiers |
-| `phase-90-er-evaluation.md` | Metrics against the gold standard and two baselines |
-| `phase-100-labels.md` | Target construction and the temporal split |
-| `phase-110-features.md` | Point-in-time features and the activity baseline |
-| `phase-120-model.md` | LightGBM recruitment model |
-| `phase-130-stop-classifier.md` | Secondary stop-for-recruitment classifier |
-| `phase-140-sensitivity.md` | Sensitivity of the uniform-allocation assumption |
-| `phase-150-optimization.md` | OR-Tools portfolio selection |
-| `phase-160-api.md` | FastAPI service |
-| `phase-170-ui.md` | Streamlit demo |
-| `phase-180-reproducibility.md` | End-to-end reproduction from a clean clone |
+| Order | Phase | Subject | Status |
+|---|---|---|---|
+| 1 | `phase-00-scaffolding.md` | Project skeleton, config, CLI entry point | Done |
+| 2 | `phase-05-quality-gates.md` | CI, coverage, dependency audit, secret scan, licence | Done |
+| 3 | `phase-15-bronze.md` | Cohort extraction from the registry API to Bronze, manifests, sample | Done |
+| 4 | `phase-20-cohort-eda.md` | Data-quality report from the Bronze extract | Done |
+| 5 | `phase-35-silver.md` | Typed Silver tables, contracts, masked sites (ADR-016) | |
+| 6 | `phase-50-gold-standard-tooling.md` | Annotation sample, template, guide and validation | |
+| 7 | `phase-30-fixtures.md` | Frozen test fixture with the name pathologies | |
+| 8 | `phase-40-er-normalization.md` | Deterministic site-name normalization | |
+| 9 | `phase-55-annotation-split.md` | Train/test split of the annotation by site, in rounds | |
+| 10 | `phase-104-gold.md` | Gold tables, labelled name pairs, data dictionary, pipeline command | |
+| 11 | `phase-108-deliverable-2.md` | Deliverable 2 document, notebook, README | |
+| 12 | `phase-60-er-blocking.md` | Candidate generation | |
+| 13 | `phase-70-er-similarity.md` | Name-similarity features and the unsupervised baseline | |
+| 14 | `phase-75-pair-classifier.md` | The pair classifier, trained on the train side | Needs HUMAN-01 and HUMAN-02 |
+| 15 | `phase-80-er-clustering.md` | Canonical site identifiers | |
+| 16 | `phase-90-er-evaluation.md` | Evaluation on the test side against three baselines | Needs HUMAN-02 |
 
-## The human track — starts now, not at phase 50
+Orders 1 to 11 are the data and the labels, and close Deliverable 2. Orders 12 to 16 are
+the model and its evaluation.
+
+Three more phases are **reduced by ADR-013 and must be rewritten before they run**. Each
+carries a notice saying what stays in scope:
+
+| Phase | What stays |
+|---|---|
+| `phase-110-features.md` | The experience profile: trials per resolved site and indication, with NCT identifiers |
+| `phase-160-api.md` | An API that resolves a name, lists sites by indication with their evidence, and returns one site |
+| `phase-180-reproducibility.md` | Packaging for that API and the final README |
+
+`phase-10-ingestion.md` is an optional offline alternative — restoring the AACT dump
+locally — and is not on the MVP path (ADR-002).
+
+Future work, in `docs/plan/future/`, not executed: `phase-100-labels.md`,
+`phase-120-model.md`, `phase-130-stop-classifier.md`, `phase-140-sensitivity.md`,
+`phase-150-optimization.md`, `phase-170-ui.md`.
+
+## The human track
 
 These items are the author's work, not the agent's. They sit on the critical path, so they
-run in parallel with phases 00–40 rather than blocking the sequence when reached.
+run in parallel with the phases rather than blocking the sequence when reached.
 
-| id | Task | Blocks | Status | Target date |
-|----|------|--------|--------|-------------|
-| HUMAN-00 | With an AACT account: confirm access to the hosted database and put its URL in `.env` as `SITEFORGE_DATABASE_URL`; confirm which tables hold personal data; read the terms of use of AACT and ClinicalTrials.gov. Record the findings in ADR-014 | `phase-15` (live run) | Outstanding | *fill in* |
-| HUMAN-01 | Verify CNH (Catálogo Nacional de Hospitales) availability, licence, and whether it covers research institutes (VHIO, VHIR, biomedical foundations). If it does not, build the institute-to-parent-hospital dictionary by hand | `phase-50`, `phase-90` | **Verification done** (2026-08-30, ADR-006): institutes are not in the CNH. The dictionary itself is still to build | *fill in* |
-| HUMAN-02 | Measure the name-occurrence distribution, choose the threshold, draw the canonical sample, and annotate it into `data/annotations/site_gold_standard.csv` | `phase-90` | **Distribution measured and threshold chosen** (2026-08-30, ADR-006). Sample and annotation outstanding: 471 names | *fill in* |
-| HUMAN-03 | Label the distinct `why_stopped` strings in the cohort into `data/annotations/why_stopped_labels.csv` | `phase-130` | **Scoped** (2026-08-30): 617 trials, 499 distinct raw strings. Annotation outstanding | *fill in* |
+| id | Task | Blocks | Status |
+|----|------|--------|--------|
+| HUMAN-00 | Confirm access to the data source and read its terms of use | `phase-15` | **Done** (2026-12-10, ADR-014): the registry's API needs no account; the terms are recorded |
+| HUMAN-01 | Write by hand the campus dictionary, `data/annotations/campus_dictionary.csv`: each research institute or foundation and its parent hospital | `phase-75` (real training) | Verification done (2026-08-30, ADR-006): institutes are not in the Catálogo Nacional de Hospitales. The dictionary itself is outstanding |
+| HUMAN-02 | Annotate the sampled names into `data/annotations/site_gold_standard.csv` | `phase-75`, `phase-90` | Outstanding: 476 names (ADR-006). The template comes from `phase-50` |
 
-HUMAN-02 did not wait for any script: the stratification is a `GROUP BY name` over
-`facilities` with a count, so the distribution was measured in a SQL client and the threshold
-is settled in ADR-006 — 10, giving strata of 271 head, 100 mid and 100 tail, 471 names.
-**Whatever is drawn is canonical.** It is versioned as-is; the script written later must
-reproduce it exactly (same threshold, same stratum sizes, same recorded seed) or confine
-itself to validating it. It never redraws and never replaces. Annotating in city-sized blocks
-makes 471 names tractable across a few sittings.
+**HUMAN-02.** Phase 50 draws the sample once — 276 head names, 100 middle, 100 tail, seed
+42 — and writes a template with the three columns the author fills in. Whatever is drawn is
+canonical: no script redraws it, replaces it or writes to the annotated file. The author
+copies the template to `site_gold_standard.csv` and annotates in city-sized blocks, head
+first, then middle, then tail, following `data/annotations/README.md`. A sponsor
+placeholder is annotated `MASKED`; a name that states an institution but not which of its
+sites is annotated `AMBIGUOUS`. Progress is committed as it is made. The author does not
+look at any output of the model while annotating.
 
-HUMAN-03 is scoped: 617 cohort trials carry a reason, spanning 499 distinct raw strings —
-close to one string per trial, so there is no shortcut through the frequent ones. Two things
-make the work smaller than the number suggests. The count is of *raw* strings, so trimming
-whitespace and folding case will merge some of them before anyone reads a word. And the
-annotation set must be **sorted alphabetically after that trimming and folding**, not before:
-sorted raw, a leading space or a capital letter scatters near-duplicates across the file;
-sorted normalized, they land adjacent and are decided together. Budget three to four hours
-across two or three sittings.
+**The split.** Sides are assigned by site, in append-only rounds (ADR-006, phase 55). The
+author decides when: once the annotation is finished, or at a deliverable's cut-off if it is
+not. The agent then shows a dry run of the round, and writes it only when told to. Names
+annotated later join by a later round and never move a site that already has a side.
 
-## Scope line — decided now, not in March
+**The freeze.** Before phase 75 trains on real pairs, the author confirms that the sample,
+the labels, the split and the campus dictionary are final. Nothing is added afterwards. A
+labelling error found later may be corrected, but training and evaluation are then rerun
+and the report says so.
 
-Nineteen phases is a lot for a thesis on a calendar. The cut is decided in advance so that
-if time runs short it is made where it was planned, not where the deadline lands.
-
-- **Non-negotiable core — phases 00 to 140.** Pipeline, entity resolution with its
-  evaluation against the gold standard and two baselines, the recruitment model measured
-  against the activity baseline, and the sensitivity analysis. This is already a complete,
-  defensible thesis.
-- **Product layer — phases 150 to 180.** Optimizer, API, Streamlit UI. This is what makes
-  the work demonstrable. If the calendar tightens, a simple optimizer with no API and no UI
-  still leaves the thesis in good standing.
-
-Cut from the tail, never from the core. Dropping the sensitivity analysis or the entity-
-resolution evaluation to keep the UI would trade the thesis's argument for its demo.
+Labelling the `why_stopped` strings (HUMAN-03) belongs to a future-work phase and is not
+required.
 
 ## A rule that runs through every phase
 
 **No acceptance criterion may depend on a number nobody has measured yet.** Where a quantity
-is still unknown — the head size at a given occurrence threshold, the labelled row count
-after the censoring cap, the number of distinct `why_stopped` strings — the phase asks you
-to *report* the number, never to *match* it. Report it, and write it into `decisions.md`.
+is still unknown — how many positive pairs the annotation yields, how many sites the
+resolution produces — the phase asks you to *report* the number, never to *match* it.
+Report it, and write it into `decisions.md` when a decision depends on it.

@@ -2,9 +2,9 @@
 
 ## Goal
 
-Turn raw AACT facility names into a canonical string form, removing the deterministic noise
-(HTML entities, sponsor codes, department suffixes, accents, legal forms) without attempting
-any fuzzy matching.
+Turn raw registry facility names into a canonical string form, removing the deterministic
+noise (HTML entities, sponsor codes, department suffixes, accents, legal forms) without
+attempting any fuzzy matching.
 
 ## Files
 
@@ -15,8 +15,14 @@ tests/entity_resolution/test_normalize.py
 
 ## Closed decisions
 
-- Entity resolution is the central technical contribution of this project. Its stages are
-  kept separate and independently testable (ADR-006).
+- Site identification is the core of the MVP (ADR-013). Its stages are kept separate and
+  independently testable (ADR-006).
+- This function **is baseline B2** of ADR-006: two names it maps to the same string are
+  "the same site by normalization only". It must therefore stay deterministic and free of
+  any matching, or the baseline would borrow from the model it is compared with.
+- It is not the basic normalization of ADR-002
+  (`siteforge.ingestion.quality.basic_normalize`), which only lowercases and strips
+  punctuation and is kept for the data-quality report.
 - Coordinates and `city` are never identity evidence (ADR-004). This module takes a name and
   returns a name; it accepts no geographic argument at all.
 - Every public function has type hints and a concise docstring (`CLAUDE.md`).
@@ -82,7 +88,7 @@ apostrophe variants will not collapse.
 
 ```python
 def normalize_name(raw: str) -> str:
-    """Return the canonical form of a raw AACT facility name.
+    """Return the canonical form of a raw registry facility name.
 
     Applies unescaping, apostrophe unification, sponsor-code and department-suffix
     stripping, accent folding, legal-form canonicalization, whitespace collapsing
@@ -98,14 +104,16 @@ Empty or whitespace-only input returns an empty string rather than raising.
 `tests/entity_resolution/test_normalize.py` loads `tests/fixtures/er_cases.json` through the
 `er_cases` fixture and asserts:
 
-- **Deterministic noise collapses.** Every row whose `_case` names an HTML-entity,
-  apostrophe, sponsor-code or department-suffix pathology normalizes to the *same* string as
-  the clean Vall d'Hebron row.
-- **Typos do not collapse.** Rows whose `_case` names a misspelling (`Universitarsi`,
+- **Deterministic noise collapses.** Every row with `_expect_clean: true` normalizes to
+  the *same* string as the `clean` row. The fixture sets that flag, so this test does not
+  judge its own output. For `sponsor code` rows with `_entity: null`, assert that no
+  sponsor-code pattern is left in the output.
+- **Accents fold.** For every `accent variant` row, the output contains `hebron`.
+- **Typos do not collapse.** Rows tagged `misspelling` (`Universitarsi`,
   `Univesitari`) normalize to something *different* from the clean form. This is the
   assertion that stops the agent from turning normalization into fuzzy matching.
-- **The negative case stays separate.** The two distinct same-city hospitals marked
-  `_expect_same: false` normalize to different strings.
+- **The negative case stays separate.** The two hospitals tagged
+  `negative - must not merge` normalize to different strings.
 - Each helper has at least one direct unit test with a hand-written input and expected
   output.
 - `normalize_name` is idempotent: applying it twice equals applying it once, for every

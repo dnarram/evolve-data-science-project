@@ -1,1 +1,1 @@
-"""Data acquisition: cohort extraction from AACT into the Bronze layer."""
+"""Data acquisition: cohort extraction from the registry API into the Bronze layer."""
