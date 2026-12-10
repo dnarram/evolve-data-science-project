@@ -2,9 +2,10 @@
 
 ## Status
 
-**Optional since 2026-12-09.** The cohort is extracted from the hosted AACT database by
-phase-15 (ADR-002, ADR-014). Run this phase only to work offline against a local copy. If it
-is run: add `aact_dump_url` to `Settings` and a `postgres:16` service to Compose here, and
+**Not run; kept for reference.** Since 2026-12-10 the cohort is extracted from the
+ClinicalTrials.gov API v2 by phase-15 (ADR-002, ADR-014), and nothing reads AACT. This
+phase would matter only if the project returned to a local AACT copy. If it is ever
+run: add `aact_dump_url` to `Settings` and a `postgres:16` service to Compose here, and
 call `pg_restore` **inside the container** (`docker compose exec`), with the dump directory
 bind-mounted read-only. The host's `pg_restore` may be a different major version from the
 server and is not a declared prerequisite. Check free space inside the container, whose disk

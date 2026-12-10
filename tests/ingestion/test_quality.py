@@ -164,7 +164,7 @@ def test_markdown_table_formats_and_escapes() -> None:
     assert table.splitlines() == ["| name | n | s |", "|---|---|---|", "| a\\|b | 1,234 | 25% |"]
 
 
-def test_report_ends_with_the_memoria_line_and_lists_no_person_name() -> None:
+def test_report_ends_with_the_thesis_line_and_lists_no_person_name() -> None:
     manifest = {
         "source": {"api_version": "2.0.5"},
         "snapshot_id": "2026-12-09T10:00:05",
@@ -180,7 +180,7 @@ def test_report_ends_with_the_memoria_line_and_lists_no_person_name() -> None:
         "funnel": [{"step": "fetched", "remaining": 3}],
     }
     report = build_report(RECORDS, manifest)
-    assert "Feeds the data-quality section of the memoria" in report.splitlines()[-1]
+    assert "Feeds the data-quality section of the thesis report" in report.splitlines()[-1]
     assert "rosell" not in report.lower()
     # ClinicalTrials.gov terms: attribute the source, show the processing date, describe changes.
     assert "Data: ClinicalTrials.gov" in report

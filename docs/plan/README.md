@@ -1,5 +1,7 @@
 # SiteForge implementation plan
 
+Author: David Naranjo Ramírez.
+
 This directory is the executable plan for building SiteForge. It exists because the
 implementation is delegated to a coding agent with a limited context window, and such an
 agent cannot hold the whole system design in its head, cannot resolve cross-references
