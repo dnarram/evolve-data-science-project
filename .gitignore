@@ -41,6 +41,7 @@ coverage.xml
 # MLflow experiment tracking
 mlruns/
 mlartifacts/
+mlflow.db
 
 # Serialized / trained models
 *.pkl
