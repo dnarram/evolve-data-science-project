@@ -78,7 +78,7 @@ and report its exact output. Do not start any other phase.
 | 12 | `phase-60-er-blocking.md` | Candidate generation | Done |
 | 13 | `phase-70-er-similarity.md` | Name-similarity features and the unsupervised baseline | Done |
 | 14 | `phase-75-pair-classifier.md` | The pair classifier, trained on the train side | Code done; training needs HUMAN-01 and HUMAN-02 |
-| 15 | `phase-80-er-clustering.md` | Canonical site identifiers | |
+| 15 | `phase-80-er-clustering.md` | Canonical site identifiers | Code done; a real run needs the trained classifier and HUMAN-01 |
 | 16 | `phase-90-er-evaluation.md` | Evaluation on the test side against three baselines | Needs HUMAN-02 |
 
 Orders 1 to 11 are the data and the labels, and close Deliverable 2. Orders 12 to 16 are
