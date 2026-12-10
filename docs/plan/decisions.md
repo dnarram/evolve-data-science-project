@@ -558,9 +558,9 @@ with the 2026-12-10 amendment of ADR-002.
   and a Spanish site, 685 are not interventional, 1,476 have no actual enrollment yet, 699
   started before 2010 or have no start date, and 1 has no primary completion date. The
   profile is built from the remaining 3,185, about half, and it misses ongoing trials.
-- Coverage has a ceiling that no model moves. Measured provisionally in phase 20
-  (`reports/eda_data_quality.md`): 23.2 % of facility rows carry a sponsor placeholder and
-  4.7 % a blank name. The rule for those rows is fixed in ADR-016, when phase 35 runs.
+- Coverage has a ceiling that no model moves. With the patterns of ADR-016
+  (`reports/eda_data_quality.md`), 24.7 % of facility rows carry a sponsor placeholder and
+  4.7 % a blank name, so coverage is 70.6 %. ADR-016 states the rule for those rows.
   Names annotated `AMBIGUOUS` are not subtracted from coverage, because no rule finds them
   across the cohort; their share among the annotated names is reported beside it.
 - The pair classifier is the model that later phases track, register and serve.
@@ -648,3 +648,60 @@ When reading AACT (ADR-002), the same rule is a table allowlist: `ctgov.studies`
 **Consequences.** Some facility names contain a physician's name, as published in a public
 registry. They are kept as they appear, counted in the data-quality report, never linked to
 any other source, and reviewed before any sample is committed (ADR-007).
+
+---
+
+## ADR-016 — Masked sites
+
+**Context.** Sponsors register many sites under a placeholder instead of the site's name:
+"Research Site", "Novartis Investigative Site", "Local Institution - 0045", or a bare code
+such as "ES012". Such a name identifies no site, and no method can resolve it from the
+registry alone. Phase 20 measured these names with a provisional pattern list; phase 35
+closes the list before the annotation sample is drawn, so that the list is not shaped by the
+sampled names or by their annotation.
+
+**Decision.** Every facility row is kept in Silver with a name status:
+
+- `blank` — the name is null, empty or whitespace only;
+- `masked` — the stripped name matches one of the patterns below, case-insensitively;
+- `named` — any other name.
+
+Masked and blank rows are never matched, paired or clustered, and have no row in the
+experience profile. Coverage (ADR-013) is the share of `named` rows.
+
+| # | Pattern | Catches, for example | Names | Rows |
+|---|---|---|---|---|
+| 1 | `\b(research\|investigative\|investigational( trial)?\|clinical\|study\|trial\|investigator) site\b` | "Research Site", "GSK Investigational Site", "Exelixis Clinical Site #28", "Clinical Trial Site" | 338 | 3,924 |
+| 2 | `^local institution\b` | "Local Institution - 0045" | 408 | 1,005 |
+| 3 | `^site\b[\s#:.-]*(number\|no\.?\|ref(erence)?( id)?\S*)?[\s#:.-]*[a-z]{0,2}\d+\s*$` | "Site 75", "Site ES34010", "Site Reference ID/Investigator# 23466" | 111 | 227 |
+| 4 | `^[a-z]{0,2}[\s-]?\d+$` | "1201", "ES012", "A25" | 27 | 27 |
+| 5 | `^(investigators?\|research facility\|clinical research unit)$` | "Investigator" | 3 | 11 |
+| 6 | `^there are \d+ sites\b` | "There are 5 sites in different cities in Spain" | 1 | 1 |
+| 7 | `for additional information` | A sponsor's contact text in place of a name | 4 | 128 |
+
+Names and rows are counted for the first pattern that matches, on the extract of data
+timestamp 2026-12-09T10:00:05. The list lives in `siteforge.datasets.masked`; the data-quality
+report imports it.
+
+- **Not placeholders.** A real name with a sponsor code attached ("Hospital del Mar
+  ( Site 0333)", "Hospital Clinic, Site #963") keeps its identity: normalization removes the
+  code (phase 40). An institution's acronym (ICO, IVO, VHIO, CHUAC) is a name, not a code:
+  pattern 4 requires digits.
+- **How the list was closed** (2026-12-10). Read one by one: the 721 names the provisional
+  list matched, and the 200 most frequent names it did not match. No real institution was
+  among the first; no placeholder among the second. All the other unmatched names were then
+  searched by shape — the word "site", sponsor names, bare codes, generic words — which found
+  171 placeholders, all added. The names read one by one are the most frequent, so they all
+  belong to the `head` stratum of ADR-006: when phase 90 evaluates the detection of masked
+  names, the head figures are in-sample and the `mid` and `tail` figures are not.
+- **Changing the list** requires amending this ADR. After phase 50 has drawn the annotation
+  sample, a change is reported in the evaluation as made after the sample was seen.
+
+Measured with this list: 1,007 blank rows (4.7 %); 5,323 masked rows (24.7 %) in 887 of
+3,185 trials (27.8 %), under 892 distinct names; 15,181 named rows, a coverage of 70.6 %.
+
+**Consequences.** Close to three rows in ten cannot be attributed to any site, by any
+method that uses the registry alone; this is a ceiling for the experience profile, stated
+wherever coverage is. A placeholder of a rare shape may still escape the list. The
+annotation measures it: a sampled name the annotator marks `MASKED` that the list does not
+match is a miss, reported by stratum in phase 90.
