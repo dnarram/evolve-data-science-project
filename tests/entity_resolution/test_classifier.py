@@ -1,0 +1,267 @@
+import math
+import subprocess
+import sys
+from pathlib import Path
+
+import pandas as pd
+import pytest
+
+from siteforge.datasets.io import write_table
+from siteforge.datasets.pairs import build_name_pairs, empty_pairs
+from siteforge.entity_resolution import classifier as c
+
+ROOT = Path(__file__).resolve().parents[2]
+SCRIPT = ROOT / "scripts" / "train_pair_classifier.py"
+WORDS = [
+    "alcantara", "bellvitge", "cruces", "donostia", "esperanza", "fuenlabrada", "galdakao",
+    "hierro", "insular", "jerez", "lozano", "macarena", "navarra", "octubre", "princesa",
+    "quiron", "rocio", "sanpau", "trueta", "valdecilla",
+]  # fmt: skip
+
+
+def _named(split_of: dict[str, str]) -> pd.DataFrame:
+    """Three spellings per site; sites differ by a distinctive word, so the task is easy."""
+    rows = []
+    for word, split in split_of.items():
+        for spelling in (word, f"{word} sur", f"{word}e"):
+            rows.append(
+                {
+                    "name": spelling,
+                    "site_id": word,
+                    "stratum": "tail",
+                    "split": split,
+                    "name_normalized": spelling,
+                }
+            )
+    return pd.DataFrame(rows)
+
+
+@pytest.fixture(scope="module")
+def name_pairs() -> pd.DataFrame:
+    sides = {word: ("train" if i < 15 else "test") for i, word in enumerate(WORDS)}
+    return build_name_pairs(_named(sides))
+
+
+@pytest.fixture(scope="module")
+def train_side(name_pairs: pd.DataFrame) -> pd.DataFrame:
+    return c.training_pairs(name_pairs)
+
+
+# --- the train side only ---------------------------------------------------------------------
+
+
+def test_training_pairs_hold_no_test_row(
+    name_pairs: pd.DataFrame, train_side: pd.DataFrame
+) -> None:
+    assert set(train_side["split"]) == {c.TRAIN}
+    assert len(train_side) == int((name_pairs["split"] == c.TRAIN).sum())
+    test_names = set(name_pairs.loc[name_pairs["split"] != c.TRAIN, ["name_a", "name_b"]].stack())
+    assert test_names.isdisjoint(set(train_side[["name_a", "name_b"]].stack()))
+    assert set(c.FEATURE_NAMES) <= set(train_side.columns)
+
+
+def test_no_train_pair_names_the_human_task() -> None:
+    with pytest.raises(ValueError, match="HUMAN-02"):
+        c.training_pairs(empty_pairs())
+
+
+def test_fit_refuses_a_single_test_row(train_side: pd.DataFrame) -> None:
+    tainted = train_side.copy()
+    tainted["split"] = (
+        tainted["split"].cat.add_categories(["other"])
+        if hasattr(tainted["split"], "cat")
+        else tainted["split"]
+    )
+    tainted.loc[0, "split"] = "other"
+    with pytest.raises(ValueError, match="not on the train side"):
+        c.fit(tainted, seed=42)
+    with pytest.raises(ValueError, match="not on the train side"):
+        c.cross_validate(tainted, k=5, seed=42)
+
+
+def test_fit_needs_both_classes(train_side: pd.DataFrame) -> None:
+    with pytest.raises(ValueError, match="one class"):
+        c.fit(train_side.loc[train_side["same_site"]], seed=42)
+
+
+# --- folds by site ---------------------------------------------------------------------------
+
+
+def test_site_folds() -> None:
+    sites = [f"s{i:02d}" for i in range(23)]
+    folds = c.site_folds(sites + sites[:5], k=5, seed=42)
+    assert sorted(folds) == sites
+    sizes = pd.Series(folds).value_counts()
+    assert set(folds.values()) == set(range(5)) and sizes.max() - sizes.min() <= 1
+    assert c.site_folds(reversed(sites), k=5, seed=42) == folds
+    assert c.site_folds(sites, k=5, seed=7) != folds
+
+
+def test_no_site_both_fits_and_validates(
+    train_side: pd.DataFrame, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    fitted: list[pd.DataFrame] = []
+    real_fit = c.fit
+
+    def recording_fit(pairs: pd.DataFrame, seed: int) -> object:
+        fitted.append(pairs)
+        return real_fit(pairs, seed)
+
+    monkeypatch.setattr(c, "fit", recording_fit)
+    out = c.cross_validate(train_side, k=5, seed=42)
+    for fold, fit_pairs in zip(sorted(out["fold"].unique()), fitted, strict=True):
+        validating = out.loc[out["fold"] == fold]
+        validating_sites = set(validating["site_a"]) | set(validating["site_b"])
+        fitting_sites = set(fit_pairs["site_a"]) | set(fit_pairs["site_b"])
+        assert validating_sites.isdisjoint(fitting_sites)
+
+
+def test_the_weight_of_different_site_pairs() -> None:
+    folds = {"a": 0, "b": 0, "c": 1, "d": 1, "e": 1}
+    assert c.different_site_weight(folds) == pytest.approx(10 / 4)  # C(5,2) / (C(2,2)+C(3,2))
+    with pytest.raises(ValueError, match="no fold holds two sites"):
+        c.different_site_weight({"a": 0, "b": 1})
+
+
+def test_weighted_precision_counts_a_false_merge_w_times() -> None:
+    out = pd.DataFrame(
+        {
+            "probability": [0.9, 0.9, 0.2],
+            "same_site": [True, False, False],
+            "weight": [1.0, 2.5, 2.5],
+            "fold": [0, 0, 0],
+        }
+    )
+    precision, recall, f1 = c.weighted_prf(out, 0.5)
+    assert precision == pytest.approx(1 / 3.5)
+    assert precision < 0.5  # unweighted precision would be 1/2
+    assert recall == 1.0
+    assert f1 == pytest.approx(2 * precision / (precision + 1))
+
+
+# --- threshold and metrics --------------------------------------------------------------------
+
+
+def test_separable_pairs_give_f1_one(train_side: pd.DataFrame) -> None:
+    out = c.cross_validate(train_side, k=5, seed=42)
+    threshold = c.choose_threshold(out)
+    assert threshold in c.THRESHOLD_GRID
+    assert c.weighted_prf(out, threshold)[2] == pytest.approx(1.0)
+    assert set(out.loc[~out["same_site"], "weight"]) == {
+        c.different_site_weight(c.site_folds(train_side["site_a"], 5, 42))
+    }
+
+
+def test_a_tie_goes_to_the_higher_threshold() -> None:
+    out = pd.DataFrame(
+        {
+            "probability": [0.99, 0.01],
+            "same_site": [True, False],
+            "weight": [1.0, 1.0],
+            "fold": [0, 0],
+        }
+    )
+    assert c.choose_threshold(out) == max(c.THRESHOLD_GRID)
+
+
+def test_no_positive_means_no_threshold() -> None:
+    out = pd.DataFrame({"probability": [0.4], "same_site": [False], "weight": [1.0], "fold": [0]})
+    with pytest.raises(ValueError, match="no positive"):
+        c.choose_threshold(out)
+
+
+def test_a_fold_without_positives_has_nan_f1() -> None:
+    out = pd.DataFrame(
+        {
+            "probability": [0.9, 0.1],
+            "same_site": [True, False],
+            "weight": [1.0, 2.0],
+            "fold": [0, 1],
+        }
+    )
+    metrics = c.out_of_fold_metrics(out, 0.5, k=2)
+    assert metrics["f1_fold_0"] == 1.0 and math.isnan(metrics["f1_fold_1"])
+
+
+# --- training, the artifact and tracking ------------------------------------------------------
+
+
+def test_train_end_to_end(name_pairs: pd.DataFrame) -> None:
+    result = c.train(name_pairs, seed=42)
+    model = result.classifier
+    assert result.counts == {"names": 45, "sites": 15, "positive_pairs": 45, "negative_pairs": 945}
+    assert model.out_of_fold["f1"] == pytest.approx(1.0)
+    assert all(coefficient > 0 for coefficient in model.model.coef_[0])
+    assert model.training_fingerprint == c.training_fingerprint(name_pairs)
+
+
+def test_the_fingerprint_sees_train_rows_only(name_pairs: pd.DataFrame) -> None:
+    before = c.training_fingerprint(name_pairs)
+    test_row = name_pairs.index[name_pairs["split"] != c.TRAIN][0]
+    train_row = name_pairs.index[name_pairs["split"] == c.TRAIN][0]
+    changed_test = name_pairs.copy()
+    changed_test.loc[test_row, "site_b"] = "elsewhere"
+    assert c.training_fingerprint(changed_test) == before
+    changed_train = name_pairs.copy()
+    changed_train.loc[train_row, "site_b"] = "elsewhere"
+    assert c.training_fingerprint(changed_train) != before
+
+
+def test_save_and_load_give_identical_probabilities(
+    name_pairs: pd.DataFrame, tmp_path: Path
+) -> None:
+    model = c.train(name_pairs, seed=42).classifier
+    loaded = c.PairClassifier.load(model.save(tmp_path / "models" / "pair.joblib"))
+    probe = pd.DataFrame({"a": ["rocio", "rocio"], "b": ["rocioe", "jerez"]})
+    pd.testing.assert_series_equal(
+        model.predict_proba(probe, "a", "b"), loaded.predict_proba(probe, "a", "b")
+    )
+    assert (
+        loaded.predict_proba(probe, "a", "b").iloc[0]
+        > loaded.threshold
+        > loaded.predict_proba(probe, "a", "b").iloc[1]
+    )
+
+
+def test_load_refuses_another_object(tmp_path: Path) -> None:
+    import joblib
+
+    joblib.dump({"not": "a classifier"}, tmp_path / "x.joblib")
+    with pytest.raises(TypeError):
+        c.PairClassifier.load(tmp_path / "x.joblib")
+
+
+def test_log_run_records_the_training(name_pairs: pd.DataFrame, tmp_path: Path) -> None:
+    import mlflow
+
+    result = c.train(name_pairs, seed=42)
+    uri = f"sqlite:///{tmp_path / 'mlflow.db'}"
+    run_id = c.log_run(result, seed=42, k=5, snapshot_id="2026-12-09T10:00:05", tracking_uri=uri)
+    run = mlflow.MlflowClient(tracking_uri=uri).get_run(run_id)
+    assert (
+        run.data.params["seed"] == "42" and run.data.params["snapshot_id"] == "2026-12-09T10:00:05"
+    )
+    assert run.data.params["training_fingerprint"] == result.classifier.training_fingerprint
+    assert run.data.metrics["threshold"] == result.classifier.threshold
+    assert {f"coef_{name}" for name in c.FEATURE_NAMES} <= set(run.data.metrics)
+
+
+# --- the script -------------------------------------------------------------------------------
+
+
+def _run(*args: str) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        [sys.executable, str(SCRIPT), *args], cwd=ROOT, capture_output=True, text=True, check=False
+    )
+
+
+def test_the_script_refuses_without_the_authors_word() -> None:
+    result = _run()
+    assert result.returncode != 0 and "--annotation-final" in result.stderr
+
+
+def test_the_script_is_blocked_without_train_pairs(tmp_path: Path) -> None:
+    pairs = write_table(empty_pairs(), tmp_path / "name_pairs.parquet")
+    result = _run("--annotation-final", "--pairs", str(pairs), "--out", str(tmp_path / "m.joblib"))
+    assert result.returncode != 0 and "HUMAN-02" in result.stderr
+    assert not (tmp_path / "m.joblib").exists()
