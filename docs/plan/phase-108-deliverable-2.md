@@ -2,15 +2,17 @@
 
 ## Goal
 
-Write the coursework deliverable "Datos y preparación" from measured results, add a
-narrated notebook that reproduces Bronze to Gold on the committed sample, and bring the
-README in line with what exists.
+Write the coursework deliverable "Datos y preparación" from measured results, with its
+English version, add a narrated notebook that reproduces Bronze to Gold on the committed
+sample, and bring the README in line with what exists.
 
 ## Files
 
 ```
 docs/entregas/02_datos_y_preparacion.md       (new, in Spanish)
 docs/entregas/img/02_nombres_de_centro.png     (generated, committed)
+docs/en/02_data_and_preparation.md            (new, the English version)
+docs/en/img/02_site_names.png                 (generated, committed)
 notebooks/01_bronze_to_gold.ipynb
 src/siteforge/datasets/figures.py
 tests/datasets/test_figures.py
@@ -26,8 +28,14 @@ pyproject.toml, uv.lock        (uv add matplotlib; uv add --dev nbmake ipykernel
   for word: `## 1. Qué datos necesita el producto`, `## 2. Fuentes reales y viabilidad`,
   `## 3. Uso, privacidad y datos personales`, `## 4. Del dato bruto al dato utilizable`,
   `## 5. Riesgos y limitaciones`. Section 5 has three to five lines.
-- This file is written in Spanish; everything else stays in English. Deliverable 1 is not
-  touched (`CLAUDE.md`).
+- The deliverable is written in Spanish. Its English version follows the pattern of
+  `docs/en/01_product_ideas.md`: same header table with a *Submitted document* row linking
+  the Spanish file, and the note that the Spanish file is the graded deliverable. It
+  translates the whole document, with the same sections, tables, figures and links, and is
+  written once the Spanish text is final. Deliverable 1 is not touched (`CLAUDE.md`).
+- Number format: in Spanish, a point for thousands and a comma for decimals (`21.511`,
+  `23,2 %`); in English, the reverse (`21,511`, `23.2 %`). The two versions hold the same
+  numbers, and a test checks it.
 - **Every figure in the document is copied from a generated, committed source**:
   `reports/eda_data_quality.md` or a manifest under `data/manifests/`. None is typed from
   memory, and none may differ from its source.
@@ -45,8 +53,7 @@ pyproject.toml, uv.lock        (uv add matplotlib; uv add --dev nbmake ipykernel
 
 ## Out of scope
 
-No new analysis, no new table, no model, no logo. No English translation of the document
-unless the author asks for one.
+No new analysis, no new table, no model, no logo.
 
 ## Tasks
 
@@ -83,7 +90,9 @@ def plot_name_funnel(counts: Mapping[str, int], dest: Path) -> Path:
     """Draw facility rows, distinct raw names and distinct normalized names as bars."""
 ```
 
-In `datasets/figures.py`, with the style above as module constants. The counts come from
+In `datasets/figures.py`, with the style above as module constants. Bars are labelled with
+the mapping's keys and the image has no title, so one call per language draws each
+version's figure; the caption is in the document. The counts come from
 `data/manifests/pipeline_bronze.json`: facility rows, distinct raw names and distinct
 normalized names. The normalized count there is `normalize_name`'s, not the basic
 normalization of ADR-002; do not mix the two. The test checks that a file is written and
@@ -102,13 +111,15 @@ sample.
 Add what exists now: the one-command demo (`uv sync && uv run siteforge pipeline --source
 sample`, which writes to `data/sample_run/`), a table of measured figures
 (facility rows, raw and normalized names, coverage, names annotated, pairs per stratum),
-the row of Deliverable 2 with its link, and the notebook. Keep the deliverables table, the
-`## Future work` section and the limitations. Remove nothing that is still true.
+the row of Deliverable 2 with both links, and the notebook. Restore the sentence saying
+that English versions are provided alongside the deliverables. Keep the deliverables table,
+the `## Future work` section and the limitations. Remove nothing that is still true.
 
 ### T108.5 — `tests/test_docs.py`
 
 Every relative link in `README.md`, `data/README.md`, `docs/data/data_dictionary.md` and
-`docs/entregas/02_datos_y_preparacion.md` points to a file that exists.
+both versions of Deliverable 2 points to a file that exists. The two versions contain the
+same multiset of numbers, once each is converted to one format by the rule above.
 
 ## Acceptance criteria
 
@@ -126,6 +137,7 @@ SITEFORGE_SOURCE=sample uv run pytest --nbmake notebooks/01_bronze_to_gold.ipynb
 uv run pytest tests/test_docs.py -v → every link resolves
 git diff --quiet origin/main -- docs/entregas/01_ideas_producto.md docs/en/01_product_ideas.md && echo ok → ok
 grep -c "^## Future work" README.md → 1
+test -f docs/en/02_data_and_preparation.md && echo ok → ok
 ```
 
 ## Manual verification
@@ -133,5 +145,5 @@ grep -c "^## Future work" README.md → 1
 A cold read. Someone who does not know the project reads only the document and answers in
 writing: where do the data come from; what are the main transformations; what does one row
 of each Gold table mean, and what is it for. If an answer is wrong, fix the document, not
-the reader. Then the author checks every figure against its source, and tags the merged
-commit `entrega-02`.
+the reader. Then the author checks every figure against its source, reads the English
+version against the Spanish one, and tags the merged commit `entrega-02`.
