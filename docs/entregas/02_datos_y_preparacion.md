@@ -12,14 +12,14 @@
 | Fecha | Diciembre de 2026 |
 | Idea seleccionada | SiteForge |
 | Decisión núcleo | Dado un protocolo (indicación y fase), qué centros españoles tienen experiencia demostrable en ensayos parecidos, y qué ensayos lo acreditan |
-| Métrica de demostración | Precisión, exhaustividad y F1 por pares de un clasificador («¿son el mismo centro?») sobre nombres anotados que no ha visto, frente a tres líneas base (nombre exacto, solo normalización, similitud sin entrenar); y cobertura: filas con nombre identificable. Se calculará en la fase de modelado |
+| Métrica de demostración | Precisión, exhaustividad y F1 por pares de un clasificador («¿son el mismo centro?») sobre nombres anotados que no ha visto, frente a tres líneas base (nombre exacto, solo normalización, similitud sin entrenar); y cobertura: filas con nombre identificable. El clasificador se medirá al modelar |
 | Snapshot de datos | 2026-12-09T10:00:05 (fecha en que ClinicalTrials.gov procesó los datos) |
 
 La revisión de la Entrega 1 pidió una única decisión como núcleo del MVP, demostrada de forma sólida y medible y con un componente relevante de datos; el profesor añadió después que prefería un componente entrenado con etiquetas. Por eso, la predicción del reclutamiento, la clasificación de los ensayos parados, la elección de una cartera de centros y la interfaz quedan como trabajo futuro; esta entrega prepara los datos de una sola cosa: saber qué nombres del registro son el mismo centro.
 
 Dos cambios respecto a la Entrega 1: la fuente es ahora la API oficial del registro, no su copia relacional AACT; y la tasa de reclutamiento por centro deja de ser el objetivo, porque el registro publica el reclutamiento por ensayo, no por centro.
 
-**Estado.** El flujo de datos está construido y probado de extremo a extremo. Falta la anotación manual de la que saldrán las etiquetas: la muestra de 476 nombres está sorteada y sin anotar.
+**Estado.** El flujo de datos está construido y probado de extremo a extremo. De los 476 nombres de la muestra están anotados los 276 más frecuentes; los otros 200 siguen sin etiquetas.
 
 ## 1. Qué datos necesita el producto
 
@@ -34,7 +34,7 @@ Dos cambios respecto a la Entrega 1: la fuente es ahora la API oficial del regis
 | Deseable | Ciudad, región, código postal y coordenadas; catálogo oficial de hospitales | Ayudan a anotar y a decidir qué nombres comparar; nunca prueban la identidad |
 | No se usa | La cifra de reclutamiento, la duración y el motivo de parada; contactos e investigadores | No sirven a la decisión núcleo; los datos de personas no se solicitan |
 
-**Granularidad e histórico.** Centro × ensayo. La cohorte son los ensayos intervencionistas de oncología con algún centro en España, iniciados a partir de 2010 y con reclutamiento real comunicado: 3.185 ensayos y 21.511 filas de centro. «Oncología» es aquí lo que el registro indexa bajo el árbol MeSH *Neoplasms*, que incluye también unos pocos tumores benignos. Se acota a un país y a un área para poder comprobar a mano la identidad de los centros.
+**Granularidad e histórico.** Centro × ensayo. La cohorte son los ensayos intervencionistas de oncología con algún centro en España, iniciados a partir de 2010, con reclutamiento real y fecha de fin: 3.185 ensayos y 21.511 filas de centro. «Oncología» es aquí lo que el registro indexa bajo el árbol MeSH *Neoplasms*, que incluye también unos pocos tumores benignos. Se acota a un país y a un área para poder comprobar a mano la identidad de los centros.
 
 ## 2. Fuentes reales y viabilidad
 
@@ -43,7 +43,7 @@ Dos cambios respecto a la Entrega 1: la fuente es ahora la API oficial del regis
 | **API v2 de ClinicalTrials.gov** (principal) | API pública, sin cuenta ni clave | Todo el registro; la cohorte se filtra en código | Diaria | API oficial y versionada (2.0.5); el flujo se detiene si cambia lo que devuelve | AACT; además, la muestra y los manifiestos versionados |
 | **AACT** (copia equivalente) | Base PostgreSQL alojada, con cuenta gratuita | El mismo registro, en tablas relacionales | Diaria | En diciembre rechazó repetidamente credenciales válidas: por eso no es la principal | La API |
 | **Catálogo Nacional de Hospitales** (auxiliar) | Fichero del Ministerio de Sanidad; consulta manual | Solo hospitales con camas, no institutos de investigación | Anual: situación a 31 de diciembre | Alta: fuente oficial | Anotar sin código de catálogo: la identidad no depende de él |
-| **Anotación manual** (datos propios) | CSV versionado en el repositorio | Muestra estratificada de 476 de los 5.735 nombres; aún sin anotar | Manual, según avanza el autor | Sorteo único: ningún script lo repite ni modifica el fichero | Sin sustituto; si queda incompleta, se evalúa con lo anotado y se declara |
+| **Anotación manual** (datos propios) | CSV versionado en el repositorio | Muestra estratificada de 476 de los 5.735 nombres; anotados los 276 más frecuentes | Manual, según avanza el autor | Sorteo único: ningún script lo repite ni modifica el fichero | Sin sustituto; si queda incompleta, se evalúa con lo anotado y se declara |
 
 Cada extracción queda fijada por un manifiesto versionado (fecha de los datos, búsqueda, filtros y recuentos) y por una huella (hash) de su contenido. El embudo: de 6.046 ensayos de oncología con algún centro en España quedan 5.361 intervencionistas, 3.885 con reclutamiento real, 3.186 iniciados desde 2010 y 3.185 con fecha de fin. Una extracción nueva trae los datos del día; lo reproducible con exactitud es la muestra versionada, y la cohorte si se conserva el extracto que la huella identifica.
 
@@ -89,14 +89,14 @@ flowchart LR
 
 | Tabla Gold | Una fila es… | Columnas principales | Para qué se usará | Filas |
 |---|---|---|---|---|
-| `site_names` | Un nombre de centro distinto | Nombre, nombre normalizado, apariciones, estrato (según su frecuencia), si es un rótulo de promotor | Los nombres que el modelo resolverá; de aquí se sorteó la muestra anotada | 5.735 |
-| `name_pairs` | Un par de nombres anotados del mismo conjunto, entrenamiento o prueba | Los dos nombres, sus centros anotados, la etiqueta `same_site`, el conjunto `split` y el estrato del par | Entrenar (`train`) y evaluar (`test`) el clasificador | 0, por ahora |
+| `site_names` | Un nombre de centro distinto | Nombre, nombre normalizado, apariciones, estrato (según su frecuencia), si es un rótulo de promotor | Los nombres que el modelo resolverá; de aquí se sorteó la muestra a anotar | 5.735 |
+| `name_pairs` | Un par de nombres anotados del mismo conjunto | Los dos nombres, sus centros anotados, la etiqueta `same_site`, el conjunto `split` y el estrato del par | Entrenar (`train`) y evaluar (`test`) el clasificador | 14.952 (solo estrato frecuente) |
 | `site_trials` | La participación de un centro en un ensayo | Clave de centro, NCT, fecha de inicio, fase | El perfil de experiencia | 15.103 |
 | `trial_conditions` | Un término MeSH de un ensayo | NCT, término, origen (propio del ensayo o más general) | Filtrar la experiencia por indicación | 40.521 |
 
 La clave de centro es, por ahora, el nombre normalizado; el clasificador la sustituirá por la identidad resuelta. De las 21.511 filas, 15.181 tienen un nombre identificable: es la **cobertura**, el 70,6 %. Quedan fuera 1.007 sin nombre y 5.323 enmascaradas; al contar una sola vez las 78 filas en que un ensayo repite un centro, `site_trials` queda en 15.103 filas.
 
-**Etiquetas y reparto.** Las etiquetas salen de una muestra de 476 nombres, estratificada por frecuencia: los 276 que aparecen 10 veces o más, 100 de los 1.332 que aparecen de 2 a 9 veces y 100 de los 4.127 que aparecen una vez. El autor asigna a cada nombre su centro; dos nombres del mismo centro forman un par positivo, y dos de centros distintos, uno negativo. El reparto es **por centro, no por par**: cada centro va entero a entrenamiento (40 %) o a prueba (60 %), para evaluar con centros que el modelo no ha visto (más prueba que entrenamiento: el modelo es sencillo y lo escaso es la evaluación). **Estado actual: 0 de los 476 nombres anotados.** `name_pairs` tiene su estructura, su contrato y sus pruebas, y se llenará al anotar. En esta entrega no se entrena ningún modelo.
+**Etiquetas y reparto.** Las etiquetas salen de una muestra de 476 nombres, estratificada por frecuencia: los 276 que aparecen 10 veces o más, 100 de los 1.332 que aparecen de 2 a 9 veces y 100 de los 4.127 que aparecen una vez. El autor asigna a cada nombre su centro; dos nombres del mismo centro forman un par positivo, y dos de centros distintos, uno negativo. El reparto es **por centro, no por par**: cada centro va entero a entrenamiento (40 %) o a prueba (60 %), para evaluar con centros que el modelo no ha visto (más prueba que entrenamiento: el modelo es sencillo y lo escaso es la evaluación). **Estado actual: 276 de los 476 nombres anotados, todo el estrato frecuente.** 241 nombran uno de 79 centros y forman los pares; 26 son rótulos de promotor y 9 son ambiguos: designan más de un centro. El reparto deja 32 centros en entrenamiento (4.656 pares, 239 positivos) y 47 en prueba (10.296 pares, 284 positivos). **Los estratos medio y de cola, 200 nombres, siguen sin etiquetas**: hoy una evaluación solo cubriría los nombres frecuentes. En esta entrega no se entrena ningún modelo.
 
 **Para reproducirlo:**
 
@@ -112,7 +112,7 @@ Dos ejecuciones sobre la misma entrada producen el mismo manifiesto, byte a byte
 
 - **Dato que falta.** El registro no identifica los centros ni publica el reclutamiento por centro: la identidad se infiere de los nombres, y el MVP perfila centros en vez de predecir su reclutamiento.
 - **Sesgo.** Solo el 70,6 % de las filas tiene un nombre identificable, y la cohorte conserva 3.185 de 6.046 ensayos: faltan sobre todo los que aún no han comunicado su reclutamiento real, es decir, la experiencia reciente.
-- **Pocas etiquetas.** Aún no se ha anotado ninguno de los 476 nombres; los pares positivos serán pocos y dependientes entre sí, así que los resultados se darán por estrato y con intervalos.
+- **Pocas etiquetas.** Solo las tienen los nombres frecuentes; los menos repetidos, la mayoría de los 5.735, no. Los pares positivos son pocos y dependientes entre sí; los resultados se darán por estrato y con intervalos.
 - **Interpretación.** Experiencia no es rendimiento: el perfil dice dónde ha trabajado un centro, no cuántos pacientes reclutará.
 - **Si falla la fuente.** La muestra y los manifiestos versionados mantienen el flujo ejecutable; AACT, si recupera el acceso, es una copia equivalente del registro.
 
