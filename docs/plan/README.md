@@ -76,7 +76,7 @@ and report its exact output. Do not start any other phase.
 | 10 | `phase-104-gold.md` | Gold tables, labelled name pairs, data dictionary, pipeline command | Done |
 | 11 | `phase-108-deliverable-2.md` | Deliverable 2 document and its English version, notebook, README | Done |
 | 12 | `phase-60-er-blocking.md` | Candidate generation | Done |
-| 13 | `phase-70-er-similarity.md` | Name-similarity features and the unsupervised baseline | |
+| 13 | `phase-70-er-similarity.md` | Name-similarity features and the unsupervised baseline | Done |
 | 14 | `phase-75-pair-classifier.md` | The pair classifier, trained on the train side | Needs HUMAN-01 and HUMAN-02 |
 | 15 | `phase-80-er-clustering.md` | Canonical site identifiers | |
 | 16 | `phase-90-er-evaluation.md` | Evaluation on the test side against three baselines | Needs HUMAN-02 |
