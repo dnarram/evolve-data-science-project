@@ -116,25 +116,6 @@ def test_name_distribution_and_strata(df: pd.DataFrame) -> None:
     assert strata == {"head": 0, "mid": 1, "tail": 3}
 
 
-@pytest.mark.parametrize(
-    ("name", "masked"),
-    [
-        ("Research Site", True),
-        ("Novartis Investigative Site", True),
-        ("GSK Investigational Site", True),
-        ("Local Institution - 0010", True),
-        ("Site 17", True),
-        ("Site Number -3501", True),
-        ("For additional information regarding investigative sites, contact 1-877", True),
-        ("Hospital Universitari Vall d'Hebron", False),
-        ("Site of the Hospital Clinic", False),
-        ("Research Institute of Oncology", False),
-    ],
-)
-def test_masked_name_patterns(name: str, masked: bool) -> None:
-    assert quality.is_masked(name) is masked
-
-
 def test_masked_share(df: pd.DataFrame) -> None:
     summary, top = quality.masked_name_share(df)
     assert summary["rows"] == 1

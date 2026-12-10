@@ -68,7 +68,7 @@ and report its exact output. Do not start any other phase.
 | 2 | `phase-05-quality-gates.md` | CI, coverage, dependency audit, secret scan, licence | Done |
 | 3 | `phase-15-bronze.md` | Cohort extraction from the registry API to Bronze, manifests, sample | Done |
 | 4 | `phase-20-cohort-eda.md` | Data-quality report from the Bronze extract | Done |
-| 5 | `phase-35-silver.md` | Typed Silver tables, contracts, masked sites (ADR-016) | |
+| 5 | `phase-35-silver.md` | Typed Silver tables, contracts, masked sites (ADR-016) | Done |
 | 6 | `phase-50-gold-standard-tooling.md` | Annotation sample, template, guide and validation | |
 | 7 | `phase-30-fixtures.md` | Frozen test fixture with the name pathologies | |
 | 8 | `phase-40-er-normalization.md` | Deterministic site-name normalization | |

@@ -162,8 +162,8 @@ def build_report(records: Sequence[dict[str, Any]], manifest: Mapping[str, Any])
         f"{masked['rows']:,} facility rows ({masked['rows_share']:.1%}) in {masked['trials']:,} "
         f"trials ({masked['trials_share']:.1%}) carry a sponsor placeholder instead of a site "
         f"name — {masked['distinct_names']:,} distinct placeholder names. These rows cannot be "
-        "attributed to a real site. The patterns are provisional "
-        "(`quality.MASKED_NAME_PATTERNS`).",
+        "attributed to a real site. The patterns were closed in ADR-016 "
+        "(`siteforge.datasets.masked.MASKED_NAME_PATTERNS`).",
         "",
         markdown_table(masked_top),
         "",
