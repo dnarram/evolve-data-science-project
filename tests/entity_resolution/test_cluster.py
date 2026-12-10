@@ -52,6 +52,15 @@ def test_two_sites_with_one_slug_are_kept_apart() -> None:
     assert sites == {"vall d hebron": "vall-d-hebron", "vall d'hebron": "vall-d-hebron-2"}
 
 
+def test_a_suffix_never_lands_on_an_identifier_already_in_use() -> None:
+    # "clinica x 2" is its own slug, clinica-x-2: the second clinica-x must not take it.
+    records = _records(["clinica x", "clinica x 2", "clinica-x"])
+    sites = cl.cluster_sites(_scored(), records, 0.5)
+    assert sites == {"clinica x": "clinica-x", "clinica x 2": "clinica-x-2",
+                     "clinica-x": "clinica-x-3"}  # fmt: skip
+    assert len(set(sites.values())) == 3
+
+
 def _two_large_components(score: float) -> tuple[pd.DataFrame, pd.DataFrame]:
     size = cl.GUARD_SIZE
     records = _records(
@@ -140,7 +149,9 @@ def test_resolve_sites_end_to_end() -> None:
     from siteforge.entity_resolution.classifier import train
     from tests.entity_resolution.test_classifier import WORDS, _named
 
-    model = train(build_name_pairs(_named(dict.fromkeys(WORDS[:15], "train"))), seed=42).classifier
+    model = train(
+        build_name_pairs(_named(dict.fromkeys(WORDS[:15], "train"))), seed=42, frozen_inputs={}
+    ).classifier
     names = ["rocio", "rocio sur", "rocioe", "jerez", "jerez sur", "vhio"]
     records = _records(names, [5, 1, 1, 4, 1, 1])
     sites = cl.resolve_sites(records, model, aliases={})
