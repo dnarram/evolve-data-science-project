@@ -56,7 +56,8 @@ def assign_split(gold: pd.DataFrame, split: pd.DataFrame, development_names: Col
 2. A site's stratum is that of its rarest annotated name: `tail` before `mid` before `head`.
 3. Create one `random.Random(seed + round - 1)` for the round and take the strata in the
    order `tail`, `mid`, `head`. Within a stratum, list first the development sites — those
-   with a name in `development_names` — sorted by `site_id`; then the other new sites,
+   with a name that normalizes to the same string as one of `development_names` (ADR-006,
+   amended) — sorted by `site_id`; then the other new sites,
    sorted by `site_id` and shuffled with that generator.
 4. The first `floor(train_fraction * n + 0.5)` sites of the list go to `train` and the rest
    to `test`, where `n` is the stratum's count of new sites. Every development site goes to
