@@ -27,6 +27,7 @@ reproducibility matter as much as results.
 - **Data source**: the ClinicalTrials.gov API v2, read with httpx — no account, no database
 - **Configuration**: pydantic-settings, from environment variables and `.env`
 - **Data**: pandas; Parquet tables with pandera contracts (from phase 35)
+- **Figures**: matplotlib, one chart style in `siteforge.datasets.figures` (from phase 108)
 - **ML**: scikit-learn pair classifier on rapidfuzz name similarities (from phases 70–75)
 - **Experiment tracking**: MLflow (from phase 75)
 - **API**: FastAPI (from phase 160)
@@ -72,6 +73,8 @@ uv run mypy src                  # type check
 uv run pre-commit run --all-files  # run all pre-commit hooks locally
 uv run python scripts/extract_bronze.py   # extract the cohort into data/bronze/
 uv run python scripts/run_eda.py          # rebuild reports/eda_data_quality.md
+uv run siteforge pipeline --source sample # Bronze to Gold on the committed sample
+uv run pytest --nbmake notebooks/         # execute the narrated notebook
 ```
 
 Run lint, format check, mypy, and pytest before considering a change complete.
