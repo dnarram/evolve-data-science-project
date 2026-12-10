@@ -1,3 +1,6 @@
+import re
+from pathlib import Path
+
 import pytest
 
 from siteforge.datasets import masked
@@ -83,3 +86,10 @@ def test_every_pattern_is_needed() -> None:
         others = patterns[:i] + patterns[i + 1 :]
         only_this = [n for n in PLACEHOLDERS if masked.is_masked(n, (pattern,))]
         assert any(not masked.is_masked(n, others) for n in only_this), pattern
+
+
+def test_adr_016_lists_the_same_patterns() -> None:
+    decisions = Path(__file__).resolve().parents[2] / "docs" / "plan" / "decisions.md"
+    section = decisions.read_text(encoding="utf-8").split("## ADR-016")[1]
+    rows = re.findall(r"^\| \d+ \| `(.+?)` \|", section, flags=re.MULTILINE)
+    assert [row.replace("\\|", "|") for row in rows] == list(masked.MASKED_NAME_PATTERNS)

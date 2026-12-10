@@ -70,7 +70,7 @@ Every decision is recorded as a short ADR in
   site. SiteForge reports where a site has worked and in which trials; it does not say how
   many patients the site will recruit.
 - **More than a quarter of facility rows cannot be identified by anyone.** Sponsors mask
-  23.2 % of them behind placeholders such as "Research Site", and 4.7 % have no name. They
+  24.7 % of them behind placeholders such as "Research Site", and 4.7 % have no name. They
   are counted, not guessed.
 - **The cohort keeps about half of the registry's Spanish oncology trials** (3,185 of
   6,046): it leaves out non-interventional studies, trials before 2010 and, above all,

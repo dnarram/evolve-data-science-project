@@ -74,7 +74,7 @@ Most frequent raw names:
 
 ## 4. Masked sites
 
-4,992 facility rows (23.2%) in 843 trials (26.5%) carry a sponsor placeholder instead of a site name — 721 distinct placeholder names. These rows cannot be attributed to a real site. The patterns are provisional (`quality.MASKED_NAME_PATTERNS`).
+5,323 facility rows (24.7%) in 887 trials (27.8%) carry a sponsor placeholder instead of a site name — 892 distinct placeholder names. These rows cannot be attributed to a real site. The patterns were closed in ADR-016 (`siteforge.datasets.masked.MASKED_NAME_PATTERNS`).
 
 | name | rows |
 |---|---|
