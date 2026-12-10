@@ -311,6 +311,11 @@ trains that model. Where a rule below differs from the text above, the rule belo
   it. A site with any name in that fixture is therefore placed in `train`, within its
   stratum's 40 %, before the draw. Otherwise the test side could hold names the system was
   built on.
+  *Amended 2026-12-10, before any round was run:* a name is "in that fixture" when it
+  normalizes (`normalize_name`) to the same string as a fixture name, not only when it is
+  written identically. Measured on the sample: 33 of the 476 names match a fixture name
+  exactly and 22 more only once normalized (other spellings of La Paz, Hospital del Mar,
+  Virgen del Rocío). Exact matching would have let those sites be drawn into `test`.
 - **Where the split lives.** `data/annotations/site_split.csv`, one row per `site_id` with
   its side and the round that assigned it. Keyed by site, it cannot put a site on both
   sides, and no script ever writes to the hand-annotated file.
