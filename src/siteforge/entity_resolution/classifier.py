@@ -8,7 +8,7 @@ of a fold. Nothing in this module reads any row whose split is not ``train``.
 
 import math
 import random
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Final
@@ -159,7 +159,13 @@ def cross_validate(pairs: pd.DataFrame, k: int, seed: int) -> pd.DataFrame:
         validating = pairs.loc[(fold_a == fold) & (fold_b == fold)]
         if validating.empty:
             continue
-        model = fit(pairs.loc[(fold_a != fold) & (fold_b != fold)], seed)
+        fitting = pairs.loc[(fold_a != fold) & (fold_b != fold)]
+        if fitting["same_site"].nunique() < 2:
+            raise ValueError(
+                f"fold {fold} cannot be fitted: outside it the train side holds no "
+                "same-site pair; too few annotated sites have two names"
+            )
+        model = fit(fitting, seed)
         probability = model.predict_proba(validating[list(FEATURE_NAMES)].to_numpy())[:, 1]
         parts.append(validating.assign(fold=fold, probability=probability))
     out = pd.concat(parts, ignore_index=True)
@@ -175,7 +181,8 @@ def weighted_prf(out_of_fold: pd.DataFrame, threshold: float) -> tuple[float, fl
         threshold: A pair is predicted the same site at or above it.
 
     Returns:
-        Precision, recall and F1; ``nan`` where a denominator is zero.
+        Precision, recall and F1; ``nan`` where a denominator is zero. F1 is ``nan`` only
+        when no pair is positive.
     """
     predicted = out_of_fold["probability"] >= threshold
     actual = out_of_fold["same_site"].astype(bool)
@@ -185,11 +192,9 @@ def weighted_prf(out_of_fold: pd.DataFrame, threshold: float) -> tuple[float, fl
     actual_weight = float(weight[actual].sum())
     precision = true_positive / predicted_weight if predicted_weight else math.nan
     recall = true_positive / actual_weight if actual_weight else math.nan
-    if math.isnan(precision) or math.isnan(recall):
-        return precision, recall, math.nan
-    if precision + recall == 0:
-        return precision, recall, 0.0
-    return precision, recall, 2 * precision * recall / (precision + recall)
+    # 2TP / (predicted + actual): 0, not undefined, at a threshold that links nothing.
+    f1 = 2 * true_positive / (predicted_weight + actual_weight) if actual_weight else math.nan
+    return precision, recall, f1
 
 
 def choose_threshold(out_of_fold: pd.DataFrame) -> float:
@@ -245,6 +250,8 @@ class PairClassifier:
         feature_names: The features, in the model's order.
         training_fingerprint: Of the train-side pairs it was fitted on.
         out_of_fold: Pooled precision, recall and F1 and per-fold F1 at the threshold.
+        frozen_inputs: SHA-256 of the annotation, the split and the campus dictionary when
+            the model was trained; ADR-006 freezes all three from that moment.
     """
 
     model: LogisticRegression
@@ -252,6 +259,7 @@ class PairClassifier:
     feature_names: tuple[str, ...]
     training_fingerprint: str
     out_of_fold: dict[str, float]
+    frozen_inputs: dict[str, str]
 
     def predict_proba(self, pairs: pd.DataFrame, left: str, right: str) -> pd.Series:
         """Return the probability that each pair of names is one site.
@@ -317,12 +325,16 @@ class TrainingResult:
     counts: dict[str, int]
 
 
-def train(name_pairs: pd.DataFrame, seed: int, k: int = FOLDS) -> TrainingResult:
+def train(
+    name_pairs: pd.DataFrame, seed: int, frozen_inputs: Mapping[str, str], k: int = FOLDS
+) -> TrainingResult:
     """Cross-validate by site, choose the threshold, then fit on every train-side pair.
 
     Args:
         name_pairs: The Gold table of the same name; only its train side is read.
         seed: The seed of the folds and of every fit.
+        frozen_inputs: Output of
+            :func:`siteforge.entity_resolution.annotation.frozen_inputs`, kept in the model.
         k: The number of folds.
 
     Returns:
@@ -342,6 +354,7 @@ def train(name_pairs: pd.DataFrame, seed: int, k: int = FOLDS) -> TrainingResult
         feature_names=FEATURE_NAMES,
         training_fingerprint=training_fingerprint(name_pairs),
         out_of_fold=out_of_fold_metrics(out_of_fold, threshold, k),
+        frozen_inputs=dict(frozen_inputs),
     )
     names = pd.concat([pairs["name_a"], pairs["name_b"]])
     counts = {

@@ -17,6 +17,7 @@ from pathlib import Path
 
 from siteforge.config import get_settings
 from siteforge.datasets.contracts import read_valid_table
+from siteforge.entity_resolution.annotation import frozen_inputs
 from siteforge.entity_resolution.classifier import FOLDS, log_run, train
 
 
@@ -26,6 +27,7 @@ def main() -> None:
     parser.add_argument("--pairs", type=Path, default=Path("data/gold/name_pairs.parquet"))
     parser.add_argument("--out", type=Path, default=Path("models/pair_classifier.joblib"))
     parser.add_argument("--manifest", type=Path, default=Path("data/manifests/bronze.json"))
+    parser.add_argument("--annotations", type=Path, default=Path("data/annotations"))
     parser.add_argument("--tracking-uri", default="sqlite:///mlflow.db")
     parser.add_argument(
         "--annotation-final",
@@ -39,16 +41,22 @@ def main() -> None:
             "the sample, labels, split and campus dictionary are final, then pass "
             "--annotation-final."
         )
-    if not args.pairs.exists():
-        sys.exit(f"{args.pairs} not found: run `uv run siteforge pipeline --source bronze`")
+    for needed, remedy in (
+        (args.pairs, "run `uv run siteforge pipeline --source bronze`"),
+        (args.manifest, "run `uv run python scripts/extract_bronze.py`"),
+    ):
+        if not needed.exists():
+            sys.exit(f"Blocked: {needed} not found; {remedy}")
+    # Everything that can fail is read before training, so no trained model is thrown away.
+    snapshot_id = json.loads(args.manifest.read_text(encoding="utf-8"))["snapshot_id"]
+    frozen = frozen_inputs(args.annotations)
 
     seed = get_settings().random_seed
     try:
-        result = train(read_valid_table("name_pairs", args.pairs), seed)
+        result = train(read_valid_table("name_pairs", args.pairs), seed, frozen)
     except ValueError as error:
         sys.exit(f"Blocked: {error}")
     classifier = result.classifier
-    snapshot_id = json.loads(args.manifest.read_text(encoding="utf-8"))["snapshot_id"]
 
     print("Train side:", ", ".join(f"{n} {name}" for name, n in result.counts.items()))
     print(f"W = {result.weight:.3f}; threshold = {classifier.threshold:.2f}")

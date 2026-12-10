@@ -170,6 +170,28 @@ def test_no_positive_means_no_threshold() -> None:
         c.choose_threshold(out)
 
 
+def test_a_threshold_that_links_nothing_scores_zero_not_nan() -> None:
+    out = pd.DataFrame(
+        {"probability": [0.4, 0.2], "same_site": [True, False], "weight": [1.0, 2.0], "fold": 0}
+    )
+    precision, recall, f1 = c.weighted_prf(out, 0.9)
+    assert math.isnan(precision) and recall == 0.0 and f1 == 0.0
+    # so a fold that has positives and predicts none counts as 0 in the spread between folds
+    assert c.out_of_fold_metrics(out, 0.9, k=1)["f1_fold_0"] == 0.0
+
+
+def test_a_fold_that_cannot_be_fitted_says_why() -> None:
+    # One site holds every same-site pair: the fold it falls in leaves none to fit on.
+    names = [("big", f"big {i}") for i in range(4)] + [(f"s{i}", f"single {i}") for i in range(12)]
+    named = pd.DataFrame(
+        {"name": [n for _, n in names], "site_id": [s for s, _ in names], "stratum": "tail",
+         "split": "train", "name_normalized": [n for _, n in names]}
+    )  # fmt: skip
+    pairs = c.training_pairs(build_name_pairs(named))
+    with pytest.raises(ValueError, match="cannot be fitted"):
+        c.cross_validate(pairs, k=5, seed=42)
+
+
 def test_a_fold_without_positives_has_nan_f1() -> None:
     out = pd.DataFrame(
         {
@@ -187,8 +209,9 @@ def test_a_fold_without_positives_has_nan_f1() -> None:
 
 
 def test_train_end_to_end(name_pairs: pd.DataFrame) -> None:
-    result = c.train(name_pairs, seed=42)
+    result = c.train(name_pairs, seed=42, frozen_inputs={"site_split.csv": "abc"})
     model = result.classifier
+    assert model.frozen_inputs == {"site_split.csv": "abc"}
     assert result.counts == {"names": 45, "sites": 15, "positive_pairs": 45, "negative_pairs": 945}
     assert model.out_of_fold["f1"] == pytest.approx(1.0)
     assert all(coefficient > 0 for coefficient in model.model.coef_[0])
@@ -210,7 +233,7 @@ def test_the_fingerprint_sees_train_rows_only(name_pairs: pd.DataFrame) -> None:
 def test_save_and_load_give_identical_probabilities(
     name_pairs: pd.DataFrame, tmp_path: Path
 ) -> None:
-    model = c.train(name_pairs, seed=42).classifier
+    model = c.train(name_pairs, seed=42, frozen_inputs={}).classifier
     loaded = c.PairClassifier.load(model.save(tmp_path / "models" / "pair.joblib"))
     probe = pd.DataFrame({"a": ["rocio", "rocio"], "b": ["rocioe", "jerez"]})
     pd.testing.assert_series_equal(
@@ -234,7 +257,7 @@ def test_load_refuses_another_object(tmp_path: Path) -> None:
 def test_log_run_records_the_training(name_pairs: pd.DataFrame, tmp_path: Path) -> None:
     import mlflow
 
-    result = c.train(name_pairs, seed=42)
+    result = c.train(name_pairs, seed=42, frozen_inputs={})
     uri = f"sqlite:///{tmp_path / 'mlflow.db'}"
     run_id = c.log_run(result, seed=42, k=5, snapshot_id="2026-12-09T10:00:05", tracking_uri=uri)
     run = mlflow.MlflowClient(tracking_uri=uri).get_run(run_id)

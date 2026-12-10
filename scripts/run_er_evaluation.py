@@ -20,6 +20,7 @@ from siteforge.entity_resolution.annotation import (
     ANNOTATED_FILE,
     SPLIT_FILE,
     TEMPLATE_FILE,
+    frozen_inputs,
     load_gold_standard,
     read_split,
 )
@@ -32,6 +33,7 @@ from siteforge.entity_resolution.evaluate import (
     blocking_recall_by_stratum,
     build_report,
     check_fingerprint,
+    check_frozen,
     held_out_pairs,
 )
 
@@ -50,9 +52,23 @@ def main() -> None:
 
     if args.out.exists() and not args.rerun:
         sys.exit(f"Refused: {args.out} exists and the test side is evaluated once; give --rerun")
-    name_pairs = read_valid_table("name_pairs", args.data / "gold" / "name_pairs.parquet")
+    annotations = args.data / "annotations"
+    tables = {
+        "name_pairs": args.data / "gold" / "name_pairs.parquet",
+        "site_names": args.data / "gold" / "site_names.parquet",
+        "facility_rows": args.data / "silver" / "facility_rows.parquet",
+    }
+    for needed, remedy in (
+        *((path, "run `uv run siteforge pipeline --source bronze`") for path in tables.values()),
+        (args.manifest, "run `uv run siteforge pipeline --source bronze`"),
+        (annotations / ANNOTATED_FILE, "the annotation is HUMAN-02"),
+    ):
+        if not needed.exists():
+            sys.exit(f"Blocked: {needed} not found; {remedy}")
+    name_pairs = read_valid_table("name_pairs", tables["name_pairs"])
     try:
         held_out_pairs(name_pairs)
+        gold = load_gold_standard(annotations / ANNOTATED_FILE, annotations / TEMPLATE_FILE)
     except ValueError as error:
         sys.exit(f"Blocked: {error}")
     if not args.model.exists():
@@ -60,14 +76,12 @@ def main() -> None:
     classifier = PairClassifier.load(args.model)
     try:
         check_fingerprint(classifier, name_pairs)
+        check_frozen(classifier, frozen_inputs(annotations))
     except ValueError as error:
         sys.exit(f"Refused: {error}")
-
-    annotations = args.data / "annotations"
-    gold = load_gold_standard(annotations / ANNOTATED_FILE, annotations / TEMPLATE_FILE)
     records = name_records(
-        read_valid_table("site_names", args.data / "gold" / "site_names.parquet"),
-        read_valid_table("facility_rows", args.data / "silver" / "facility_rows.parquet"),
+        read_valid_table("site_names", tables["site_names"]),
+        read_valid_table("facility_rows", tables["facility_rows"]),
     )
     aliases = load_campus_dictionary(annotations / "campus_dictionary.csv")
     end_to_end = {
