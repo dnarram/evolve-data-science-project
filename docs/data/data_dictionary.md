@@ -1,0 +1,113 @@
+# Data dictionary
+
+The tables built by `siteforge pipeline` from the Bronze records (ADR-014). Every table is
+written as Parquet and checked against its contract in `siteforge.datasets.contracts` each
+time it is built; a test keeps this dictionary and the contracts in step. Types: *text*,
+*integer*, *decimal*, *date*, *boolean*, and *category*, a text from a closed list.
+
+Bronze is the registry's own JSON, one study record per line, restricted to the fields of
+ADR-015; it is documented by the API, not here.
+
+## Silver
+
+Silver changes types, never values: a name stays exactly as registered, and every row is
+kept and flagged rather than dropped.
+
+### trials
+
+One row is a trial of the cohort (ADR-002).
+
+| Column | Type | Meaning |
+|---|---|---|
+| `nct_id` | text | The trial's ClinicalTrials.gov identifier, such as `NCT01234567`. Unique |
+| `brief_title` | text | The trial's short title, as registered |
+| `overall_status` | category | The registry's recruitment status, such as `COMPLETED` or `TERMINATED` |
+| `phase` | text | The phases, joined with `/`, such as `PHASE1/PHASE2`; `NA` when the registry says not applicable |
+| `start_date` | date | The start date. A month-only date counts as the 1st of the month (ADR-002) |
+| `start_date_precision` | category | `day`, `month` or `year`: how much of `start_date` was registered |
+| `primary_completion_date` | date | The primary completion date, with the same convention |
+| `primary_completion_date_precision` | category | `day`, `month` or `year` |
+
+### facility_rows
+
+One row is a location of a trial in Spain: one site, as one trial registered it.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `nct_id` | text | The trial |
+| `location_index` | integer | The location's position in the trial's record; with `nct_id`, the key |
+| `name` | text | The facility name exactly as registered; the key that joins to the annotation |
+| `name_status` | category | `named` (an identity can be assigned), `masked` (a sponsor placeholder, ADR-016) or `blank` |
+| `city` | text | The city as registered; a hint, never evidence of identity (ADR-004) |
+| `state` | text | The region as registered, often missing |
+| `zip` | text | The postal code as registered |
+| `latitude` | decimal | Latitude; usually the municipality's centroid, not the building (ADR-004) |
+| `longitude` | decimal | Longitude, with the same caveat |
+
+### trial_conditions
+
+One row is a MeSH term attached to a trial by the registry.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `nct_id` | text | The trial |
+| `mesh_term` | text | The MeSH term, such as `Breast Neoplasms` |
+| `source` | category | `mesh` for a term of the trial itself, `ancestor` for a broader term above it |
+
+## Gold
+
+What the modelling phases read. `trial_conditions` is also copied into Gold, unchanged, so
+that Gold is self-sufficient.
+
+### site_names
+
+One row is a distinct facility name of the cohort, blank names excluded: the names the
+model will resolve, and the frame the annotation sample was drawn from (ADR-006).
+
+| Column | Type | Meaning |
+|---|---|---|
+| `name` | text | The name exactly as registered. Unique |
+| `name_normalized` | text | The name after deterministic normalization (phase 40): baseline B2 |
+| `occurrences` | integer | How many facility rows of the cohort carry the name |
+| `stratum` | category | `head` (10 rows or more), `mid` (2 to 9) or `tail` (1) |
+| `is_masked` | boolean | Whether the name is a sponsor placeholder (ADR-016) |
+
+### name_pairs
+
+One row is a pair of annotated names on the same side of the train/test split. It trains
+the pair classifier (side `train`) and evaluates it (side `test`). Only names whose site has
+a side enter; masked, ambiguous and pending names never do (ADR-006).
+
+| Column | Type | Meaning |
+|---|---|---|
+| `name_a` | text | One name, as registered; `name_a < name_b` |
+| `name_b` | text | The other name |
+| `name_a_normalized` | text | `name_a` after normalization |
+| `name_b_normalized` | text | `name_b` after normalization |
+| `site_a` | text | The site the author annotated for `name_a` |
+| `site_b` | text | The site the author annotated for `name_b` |
+| `same_site` | boolean | The label: whether both names are the same site |
+| `split` | category | `train` or `test` |
+| `pair_stratum` | category | The stratum of the rarer of the two names: `tail`, `mid` or `head` |
+
+### site_trials
+
+One row is one site's participation in one trial: the raw material of the experience
+profile. Only rows whose name is `named` enter.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `site_key` | text | The site, for now its normalized name; the classifier's resolved identity replaces it after phase 80 |
+| `nct_id` | text | The trial; a site listed twice in one trial counts once |
+| `start_date` | date | The trial's start date |
+| `phase` | text | The trial's phases, or `UNKNOWN` when none is registered |
+
+## The run's manifest
+
+Each run writes `manifest.json` beside the tables, with no clock time in it: the source's
+snapshot and content fingerprint, the rows and fingerprint of every table, the Silver
+summary, the coverage (the share of facility rows whose name is `named`), the distinct raw
+and normalized names, the rows left out of `site_trials` by reason, and the state of the
+annotation — names by status, sites, sites still without a side, rounds of the split, and
+pairs and positive pairs per side and pair stratum. Copies are committed as
+`data/manifests/pipeline_sample.json` and `data/manifests/pipeline_bronze.json`.

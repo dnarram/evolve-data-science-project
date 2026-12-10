@@ -2,6 +2,8 @@
 
 import argparse
 from collections.abc import Sequence
+from pathlib import Path
+from typing import Final
 
 from siteforge import __version__
 
@@ -10,16 +12,62 @@ DESCRIPTION = (
     "See the README for the data pipeline and the scripts/ directory for operational steps."
 )
 
+# Where each source's records and manifest live, and where its run writes by default. A demo
+# run on the sample never overwrites the cohort's tables.
+SOURCES: Final[dict[str, tuple[Path, Path, Path]]] = {
+    "sample": (
+        Path("data/sample/studies.jsonl"),
+        Path("data/manifests/sample.json"),
+        Path("data/sample_run"),
+    ),
+    "bronze": (
+        Path("data/bronze/studies.jsonl"),
+        Path("data/manifests/bronze.json"),
+        Path("data"),
+    ),
+}
+ANNOTATIONS: Final[Path] = Path("data/annotations")
+
 
 def build_parser() -> argparse.ArgumentParser:
     """Build the top-level argument parser.
 
     Returns:
-        The configured parser. Later phases register their subcommands on it.
+        The configured parser, with the ``pipeline`` subcommand.
     """
     parser = argparse.ArgumentParser(prog="siteforge", description=DESCRIPTION)
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
+    commands = parser.add_subparsers(dest="command")
+    pipeline = commands.add_parser(
+        "pipeline", help="build the Silver and Gold tables from Bronze records"
+    )
+    pipeline.add_argument(
+        "--source",
+        choices=sorted(SOURCES),
+        default="sample",
+        help="the committed sample (default) or the local Bronze extract",
+    )
+    pipeline.add_argument(
+        "--out", type=Path, help="output directory; default data/sample_run or data"
+    )
     return parser
+
+
+def _pipeline(source: str, out: Path | None) -> int:
+    from siteforge.config import get_settings
+    from siteforge.pipeline import run_pipeline
+
+    records, manifest_path, default_out = SOURCES[source]
+    if not records.exists():
+        print(f"{records} not found; run scripts/extract_bronze.py first")
+        return 1
+    destination = out or default_out
+    manifest = run_pipeline(records, manifest_path, ANNOTATIONS, destination, get_settings())
+    print(f"Wrote Silver and Gold tables and manifest.json to {destination}")
+    for table, entry in manifest["tables"].items():
+        print(f"  {table}: {entry['rows']:,} rows")
+    print(f"  coverage: {manifest['coverage']:.1%} of facility rows have an identifiable name")
+    return 0
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -32,6 +80,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         The process exit code.
     """
     parser = build_parser()
-    parser.parse_args(argv)
+    args = parser.parse_args(argv)
+    if args.command == "pipeline":
+        return _pipeline(args.source, args.out)
     parser.print_help()
     return 0
