@@ -11,6 +11,7 @@ and ADR-007 for the exceptions.
 | `bronze/` | The cohort's study records exactly as the API returns them, one JSON object per line | No |
 | `silver/` | Typed and cleaned tables | No |
 | `gold/` | The tables the modelling phase consumes | No |
+| `sample_run/` | Silver and Gold built from the sample by `siteforge pipeline --source sample` | No |
 | `manifests/` | Extraction metadata: API version and data timestamp, search, filters, funnel, counts, content fingerprints. No records | Yes |
 | `sample/` | A seeded sample of whole cohort records, untouched, so the pipeline runs on real data from a clean clone. Under 1 MB | Yes |
 | `annotations/` | Hand annotations used to train and evaluate site identification (ADR-006) | Yes |
