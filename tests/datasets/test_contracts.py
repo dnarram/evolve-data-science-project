@@ -1,9 +1,13 @@
+from pathlib import Path
+
 import pandas as pd
 import pandera.errors
 import pytest
 
 from siteforge.config import Settings
-from siteforge.datasets.contracts import CONTRACTS, validate
+from siteforge.datasets.contracts import read_valid_table, validate
+from siteforge.datasets.io import write_table
+from siteforge.datasets.pairs import empty_pairs
 from siteforge.datasets.silver import SilverTables, build_silver
 from tests.ingestion.records import study
 
@@ -17,7 +21,7 @@ def tables() -> SilverTables:
 
 
 def test_valid_tables_pass_and_come_back_unchanged(tables: SilverTables) -> None:
-    for name in CONTRACTS:
+    for name in ("trials", "facility_rows", "trial_conditions"):
         frame = getattr(tables, name)
         pd.testing.assert_frame_equal(validate(name, frame), frame)
 
@@ -82,3 +86,16 @@ def test_duplicate_key_is_rejected(tables: SilverTables, table: str) -> None:
 def test_extra_column_is_rejected(tables: SilverTables) -> None:
     with pytest.raises(pandera.errors.SchemaErrors):
         validate("trials", tables.trials.assign(enrollment=1))
+
+
+def test_an_empty_categorical_table_reads_back_valid(tmp_path: Path) -> None:
+    path = write_table(empty_pairs(), tmp_path / "name_pairs.parquet")
+    pd.testing.assert_frame_equal(read_valid_table("name_pairs", path), empty_pairs())
+
+
+def test_reading_never_changes_a_value(tables: SilverTables, tmp_path: Path) -> None:
+    frame = tables.facility_rows.copy()
+    frame["name_status"] = pd.Categorical(["other"] * len(frame))
+    path = write_table(frame, tmp_path / "facility_rows.parquet")
+    with pytest.raises(pandera.errors.SchemaErrors):
+        read_valid_table("facility_rows", path)
