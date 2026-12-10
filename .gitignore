@@ -51,7 +51,7 @@ models/*.bin
 models/*.txt
 !models/.gitkeep
 
-# Data (AACT extracts and derived files are never versioned). Exclude data/*, not data/:
+# Data (registry extracts and derived files are never versioned). Exclude data/*, not data/:
 # git cannot re-include a file whose parent directory is excluded (ADR-007).
 data/*
 !data/README.md

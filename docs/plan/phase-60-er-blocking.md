@@ -23,6 +23,15 @@ tests/entity_resolution/test_blocking.py
   It is never a reason to merge them.
 - Because `city` is unreliable, blocking must not depend on it alone. A pair that agrees on
   name tokens but disagrees on city must still become a candidate.
+- Blocking works on **distinct normalized names**, not on facility rows: one record per
+  name, with the set of cities it was registered with. Masked and blank names are not
+  records at all — they have no identity to resolve (ADR-013).
+- What blocking drops, the classifier never sees. The annotation's test pairs are
+  enumerated in full, so they do not show that loss; phase 90 therefore measures blocking
+  recall on the positive test pairs, from this phase's records and candidate pairs
+  (ADR-006).
+- A campus institute whose name shares no token with its hospital, such as a bare `VHIO`,
+  is **not** blocking's job: the campus dictionary joins it after clustering (ADR-003).
 
 ## Out of scope
 
@@ -34,11 +43,11 @@ and nothing else. The similarity function belongs to the next phase.
 ### T60.1 — Blocking keys
 
 ```python
-def blocking_keys(normalized_name: str, city: str | None) -> set[str]:
-    """Return the set of blocking keys for one facility record.
+def blocking_keys(normalized_name: str, cities: Collection[str]) -> set[str]:
+    """Return the set of blocking keys for one distinct name.
 
-    Keys combine name tokens with a coarse geographic hint. A record yields several
-    keys, so that a pair sharing any one of them becomes a candidate.
+    Keys combine name tokens with a coarse geographic hint, one per city the name was
+    registered with. A pair of names sharing any one key becomes a candidate.
     """
 ```
 
@@ -57,11 +66,19 @@ silently disappears from the candidate set.
 ### T60.2 — Candidate pairs
 
 ```python
+def name_records(site_names: pd.DataFrame, facility_rows: pd.DataFrame) -> pd.DataFrame:
+    """Return one row per distinct normalized name that is not masked.
+
+    Columns: name_normalized, occurrences (summed over its raw names) and cities.
+    """
+
+
 def candidate_pairs(records: pd.DataFrame) -> set[tuple[int, int]]:
     """Return the index pairs worth comparing.
 
-    Takes a frame with normalized_name and city columns. Two records are candidates
-    if they share at least one blocking key. Pairs are ordered (i, j) with i < j.
+    Takes the frame of name_records: one row per distinct name, with the columns
+    name_normalized and cities. Two names are candidates if they share at least one
+    blocking key. Pairs are positions in that frame, ordered (i, j) with i < j.
     """
 ```
 
@@ -77,7 +94,8 @@ def blocking_recall(pairs: set[tuple[int, int]], truth: dict[int, str]) -> float
 
     Args:
         pairs: Candidate pairs produced by blocking.
-        truth: Mapping of record index to entity identifier.
+        truth: Mapping of record index to entity identifier. Only the records in
+            this mapping count, so passing the test-side names measures recall there.
     """
 ```
 
@@ -87,13 +105,15 @@ below — nobody has measured what is achievable on this data yet.
 
 ### T60.4 — Tests
 
-Against `tests/fixtures/er_cases.json`, with names passed through `normalize_name`:
+`name_records` is tested on hand-built Gold and Silver frames: masked names are absent and
+a name seen in two cities carries both. The rest runs against
+`tests/fixtures/er_cases.json`, with names passed through `normalize_name`:
 
-- **Recall on the known entity.** Every pair of rows sharing the Vall d'Hebron `_entity`
-  marker is present in `candidate_pairs`. Blocking that loses them makes the rest of the
-  pipeline pointless.
-- **The wrong city does not lose the pair.** The row whose `city` is `Madrid` while the site
-  is in Barcelona is still a candidate against its Barcelona twins.
+- **Recall on the known entity.** Every pair of `vall-d-hebron` rows is present in
+  `candidate_pairs`, leaving out the rows tagged `campus institute`. Print how many pairs
+  those rows lose: they are lost by design and recovered by the campus dictionary.
+- **The wrong city does not lose the pair.** A row tagged `wrong city` whose city is
+  `Madrid` is still a candidate against its Barcelona twins.
 - **Coordinates alone do not create identity.** Two rows that share the collapsed Barcelona
   centroid but have disjoint name tokens may appear as candidates — that is allowed and
   expected — but assert that `blocking.py` exposes no function that returns a same-site
@@ -117,6 +137,6 @@ Report the blocking recall on the fixture entity and the reduction ratio.
 
 ## Manual verification
 
-Run blocking over the full normalized cohort names and print the ten largest blocks with
+Run blocking over the cohort's distinct normalized names and print the ten largest blocks with
 their sizes. Confirm no single block swallows a large share of all records — if one does,
 the key family producing it is too coarse and needs a second component.

@@ -1,5 +1,9 @@
 # Phase 100 — Target construction and the temporal split
 
+> **Status: future work (ADR-013).** This phase is outside the MVP and must not be
+> implemented. It is kept as it was designed in August 2026, before the scope was cut,
+> so paths, counts and cross-references in it may be out of date.
+
 ## Goal
 
 Build the per-site recruitment rate target and the time-ordered train/test partition.

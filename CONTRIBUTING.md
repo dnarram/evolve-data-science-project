@@ -53,5 +53,10 @@ explain why in the pull request.
 
 The full list is in [`CLAUDE.md`](CLAUDE.md). In short: no credentials in code, all SQL
 parametrized, every public function typed and documented, business logic only under
-`src/siteforge/`, and AACT data never committed except the documented exceptions in
-[`data/README.md`](data/README.md).
+`src/siteforge/`, no personal data, registry data never committed except the documented
+exceptions in [`data/README.md`](data/README.md), and the test side of the annotation
+never used to train or tune anything.
+
+The scope of the project is fixed by ADR-013 in
+[`docs/plan/decisions.md`](docs/plan/decisions.md). A change that widens it starts by
+amending that decision.
