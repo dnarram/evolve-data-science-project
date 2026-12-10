@@ -1,13 +1,16 @@
-"""The hand annotation of site names: sample, template and validation (ADR-006, phase 50).
+"""The hand annotation of site names: sample, template, validation and split (ADR-006).
 
 Annotation is human work (HUMAN-02). Nothing here fills in a site identifier: it draws the
-canonical sample once, writes the template the author fills in, and checks what comes back.
-No function writes to the annotated file.
+canonical sample once, writes the template the author fills in, checks what comes back
+(phase 50), and assigns annotated sites to the train or test side in append-only rounds
+(phase 55). No function writes to the annotated file.
 """
 
 import csv
+import math
 import random
 import unicodedata
+from collections.abc import Collection
 from pathlib import Path
 from typing import Final
 
@@ -35,6 +38,14 @@ MASKED: Final[str] = "MASKED"
 AMBIGUOUS: Final[str] = "AMBIGUOUS"
 SITE_ID_PATTERN: Final[str] = r"^[a-z0-9]+(-[a-z0-9]+)*$"
 CITY_SEPARATOR: Final[str] = "; "
+
+# ADR-006: the split by site, in rounds.
+SPLIT_FILE: Final[str] = "site_split.csv"
+SPLIT_COLUMNS: Final[tuple[str, ...]] = ("site_id", "split", "round", "stratum")
+SIDES: Final[tuple[str, ...]] = ("train", "test")
+TRAIN_FRACTION: Final[float] = 0.4
+# Strata from the rarest to the most frequent: a site takes the first one among its names.
+_RAREST_FIRST: Final[tuple[str, ...]] = ("tail", "mid", "head")
 
 _HUMAN_TASK: Final[str] = "HUMAN-02 (annotate the sample, see data/annotations/README.md)"
 
@@ -276,3 +287,185 @@ def annotation_status(gold: pd.DataFrame) -> pd.Series:
     status[site_id == AMBIGUOUS] = "ambiguous"
     status[site_id.isna()] = "pending"
     return status
+
+
+def empty_split() -> pd.DataFrame:
+    """Return a split with no site, the state before round 1.
+
+    Returns:
+        An empty frame with the columns of :data:`SPLIT_COLUMNS`.
+    """
+    return pd.DataFrame({column: pd.Series(dtype="object") for column in SPLIT_COLUMNS}).astype(
+        {"round": "int64"}
+    )
+
+
+def read_split(path: Path) -> pd.DataFrame:
+    """Read the split file, or return an empty split when it does not exist yet.
+
+    Args:
+        path: ``data/annotations/site_split.csv``.
+
+    Returns:
+        One row per site, with the columns of :data:`SPLIT_COLUMNS`.
+
+    Raises:
+        ValueError: if a column is missing, a site appears twice or a side is unknown.
+    """
+    if not path.exists():
+        return empty_split()
+    split = pd.read_csv(path, dtype={"site_id": str, "split": str, "stratum": str})
+    missing = [column for column in SPLIT_COLUMNS if column not in split.columns]
+    if missing:
+        raise ValueError(f"{path}: missing columns {missing}")
+    if split["site_id"].duplicated().any():
+        raise ValueError(f"{path}: a site has more than one row")
+    if not split["split"].isin(SIDES).all():
+        raise ValueError(f"{path}: split must be 'train' or 'test'")
+    return split[list(SPLIT_COLUMNS)].astype({"round": "int64"})
+
+
+def _sites(gold: pd.DataFrame) -> pd.DataFrame:
+    named = gold[annotation_status(gold) == "site"]
+    rank = named["stratum"].map(_RAREST_FIRST.index)
+    rarest = rank.groupby(named["site_id"]).min().map(lambda i: _RAREST_FIRST[i])
+    return pd.DataFrame({"site_id": rarest.index, "stratum": rarest.to_numpy()})
+
+
+def development_sites(gold: pd.DataFrame, development_names: Collection[str]) -> set[str]:
+    """Return the annotated sites that have a name the system is developed against.
+
+    Args:
+        gold: Output of :func:`load_gold_standard`.
+        development_names: The names of ``tests/fixtures/er_cases.json``.
+
+    Returns:
+        The ``site_id`` values, among sites, with at least one of those names.
+    """
+    named = gold[annotation_status(gold) == "site"]
+    return set(named.loc[named["name"].isin(set(development_names)), "site_id"])
+
+
+def assign_split(
+    gold: pd.DataFrame,
+    split: pd.DataFrame,
+    development_names: Collection[str],
+    train_fraction: float,
+    seed: int,
+) -> pd.DataFrame:
+    """Return the split extended with one round for the sites that have no side yet.
+
+    The round is one more than the last; with no new site the split comes back unchanged.
+    Within each stratum, taken from tail to head, the development sites come first, sorted;
+    the other new sites follow, sorted then shuffled with ``random.Random(seed + round -
+    1)``. The first ``floor(train_fraction * n + 0.5)`` sites go to train, and every
+    development site does, even beyond that share; the rest go to test.
+
+    Args:
+        gold: Output of :func:`load_gold_standard`.
+        split: The current split, as from :func:`read_split`.
+        development_names: Names the system is developed against; their sites go to train.
+        train_fraction: Share of each stratum's new sites sent to train.
+        seed: Base seed of the draws.
+
+    Returns:
+        The existing rows, unchanged and first, then the new round.
+
+    Raises:
+        ValueError: naming the sites, if the split holds a site no longer annotated as a
+            site (renamed or merged), or a development site already on the test side.
+    """
+    sites = _sites(gold)
+    gone = sorted(set(split["site_id"]) - set(sites["site_id"]))
+    if gone:
+        raise ValueError(f"sites in the split are no longer in the annotation: {gone}")
+    developed = development_sites(gold, development_names)
+    on_test = sorted(set(split.loc[split["split"] == "test", "site_id"]) & developed)
+    if on_test:
+        raise ValueError(f"development sites are already on the test side: {on_test}")
+    new = sites[~sites["site_id"].isin(set(split["site_id"]))]
+    if new.empty:
+        return split
+    round_number = int(split["round"].max()) + 1 if len(split) else 1
+    rng = random.Random(seed + round_number - 1)
+    rows: list[dict[str, object]] = []
+    for stratum in _RAREST_FIRST:
+        ids = sorted(new.loc[new["stratum"] == stratum, "site_id"])
+        first = [site for site in ids if site in developed]
+        others = [site for site in ids if site not in developed]
+        rng.shuffle(others)
+        train = max(math.floor(train_fraction * len(ids) + 0.5), len(first))
+        for position, site in enumerate(first + others):
+            side = "train" if position < train else "test"
+            rows.append({"site_id": site, "split": side, "round": round_number, "stratum": stratum})
+    added = pd.DataFrame(rows, columns=list(SPLIT_COLUMNS)).astype({"round": "int64"})
+    return pd.concat([split, added], ignore_index=True) if len(split) else added
+
+
+def append_split(split: pd.DataFrame, path: Path) -> int:
+    """Append to the split file the rows it does not hold yet; never rewrite existing rows.
+
+    Args:
+        split: Output of :func:`assign_split`.
+        path: ``data/annotations/site_split.csv``.
+
+    Returns:
+        The number of rows appended.
+
+    Raises:
+        ValueError: if the file's rows are not the first rows of ``split``, unchanged.
+    """
+    existing = read_split(path).reset_index(drop=True)
+    head = split.iloc[: len(existing)].reset_index(drop=True)
+    if not head.astype(str).equals(existing.astype(str)):
+        raise ValueError(f"{path}: existing rows would change; the split is append-only")
+    added = split.iloc[len(existing) :]
+    if not added.empty:
+        added.to_csv(path, mode="a", header=not path.exists(), index=False, lineterminator="\n")
+    return len(added)
+
+
+def names_with_side(gold: pd.DataFrame, split: pd.DataFrame) -> pd.DataFrame:
+    """Return name, site_id, stratum and split for annotated names whose site has a side.
+
+    A name annotated after its site was assigned inherits the side here, with no new row in
+    the split. Names whose site has no side yet are left out, and so are masked, ambiguous
+    and pending names.
+
+    Args:
+        gold: Output of :func:`load_gold_standard`.
+        split: Output of :func:`read_split` or :func:`assign_split`.
+
+    Returns:
+        One row per name; ``stratum`` is the name's own stratum.
+    """
+    named = gold[annotation_status(gold) == "site"]
+    sides = split.set_index("site_id")["split"]
+    with_side = named[named["site_id"].isin(sides.index)]
+    return pd.DataFrame(
+        {
+            "name": with_side["name"].to_numpy(),
+            "site_id": with_side["site_id"].to_numpy(),
+            "stratum": with_side["stratum"].to_numpy(),
+            "split": with_side["site_id"].map(sides).to_numpy(),
+        }
+    )
+
+
+def split_counts(gold: pd.DataFrame, split: pd.DataFrame) -> pd.DataFrame:
+    """Count sites and names per side and site stratum, as a round reports them.
+
+    Args:
+        gold: Output of :func:`load_gold_standard`.
+        split: Output of :func:`read_split` or :func:`assign_split`.
+
+    Returns:
+        Columns ``stratum``, ``split``, ``sites`` and ``names``, strata from tail to head.
+    """
+    names = names_with_side(gold, split).groupby("site_id").size()
+    counted = split.assign(names=split["site_id"].map(names).fillna(0).astype("int64"))
+    table = counted.groupby(["stratum", "split"], as_index=False).agg(
+        sites=("site_id", "size"), names=("names", "sum")
+    )
+    order = table["stratum"].map(_RAREST_FIRST.index) * 2 + table["split"].map(SIDES.index)
+    return table.loc[order.sort_values().index].reset_index(drop=True)
