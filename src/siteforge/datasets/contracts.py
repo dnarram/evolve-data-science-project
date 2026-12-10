@@ -1,15 +1,18 @@
-"""Contracts of the Silver tables: columns, types, nullability, domains and keys (phase 35).
+"""Contracts of the Silver and Gold tables: columns, types, nullability, domains and keys.
 
 A contract is checked every time a table is built or read, so a change in what the registry
 returns fails loudly here instead of surfacing later as a wrong number.
 """
 
+from pathlib import Path
 from typing import Final
 
 import pandas as pd
 import pandera.pandas as pa
 
+from siteforge.datasets.io import read_table
 from siteforge.datasets.masked import NAME_STATUSES
+from siteforge.datasets.pairs import PAIR_STRATA
 from siteforge.datasets.silver import (
     CONDITION_SOURCES,
     DATE_PRECISIONS,
@@ -19,6 +22,9 @@ from siteforge.datasets.silver import (
 _NCT_ID: Final[str] = r"^NCT\d{8}$"
 _PHASE_VALUE: Final[str] = r"(EARLY_PHASE1|PHASE[1-4]|NA)"
 _PHASE: Final[str] = rf"^{_PHASE_VALUE}(/{_PHASE_VALUE})*$"
+_PHASE_OR_UNKNOWN: Final[str] = rf"^(UNKNOWN|{_PHASE_VALUE}(/{_PHASE_VALUE})*)$"
+_STRATA: Final[tuple[str, ...]] = ("head", "mid", "tail")
+_SIDES: Final[tuple[str, ...]] = ("train", "test")
 
 
 def _nct_id() -> pa.Column:
@@ -76,6 +82,53 @@ CONTRACTS: Final[dict[str, pa.DataFrameSchema]] = {
         strict=True,
         ordered=True,
     ),
+    # Gold. Its trial_conditions table is a copy of Silver's and shares that contract.
+    "site_names": pa.DataFrameSchema(
+        {
+            "name": _text(nullable=False),
+            "name_normalized": _text(nullable=False),
+            "occurrences": pa.Column("int64", pa.Check.ge(1)),
+            "stratum": _category(_STRATA),
+            "is_masked": pa.Column("bool"),
+        },
+        strict=True,
+        ordered=True,
+        unique=["name"],
+    ),
+    "name_pairs": pa.DataFrameSchema(
+        {
+            "name_a": _text(nullable=False),
+            "name_b": _text(nullable=False),
+            "name_a_normalized": _text(nullable=False),
+            "name_b_normalized": _text(nullable=False),
+            "site_a": _text(nullable=False),
+            "site_b": _text(nullable=False),
+            "same_site": pa.Column("bool"),
+            "split": _category(_SIDES),
+            "pair_stratum": _category(PAIR_STRATA),
+        },
+        checks=[
+            pa.Check(lambda df: df["name_a"] < df["name_b"], error="name_a < name_b"),
+            pa.Check(
+                lambda df: df["same_site"] == (df["site_a"] == df["site_b"]),
+                error="same_site means site_a == site_b",
+            ),
+        ],
+        strict=True,
+        ordered=True,
+        unique=["name_a", "name_b"],
+    ),
+    "site_trials": pa.DataFrameSchema(
+        {
+            "site_key": pa.Column(pd.StringDtype(), pa.Check.str_length(min_value=1)),
+            "nct_id": _nct_id(),
+            "start_date": pa.Column(pa.DateTime, nullable=True),
+            "phase": pa.Column(pd.StringDtype(), pa.Check.str_matches(_PHASE_OR_UNKNOWN)),
+        },
+        strict=True,
+        ordered=True,
+        unique=["site_key", "nct_id"],
+    ),
 }
 
 
@@ -95,3 +148,30 @@ def validate(table: str, frame: pd.DataFrame) -> pd.DataFrame:
             failure at once.
     """
     return CONTRACTS[table].validate(frame, lazy=True)
+
+
+def read_valid_table(table: str, path: Path) -> pd.DataFrame:
+    """Read a Parquet table and validate it against the named table's contract.
+
+    Parquet does not keep the categories of a categorical column with no rows, so the
+    contract's categories are restored first, and only when every value present belongs to
+    them: no value is ever changed.
+
+    Args:
+        table: A key of :data:`CONTRACTS`.
+        path: The Parquet file.
+
+    Returns:
+        The table, validated.
+
+    Raises:
+        KeyError: if no contract has that name.
+        pandera.errors.SchemaErrors: if the table breaks the contract.
+    """
+    frame = read_table(path)
+    for name, column in CONTRACTS[table].columns.items():
+        dtype = column.dtype.type
+        if name in frame.columns and isinstance(dtype, pd.CategoricalDtype):
+            if set(frame[name].dropna()) <= set(dtype.categories):
+                frame[name] = pd.Categorical(frame[name], categories=dtype.categories)
+    return validate(table, frame)
