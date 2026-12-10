@@ -1,6 +1,8 @@
 import math
+import shutil
 import subprocess
 import sys
+from dataclasses import replace
 from pathlib import Path
 
 import numpy as np
@@ -10,6 +12,12 @@ import pytest
 from siteforge.datasets.io import write_table
 from siteforge.datasets.pairs import build_name_pairs
 from siteforge.entity_resolution import evaluate as ev
+from siteforge.entity_resolution.annotation import (
+    ANNOTATED_FILE,
+    SPLIT_FILE,
+    TEMPLATE_FILE,
+    frozen_inputs,
+)
 from siteforge.entity_resolution.classifier import PairClassifier, train
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -40,7 +48,7 @@ def name_pairs() -> pd.DataFrame:
 
 @pytest.fixture(scope="module")
 def model(name_pairs: pd.DataFrame) -> PairClassifier:
-    return train(name_pairs, seed=42).classifier
+    return train(name_pairs, seed=42, frozen_inputs={}).classifier
 
 
 @pytest.fixture(scope="module")
@@ -57,7 +65,9 @@ def test_pairwise_prf() -> None:
     precision, recall, _ = ev.pairwise_prf(pd.Series([True] * 4), truth)
     assert recall == 1.0 and precision < 1.0
     precision, recall, f1 = ev.pairwise_prf(pd.Series([False] * 4), truth)
-    assert recall == 0.0 and math.isnan(precision) and math.isnan(f1)
+    assert recall == 0.0 and math.isnan(precision) and f1 == 0.0
+    no_positive = ev.pairwise_prf(pd.Series([True, False]), pd.Series([False, False]))
+    assert no_positive[0] == 0.0 and math.isnan(no_positive[1]) and math.isnan(no_positive[2])
     weighted = ev.pairwise_prf(
         pd.Series([True, False, True, False]), truth, pd.Series([1, 1, 3, 1])
     )
@@ -108,10 +118,50 @@ def test_site_bootstrap(predicted: pd.DataFrame) -> None:
     table = first.set_index(["stratum", "quantity"])
     same = table.loc[("all", "model_minus_copy_f1")]
     assert same["low"] == same["high"] == 0.0
-    point = ev.evaluate_by_stratum(pairs, "model").set_index("stratum").loc["all", "precision"]
-    interval = table.loc[("all", "model_precision")]
-    assert interval["low"] <= point <= interval["high"]
     assert {"n_nan", "low", "high"} <= set(first.columns)
+
+
+def test_the_interval_of_an_imperfect_system_is_wide_and_holds_the_estimate(
+    predicted: pd.DataFrame,
+) -> None:
+    # Links every same-site pair, and wrongly every pair that involves one particular site.
+    site = predicted["site_a"].iloc[0]
+    wrong = (predicted["site_a"] == site) | (predicted["site_b"] == site)
+    pairs = predicted.assign(noisy=predicted["same_site"].astype(bool) | wrong)
+    point = ev.evaluate_by_stratum(pairs, "noisy").set_index("stratum").loc["all", "precision"]
+    interval = ev.site_bootstrap(pairs, ["noisy"], n_resamples=300, seed=42).set_index(
+        ["stratum", "quantity"]
+    ).loc[("all", "noisy_precision")]  # fmt: skip
+    assert point < 1.0
+    assert interval["low"] < point < interval["high"]
+
+
+def test_a_system_that_links_nothing_scores_zero_in_every_resample(
+    predicted: pd.DataFrame,
+) -> None:
+    table = ev.site_bootstrap(predicted, ["b1", "model"], n_resamples=100, seed=42).set_index(
+        ["stratum", "quantity"]
+    )
+    assert not predicted["b1"].any()
+    b1 = table.loc[("all", "b1_f1")]
+    assert (b1["low"], b1["high"], b1["n_nan"]) == (0.0, 0.0, 0)
+    difference, model = table.loc[("all", "model_minus_b1_f1")], table.loc[("all", "model_f1")]
+    assert difference["n_nan"] == 0
+    assert (difference["low"], difference["high"]) == (model["low"], model["high"])
+
+
+def test_a_resample_where_a_system_links_nothing_is_kept_for_f1(predicted: pd.DataFrame) -> None:
+    # Links one site's own pairs only: nothing at all in a resample that misses that site.
+    site = predicted.loc[predicted["same_site"].astype(bool), "site_a"].iloc[0]
+    pairs = predicted.assign(
+        one=predicted["same_site"].astype(bool) & (predicted["site_a"] == site)
+    )
+    table = ev.site_bootstrap(pairs, ["one"], n_resamples=200, seed=42).set_index(
+        ["stratum", "quantity"]
+    )
+    assert 0 < table.loc[("all", "one_precision"), "n_nan"] < 200
+    assert table.loc[("all", "one_f1"), "n_nan"] == 0
+    assert table.loc[("all", "one_f1"), "low"] == 0.0
 
 
 def test_a_resample_with_a_nan_is_left_out_and_counted() -> None:
@@ -178,14 +228,34 @@ def test_build_report(name_pairs: pd.DataFrame, model: PairClassifier) -> None:
     )  # fmt: skip
     for heading in ("## 1. Counts", "## 3. Systems by pair stratum", "## 6. Worst residual"):
         assert heading in report
+    # phase 90, T90.5: names per side, the share of positives, and every interval
+    assert "| split | sites | names |" in report and "positive_share" in report
+    for quantity in ("model_precision", "model_recall", "model_f1", "model_minus_b2_f1"):
+        assert quantity in report
     assert "**Rerun.** checking the rerun line" in report
     assert "Coverage (ADR-013): 70.6%" in report
     assert report.rstrip().endswith("5 (names without a site).")
 
 
+def test_check_frozen_names_the_files_that_changed(model: PairClassifier) -> None:
+    trained = replace(model, frozen_inputs={"a.csv": "1", "b.csv": "2", "c.csv": "absent"})
+    ev.check_frozen(trained, {"a.csv": "1", "b.csv": "2", "c.csv": "absent"})
+    with pytest.raises(ValueError, match=r"\['b.csv', 'c.csv'\]"):
+        ev.check_frozen(trained, {"a.csv": "1", "b.csv": "9", "c.csv": "3"})
+
+
 def _workspace(tmp_path: Path, name_pairs: pd.DataFrame, model: PairClassifier) -> Path:
-    write_table(name_pairs, tmp_path / "data" / "gold" / "name_pairs.parquet")
-    return model.save(tmp_path / "model.joblib")
+    """The files the script checks before it reads the model; only name_pairs is real."""
+    data = tmp_path / "data"
+    write_table(name_pairs, data / "gold" / "name_pairs.parquet")
+    (data / "gold" / "site_names.parquet").touch()
+    (data / "silver").mkdir()
+    (data / "silver" / "facility_rows.parquet").touch()
+    (data / "annotations").mkdir()
+    for name in (TEMPLATE_FILE, ANNOTATED_FILE):
+        shutil.copy(ROOT / "data" / "annotations" / TEMPLATE_FILE, data / "annotations" / name)
+    frozen = frozen_inputs(data / "annotations")
+    return replace(model, frozen_inputs=frozen).save(tmp_path / "model.joblib")
 
 
 def _run(tmp_path: Path, *extra: str) -> subprocess.CompletedProcess[str]:
@@ -218,3 +288,19 @@ def test_pair_weights_follow_the_draw_counts() -> None:
     counts = np.array([2, 0, 3])
     weights = ev.pair_weights(counts, np.array([0, 0, 0, 2]), np.array([0, 1, 2, 2]))
     assert weights.tolist() == [2.0, 0.0, 6.0, 3.0]
+
+
+def test_the_script_refuses_when_a_frozen_file_changed(
+    tmp_path: Path, name_pairs: pd.DataFrame, model: PairClassifier
+) -> None:
+    _workspace(tmp_path, name_pairs, model)
+    split = tmp_path / "data" / "annotations" / SPLIT_FILE  # absent when the model was trained
+    split.write_text("site_id,stratum,split,round\n", encoding="utf-8")
+    result = _run(tmp_path)
+    assert result.returncode != 0 and SPLIT_FILE in result.stderr and "freeze" in result.stderr
+    assert not (tmp_path / "er.md").exists()
+
+
+def test_the_script_names_a_missing_input(tmp_path: Path) -> None:
+    result = _run(tmp_path)
+    assert result.returncode != 0 and "name_pairs.parquet not found" in result.stderr

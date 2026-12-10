@@ -17,6 +17,7 @@ from typing import Final
 import pandas as pd
 
 from siteforge.entity_resolution.normalize import normalize_name
+from siteforge.ingestion.manifest import file_sha256
 
 # ADR-006: the occurrence threshold and the sizes of the sampled strata.
 THRESHOLD: Final[int] = 10
@@ -46,6 +47,8 @@ SPLIT_FILE: Final[str] = "site_split.csv"
 SPLIT_COLUMNS: Final[tuple[str, ...]] = ("site_id", "split", "round", "stratum")
 SIDES: Final[tuple[str, ...]] = ("train", "test")
 TRAIN_FRACTION: Final[float] = 0.4
+# ADR-006: frozen from the moment a classifier is trained on real pairs.
+FROZEN_FILES: Final[tuple[str, ...]] = (ANNOTATED_FILE, SPLIT_FILE, "campus_dictionary.csv")
 # Strata from the rarest to the most frequent: a site takes the first one among its names.
 _RAREST_FIRST: Final[tuple[str, ...]] = ("tail", "mid", "head")
 
@@ -456,6 +459,22 @@ def names_with_side(gold: pd.DataFrame, split: pd.DataFrame) -> pd.DataFrame:
             "split": with_side["site_id"].map(sides).to_numpy(),
         }
     )
+
+
+def frozen_inputs(annotations: Path) -> dict[str, str]:
+    """Return the SHA-256 of each file that training freezes (ADR-006).
+
+    Args:
+        annotations: The directory holding the annotation, the split and the dictionary.
+
+    Returns:
+        File name to digest, for the files of :data:`FROZEN_FILES`; ``"absent"`` for one
+        that does not exist.
+    """
+    return {
+        name: file_sha256(annotations / name) if (annotations / name).exists() else "absent"
+        for name in FROZEN_FILES
+    }
 
 
 def split_counts(gold: pd.DataFrame, split: pd.DataFrame) -> pd.DataFrame:

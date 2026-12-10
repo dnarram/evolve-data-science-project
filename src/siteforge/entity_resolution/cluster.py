@@ -72,7 +72,8 @@ def cluster_sites(
     then ``right_index``. With ``guard`` on, a pair below :data:`STRICT_THRESHOLD` whose two
     components both hold :data:`GUARD_SIZE` names or more is skipped and logged. A site's
     identifier is the slug of its member name with the most occurrences, ties alphabetical;
-    should two sites share a slug, the later ones, in name order, take ``-2``, ``-3``…
+    should two sites share a slug, the later ones, in name order, take the first free
+    suffix: ``-2``, ``-3``…
 
     Args:
         scored_pairs: Candidate pairs with their scores.
@@ -110,12 +111,16 @@ def cluster_sites(
         root: names[min(group, key=lambda i: (-occurrences[i], names[i]))]
         for root, group in members.items()
     }
-    taken: Counter[str] = Counter()
+    used: set[str] = set()
     identifiers: dict[int, str] = {}
     for root in sorted(members, key=lambda r: representatives[r]):
         base = slug(representatives[root])
-        taken[base] += 1
-        identifiers[root] = base if taken[base] == 1 else f"{base}-{taken[base]}"
+        identifier, suffix = base, 1
+        while identifier in used:  # also against a slug that itself ends in a number
+            suffix += 1
+            identifier = f"{base}-{suffix}"
+        used.add(identifier)
+        identifiers[root] = identifier
     return {names[i]: identifiers[root] for root, group in members.items() for i in group}
 
 
