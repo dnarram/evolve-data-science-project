@@ -73,7 +73,7 @@ Writes `reports/eda_data_quality.md` with: extraction timestamp; the filter funn
 manifest; the four cohort counts next to the August ones; strata sizes next to ADR-006's;
 masked-name share; completeness; the top coordinate collapses; ambiguous names; city near
 misses; person-name count; date precision. It ends with the line **"Feeds the
-data-quality section of the memoria"**, listing the tables it contributes.
+data-quality section of the thesis report"**, listing the tables it contributes.
 
 ### T20.4 — Record the numbers
 
@@ -97,7 +97,7 @@ With a Bronze extract present:
 ```
 uv run python scripts/run_eda.py                          → writes reports/eda_data_quality.md
 grep -c "fill in when phase-15 runs" docs/plan/decisions.md → 0
-tail -n 3 reports/eda_data_quality.md                     → contains "Feeds the data-quality section of the memoria"
+tail -n 3 reports/eda_data_quality.md                     → contains "Feeds the data-quality section of the thesis report"
 ```
 
 ## Manual verification

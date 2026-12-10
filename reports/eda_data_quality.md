@@ -182,4 +182,4 @@ City spellings that look like a variant of a more frequent spelling. These are c
 
 ---
 
-Feeds the data-quality section of the memoria: tables 1 (funnel), 2 (volume), 3 (strata), 4 (masked sites), 5 (completeness), 6 (coordinates) and 7 (locations).
+Feeds the data-quality section of the thesis report: tables 1 (funnel), 2 (volume), 3 (strata), 4 (masked sites), 5 (completeness), 6 (coordinates) and 7 (locations).

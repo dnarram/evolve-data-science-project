@@ -6,6 +6,7 @@
 | Programme | MSc in Data Science & AI — Evolve Academy |
 | Deliverable | 2 — Data and preparation |
 | Submitted document | [`docs/entregas/02_datos_y_preparacion.md`](../entregas/02_datos_y_preparacion.md) |
+| Repository | github.com/dnarram/evolve-data-science-project.git |
 | Date | December 2026 |
 | Selected idea | SiteForge |
 | Core decision | Given a protocol (indication and phase), which Spanish sites have demonstrable experience in similar trials, and which trials prove it |
@@ -14,7 +15,7 @@
 
 > This is the English version of the coursework document submitted in Spanish. The Spanish file is the graded deliverable; this version is provided for reference.
 
-The review of Deliverable 1 asked for a single decision as the core of the MVP, demonstrated solidly and measurably, with a substantial data component and another trained with labels. That is why predicting recruitment, classifying stopped trials, choosing a portfolio of sites and the interface are left as future work; this deliverable prepares the data for one thing only: knowing which names in the registry are the same site.
+The review of Deliverable 1 asked for a single decision as the core of the MVP, demonstrated solidly and measurably and with a substantial data component; the supervisor later added a preference for a component trained with labels. That is why predicting recruitment, classifying stopped trials, choosing a portfolio of sites and the interface are left as future work; this deliverable prepares the data for one thing only: knowing which names in the registry are the same site.
 
 Two changes from Deliverable 1: the source is now the registry's official API, not its relational copy AACT; and the per-site recruitment rate is no longer the target, because the registry publishes enrollment per trial, not per site.
 
@@ -33,7 +34,7 @@ Two changes from Deliverable 1: the source is now the registry's official API, n
 | Desirable | City, region, postal code and coordinates; the official hospital catalogue | They help to annotate and to decide which names to compare; they never prove identity |
 | Not used | The enrollment figure, duration and reason for stopping; contacts and investigators | They do not serve the core decision; data about people are not requested |
 
-**Granularity and history.** Site × trial. The cohort is the interventional oncology trials with a site in Spain, started from 2010 and with actual enrollment reported: 3,185 trials and 21,511 facility rows. It is limited to one country and one area so that the identity of the sites can be checked by hand.
+**Granularity and history.** Site × trial. The cohort is the interventional oncology trials with a site in Spain, started from 2010 and with actual enrollment reported: 3,185 trials and 21,511 facility rows. "Oncology" here is what the registry indexes under the MeSH tree *Neoplasms*, which also holds a few benign tumours. It is limited to one country and one area so that the identity of the sites can be checked by hand.
 
 ## 2. Real sources and feasibility
 
@@ -41,7 +42,7 @@ Two changes from Deliverable 1: the source is now the registry's official API, n
 |---|---|---|---|---|---|
 | **ClinicalTrials.gov API v2** (main) | Public API, no account or key | The whole registry; the cohort is filtered in code | Daily | Official, versioned API (2.0.5); the flow stops if what it returns changes | AACT, plus the committed sample and manifests |
 | **AACT** (equivalent copy) | Hosted PostgreSQL database, with a free account | The same registry, as relational tables | Daily | In December it repeatedly rejected valid credentials: that is why it is not the main source | The API |
-| **Catálogo Nacional de Hospitales** (auxiliary) | A file from the Spanish Ministry of Health; looked up by hand | Only hospitals with beds, not research institutes | Not verified | High: official source | Annotating without a catalogue code: identity does not depend on it |
+| **Catálogo Nacional de Hospitales** (auxiliary) | A file from the Spanish Ministry of Health; looked up by hand | Only hospitals with beds, not research institutes | Yearly: status at 31 December | High: official source | Annotating without a catalogue code: identity does not depend on it |
 | **Hand annotation** (own data) | A CSV committed to the repository | A stratified sample of 476 of the 5,735 names; not yet annotated | By hand, as the author proceeds | Drawn once: no script redraws it or modifies the file | No substitute; if it stays incomplete, evaluation uses what is annotated and says so |
 
 Each extraction is pinned by a committed manifest (data date, search, filters and counts) and by a fingerprint (hash) of its content. The funnel: of 6,046 oncology trials with a site in Spain, 5,361 are interventional, 3,885 have actual enrollment, 3,186 started from 2010 and 3,185 have a completion date. A new extraction brings the day's data; what reproduces exactly is the committed sample, and the cohort if the extract identified by the fingerprint is kept.
@@ -93,7 +94,7 @@ flowchart LR
 | `site_trials` | A site's participation in a trial | Site key, NCT, start date, phase | The experience profile | 15,103 |
 | `trial_conditions` | A MeSH term of a trial | NCT, term, origin (the trial's own or a broader one) | Filtering experience by indication | 40,521 |
 
-The site key is, for now, the normalized name; the classifier will replace it with the resolved identity. Of the 21,511 rows, 15,181 have an identifiable name: that is the **coverage**, 70.6 %. The 1,007 with no name and the 5,323 masked ones are left out; counting once the 78 sites repeated within a trial, `site_trials` has 15,103 rows.
+The site key is, for now, the normalized name; the classifier will replace it with the resolved identity. Of the 21,511 rows, 15,181 have an identifiable name: that is the **coverage**, 70.6 %. The 1,007 with no name and the 5,323 masked ones are left out; counting once the 78 rows in which a trial repeats a site, `site_trials` has 15,103 rows.
 
 **Labels and split.** The labels come from a sample of 476 names, stratified by frequency: the 276 that occur 10 times or more, 100 of the 1,332 that occur 2 to 9 times, and 100 of the 4,127 that occur once. The author assigns each name its site; two names of the same site form a positive pair, and two of different sites a negative one. The split is **by site, not by pair**: each site goes whole to training (40 %) or to test (60 %), so that the model is evaluated on sites it has not seen (more test than training: the model is simple and what is scarce is evaluation). **Current state: 0 of the 476 names annotated.** `name_pairs` has its structure, its contract and its tests, and will fill as annotation proceeds. No model is trained in this deliverable.
 
@@ -111,7 +112,7 @@ Two runs on the same input produce the same manifest, byte for byte; the noteboo
 
 - **Missing data.** The registry does not identify sites or publish enrollment per site: identity is inferred from names, and the MVP profiles sites instead of predicting their recruitment.
 - **Bias.** Only 70.6 % of rows have an identifiable name, and the cohort keeps 3,185 of 6,046 trials: what is missing is mostly the trials that have not yet reported their actual enrollment, that is, recent experience.
-- **Few labels.** Of the 476 names to annotate, none is annotated yet; positive pairs will be few and dependent on one another, so results will be given by stratum and with intervals.
+- **Few labels.** None of the 476 names is annotated yet; positive pairs will be few and dependent on one another, so results will be given by stratum and with intervals.
 - **Interpretation.** Experience is not performance: the profile says where a site has worked, not how many patients it will recruit.
 - **If the source fails.** The committed sample and manifests keep the flow runnable; AACT, if its access is restored, is an equivalent copy of the registry.
 

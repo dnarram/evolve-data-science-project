@@ -98,7 +98,8 @@ facility names (~4,959 after basic normalization).**
   counts against the Bronze extract and writes them here, with the extraction timestamp.
   Disagreement is a snapshot difference to record, not a filter to adjust.
 
-**Amended 2026-12-09 — where the cohort is read from.** The cohort is extracted from any
+**Amended 2026-12-09 — where the cohort is read from** *(superseded by the amendment of
+2026-12-10 below)*. The cohort is extracted from any
 PostgreSQL instance holding the AACT schema, by default the hosted AACT database, with the
 filters above as bound parameters (ADR-014). Restoring the full dump locally is no longer
 required: the dump's size, format and `pg_dump` version cannot be verified without an

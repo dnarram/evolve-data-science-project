@@ -488,7 +488,7 @@ def build_report(
         "",
         "---",
         "",
-        "Feeds the site-identification section of the memoria: tables 1 (counts), 3 (systems "
+        "Feeds the site-identification section of the thesis report: tables 1 (counts), 3 (systems "
         "and intervals), 4 (blocking recall) and 5 (names without a site).",
     ]
     return "\n".join(lines) + "\n"

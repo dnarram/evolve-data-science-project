@@ -98,7 +98,7 @@ threshold and the F1 of each fold; a fold with no positive pair has `nan`.
 
 ### T75.5 — Tracking
 
-One MLflow run per training, in the local `mlruns/` store, which git ignores. Log the seed,
+One MLflow run per training, in the local SQLite store `mlflow.db`, which git ignores. Log the seed,
 `k`, `W`, the feature names, the coefficients and intercept, the chosen threshold, the
 contents of `out_of_fold`, the counts of train names, sites, positive pairs and negative
 pairs, the training fingerprint and the Bronze snapshot identifier.
