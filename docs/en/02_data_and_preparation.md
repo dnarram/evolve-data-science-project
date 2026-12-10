@@ -40,12 +40,12 @@ Two changes from Deliverable 1: the source is now the registry's official API, n
 
 | Source | Type and access | Coverage | Updates | Stability | Alternative |
 |---|---|---|---|---|---|
-| **ClinicalTrials.gov API v2** (main) | Public API, no account or key | The whole registry; the cohort is filtered in code | Daily | Official, versioned API (2.0.5); the flow stops if what it returns changes | AACT, plus the committed sample and manifests |
+| **ClinicalTrials.gov API v2** (main) | Public API, no account or key | The whole registry; the cohort is filtered in code | Daily | Official, versioned API (2.0.5); the flow stops if what it returns changes | AACT; the committed sample of trials |
 | **AACT** (equivalent copy) | Hosted PostgreSQL database, with a free account | The same registry, as relational tables | Daily | In December it repeatedly rejected valid credentials: that is why it is not the main source | The API |
 | **Catálogo Nacional de Hospitales** (auxiliary) | A file from the Spanish Ministry of Health; looked up by hand | Only hospitals with beds, not research institutes | Yearly: status at 31 December | High: official source | Annotating without a catalogue code: identity does not depend on it |
 | **Hand annotation** (own data) | A CSV committed to the repository | A stratified sample of 476 of the 5,735 names; the 276 most frequent are annotated | By hand, as the author proceeds | Drawn once: no script redraws it or modifies the file | No substitute; if it stays incomplete, evaluation uses what is annotated and says so |
 
-Each extraction is pinned by a committed manifest (data date, search, filters and counts) and by a fingerprint (hash) of its content. The funnel: of 6,046 oncology trials with a site in Spain, 5,361 are interventional, 3,885 have actual enrollment, 3,186 started from 2010 and 3,185 have a completion date. A new extraction brings the day's data; what reproduces exactly is the committed sample, and the cohort if the extract identified by the fingerprint is kept.
+Each extraction is pinned by a committed manifest (data date, search, filters and counts) and by a fingerprint (hash) of its content. The funnel: of 6,046 oncology trials with a site in Spain, 5,361 are interventional, 3,885 have actual enrollment, 3,186 started from 2010 and 3,185 have a completion date. A new extraction brings the day's data; what reproduces exactly is the committed sample of trials, and the cohort if the extract identified by the fingerprint is kept.
 
 ## 3. Use, privacy and personal data
 
@@ -53,7 +53,7 @@ Each extraction is pinned by a committed manifest (data date, search, filters an
 
 **Personal data.** The registry holds names, telephone numbers and e-mail addresses of contacts and investigators. SiteForge works at the level of the institution, so **they are not requested**: the extraction asks for a closed list of fields, and a test fails if a person-level field appears. Borderline case: 137 rows (88 names) carry a title such as "Dr." because that is the hospital's name; they are kept as the registry publishes them, never linked to other sources nor listed in the reports.
 
-**Minimization.** Enrollment only serves to filter the cohort and does not go beyond Bronze. The hospital catalogue allows non-commercial reproduction with a citation; its file is not committed.
+**Minimization.** Enrollment only serves to filter the cohort and does not reach the tables. The hospital catalogue allows non-commercial reproduction with a citation; its file is not committed.
 
 ## 4. From raw data to usable data
 
@@ -90,13 +90,13 @@ flowchart LR
 | Gold table | One row is… | Main columns | What it will be used for | Rows |
 |---|---|---|---|---|
 | `site_names` | A distinct site name | Name, normalized name, occurrences, stratum (by its frequency), whether it is a sponsor's placeholder | The names the model will resolve; the sample to annotate was drawn from here | 5,735 |
-| `name_pairs` | A pair of annotated names in the same set | The two names, their annotated sites, the label `same_site`, the set `split` and the pair's stratum | Training (`train`) and evaluating (`test`) the classifier | 14,952 (frequent stratum only) |
+| `name_pairs` | A pair of annotated names in the same set | The two names, their annotated sites, the label `same_site`, the set `split` and the stratum of its rarer name | Training (`train`) and evaluating (`test`) the classifier | 14,952 (frequent stratum only) |
 | `site_trials` | A site's participation in a trial | Site key, NCT, start date, phase | The experience profile | 15,103 |
 | `trial_conditions` | A MeSH term of a trial | NCT, term, origin (the trial's own or a broader one) | Filtering experience by indication | 40,521 |
 
 The site key is, for now, the normalized name; the classifier will replace it with the resolved identity. Of the 21,511 rows, 15,181 have an identifiable name: that is the **coverage**, 70.6 %. The 1,007 with no name and the 5,323 masked ones are left out; counting once the 78 rows in which a trial repeats a site, `site_trials` has 15,103 rows.
 
-**Labels and split.** The labels come from a sample of 476 names, stratified by frequency: the 276 that occur 10 times or more, 100 of the 1,332 that occur 2 to 9 times, and 100 of the 4,127 that occur once. The author assigns each name its site; two names of the same site form a positive pair, and two of different sites a negative one. The split is **by site, not by pair**: each site goes whole to training (40 %) or to test (60 %), so that the model is evaluated on sites it has not seen (more test than training: the model is simple and what is scarce is evaluation). **Current state: 276 of the 476 names annotated, the whole frequent stratum.** 241 name one of 79 sites and form the pairs; 26 are sponsor placeholders and 9 are ambiguous: they stand for more than one site. The split puts 32 sites in training (4,656 pairs, 239 positive) and 47 in test (10,296 pairs, 284 positive). **The middle and tail strata, 200 names, still have no labels**: today an evaluation would cover frequent names only. No model is trained in this deliverable.
+**Labels and split.** The labels come from a sample of 476 names, stratified by frequency: the 276 that occur 10 times or more, 100 of the 1,332 that occur 2 to 9 times, and 100 of the 4,127 that occur once. The author assigns each name its site; two names of the same site form a positive pair, and two of different sites a negative one. The split is **by site, not by pair**: each site goes whole to training (40 %) or to test (60 %), so that the model is evaluated on sites it has not seen (more test than training: the model is simple and test data is what is scarce). **Current state: 276 of the 476 names annotated, the whole frequent stratum.** 241 name one of 79 sites and form the pairs; 26 are sponsor placeholders and 9 are ambiguous: they stand for more than one site. The split puts 32 sites in training (4,656 pairs, 239 positive) and 47 in test (10,296 pairs, 284 positive). **The middle and tail strata, 200 names, still have no labels**: today an evaluation would cover frequent names only. No model is trained in this deliverable.
 
 **To reproduce it:**
 
@@ -114,7 +114,7 @@ Two runs on the same input produce the same manifest, byte for byte; the noteboo
 - **Bias.** Only 70.6 % of rows have an identifiable name, and the cohort keeps 3,185 of 6,046 trials: what is missing is mostly the trials that have not yet reported their actual enrollment, that is, recent experience.
 - **Few labels.** Only frequent names have them; the less repeated ones, most of the 5,735, do not. Positive pairs are few and dependent on one another; results will be given by stratum and with intervals.
 - **Interpretation.** Experience is not performance: the profile says where a site has worked, not how many patients it will recruit.
-- **If the source fails.** The committed sample and manifests keep the flow runnable; AACT, if its access is restored, is an equivalent copy of the registry.
+- **If the source fails.** The committed sample of trials keeps the flow runnable; AACT, if its access is restored, is an equivalent copy of the registry.
 
 ---
 
