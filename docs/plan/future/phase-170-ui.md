@@ -32,8 +32,8 @@ tests/ui/test_components.py
 ## Out of scope
 
 No authentication, no model training, no data loading. The UI calls the API and renders the
-response. Business logic never lives in the UI layer (`CLAUDE.md`) — anything worth testing
-belongs in `components.py` as a pure function, or further down the stack.
+response. Business logic never lives in the UI layer (`CONTRIBUTING.md`) — anything worth
+testing belongs in `components.py` as a pure function, or further down the stack.
 
 ## Tasks
 

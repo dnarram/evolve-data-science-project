@@ -222,7 +222,7 @@ def build_report(records: Sequence[dict[str, Any]], manifest: Mapping[str, Any])
         "",
         "---",
         "",
-        "Feeds the data-quality section of the memoria: tables 1 (funnel), 2 (volume), "
+        "Feeds the data-quality section of the thesis report: tables 1 (funnel), 2 (volume), "
         "3 (strata), 4 (masked sites), 5 (completeness), 6 (coordinates) and 7 (locations).",
     ]
     return "\n".join(lines) + "\n"

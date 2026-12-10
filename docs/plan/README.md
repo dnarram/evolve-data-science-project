@@ -1,17 +1,17 @@
 # SiteForge implementation plan
 
-This directory is the executable plan for building SiteForge. It exists because the
-implementation is delegated to a coding agent with a limited context window, and such an
-agent cannot hold the whole system design in its head, cannot resolve cross-references
-between documents, and will silently drift from decisions that are stated once and never
-repeated.
+Author: David Naranjo Ramírez.
+
+This directory is the executable plan for building SiteForge. It exists because the whole
+system design does not fit in one reading: cross-references between documents are easy to
+misread, and a decision stated once and never repeated drifts silently.
 
 So every phase file is **self-contained**. Working a phase requires reading exactly three
 files:
 
 1. the phase file itself,
 2. `docs/plan/decisions.md`,
-3. `CLAUDE.md` (or `AGENTS.md`, which mirrors it).
+3. `CONTRIBUTING.md`, which holds the project rules.
 
 Nothing else. If a phase file seems to depend on knowledge you do not have, that is a defect
 in the phase file — report it instead of guessing.
@@ -37,7 +37,7 @@ Widening the scope means amending ADR-013 first.
   annotation is the critical path. Numbers advance in tens so that a phase can be inserted
   without renumbering.
 - Every phase file in the execution order has the same seven sections and stays within 150
-  lines, so an agent can hold it whole.
+  lines, so it can be read whole.
 - **Do not start the next phase until every acceptance criterion of the current one passes
   green.** The acceptance criteria are literal commands. Run them. Paste the output.
 - When a command fails, **report the failing command and its output**. Do not modify the
@@ -51,14 +51,6 @@ Widening the scope means amending ADR-013 first.
   are frozen from the moment phase 75 trains on real pairs.
 - **A split round is the author's decision.** No phase assigns sides to the real
   annotation as a side effect (ADR-006, phase 55).
-
-## Prompt template
-
-```
-Read docs/plan/phase-40-er-normalization.md, docs/plan/decisions.md and CLAUDE.md.
-Implement every task in the phase file. Then run each command under "Acceptance criteria"
-and report its exact output. Do not start any other phase.
-```
 
 ## Phase order
 
@@ -102,8 +94,9 @@ Future work, in `docs/plan/future/`, not executed: `phase-100-labels.md`,
 
 ## The human track
 
-These items are the author's work, not the agent's. They sit on the critical path, so they
-run in parallel with the phases rather than blocking the sequence when reached.
+These items are the author's own work; no script performs them. They sit on the critical
+path, so they run in parallel with the phases rather than blocking the sequence when
+reached.
 
 | id | Task | Blocks | Status |
 |----|------|--------|--------|
@@ -122,7 +115,8 @@ look at any output of the model while annotating.
 
 **The split.** Sides are assigned by site, in append-only rounds (ADR-006, phase 55). The
 author decides when: once the annotation is finished, or at a deliverable's cut-off if it is
-not. The agent then shows a dry run of the round, and writes it only when told to. Names
+not. `scripts/split_gold_standard.py` then shows a dry run of the round, and writes it only
+when the author passes `--round`. Names
 annotated later join by a later round and never move a site that already has a side.
 
 **The freeze.** Before phase 75 trains on real pairs, the author confirms that the sample,

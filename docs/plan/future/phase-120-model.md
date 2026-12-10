@@ -28,7 +28,8 @@ tests/models/test_train.py
   cross-validation inside the training window is time-ordered.
 - **Every reported result sits next to the activity baseline** — sites ranked by prior trial
   count in the indication (ADR-009).
-- Deterministic seeds. Reproducibility is a requirement, not a preference (`CLAUDE.md`).
+- Deterministic seeds. Reproducibility is a requirement, not a preference
+  (`CONTRIBUTING.md`).
 - MLflow tracks experiments. `mlruns/` is already gitignored.
 
 ## Out of scope

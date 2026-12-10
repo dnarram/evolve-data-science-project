@@ -33,7 +33,7 @@ pyproject.toml, uv.lock        (uv add matplotlib; uv add --dev nbmake ipykernel
   `docs/en/01_product_ideas.md`: same header table with a *Submitted document* row linking
   the Spanish file, and the note that the Spanish file is the graded deliverable. It
   translates the whole document, with the same sections, tables, figures and links, and is
-  written once the Spanish text is final. Deliverable 1 is not touched (`CLAUDE.md`).
+  written once the Spanish text is final. Deliverable 1 is not touched (`CONTRIBUTING.md`).
 - Number format: in Spanish, a point for thousands and a comma for decimals (`21.511`,
   `23,2 %`); in English, the reverse (`21,511`, `23.2 %`). The two versions hold the same
   numbers, and a test checks it.
@@ -48,7 +48,7 @@ pyproject.toml, uv.lock        (uv add matplotlib; uv add --dev nbmake ipykernel
   no split round; if annotated sites are waiting for one, ask the author before writing.
 - Terms of use are those recorded in ADR-014; personal data is handled as in ADR-015; the
   CNH licence is the one in ADR-006.
-- The notebook narrates. It imports from `siteforge` and contains no logic (`CLAUDE.md`).
+- The notebook narrates. It imports from `siteforge`, with no logic (`CONTRIBUTING.md`).
 - One chart style: accent `#B95319`, titles `#162B43`, text `#2C3E50`, axes `#64748B`,
   background `#FAFAFA`, solid colours. The diagram is Mermaid with GitHub's own theme.
 
