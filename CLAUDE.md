@@ -29,7 +29,7 @@ reproducibility matter as much as results.
 - **Data**: pandas; Parquet tables with pandera contracts (from phase 35)
 - **Figures**: matplotlib, one chart style in `siteforge.datasets.figures` (from phase 108)
 - **ML**: scikit-learn pair classifier on rapidfuzz name similarities (from phases 70–75)
-- **Experiment tracking**: MLflow (from phase 75)
+- **Experiment tracking**: MLflow, in a local SQLite store `mlflow.db` (from phase 75)
 - **API**: FastAPI (from phase 160)
 - **Dependency management**: uv
 
