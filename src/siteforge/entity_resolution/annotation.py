@@ -16,6 +16,8 @@ from typing import Final
 
 import pandas as pd
 
+from siteforge.entity_resolution.normalize import normalize_name
+
 # ADR-006: the occurrence threshold and the sizes of the sampled strata.
 THRESHOLD: Final[int] = 10
 MID_SIZE: Final[int] = 100
@@ -335,15 +337,19 @@ def _sites(gold: pd.DataFrame) -> pd.DataFrame:
 def development_sites(gold: pd.DataFrame, development_names: Collection[str]) -> set[str]:
     """Return the annotated sites that have a name the system is developed against.
 
+    A name matches when it normalizes to the same string as a development name (ADR-006):
+    another spelling of a hospital the system was built on is that hospital too.
+
     Args:
         gold: Output of :func:`load_gold_standard`.
         development_names: The names of ``tests/fixtures/er_cases.json``.
 
     Returns:
-        The ``site_id`` values, among sites, with at least one of those names.
+        The ``site_id`` values, among sites, with at least one such name.
     """
+    developed = {normalize_name(name) for name in development_names} - {""}
     named = gold[annotation_status(gold) == "site"]
-    return set(named.loc[named["name"].isin(set(development_names)), "site_id"])
+    return set(named.loc[named["name"].map(normalize_name).isin(developed), "site_id"])
 
 
 def assign_split(
