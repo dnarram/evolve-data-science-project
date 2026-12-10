@@ -23,6 +23,21 @@ title, status, dates, design, condition MeSH terms, and each location's facility
 status, city, state, postal code, country and coordinates — and never any field that names a
 person, such as location contacts or study officials (ADR-015).
 
+## Terms of use and attribution
+
+Source: **ClinicalTrials.gov**, a database of the U.S. National Library of Medicine, a United
+States Government database. Data are used under the ClinicalTrials.gov
+[Terms and Conditions](https://clinicaltrials.gov/about-site/terms-conditions).
+
+- **Date processed by ClinicalTrials.gov:** the `snapshot_id` in
+  `manifests/bronze.json` and `manifests/sample.json` (the API's `dataTimestamp`).
+- **Modifications:** records are restricted to the cohort's trials and to the requested
+  fields; no value is changed. Nothing else is altered.
+- **Currency:** these files are a dated snapshot kept for reproducibility. The registry is
+  updated daily; `uv run python scripts/extract_bronze.py` rebuilds them from current data.
+- **Licence:** the repository's MIT licence covers the code only. No proprietary right is
+  claimed over the data.
+
 AACT, the relational copy of the same registry maintained by the Clinical Trials
 Transformation Initiative, is the documented equivalent source (ADR-002).
 
