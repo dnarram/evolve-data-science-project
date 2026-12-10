@@ -67,8 +67,8 @@ Every decision is recorded as a short ADR in
 | Name similarities, and the untrained baseline built on them | Built |
 | Annotation sample, guide and train/test split by site | Built — [guide](data/annotations/README.md) |
 | Pair classifier, clustering into sites and evaluation against the baselines | Code built and tested on synthetic pairs; not yet run on real labels |
-| Hand annotation of the 476 sampled names | Pending |
-| A trained model and its measured results | After the annotation |
+| Hand annotation of the 476 sampled names | The 276 most frequent names are annotated and split; the 200 of the middle and tail strata are pending |
+| A trained model and its measured results | Not yet: nothing has been trained |
 
 ### Measured so far
 
@@ -81,8 +81,10 @@ On the full cohort, data of 2026-12-09 ([manifest](data/manifests/pipeline_bronz
 | Distinct names after deterministic normalization | 3,608 |
 | Coverage: facility rows whose name can be given an identity | 70.6 % |
 | Site–trial participations in the experience table | 15,103 |
-| Sampled names annotated | 0 of 476 |
-| Labelled name pairs | 0 — the table fills as the annotation proceeds |
+| Sampled names annotated | 276 of 476: the whole frequent stratum. The middle and tail strata have no labels yet |
+| Annotated names by kind | 241 name a site (79 distinct sites), 26 are sponsor placeholders, 9 are ambiguous |
+| Split by site, round 1 | 32 sites in training, 47 in test |
+| Labelled name pairs | 14,952: 4,656 for training (239 positive) and 10,296 for test (284 positive) |
 
 ### Known limitations, stated up front
 
@@ -99,8 +101,10 @@ On the full cohort, data of 2026-12-09 ([manifest](data/manifests/pipeline_bronz
 - **Coordinates are municipal centroids**, not site locations: the Madrid centroid alone
   carries 5,400 rows and 1,457 distinct names. They may suggest which names to compare,
   never that two names are the same site.
-- **Labels are few.** The annotation is a stratified sample of 476 names, and rare
-  spellings yield few positive pairs, so the results for them will carry wide intervals.
+- **Labels are few, and so far only for frequent names.** The annotation is a stratified
+  sample of 476 names, of which the 276 that occur 10 times or more are annotated. Until
+  the middle and tail strata are annotated, nothing can be measured on rare names; and rare
+  spellings yield few positive pairs, so their results will carry wide intervals.
 
 Commercial platforms already address site selection using proprietary curated data
 behind expensive licences. This project does not claim to outperform them. It asks a

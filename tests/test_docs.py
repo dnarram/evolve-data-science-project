@@ -86,7 +86,10 @@ def test_the_english_version_points_to_the_graded_document() -> None:
 REPORT = ROOT / "reports" / "eda_data_quality.md"
 MANIFESTS = ("bronze.json", "sample.json", "pipeline_bronze.json")
 # Numbers that no generated source holds, each with where it is recorded.
-RECORDED_ELSEWHERE = {"2023"}  # the date of the registry's terms of use (ADR-014)
+RECORDED_ELSEWHERE = {
+    "2023",  # the date of the registry's terms of use (ADR-014)
+    "476",  # the size of the annotation sample (ADR-006); the manifest splits it by status
+}
 
 
 def _leaves(node: object) -> list[object]:
