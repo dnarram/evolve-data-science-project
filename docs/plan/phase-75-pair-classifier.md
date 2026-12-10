@@ -68,6 +68,12 @@ different sites carries the weight `W = C(S, 2) / sum over folds of C(S_f, 2)`, 
 is the number of train-side sites and `S_f` the number in fold *f*; a same-site pair has
 weight 1. All out-of-fold metrics use these weights.
 
+**Known limitation, measured 2026-12-10.** A fold's fitting pairs keep about 80 % of the
+positives and 64 % of the negatives, so fold models and the final model differ in class
+balance; and `W` counts sites, not pairs. On 600 simulated train sides (90 sites, 160 names)
+correcting both changed F1 on unseen pairs by -0.002 on average (5th to 95th percentile
+within -0.05 and +0.07), against 0.07 to 0.11 between folds. So neither is corrected.
+
 ### T75.3 — Fit and threshold
 
 ```python
@@ -87,26 +93,25 @@ while a missed merge only splits one.
 ### T75.4 — The artifact
 
 `PairClassifier` is a frozen dataclass with the fields `model`, `threshold`,
-`feature_names`, `training_fingerprint` and `out_of_fold`, and the method
-`predict_proba(pairs: pd.DataFrame, left: str, right: str) -> pd.Series`, the probability
-that each pair of names is one site. `save(path)` and `load(path)` use `joblib`, on
-`models/pair_classifier.joblib`, which git ignores.
+`feature_names`, `training_fingerprint`, `out_of_fold` and `frozen_inputs`, and the method
+`predict_proba(pairs, left, right) -> pd.Series`, the probability that each pair of names
+is one site. `save` and `load` use `joblib`, on `models/pair_classifier.joblib` (ignored).
 
-`training_fingerprint` is `table_fingerprint` of the training pairs; phase 90 checks it
-before evaluating. `out_of_fold` holds the pooled precision, recall and F1 at the chosen
-threshold and the F1 of each fold; a fold with no positive pair has `nan`.
+`training_fingerprint` is `table_fingerprint` of the training pairs; `frozen_inputs` holds
+the SHA-256 of the annotation, the split and the campus dictionary at training time
+(ADR-006's freeze). Phase 90 checks both. `out_of_fold` holds the pooled precision, recall
+and F1 at the threshold and each fold's F1; a fold with no positive pair has `nan`.
 
 ### T75.5 — Tracking
 
-One MLflow run per training, in the local SQLite store `mlflow.db`, which git ignores. Log the seed,
-`k`, `W`, the feature names, the coefficients and intercept, the chosen threshold, the
-contents of `out_of_fold`, the counts of train names, sites, positive pairs and negative
-pairs, the training fingerprint and the Bronze snapshot identifier.
+One MLflow run per training, in the local SQLite store `mlflow.db` (ignored). Log the seed,
+`k`, `W`, the features, the coefficients and intercept, the threshold, `out_of_fold`, the
+counts of train names, sites and pairs, the fingerprint and the Bronze snapshot.
 
 ### T75.6 — `scripts/train_pair_classifier.py`
 
-Thin CLI: `--pairs` (default `data/gold/name_pairs.parquet`) and `--out`. It prints the
-counts, the per-fold table and the threshold, saves the artifact and logs the run.
+Thin CLI: `--pairs` and `--out`. It prints the counts, the per-fold table and the threshold,
+saves the artifact and logs the run. It refuses to run without `--annotation-final`.
 
 ### T75.7 — Tests
 
@@ -114,9 +119,8 @@ counts, the per-fold table and the threshold, saves the artifact and logs the ru
 - `training_pairs` returns no test-side row, and the names it returns are disjoint from the
   test-side names of its input.
 - `fit` raises `ValueError` when handed a frame containing one test-side row.
-- `site_folds` puts every site in exactly one fold, with fold sizes differing by at most
-  one, is reproducible under a seed and changes with another.
-- In no fold does a site appear in both the fitting pairs and the validating pairs.
+- `site_folds` puts every site in exactly one fold, with sizes differing by at most one, is
+  reproducible under a seed and changes with another. No site both fits and validates.
 - On a hand-built case, `W` has the expected value, and weighted precision is lower than
   unweighted precision when a different-site pair is predicted positive.
 - On linearly separable synthetic pairs, cross-validated F1 is 1.0 and `choose_threshold`
@@ -126,25 +130,21 @@ counts, the per-fold table and the threshold, saves the artifact and logs the ru
 ## Acceptance criteria
 
 ```
-uv run ruff check .           → All checks passed!
-uv run ruff format --check .  → no files would be reformatted
-uv run mypy src               → Success: no issues found
+uv run ruff check . && uv run ruff format --check . && uv run mypy src → all clean
 uv run pytest -q              → 0 failed
 uv run pytest tests/entity_resolution/test_classifier.py -v → every test passes
 grep -nE "[\"']test[\"']" src/siteforge/entity_resolution/classifier.py → no match
 grep -nEi "latitude|longitude|\bcity\b" src/siteforge/entity_resolution/classifier.py → no match
-uv run python scripts/train_pair_classifier.py → prints counts, folds and threshold; saves the artifact
+uv run python scripts/train_pair_classifier.py --annotation-final → counts, folds, threshold; saves the artifact
 ```
 
-The last command needs train-side pairs in `data/gold/name_pairs.parquet`. Without them,
-report that this phase is blocked on HUMAN-02 and stop. With them, report the counts, the
-per-fold table, the coefficients and the threshold.
+The last command needs train-side pairs in `data/gold/name_pairs.parquet`; without them,
+report that this phase is blocked on HUMAN-02 and stop.
 
 ## Manual verification
 
-Read the coefficients: all three should be positive, since a more similar pair is more
-likely one site. A negative one means the features are collinear; report it rather than
-dropping a feature. Read the spread of F1 across folds: with few multi-name sites per fold
-it will be wide, and that spread is the yardstick ADR-013 sets for any other model. Note
-that the test side has more sites than the train side, so positive pairs are rarer there;
-the threshold is not adjusted for it, and phase 90 reports both shares.
+Read the coefficients: all three should be positive; a negative one means the features are
+collinear: report it rather than dropping a feature. Read the spread of F1 across folds:
+it will be wide, and it is the yardstick ADR-013 sets for any other model. The test side
+has more sites than the train side, so positive pairs are rarer there; the threshold is
+not adjusted for it, and phase 90 reports both shares.
