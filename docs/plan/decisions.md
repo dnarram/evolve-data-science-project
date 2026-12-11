@@ -348,6 +348,35 @@ trains that model. Where a rule below differs from the text above, the rule belo
   supply a large share of the positive pairs. Intervals are computed by resampling sites,
   and every metric is reported next to its count of positive pairs.
 
+**Amended 2026-12-12 — a development name on a test-side site.** Round 1 assigned sides
+from the head stratum alone. Eighteen sampled names that were still pending normalize to a
+fixture name (measured 2026-12-12), and at least two of them may, by their wording, be
+annotated into sites that round 1 put on the test side. "Development sites go to train"
+cannot hold for a site that already has a side, and "no assigned site ever changes side"
+stays. So a development name annotated into a site that is already on the test side is
+**excluded from every pair** and counted in the pipeline manifest
+(`annotation.names.excluded_development`). The site keeps its side and its other names. The
+split script no longer stops for this case; a development site with no side yet still goes
+to train, as before. The count is reported wherever pairs are counted, never matched.
+
+**Amended 2026-12-12 — round 2, the extension decision and reproduction.**
+
+- **Order.** Once the 476 names are annotated and validated, only the dry run of round 2 is
+  run. Its counts per stratum and side — sites, names, pairs and positive pairs — are the
+  "label counts" the extension of the sample is decided from. If the author extends it, the
+  new names are drawn and annotated, and a single round 2 then assigns everything. No round
+  is written before that decision.
+- **Reproduction is not a second evaluation.** Recomputing the evaluation with the frozen
+  inputs unchanged, and a model whose training fingerprint and frozen hashes equal the
+  recorded ones, is a reproduction: it compares with the committed record, writes nothing
+  and stops on a difference. Refitting the train side after the freeze is a reproduction
+  too. Neither may change a choice.
+- **Reading errors changes nothing.** After the evaluation the author may read the model's
+  errors. Within the deliverable that reports the evaluation, no code, threshold,
+  dictionary entry or label changes as a result. A label the reading puts in doubt is
+  listed in the report and left as it is: a correction prompted by the model's errors is
+  biased towards the model.
+
 ---
 
 ## ADR-007 — Test fixtures are a documented exception to the no-versioned-data rule
