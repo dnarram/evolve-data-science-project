@@ -415,6 +415,24 @@ from a database. Their `_meta` header carries the extraction date and the API da
 in place of a dump version. Raw whole records are already covered by `data/sample/`, so the
 only fixture file is the one holding the name pathologies (phase 30).
 
+**Amended 2026-12-12 — frozen manifests and run records.** Two more kinds of small
+generated file are committed, on the same reasoning.
+
+- `data/manifests/entrega-NN/` holds byte-identical copies of the manifests as they stood
+  at a deliverable's tag. A submitted deliverable is immutable, so its figures stay tied to
+  a source that no longer changes; a test pins the SHA-256 of each copy.
+- The model's run records: `reports/model_selection.json`, `reports/training.json`,
+  `reports/er_evaluation.json`, `models/registry.json`,
+  `data/manifests/resolution_bronze.json`, and their Markdown renderings. They hold counts,
+  metrics, thresholds and fingerprints. The evaluation report and the profile example also
+  quote a few dozen facility names and NCT identifiers, with the attribution of ADR-014 and
+  with titled names withheld (ADR-015).
+
+One hand-written example input for batch inference lives under `tests/fixtures/`, built only
+from names already in the fixture of phase 30. A record carries no clock time, path or run
+identifier, so a rerun on the same inputs differs at most by floating-point rounding
+(ADR-017).
+
 ---
 
 ## ADR-008 — Temporal split, never random
