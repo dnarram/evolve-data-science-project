@@ -600,6 +600,26 @@ ADR-001, ADR-008, ADR-010, ADR-011 and ADR-012 are deferred. ADR-009 becomes the
 profile. LightGBM, OR-Tools and Streamlit leave the stack; PostgreSQL and SQLAlchemy left it
 with the 2026-12-10 amendment of ADR-002.
 
+**Amended 2026-12-12 — how "a more complex model" and "beats" are read.** Both readings are
+fixed here, before any model is fitted on real pairs.
+
+- **The second model.** One other family is compared, in the train-side cross-validation
+  only: gradient-boosted trees (`HistGradientBoostingClassifier` with early stopping off,
+  the same seed and every other setting at scikit-learn's default; no search), on the same
+  pairs, folds, weights and threshold grid as logistic regression. It is selected only if
+  its pooled out-of-fold F1 exceeds logistic regression's by more than the spread between
+  folds, read as the difference between logistic regression's highest and lowest per-fold
+  F1 among the folds where F1 is defined. A tie, or fewer than two such folds, selects
+  logistic regression. The rule is code (phase 76) and is not overridden by hand. The
+  family that is not selected is never scored on the test side.
+- **"Beats".** For each of `mid` and `tail`, and each baseline, the verdict comes from the
+  difference in F1 on the test side and its interval over the site resamples of ADR-006:
+  **met** when the difference is positive and its 95 % interval excludes zero; **higher,
+  not shown** when it is positive and the interval includes zero; **not met** when it is
+  zero or negative; **not measurable** when the stratum holds no positive test pair. The
+  success criterion is met only if the verdict is *met* for the three baselines in both
+  strata. ADR-017 fixes what follows from each outcome.
+
 **Resuming recruitment prediction** requires solving three problems first:
 
 1. *A constant target.* ADR-001's rate is identical for every site of a trial, so a ranking
