@@ -470,6 +470,13 @@ the product's output: the trials a resolved site took part in, in the requested 
 with their NCT identifiers. It states where a site has worked, not how it performed. The
 `start_date` cut-off above returns with ADR-001, if prediction is ever resumed.
 
+**Amended 2026-12-12 — where the profile is computed.** The profile is computed from
+`site_experience`, a table of model output kept outside Gold (`data/resolved/`, ignored;
+its manifest is committed): one row per resolved site and trial. Gold's `site_trials` keeps
+the normalized name as `site_key`, because Gold is pinned by fingerprint and must not depend
+on a trained model. `site_resolution` maps each `site_key` to its resolved site. Phase 110
+builds the three tables.
+
 ---
 
 ## ADR-010 — The target denominator uses the worldwide facility count
