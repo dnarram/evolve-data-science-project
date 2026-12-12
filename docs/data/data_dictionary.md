@@ -97,10 +97,50 @@ profile. Only rows whose name is `named` enter.
 
 | Column | Type | Meaning |
 |---|---|---|
-| `site_key` | text | The site, for now its normalized name; the classifier's resolved identity will replace it once the classifier is trained and evaluated |
+| `site_key` | text | The site key: the normalized name. Gold does not depend on a model, so the resolved identity is not here: `site_resolution` maps each key to its site (ADR-009) |
 | `nct_id` | text | The trial; a site key repeated in one trial counts once |
 | `start_date` | date | The trial's start date |
 | `phase` | text | The trial's phases, or `UNKNOWN` when none is registered |
+
+## Resolved sites: model output, outside Gold
+
+`scripts/build_experience_profile.py` writes three more tables to `data/resolved/`, after
+the evaluation (phase 110). They are what the model says, not what the registry says, so
+they are kept apart from Gold and pinned by their own manifest,
+`data/manifests/resolution_bronze.json`. Names with a blank name or a sponsor placeholder
+are in none of them (ADR-016).
+
+### site_resolution
+
+One row is one site key of Gold and the site it resolves to.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `site_key` | text | A normalized name, as in `site_trials` |
+| `site_id` | text | The resolved site: a slug of its most frequent name |
+
+### sites
+
+One row is one resolved site.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `site_id` | text | The resolved site |
+| `canonical_name` | text | The normalized name most of its raw names reduce to |
+| `n_variants` | integer | How many raw names it gathers |
+| `variants` | text | Those raw names, as a JSON array |
+
+### site_experience
+
+One row is one resolved site's participation in one trial: what the experience profile is
+computed from. Two site keys of one trial that resolve to one site count once.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `site_id` | text | The resolved site |
+| `nct_id` | text | The trial |
+| `start_date` | date | The trial's start date |
+| `phase` | text | The trial's phase, `UNKNOWN` when the registry gives none |
 
 ## The run's manifest
 

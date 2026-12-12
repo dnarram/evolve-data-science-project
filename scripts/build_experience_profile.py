@@ -1,0 +1,164 @@
+"""Resolve the cohort's names into sites and write the experience profile (phase 110).
+
+Usage:
+    uv run python scripts/build_experience_profile.py            # compare with the manifest
+    uv run python scripts/build_experience_profile.py --record   # write the manifest, once
+
+It runs after the single evaluation: the cohort holds the names of the test side, so a table
+of resolved sites is model output on those names (ADR-006). The sites are resolved with the
+champion as it stood before the evaluation (ADR-017): the trained classifier, or baseline B3
+if the classifier was not promoted.
+
+It writes three tables of model output to ``<data>/resolved/``, outside Gold (ADR-009). With
+``--record`` it also writes their manifest, ``data/manifests/resolution_bronze.json``, and
+the example ``reports/experience_profile.md``, once. Without it, it compares what it built
+with the committed manifest and writes neither. All logic lives in
+``siteforge.datasets.experience``.
+"""
+
+import argparse
+import json
+import sys
+from pathlib import Path
+from typing import Any
+
+from siteforge.config import get_settings
+from siteforge.datasets.contracts import read_valid_table, validate
+from siteforge.datasets.experience import (
+    build_resolution,
+    build_site_experience,
+    example_indication,
+    experience_profile,
+    render_profile,
+    resolution_manifest,
+)
+from siteforge.datasets.io import table_fingerprint, write_table
+from siteforge.entity_resolution.campus_aliases import load_campus_dictionary
+from siteforge.entity_resolution.classifier import PairClassifier
+from siteforge.entity_resolution.cluster import Scorer
+from siteforge.entity_resolution.records import canonical, differences, read_record, write_record
+from siteforge.entity_resolution.similarity import BaselineScorer
+from siteforge.pipeline import TABLE_KEYS
+
+# The evaluation's record: nothing is resolved on the cohort before it exists.
+RECORD = Path("reports/er_evaluation.json")
+BASELINE = "baseline"
+
+
+def _champion(registry: dict[str, Any], model: Path) -> tuple[dict[str, Any], Scorer]:
+    """Return the champion's entry in the registry snapshot and the scorer that is it."""
+    held = {entry["version"]: entry for entry in registry["versions"]}
+    champion = held[registry["aliases"]["champion"]]
+    if champion["role"] == BASELINE:
+        return champion, BaselineScorer()
+    if not model.exists():
+        raise ValueError(f"{model} not found; the champion is the trained classifier")
+    classifier = PairClassifier.load(model)
+    same = (
+        champion["training_fingerprint"] == classifier.training_fingerprint
+        and champion["family"] == classifier.family
+        and champion["threshold"] == classifier.threshold
+    )
+    if not same:
+        raise ValueError(f"{model} is not version {champion['version']}, the champion")
+    return champion, classifier
+
+
+def main() -> None:
+    """Resolve the sites, build the tables and the example, and record or check them."""
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--data", type=Path, default=Path("data"))
+    parser.add_argument("--model", type=Path, default=Path("models/pair_classifier.joblib"))
+    parser.add_argument("--registry", type=Path, default=Path("models/registry.json"))
+    parser.add_argument(
+        "--pipeline-manifest", type=Path, default=Path("data/manifests/pipeline_bronze.json")
+    )
+    parser.add_argument(
+        "--manifest", type=Path, default=Path("data/manifests/resolution_bronze.json")
+    )
+    parser.add_argument("--reports", type=Path, default=Path("reports"))
+    parser.add_argument("--top", type=int, default=10)
+    parser.add_argument("--record", action="store_true", help="write the manifest; only once")
+    args = parser.parse_args()
+
+    if not (args.reports / RECORD.name).exists() and not RECORD.exists():
+        sys.exit(
+            f"Refused: {args.reports / RECORD.name} not found. The sites of the cohort are "
+            "resolved after the evaluation, never before (ADR-006)."
+        )
+    if args.record and args.manifest.exists():
+        sys.exit(f"Refused: {args.manifest} exists; a record is written once (ADR-017)")
+    tables = {
+        "gold/site_names": args.data / "gold" / "site_names.parquet",
+        "silver/facility_rows": args.data / "silver" / "facility_rows.parquet",
+        "gold/site_trials": args.data / "gold" / "site_trials.parquet",
+        "gold/trial_conditions": args.data / "gold" / "trial_conditions.parquet",
+    }
+    rebuild = "run `uv run siteforge pipeline --source bronze`"
+    for path, remedy in (
+        *((path, rebuild) for path in tables.values()),
+        (args.pipeline_manifest, rebuild),
+        (
+            args.registry,
+            "decide the promotion first: `scripts/promote_model.py --promote --record`",
+        ),
+    ):
+        if not path.exists():
+            sys.exit(f"Blocked: {path} not found; {remedy}")
+    pinned = json.loads(args.pipeline_manifest.read_text(encoding="utf-8"))
+    frames = {name: read_valid_table(name.split("/")[1], path) for name, path in tables.items()}
+    for name, frame in frames.items():
+        # The tables on disk must be those the pinned manifest describes.
+        if table_fingerprint(frame, TABLE_KEYS[name]) != pinned["tables"][name]["fingerprint"]:
+            sys.exit(
+                f"Refused: {tables[name]} is not the table of {args.pipeline_manifest}; {rebuild}"
+            )
+    try:
+        champion, scorer = _champion(read_record(args.registry), args.model)
+        aliases = load_campus_dictionary(args.data / "annotations" / "campus_dictionary.csv")
+    except ValueError as error:
+        sys.exit(f"Refused: {error}")
+
+    resolution, sites = build_resolution(
+        frames["gold/site_names"], frames["silver/facility_rows"], scorer, aliases
+    )
+    experience = build_site_experience(frames["gold/site_trials"], resolution)
+    built = {"site_resolution": resolution, "sites": sites, "site_experience": experience}
+    for name, frame in built.items():
+        validate(name, frame)
+    conditions = frames["gold/trial_conditions"]
+    mesh_term = example_indication(conditions, get_settings().mesh_term)
+    profile = experience_profile(experience, conditions, sites, mesh_term)
+    manifest = canonical(
+        resolution_manifest(built, champion, pinned["source"]["snapshot_id"], mesh_term, profile)
+    )
+    for name, frame in built.items():
+        print(f"Wrote {write_table(frame, args.data / 'resolved' / f'{name}.parquet')}")
+    print(
+        f"{manifest['site_keys']:,} names resolve to {manifest['sites']:,} sites; the largest "
+        f"gathers {manifest['largest_site_variants']:,} spellings; "
+        f"{manifest['placeholder_shaped_sites']:,} sites are placeholder-shaped."
+    )
+    print(f"Example indication, by rule: {mesh_term}")
+
+    if args.record:
+        print(f"Wrote {write_record(manifest, args.manifest)}")
+        report = args.reports / "experience_profile.md"
+        report.parent.mkdir(parents=True, exist_ok=True)
+        report.write_text(render_profile(profile, sites, manifest, args.top), encoding="utf-8")
+        print(f"Wrote {report}; read it by eye before committing it (ADR-015)")
+        return
+    if not args.manifest.exists():
+        print(
+            f"No manifest at {args.manifest} to compare with; neither it nor a report is written."
+        )
+        return
+    found = differences(read_record(args.manifest), manifest)
+    if found:
+        lines = "\n".join(f"  {line}" for line in found)
+        sys.exit(f"Not reproduced; no manifest or report written:\n{lines}")
+    print(f"Reproduced {args.manifest}; no manifest or report written.")
+
+
+if __name__ == "__main__":
+    main()
