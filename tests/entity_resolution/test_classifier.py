@@ -104,9 +104,9 @@ def test_no_site_both_fits_and_validates(
     fitted: list[pd.DataFrame] = []
     real_fit = c.fit
 
-    def recording_fit(pairs: pd.DataFrame, seed: int) -> object:
+    def recording_fit(pairs: pd.DataFrame, seed: int, family: str = c.LOGISTIC) -> object:
         fitted.append(pairs)
-        return real_fit(pairs, seed)
+        return real_fit(pairs, seed, family)
 
     monkeypatch.setattr(c, "fit", recording_fit)
     out = c.cross_validate(train_side, k=5, seed=42)
