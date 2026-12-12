@@ -99,11 +99,11 @@ registry with the committed snapshot and writes nothing.
 
 `registry_snapshot(tracking_uri) -> dict[str, Any]` reads the registry and returns the
 content of `models/registry.json`. `train_pair_classifier.py` gains `--family` (default: the
-family in `reports/model_selection.json`) and `--record`. With `--record` it writes
-`reports/training.json`, its Markdown rendering and `models/registry.json`, and refuses to
-replace existing records. Without it, it trains and registers in the local store, compares
-with the committed records — fingerprints, counts and threshold exactly, metrics within
-0.01 — and writes nothing under `reports/` or `models/registry.json`.
+family in `reports/model_selection.json`, which it may not contradict) and `--record`. With
+`--record` it writes `reports/training.json` and its Markdown rendering, once, from an empty
+store. Without it, it trains and registers in the local store, compares with the committed
+record — fingerprints, counts and threshold exactly, metrics within 0.01 — and writes
+nothing under `reports/`. `models/registry.json` is `promote_model.py`'s to write.
 
 The training record holds the family, the threshold, `W`, the counts, the out-of-fold
 metrics, the coefficients when the family is `logistic`, the training fingerprint, the
