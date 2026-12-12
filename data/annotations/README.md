@@ -11,7 +11,7 @@ classifier (ADR-006, ADR-013 in `docs/plan/decisions.md`). Nobody labels a pair 
 |---|---|---|
 | `site_gold_standard_template.csv` | The sample, drawn once by `scripts/sample_gold_standard.py` | The script. Never edit it |
 | `site_gold_standard.csv` | Your copy of the template, with your annotations | You |
-| `campus_dictionary.csv` | Research institutes and foundations, with their parent hospital (HUMAN-01) | You, later |
+| `campus_dictionary.csv` | Research institutes and foundations, with their parent hospital (HUMAN-01) | You decide each row |
 | `site_split.csv` | Which side, train or test, each site is on | The split script, when you decide (phase 55) |
 
 ## Columns
