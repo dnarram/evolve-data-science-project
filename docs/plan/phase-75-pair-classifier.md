@@ -33,9 +33,9 @@ pyproject.toml, uv.lock        (uv add scikit-learn mlflow)
 
 ## Out of scope
 
-No evaluation on the test side: that is phase 90, and it happens once. No other model and
-no hyperparameter search: ADR-013 sets the bar a more complex model must clear, and deciding
-to try one is a human decision.
+No evaluation on the test side: that is phase 90, and it happens once. No comparison of
+models and no hyperparameter search: phase 76 compares the two families of ADR-013, and
+this phase trains the one it selects.
 
 ## Tasks
 
