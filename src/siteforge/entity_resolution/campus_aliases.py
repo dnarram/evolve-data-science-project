@@ -45,7 +45,8 @@ def load_campus_dictionary(path: Path) -> dict[str, str]:
         warning naming HUMAN-01, when the file does not exist yet.
 
     Raises:
-        ValueError: if a column is missing, a cell is empty, an institute token repeats, or
+        ValueError: if the file is not UTF-8, a column is missing, a cell is empty, an
+            institute token repeats, or
             a token, once lower-cased, is not exactly one normalized token. A token with an
             accent or of two words would never match a normalized name, and its row would
             do nothing.
@@ -53,7 +54,14 @@ def load_campus_dictionary(path: Path) -> dict[str, str]:
     if not path.exists():
         logger.warning("%s not found: the campus dictionary is HUMAN-01; no alias applied", path)
         return {}
-    frame = pd.read_csv(path, dtype=str, keep_default_na=False, encoding="utf-8-sig")
+    try:
+        header = path.read_text(encoding="utf-8-sig").split("\n", 1)[0]
+    except UnicodeDecodeError as error:
+        raise ValueError(f"{path} is not UTF-8: save it as 'CSV UTF-8'") from error
+    # A spreadsheet set to Spanish exports with semicolons; both separators are accepted, as
+    # they are for the annotated file.
+    separator = ";" if header.count(";") > header.count(",") else ","
+    frame = pd.read_csv(path, sep=separator, dtype=str, keep_default_na=False, encoding="utf-8-sig")
     missing = [column for column in DICTIONARY_COLUMNS if column not in frame.columns]
     if missing:
         raise ValueError(f"{path}: missing columns {missing}")

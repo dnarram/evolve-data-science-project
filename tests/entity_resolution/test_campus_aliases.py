@@ -35,6 +35,18 @@ def test_loading_the_dictionary(tmp_path: Path) -> None:
     assert load_campus_dictionary(path) == {"vhio": "hebron", "vhir": "hebron"}
 
 
+def test_a_dictionary_exported_with_semicolons_is_read_the_same(tmp_path: Path) -> None:
+    # What a spreadsheet set to Spanish exports: semicolons, a byte-order mark, CRLF.
+    path = tmp_path / "campus_dictionary.csv"
+    path.write_bytes(
+        "\ufeffinstitute_token;hospital_token;campus\r\nvhio;hebron;Vall d'Hebron\r\n".encode()
+    )
+    assert load_campus_dictionary(path) == {"vhio": "hebron"}
+    path.write_bytes("institute_token,hospital_token,campus\nvhio,hebr\xf3n,x\n".encode("latin-1"))
+    with pytest.raises(ValueError, match="not UTF-8"):
+        load_campus_dictionary(path)
+
+
 @pytest.mark.parametrize(
     ("content", "message"),
     [

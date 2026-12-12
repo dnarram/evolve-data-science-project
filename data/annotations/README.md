@@ -106,7 +106,8 @@ word with its hospital, so that clustering can join them (ADR-003, phase 80). Co
 It is needed before any model is fitted on real pairs (phase 76), not before you start
 annotating: the scripts refuse to fit without it.
 
-Each token is **one word, as it appears in a normalized name**: no accent, no apostrophe, no
+Save it as CSV in UTF-8, as the annotated file: commas or semicolons are both read. Each
+token is **one word, as it appears in a normalized name**: no accent, no apostrophe, no
 space (`hebron`, not `Hebrón` nor `vall d'hebron`). Capitals do not matter. The loader
 rejects any other token and names its line, because such a token would match no name and
 its row would do nothing.
