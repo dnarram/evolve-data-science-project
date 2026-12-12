@@ -84,3 +84,29 @@ def synthetic_sites(n_train: int = 15) -> tuple[list[str], list[str], list[tuple
     site_ids = [word for word in WORDS for _ in range(3)]
     sides = [(word, "train" if i < n_train else "test") for i, word in enumerate(WORDS)]
     return names, site_ids, sides
+
+
+def registered_store(directory: Path, promoted: bool = True) -> str:
+    """Train on the synthetic sites, register baseline and classifier, and promote.
+
+    Args:
+        directory: Where the SQLite store and its artifacts go.
+        promoted: Whether to apply the promotion rule, which makes the classifier champion.
+
+    Returns:
+        The tracking URI of the store.
+    """
+    from siteforge.datasets.pairs import pairs_from_annotation
+    from siteforge.entity_resolution import classifier, registry
+    from siteforge.entity_resolution.selection import baseline_out_of_fold
+
+    names, site_ids, sides = synthetic_sites()
+    annotations = write_annotations(directory / "annotations", site_ids, sides, names=names)
+    result = classifier.train(pairs_from_annotation(annotations, set()), 42, {})
+    uri = f"sqlite:///{directory / 'mlflow.db'}"
+    baseline = baseline_out_of_fold(result.out_of_fold)["b3"]
+    registry.register_baseline(uri, baseline, result.classifier.training_fingerprint)
+    registry.register_classifier(result, registry.RunContext(42, 5, "2026-12-09T10:00:05"), uri)
+    if promoted:
+        registry.promote(uri, apply=True)
+    return uri

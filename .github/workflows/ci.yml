@@ -34,6 +34,11 @@ jobs:
       - name: Tests with coverage
         run: uv run pytest -q --cov=siteforge --cov-report=term-missing --cov-fail-under=90
 
+      # A minimal training, end to end, as a person would run it: train and register, promote
+      # by the rule, predict the example input. Synthetic pairs and a temporary store only.
+      - name: Model lifecycle on synthetic pairs (train, register, promote, predict)
+        run: uv run pytest -q tests/test_lifecycle_smoke.py --no-cov
+
       - name: Notebook runs on the committed sample
         run: uv run pytest -q --nbmake notebooks/01_bronze_to_gold.ipynb
         env:
