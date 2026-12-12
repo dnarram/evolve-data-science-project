@@ -5,6 +5,7 @@ time one is read back, so a change in what the registry returns fails loudly her
 of surfacing later as a wrong number.
 """
 
+import json
 from pathlib import Path
 from typing import Final
 
@@ -130,6 +131,46 @@ CONTRACTS: Final[dict[str, pa.DataFrameSchema]] = {
         strict=True,
         ordered=True,
         unique=["site_key", "nct_id"],
+    ),
+    # Model output, outside Gold (ADR-009): the resolved sites and their experience.
+    "site_resolution": pa.DataFrameSchema(
+        {
+            "site_key": pa.Column(pd.StringDtype(), pa.Check.str_length(min_value=1)),
+            "site_id": pa.Column(pd.StringDtype(), pa.Check.str_length(min_value=1)),
+        },
+        strict=True,
+        ordered=True,
+        unique=["site_key"],
+    ),
+    "sites": pa.DataFrameSchema(
+        {
+            "site_id": pa.Column(pd.StringDtype(), pa.Check.str_length(min_value=1)),
+            "canonical_name": pa.Column(pd.StringDtype(), pa.Check.str_length(min_value=1)),
+            "n_variants": pa.Column("int64", pa.Check.ge(1)),
+            "variants": _text(nullable=False),
+        },
+        checks=[
+            pa.Check(
+                lambda df: (
+                    df["variants"].map(lambda text: len(json.loads(text))) == df["n_variants"]
+                ),
+                error="variants is a JSON array of n_variants raw names",
+            ),
+        ],
+        strict=True,
+        ordered=True,
+        unique=["site_id"],
+    ),
+    "site_experience": pa.DataFrameSchema(
+        {
+            "site_id": pa.Column(pd.StringDtype(), pa.Check.str_length(min_value=1)),
+            "nct_id": _nct_id(),
+            "start_date": pa.Column(pa.DateTime, nullable=True),
+            "phase": pa.Column(pd.StringDtype(), pa.Check.str_matches(_PHASE_OR_UNKNOWN)),
+        },
+        strict=True,
+        ordered=True,
+        unique=["site_id", "nct_id"],
     ),
 }
 

@@ -77,7 +77,7 @@ Widening the scope means amending ADR-013 first.
 | 19 | `phase-80-er-clustering.md` | Canonical site identifiers | Code done; its real run is phase 110's |
 | 20 | `phase-90-er-evaluation.md` | Evaluation on the test side against three baselines | Code done; the run needs the trained model |
 | 21 | `phase-92-evaluation-record.md` | The evaluation's record, verdict, reproduction and error review | Code done; the run needs the trained model and the author's order |
-| 22 | `phase-110-experience-profile.md` | Resolved sites of the cohort and the experience profile | Pending; runs after the evaluation |
+| 22 | `phase-110-experience-profile.md` | Resolved sites of the cohort and the experience profile | Code done; the run comes after the evaluation, on the author's order |
 | 23 | `phase-115-deliverable-3.md` | Deliverable 3 document and its English version, notebook, figures, model card | Pending |
 
 Orders 1 to 11 are the data and the labels, and close Deliverable 2. Orders 12 to 23 are

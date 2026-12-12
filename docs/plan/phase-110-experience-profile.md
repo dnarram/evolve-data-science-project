@@ -94,12 +94,13 @@ Ordered by `n_trials` descending, then `site_id`.
 
 ### T110.3 — `scripts/build_experience_profile.py`
 
-Thin CLI: `--data` (the cohort by default; `data/sample_run` for the sample),
-`--model-uri` (the champion), `--top`. It refuses unless `reports/er_evaluation.json`
-exists. It writes the three tables to `<data>/resolved/`, a manifest with their rows and
-fingerprints, the champion's version and the number of sites, and
-`reports/experience_profile.md`: the rule that chose the indication, the top sites with
-their trials and NCT identifiers, the count of placeholder-shaped sites, and the cautions.
+Thin CLI: `--data` (the cohort by default), `--registry` and `--model` (the snapshot says
+which version is champion; the classifier is loaded only if it is), `--top`, `--record`. It
+refuses unless `reports/er_evaluation.json` exists, and unless the tables on disk are those
+of the pinned pipeline manifest. It writes the three tables to `<data>/resolved/`. With
+`--record` it writes, once, the manifest and `reports/experience_profile.md`: the rule that
+chose the indication, the top sites with their trials and NCT identifiers, the count of
+placeholder-shaped sites, and the cautions. Without it, it compares with the manifest.
 
 ### T110.4 — Tests
 

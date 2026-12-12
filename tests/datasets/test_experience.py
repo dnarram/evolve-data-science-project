@@ -1,0 +1,318 @@
+import json
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any
+
+import pandas as pd
+import pytest
+
+from siteforge.config import Settings
+from siteforge.datasets import experience as ex
+from siteforge.datasets.contracts import read_valid_table, validate
+from siteforge.datasets.gold import build_site_names, build_site_trials
+from siteforge.datasets.io import table_fingerprint
+from siteforge.datasets.silver import SilverTables, build_silver
+from siteforge.entity_resolution.annotation import read_development_names
+from siteforge.entity_resolution.records import read_record, write_record
+from siteforge.pipeline import TABLE_KEYS, run_pipeline
+from tests.ingestion.records import study
+
+ROOT = Path(__file__).resolve().parents[2]
+SCRIPT = ROOT / "scripts" / "build_experience_profile.py"
+SETTINGS = Settings(_env_file=None)
+CHAMPION = {"version": 1, "role": "baseline", "family": "b3"}
+
+
+class _LastWord:
+    """A scorer that links two names exactly when they end in the same word."""
+
+    threshold = 0.5
+
+    def predict_proba(self, pairs: pd.DataFrame, left: str, right: str) -> pd.Series:
+        same = [
+            a.split()[-1] == b.split()[-1] for a, b in zip(pairs[left], pairs[right], strict=True)
+        ]
+        return pd.Series(same, index=pairs.index, dtype="float64")
+
+
+def _trial(
+    nct: str, names: list[str], phases: list[str], meshes: tuple[str, ...]
+) -> dict[str, Any]:
+    record = study(nct, meshes=meshes)
+    record["protocolSection"]["designModule"]["phases"] = phases
+    record["protocolSection"]["contactsLocationsModule"]["locations"] = [
+        {"facility": name, "city": "Madrid", "country": "Spain"} for name in names
+    ]
+    return record
+
+
+@pytest.fixture(scope="module")
+def silver() -> SilverTables:
+    breast, lung = ("Breast Neoplasms",), ("Lung Neoplasms",)
+    # NCT00000001 lists two spellings of one site, and another site.
+    first = ["Hospital La Paz", "Centro La Paz", "Clinica del Mar"]
+    second = ["Hospital La Paz", "Research Site", "Facility 1"]
+    third = ["Clinica del Mar", "Hospital Dr. Peset", "Facility 2", "  "]
+    return build_silver(
+        [
+            _trial("NCT00000001", first, ["PHASE2"], breast),
+            _trial("NCT00000002", second, ["PHASE1", "PHASE2"], breast),
+            _trial("NCT00000003", third, ["PHASE3"], lung),
+        ],
+        SETTINGS,
+    )
+
+
+@pytest.fixture(scope="module")
+def built(silver: SilverTables) -> dict[str, pd.DataFrame]:
+    site_names = build_site_names(silver.facility_rows)
+    site_trials = build_site_trials(silver.facility_rows, silver.trials)
+    resolution, sites = ex.build_resolution(site_names, silver.facility_rows, _LastWord(), {})
+    return {
+        "site_trials": site_trials,
+        "site_resolution": resolution,
+        "sites": sites,
+        "site_experience": ex.build_site_experience(site_trials, resolution),
+    }
+
+
+# --- the three tables -------------------------------------------------------------------------
+
+
+def test_every_site_key_of_gold_resolves_to_exactly_one_site(
+    built: dict[str, pd.DataFrame],
+) -> None:
+    resolution = built["site_resolution"]
+    assert sorted(resolution["site_key"]) == sorted(set(built["site_trials"]["site_key"]))
+    assert resolution["site_key"].is_unique
+    site_of = resolution.set_index("site_key")["site_id"]
+    assert site_of["hospital la paz"] == site_of["centro la paz"]  # one site, two keys
+    assert site_of["clinica del mar"] != site_of["hospital la paz"]
+    # a sponsor placeholder and a blank name identify no site (ADR-016)
+    assert not resolution["site_key"].str.contains("research site").any()
+
+
+def test_the_tables_satisfy_their_contracts(built: dict[str, pd.DataFrame]) -> None:
+    for name in ex.RESOLUTION_KEYS:
+        validate(name, built[name])
+    sites = built["sites"].set_index("canonical_name")
+    la_paz = sites.loc[sites.index.str.contains("la paz")].iloc[0]
+    assert la_paz["n_variants"] == 2
+    assert json.loads(la_paz["variants"]) == ["Centro La Paz", "Hospital La Paz"]
+
+
+def test_two_keys_of_one_trial_that_are_one_site_count_once(built: dict[str, pd.DataFrame]) -> None:
+    experience, site_trials = built["site_experience"], built["site_trials"]
+    assert len(experience) == len(site_trials) - 1  # NCT00000001 listed La Paz twice
+    assert not experience.duplicated(["site_id", "nct_id"]).any()
+    la_paz = built["site_resolution"].set_index("site_key")["site_id"]["hospital la paz"]
+    assert sorted(experience.loc[experience["site_id"] == la_paz, "nct_id"]) == [
+        "NCT00000001", "NCT00000002",
+    ]  # fmt: skip
+
+
+def test_a_site_key_without_a_site_is_an_error(built: dict[str, pd.DataFrame]) -> None:
+    short = built["site_resolution"].iloc[1:]
+    with pytest.raises(ValueError, match="no resolved site"):
+        ex.build_site_experience(built["site_trials"], short)
+
+
+# --- the profile ------------------------------------------------------------------------------
+
+
+def _profile(built: dict[str, pd.DataFrame], silver: SilverTables, *args: Any) -> pd.DataFrame:
+    return ex.experience_profile(
+        built["site_experience"], silver.trial_conditions, built["sites"], *args
+    )
+
+
+def test_the_profile_lists_the_trials_that_prove_the_experience(
+    built: dict[str, pd.DataFrame], silver: SilverTables
+) -> None:
+    profile = _profile(built, silver, "Breast Neoplasms")
+    assert list(profile.columns) == list(ex.PROFILE_COLUMNS)
+    top = profile.iloc[0]
+    assert "la paz" in top["canonical_name"] and top["n_trials"] == 2
+    assert top["nct_ids"] == ["NCT00000001", "NCT00000002"]
+    assert (profile["n_trials"] == profile["nct_ids"].map(len)).all()
+    assert profile["n_trials"].tolist() == sorted(profile["n_trials"], reverse=True)
+    assert not profile["canonical_name"].str.contains("peset").any()  # a lung trial only
+
+
+def test_an_ancestor_term_and_a_phase_select_trials(
+    built: dict[str, pd.DataFrame], silver: SilverTables
+) -> None:
+    every = _profile(built, silver, "Neoplasms")  # an ancestor of every trial
+    assert set().union(*every["nct_ids"]) == {"NCT00000001", "NCT00000002", "NCT00000003"}
+    first_phase = _profile(built, silver, "Neoplasms", "PHASE1")
+    assert set().union(*first_phase["nct_ids"]) == {"NCT00000002"}  # a trial of phases 1 and 2
+    second_phase = _profile(built, silver, "Neoplasms", "PHASE2")
+    assert set().union(*second_phase["nct_ids"]) == {"NCT00000001", "NCT00000002"}
+    assert _profile(built, silver, "Melanoma").empty
+
+
+def test_the_example_indication_is_chosen_by_rule() -> None:
+    conditions = pd.DataFrame(
+        {
+            "nct_id": ["N1", "N2", "N3", "N1", "N2", "N3", "N3", "N4"],
+            "mesh_term": ["Neoplasms"] * 3 + ["Lung", "Lung", "Breast", "Skin", "Breast"],
+            "source": ["mesh"] * 7 + ["ancestor"],
+        }
+    )
+    # the cohort's own term is on every trial; Lung is the most frequent of the others
+    assert ex.example_indication(conditions, "Neoplasms") == "Lung"
+    tied = conditions[conditions["nct_id"] != "N2"]
+    assert ex.example_indication(tied, "Neoplasms") == "Breast"  # a tie: alphabetical
+    with pytest.raises(ValueError, match="no trial carries a term of its own"):
+        ex.example_indication(conditions[conditions["mesh_term"] == "Neoplasms"], "Neoplasms")
+
+
+# --- what is declared, and what is withheld ---------------------------------------------------
+
+
+def test_placeholder_shaped_sites_are_counted_and_stay_in_the_tables(
+    built: dict[str, pd.DataFrame],
+) -> None:
+    shaped = ex.placeholder_shaped_sites(built["sites"])
+    assert len(shaped) == 2  # "Facility 1" and "Facility 2" end in different words
+    assert set(shaped) <= set(built["sites"]["site_id"])
+    assert set(shaped) <= set(built["site_experience"]["site_id"])
+
+
+def _manifest(built: dict[str, pd.DataFrame], silver: SilverTables, term: str) -> dict[str, Any]:
+    tables = {name: built[name] for name in ex.RESOLUTION_KEYS}
+    profile = _profile(built, silver, term)
+    return ex.resolution_manifest(tables, CHAMPION, "2026-12-09T10:00:05", term, profile)
+
+
+def test_the_manifest_pins_the_resolution(
+    built: dict[str, pd.DataFrame], silver: SilverTables
+) -> None:
+    manifest = _manifest(built, silver, "Breast Neoplasms")
+    assert set(manifest["tables"]) == set(ex.RESOLUTION_KEYS)
+    assert manifest["sites"] == len(built["sites"]) and manifest["largest_site_variants"] == 2
+    assert manifest["placeholder_shaped_sites"] == 2 and manifest["champion"] == CHAMPION
+    assert manifest["example"] == {"mesh_term": "Breast Neoplasms", "sites": 3, "trials": 2}
+    assert manifest == _manifest(built, silver, "Breast Neoplasms")
+    assert not ({"time", "timestamp", "path", "run_id"} & set(manifest))
+
+
+def test_the_report_withholds_titled_names_and_marks_placeholders(
+    built: dict[str, pd.DataFrame], silver: SilverTables
+) -> None:
+    lung = ex.render_profile(
+        _profile(built, silver, "Lung Neoplasms"), built["sites"],
+        _manifest(built, silver, "Lung Neoplasms"), top=10,
+    )  # fmt: skip
+    assert "Peset" not in lung and "peset" not in lung  # neither the name nor its identifier
+    assert "[name with a personal title, withheld]" in lung and "[withheld]" in lung
+    assert "facility 2 †" in lung and "marked † above" in lung
+    assert "as processed by ClinicalTrials.gov on 2026-12-09T10:00:05" in lung
+    assert "Experience is not performance" in lung and "NCT00000003" in lung
+    breast = ex.render_profile(
+        _profile(built, silver, "Breast Neoplasms"), built["sites"],
+        _manifest(built, silver, "Breast Neoplasms"), top=1,
+    )  # fmt: skip
+    assert "## The 1 sites with most trials" in breast and "none is listed above" in breast
+
+
+def test_a_long_list_of_trials_is_cut_in_the_report_only() -> None:
+    ids = [f"NCT{i:08d}" for i in range(8)]
+    assert ex._identifiers(ids) == ", ".join(ids[:5]) + " and 3 more"
+    assert ex._identifiers(ids[:2]) == "NCT00000000, NCT00000001"
+
+
+# --- the script, on the committed sample ------------------------------------------------------
+
+
+def _workspace(tmp_path: Path, evaluated: bool = True) -> Path:
+    """Build Silver and Gold from the committed sample, with B3 as the champion."""
+    data = tmp_path / "data"
+    run_pipeline(
+        ROOT / "data/sample/studies.jsonl", ROOT / "data/manifests/sample.json",
+        ROOT / "data/annotations", data, SETTINGS,
+        read_development_names(ROOT / "tests/fixtures/er_cases.json"),
+    )  # fmt: skip
+    versions = [{"version": 1, "role": "baseline", "family": "b3", "threshold": 0.85,
+                 "training_fingerprint": "p"}]  # fmt: skip
+    write_record({"versions": versions, "aliases": {"champion": 1}}, tmp_path / "registry.json")
+    if evaluated:
+        write_record({"runs": [{}]}, tmp_path / "reports" / "er_evaluation.json")
+    return data
+
+
+def _run(tmp_path: Path, *extra: str) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        [sys.executable, str(SCRIPT), "--data", str(tmp_path / "data"),
+         "--pipeline-manifest", str(tmp_path / "data" / "manifest.json"),
+         "--registry", str(tmp_path / "registry.json"), "--reports", str(tmp_path / "reports"),
+         "--manifest", str(tmp_path / "resolution.json"),
+         "--model", str(tmp_path / "model.joblib"), *extra],
+        cwd=tmp_path, capture_output=True, text=True, check=False,
+    )  # fmt: skip
+
+
+def test_nothing_is_resolved_before_the_evaluation(tmp_path: Path) -> None:
+    _workspace(tmp_path, evaluated=False)
+    result = _run(tmp_path, "--record")
+    assert result.returncode != 0 and "after the evaluation, never before" in result.stderr
+    assert not (tmp_path / "data" / "resolved").exists()
+
+
+def test_the_resolution_is_recorded_once_and_reproduced(tmp_path: Path) -> None:
+    data = _workspace(tmp_path)
+    gold = {
+        name: table_fingerprint(
+            read_valid_table(name.split("/")[1], data / f"{name}.parquet"), keys
+        )
+        for name, keys in TABLE_KEYS.items()
+    }
+    compared = _run(tmp_path)
+    assert compared.returncode == 0, compared.stderr
+    assert "neither it nor a report is written" in compared.stdout
+    assert not (tmp_path / "resolution.json").exists()
+
+    recorded = _run(tmp_path, "--record")
+    assert recorded.returncode == 0, recorded.stderr
+    manifest = read_record(tmp_path / "resolution.json")
+    assert manifest["champion"] == CHAMPION and manifest["sites"] >= 1
+    for name in ex.RESOLUTION_KEYS:
+        frame = read_valid_table(name, data / "resolved" / f"{name}.parquet")
+        assert manifest["tables"][name]["rows"] == len(frame)
+        assert manifest["tables"][name]["fingerprint"] == table_fingerprint(
+            frame, ex.RESOLUTION_KEYS[name]
+        )
+    report = (tmp_path / "reports" / "experience_profile.md").read_text(encoding="utf-8")
+    assert manifest["example"]["mesh_term"] in report and "NCT" in report
+    # Gold is untouched: it stays a function of the source alone (ADR-009)
+    for name, keys in TABLE_KEYS.items():
+        frame = read_valid_table(name.split("/")[1], data / f"{name}.parquet")
+        assert table_fingerprint(frame, keys) == gold[name]
+
+    assert _run(tmp_path, "--record").returncode != 0
+    again = _run(tmp_path)
+    assert again.returncode == 0 and "Reproduced" in again.stdout
+
+    manifest["sites"] += 1
+    write_record(manifest, tmp_path / "resolution.json")
+    changed = _run(tmp_path)
+    assert changed.returncode != 0 and "/sites" in changed.stderr
+
+
+def test_the_script_refuses_tables_and_models_that_are_not_the_pinned_ones(tmp_path: Path) -> None:
+    data = _workspace(tmp_path)
+    registry = read_record(tmp_path / "registry.json")
+    registry["versions"].append({"version": 2, "role": "trained", "family": "logistic",
+                                 "threshold": 0.5, "training_fingerprint": "p"})  # fmt: skip
+    registry["aliases"]["champion"] = 2
+    write_record(registry, tmp_path / "registry.json")
+    no_model = _run(tmp_path, "--record")
+    assert no_model.returncode != 0 and "the champion is the trained classifier" in no_model.stderr
+
+    manifest = json.loads((data / "manifest.json").read_text(encoding="utf-8"))
+    manifest["tables"]["gold/site_trials"]["fingerprint"] = "0" * 64
+    (data / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+    other = _run(tmp_path, "--record")
+    assert other.returncode != 0 and "is not the table of" in other.stderr
+    assert not (tmp_path / "resolution.json").exists()
