@@ -82,10 +82,10 @@ pipeline".
 
 ### T74.4 — Campus dictionary tokens
 
-`load_campus_dictionary` raises, naming the line, unless each `institute_token` and
-`hospital_token` is exactly one normalized token: `tokens(normalize_name(x)) == [x]`. An
-accent, a capital or two words would never match a normalized name, and the entry would do
-nothing.
+`load_campus_dictionary` lower-cases each `institute_token` and `hospital_token`, as it
+already did, and raises, naming the line, unless the result is exactly one normalized token:
+`tokens(normalize_name(x)) == {x}`. An accent or two words would never match a normalized
+name, and the entry would do nothing.
 
 ### T74.5 — The dry run of a round
 
@@ -122,7 +122,7 @@ edited. `CONTRIBUTING.md` lists the `data:` commit prefix.
   new development site to train.
 - A Parquet file built before a label changed is refused by both scripts.
 - Training is refused with the dictionary absent, and with a site without a side.
-- A token with an accent, a capital or two words is rejected with its line; the dry run
+- A token with an accent or of two words is rejected with its line; the dry run
   prints the counts and leaves the split file byte-identical.
 - `--extend-tail` appends only names absent from the sample, all of stratum `tail`, is
   reproducible, and leaves the existing rows byte-identical.
