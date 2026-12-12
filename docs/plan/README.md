@@ -72,7 +72,7 @@ Widening the scope means amending ADR-013 first.
 | 14 | `phase-74-training-readiness.md` | Guards before any real fit, the ADR-006 amendment on development names, Deliverable 2's frozen manifests | Done, except T74.6: the sample extension is built only if the author decides to extend |
 | 15 | `phase-76-model-selection.md` | Baselines and two model families compared in the train-side cross-validation, with calibration | Code done; the real run needs HUMAN-01, HUMAN-02 and the author's order |
 | 16 | `phase-75-pair-classifier.md` | The pair classifier, trained on the train side | Code done; training needs phase 76's choice |
-| 17 | `phase-78-tracking-registry.md` | Run records, the model registry with signature and aliases, promotion (ADR-017) | Pending |
+| 17 | `phase-78-tracking-registry.md` | Run records, the model registry with signature and aliases, promotion (ADR-017) | Code done; the real run needs the author's order |
 | 18 | `phase-85-batch-inference.md` | Batch prediction with typed contracts; the lifecycle smoke test in CI | Pending |
 | 19 | `phase-80-er-clustering.md` | Canonical site identifiers | Code done; its real run is phase 110's |
 | 20 | `phase-90-er-evaluation.md` | Evaluation on the test side against three baselines | Code done; the run needs the trained model |

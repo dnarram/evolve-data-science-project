@@ -28,7 +28,6 @@ FOLDS: Final[int] = 5
 THRESHOLD_GRID: Final[tuple[float, ...]] = tuple(round(0.05 * i, 2) for i in range(1, 20))
 NAME_COLUMNS: Final[tuple[str, str]] = ("name_a_normalized", "name_b_normalized")
 PAIR_KEYS: Final[tuple[str, str]] = ("name_a", "name_b")
-EXPERIMENT: Final[str] = "pair-classifier"
 # The two families ADR-013 allows, each with fixed settings and no search (phase 76).
 LOGISTIC: Final[str] = "logistic"
 BOOSTED_TREES: Final[str] = "boosted_trees"
@@ -415,43 +414,3 @@ def train(
         "negative_pairs": int((~pairs["same_site"].astype(bool)).sum()),
     }
     return TrainingResult(classifier, out_of_fold, weight, counts)
-
-
-def log_run(result: TrainingResult, seed: int, k: int, snapshot_id: str, tracking_uri: str) -> str:
-    """Record one training as an MLflow run and return its identifier.
-
-    Args:
-        result: Output of :func:`train`.
-        seed: The seed used.
-        k: The number of folds used.
-        snapshot_id: The Bronze snapshot the pairs come from.
-        tracking_uri: The MLflow store, such as ``sqlite:///mlflow.db``.
-
-    Returns:
-        The run's identifier.
-    """
-    import mlflow
-
-    classifier = result.classifier
-    mlflow.set_tracking_uri(tracking_uri)
-    mlflow.set_experiment(EXPERIMENT)
-    coefficients = dict(zip(classifier.feature_names, classifier.model.coef_[0], strict=True))
-    params: dict[str, Any] = {
-        "seed": seed,
-        "k": k,
-        "W": result.weight,
-        "feature_names": ",".join(classifier.feature_names),
-        "snapshot_id": snapshot_id,
-        "training_fingerprint": classifier.training_fingerprint,
-        **{f"train_{name}": value for name, value in result.counts.items()},
-    }
-    metrics = {
-        "threshold": classifier.threshold,
-        "intercept": float(classifier.model.intercept_[0]),
-        **{f"coef_{name}": float(value) for name, value in coefficients.items()},
-        **{f"oof_{name}": value for name, value in classifier.out_of_fold.items()},
-    }
-    with mlflow.start_run() as run:
-        mlflow.log_params(params)
-        mlflow.log_metrics({name: v for name, v in metrics.items() if not math.isnan(v)})
-    return str(run.info.run_id)

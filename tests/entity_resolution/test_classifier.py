@@ -255,21 +255,6 @@ def test_load_refuses_another_object(tmp_path: Path) -> None:
         c.PairClassifier.load(tmp_path / "x.joblib")
 
 
-def test_log_run_records_the_training(name_pairs: pd.DataFrame, tmp_path: Path) -> None:
-    import mlflow
-
-    result = c.train(name_pairs, seed=42, frozen_inputs={})
-    uri = f"sqlite:///{tmp_path / 'mlflow.db'}"
-    run_id = c.log_run(result, seed=42, k=5, snapshot_id="2026-12-09T10:00:05", tracking_uri=uri)
-    run = mlflow.MlflowClient(tracking_uri=uri).get_run(run_id)
-    assert (
-        run.data.params["seed"] == "42" and run.data.params["snapshot_id"] == "2026-12-09T10:00:05"
-    )
-    assert run.data.params["training_fingerprint"] == result.classifier.training_fingerprint
-    assert run.data.metrics["threshold"] == result.classifier.threshold
-    assert {f"coef_{name}" for name in c.FEATURE_NAMES} <= set(run.data.metrics)
-
-
 # --- the script -------------------------------------------------------------------------------
 
 
@@ -291,6 +276,7 @@ def _train(
     return _run(
         "--annotation-final", "--pairs", str(path), "--annotations", str(annotations),
         "--out", str(tmp_path / "m.joblib"), "--tracking-uri", f"sqlite:///{tmp_path / 'm.db'}",
+        "--reports", str(tmp_path / "reports"),
     )  # fmt: skip
 
 
