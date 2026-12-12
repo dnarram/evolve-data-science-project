@@ -10,13 +10,12 @@ import logging
 import re
 from collections import Counter
 from collections.abc import Mapping
-from typing import Final
+from typing import Final, Protocol
 
 import pandas as pd
 
 from siteforge.entity_resolution.blocking import candidate_pairs
 from siteforge.entity_resolution.campus_aliases import apply_campus_aliases
-from siteforge.entity_resolution.classifier import PairClassifier
 
 logger = logging.getLogger(__name__)
 
@@ -124,17 +123,33 @@ def cluster_sites(
     return {names[i]: identifiers[root] for root, group in members.items() for i in group}
 
 
+class Scorer(Protocol):
+    """What clustering needs of a model: a score for a pair of names, and a threshold.
+
+    The trained pair classifier is one; baseline B3 behind the same interface is another,
+    used when it is the champion (ADR-017).
+    """
+
+    @property
+    def threshold(self) -> float:
+        """The score at or above which two names are linked."""
+
+    def predict_proba(self, pairs: pd.DataFrame, left: str, right: str) -> pd.Series:
+        """Return the score of each pair of normalized names."""
+
+
 def resolve_sites(
     records: pd.DataFrame,
-    classifier: PairClassifier,
+    classifier: Scorer,
     aliases: Mapping[str, str],
     guard: bool = True,
 ) -> dict[str, str]:
-    """Run blocking, the classifier, clustering and the campus dictionary over the names.
+    """Run blocking, the scorer, clustering and the campus dictionary over the names.
 
     Args:
         records: Output of :func:`siteforge.entity_resolution.blocking.name_records`.
-        classifier: The trained pair classifier; its threshold links names.
+        classifier: The scorer, usually the trained pair classifier; its threshold links
+            names.
         aliases: Institute token to hospital token; ``{}`` applies none.
         guard: Whether the chain guard applies.
 

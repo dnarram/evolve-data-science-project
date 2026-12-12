@@ -48,7 +48,7 @@ docs/plan/README.md                            (statuses)
   decides; masked and blank names get no prediction; experience is not performance.
 - **The notebook reruns the train side only** and reads the test side's figures from
   `reports/er_evaluation.json`. It never imports `held_out_pairs`, `predict_systems` or
-  `build_report`; a test greps for them. It narrates and holds no logic.
+  `evaluation_record`; a test greps for them. It narrates and holds no logic.
 - **Three figures**, in the one chart style of `siteforge.datasets.figures`:
   1. F1 by pair stratum and system, with the site-bootstrap intervals (evaluation record).
   2. Out-of-fold F1 against the threshold, one line per family (selection record).
@@ -126,7 +126,7 @@ for s in "1. Qué problema resuelve el modelo" "2. Datos de entrada y salida" \
 wc -w $D                       → reported; target at most 2,000 words
 uv run pytest tests/test_docs.py -v → every test passes
 uv run pytest --nbmake notebooks/   → both notebooks pass
-grep -nE "held_out_pairs|predict_systems|build_report" notebooks/02_pair_classifier.ipynb → no match
+grep -nE "held_out_pairs|predict_systems|evaluation_record" notebooks/02_pair_classifier.ipynb → no match
 git diff --quiet entrega-02 -- docs/entregas/02_datos_y_preparacion.md docs/entregas/01_ideas_producto.md → exit 0
 test -f docs/en/03_machine_learning.md && test -f docs/model_card.md
 ```

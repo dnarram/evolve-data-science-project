@@ -22,6 +22,7 @@ def write_annotations(
     sides: Sequence[tuple[str, str]] = (),
     dictionary: bool = True,
     names: Sequence[str] | None = None,
+    strata: Sequence[str] | None = None,
 ) -> Path:
     """Write a template, its annotation, a split and, unless told not to, a dictionary.
 
@@ -31,6 +32,7 @@ def write_annotations(
         sides: ``(site_id, side)`` rows of the split, all of round 1.
         dictionary: Whether to write an empty campus dictionary.
         names: The names; "Hospital 0", "Hospital 1"... when not given.
+        strata: The stratum of each name; all ``tail`` when not given.
 
     Returns:
         The directory.
@@ -40,7 +42,7 @@ def write_annotations(
         {
             "name": list(names) if names else [f"Hospital {i}" for i in range(len(site_ids))],
             "occurrences": "1",
-            "stratum": "tail",
+            "stratum": list(strata) if strata else "tail",
             "cities": "",
             "site_id": "",
             "cnh_code": "",
