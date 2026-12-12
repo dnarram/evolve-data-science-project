@@ -1,0 +1,100 @@
+{
+  "annotation": {
+    "names": {
+      "ambiguous": 9,
+      "masked": 26,
+      "pending": 200,
+      "site": 241
+    },
+    "pairs": {
+      "test": {
+        "head": {
+          "pairs": 10296,
+          "positive": 284
+        },
+        "mid": {
+          "pairs": 0,
+          "positive": 0
+        },
+        "tail": {
+          "pairs": 0,
+          "positive": 0
+        }
+      },
+      "train": {
+        "head": {
+          "pairs": 4656,
+          "positive": 239
+        },
+        "mid": {
+          "pairs": 0,
+          "positive": 0
+        },
+        "tail": {
+          "pairs": 0,
+          "positive": 0
+        }
+      }
+    },
+    "sites": 79,
+    "sites_without_side": 0,
+    "split_rounds": 1
+  },
+  "coverage": 0.705732,
+  "exclusions": {
+    "site_trials": {
+      "blank_name": 1007,
+      "empty_after_normalization": 0,
+      "masked_name": 5323,
+      "same_site_twice_in_trial": 78
+    }
+  },
+  "silver_summary": {
+    "duplicate_locations": 0,
+    "facility_rows": 21511,
+    "names_blank": 1007,
+    "names_masked": 5323,
+    "names_named": 15181,
+    "trial_conditions": 40521,
+    "trials": 3185
+  },
+  "site_names": {
+    "distinct_normalized": 3607,
+    "distinct_raw": 5735
+  },
+  "source": {
+    "content_fingerprint": "3b19cefd8f0470821cace5be5991d95072329ca11ed00890fa6942159b7e7ff1",
+    "file": "studies.jsonl",
+    "snapshot_id": "2026-12-09T10:00:05"
+  },
+  "tables": {
+    "gold/name_pairs": {
+      "fingerprint": "a9416daf7da420a76660a70b430b863899bf987a4f3c41b1c96ab638f6c46863",
+      "rows": 14952
+    },
+    "gold/site_names": {
+      "fingerprint": "907c56175fc2ac5ebe598f4267bef4df47640f4adb15aba52a68cfb1a51a387b",
+      "rows": 5735
+    },
+    "gold/site_trials": {
+      "fingerprint": "dd98eee20c97c7a778615af3540925c38e7883aa417279661947cff49d9cd260",
+      "rows": 15103
+    },
+    "gold/trial_conditions": {
+      "fingerprint": "50b462bbdb4cea3e6b02be3659afd63b07c347c0330c2a23b2de9816baaa6b6a",
+      "rows": 40521
+    },
+    "silver/facility_rows": {
+      "fingerprint": "52ec9b851f3fcb0d0515823adb739a5c312480bf02d8d418b841c544a2876a53",
+      "rows": 21511
+    },
+    "silver/trial_conditions": {
+      "fingerprint": "50b462bbdb4cea3e6b02be3659afd63b07c347c0330c2a23b2de9816baaa6b6a",
+      "rows": 40521
+    },
+    "silver/trials": {
+      "fingerprint": "1a56a94a1198b307f731b258e9c9eb1f23fdf7d3c86613e0d617bebb55324407",
+      "rows": 3185
+    }
+  }
+}

@@ -2,11 +2,12 @@ repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v4.6.0
     hooks:
-      # The annotated file is the author's: it is committed exactly as saved (ADR-006).
+      # Two kinds of file are committed exactly as they are and never rewritten by a hook:
+      # the author's annotated file (ADR-006) and the submitted deliverables.
       - id: trailing-whitespace
-        exclude: ^data/annotations/site_gold_standard\.csv$
+        exclude: ^(data/annotations/site_gold_standard\.csv|docs/(entregas|en)/0[12]_.*)$
       - id: end-of-file-fixer
-        exclude: ^data/annotations/site_gold_standard\.csv$
+        exclude: ^(data/annotations/site_gold_standard\.csv|docs/(entregas|en)/0[12]_.*)$
       - id: check-yaml
       - id: check-merge-conflict
       - id: check-added-large-files

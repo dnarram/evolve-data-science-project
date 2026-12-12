@@ -70,8 +70,10 @@ If your spreadsheet removes leading zeros, format the column as text before typi
 
 ## How to work
 
-1. Copy the template once: `cp data/annotations/site_gold_standard_template.csv
-   data/annotations/site_gold_standard.csv`.
+1. `site_gold_standard.csv` is the template with your annotations. It already exists: work
+   on it, and never copy the template over it. (It was created once, with `cp -n
+   data/annotations/site_gold_standard_template.csv data/annotations/site_gold_standard.csv`,
+   which does not overwrite an existing file.)
 2. Open `site_gold_standard.csv` in a spreadsheet application. Rows come in blocks by
    stratum and city: `head` first, then `mid`, then `tail`.
 3. Save as CSV in UTF-8: in Numbers, *Export To › CSV* with *Unicode (UTF-8)*; in Excel,

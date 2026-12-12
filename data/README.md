@@ -12,7 +12,7 @@ and ADR-007 for the exceptions.
 | `silver/` | Typed tables with the cohort's sites in Spain: types change, values never do; rows are flagged, never dropped | No |
 | `gold/` | The tables the modelling phase consumes | No |
 | `sample_run/` | Silver and Gold built from the sample by `siteforge pipeline --source sample` | No |
-| `manifests/` | Extraction metadata: API version and data timestamp, search, filters, funnel, counts, content fingerprints. No records | Yes |
+| `manifests/` | Extraction metadata: API version and data timestamp, search, filters, funnel, counts, content fingerprints. No records. `manifests/entrega-NN/` holds the manifests as they stood at a deliverable's tag (ADR-007) | Yes |
 | `sample/` | A seeded sample of whole cohort records, untouched, so the pipeline runs on real data from a clean clone. Under 1 MB | Yes |
 | `annotations/` | Hand annotations used to train and evaluate site identification (ADR-006) | Yes |
 
@@ -45,5 +45,6 @@ Transformation Initiative, is the documented equivalent source (ADR-002).
 ## How it is used
 
 The cohort (ADR-002) is the set of interventional oncology trials with at least one site in
-Spain. Its facility names are the raw material for identifying research sites; its trials
-and conditions are what a site's experience is built from.
+Spain, started from 2010, with actual enrollment and a primary completion date. Its facility
+names are the raw material for identifying research sites; its trials and conditions are
+what a site's experience is built from.
