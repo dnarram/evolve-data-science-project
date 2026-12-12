@@ -124,8 +124,15 @@ class RunContext:
     artifacts: tuple[Path, ...] = ()
 
 
-def _store_exists(tracking_uri: str) -> bool:
-    """Whether a SQLite store is already on disk; reading must not create an empty one."""
+def store_exists(tracking_uri: str) -> bool:
+    """Return whether a store is already there; reading must never create an empty one.
+
+    Args:
+        tracking_uri: The MLflow store, such as ``sqlite:///mlflow.db``.
+
+    Returns:
+        ``False`` for a SQLite store whose file does not exist; ``True`` otherwise.
+    """
     if not tracking_uri.startswith("sqlite:///"):
         return True
     return Path(tracking_uri.removeprefix("sqlite:///")).exists()
@@ -182,7 +189,7 @@ def versions(tracking_uri: str) -> list[dict[str, Any]]:
         ``training_fingerprint``, ``frozen_inputs``, ``snapshot_id`` and ``out_of_fold``. No
         time, path or run identifier. Empty when the model is not registered yet.
     """
-    if not _store_exists(tracking_uri):
+    if not store_exists(tracking_uri):
         return []
     client = _client(tracking_uri)
     found = []

@@ -429,7 +429,8 @@ generated file are committed, on the same reasoning.
   with titled names withheld (ADR-015).
 
 One hand-written example input for batch inference lives under `tests/fixtures/`, built only
-from names already in the fixture of phase 30. A record carries no clock time, path or run
+from names already in the fixture of phase 30, plus the placeholder "Research Site" that
+ADR-016 quotes: the fixture holds no placeholder, because a placeholder identifies no site. A record carries no clock time, path or run
 identifier, so a rerun on the same inputs differs at most by floating-point rounding
 (ADR-017).
 

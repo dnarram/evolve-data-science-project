@@ -42,8 +42,8 @@ tests/fixtures/pair_requests.csv                  (new: the example input)
   probability under the class balance of the annotated train pairs, not of arbitrary pairs;
   and a link between two names is not yet a site, because links are not transitive and
   clustering decides (phase 80).
-- **The example input is hand-written** from names already in the fixture of phase 30
-  (ADR-007): no new registry data enters the repository.
+- **The example input is hand-written** from names already in the fixture of phase 30,
+  plus the placeholder "Research Site" (ADR-007): no new registry data enters the repository.
 - **Before the freeze, CI fits synthetic pairs only.** After the real run, CI may refit the
   train side as a reproduction (ADR-006), and never computes a test-side figure.
 
@@ -82,7 +82,8 @@ be loaded, with a message that says how to train one.
 
 `tests/fixtures/pair_requests.csv`: about ten pairs covering two spellings of one hospital,
 two different hospitals, a hospital and its campus institute, a name with a sponsor code,
-and a sponsor placeholder. Every name is copied from `tests/fixtures/er_cases.json`.
+and a sponsor placeholder. Every name but the placeholder is copied from
+`tests/fixtures/er_cases.json`.
 
 ### T85.5 — The smoke step in CI
 

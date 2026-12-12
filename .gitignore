@@ -62,6 +62,7 @@ data/*
 *.csv
 !data/annotations/*.csv
 !data/sample/*.csv
+!tests/fixtures/pair_requests.csv
 *.parquet
 *.sql.gz
 *.dump
