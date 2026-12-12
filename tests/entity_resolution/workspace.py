@@ -21,14 +21,16 @@ def write_annotations(
     site_ids: Sequence[str],
     sides: Sequence[tuple[str, str]] = (),
     dictionary: bool = True,
+    names: Sequence[str] | None = None,
 ) -> Path:
     """Write a template, its annotation, a split and, unless told not to, a dictionary.
 
     Args:
         directory: Where to write; created if needed.
-        site_ids: One per name "Hospital 0", "Hospital 1"...; "" leaves a name pending.
+        site_ids: One per name; "" leaves a name pending.
         sides: ``(site_id, side)`` rows of the split, all of round 1.
         dictionary: Whether to write an empty campus dictionary.
+        names: The names; "Hospital 0", "Hospital 1"... when not given.
 
     Returns:
         The directory.
@@ -36,7 +38,7 @@ def write_annotations(
     directory.mkdir(parents=True, exist_ok=True)
     template = pd.DataFrame(
         {
-            "name": [f"Hospital {i}" for i in range(len(site_ids))],
+            "name": list(names) if names else [f"Hospital {i}" for i in range(len(site_ids))],
             "occurrences": "1",
             "stratum": "tail",
             "cities": "",
@@ -57,3 +59,28 @@ def write_annotations(
         header = ",".join(DICTIONARY_COLUMNS) + "\n"
         (directory / "campus_dictionary.csv").write_text(header, encoding="utf-8")
     return directory
+
+
+# Twenty distinctive words: a site is a word, and its names are three spellings of it, so
+# telling two sites apart is easy and a model can be fitted on few pairs.
+WORDS = (
+    "alcantara", "bellvitge", "cruces", "donostia", "esperanza", "fuenlabrada", "galdakao",
+    "hierro", "insular", "jerez", "lozano", "macarena", "navarra", "octubre", "princesa",
+    "quiron", "rocio", "sanpau", "trueta", "valdecilla",
+)  # fmt: skip
+
+
+def synthetic_sites(n_train: int = 15) -> tuple[list[str], list[str], list[tuple[str, str]]]:
+    """Return names, their site identifiers and the sides of twenty synthetic sites.
+
+    Args:
+        n_train: How many of the twenty sites are on the train side.
+
+    Returns:
+        Sixty names (three spellings per site), one site identifier per name, and one
+        ``(site_id, side)`` row per site.
+    """
+    names = [spelling for word in WORDS for spelling in (word, f"{word} sur", f"{word}e")]
+    site_ids = [word for word in WORDS for _ in range(3)]
+    sides = [(word, "train" if i < n_train else "test") for i, word in enumerate(WORDS)]
+    return names, site_ids, sides

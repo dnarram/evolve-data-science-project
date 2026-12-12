@@ -1,14 +1,15 @@
 """The pair classifier: are these two names the same site? (phase 75, ADR-013).
 
-A logistic regression on the three name similarities of phase 70, fitted on the train side
-of the annotation only (ADR-006). Its decision threshold is chosen by cross-validation folded
-by site, inside train: no site ever contributes to both the fitting and the validating pairs
-of a fold. Nothing in this module reads any row whose split is not ``train``.
+A model on the three name similarities of phase 70, fitted on the train side of the
+annotation only (ADR-006): logistic regression, or the gradient-boosted family that phase 76
+compares it with. Its decision threshold is chosen by cross-validation folded by site, inside
+train: no site ever contributes to both the fitting and the validating pairs of a fold.
+Nothing in this module reads any row whose split is not ``train``.
 """
 
 import math
 import random
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Iterator, Mapping
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Final
@@ -16,6 +17,7 @@ from typing import Any, Final
 import joblib
 import numpy as np
 import pandas as pd
+from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.linear_model import LogisticRegression
 
 from siteforge.datasets.io import table_fingerprint
@@ -27,6 +29,20 @@ THRESHOLD_GRID: Final[tuple[float, ...]] = tuple(round(0.05 * i, 2) for i in ran
 NAME_COLUMNS: Final[tuple[str, str]] = ("name_a_normalized", "name_b_normalized")
 PAIR_KEYS: Final[tuple[str, str]] = ("name_a", "name_b")
 EXPERIMENT: Final[str] = "pair-classifier"
+# The two families ADR-013 allows, each with fixed settings and no search (phase 76).
+LOGISTIC: Final[str] = "logistic"
+BOOSTED_TREES: Final[str] = "boosted_trees"
+FAMILIES: Final[tuple[str, ...]] = (LOGISTIC, BOOSTED_TREES)
+
+
+def _estimator(family: str, seed: int) -> Any:
+    if family == LOGISTIC:
+        return LogisticRegression(random_state=seed)
+    if family == BOOSTED_TREES:
+        # Early stopping is off: above 10,000 rows it would hold out rows at random, and so
+        # put pairs of one site on both sides of its own validation.
+        return HistGradientBoostingClassifier(early_stopping=False, random_state=seed)
+    raise ValueError(f"unknown model family {family!r}: expected one of {FAMILIES}")
 
 
 def _only_train(pairs: pd.DataFrame) -> None:
@@ -111,29 +127,33 @@ def different_site_weight(folds: dict[str, int]) -> float:
     return math.comb(len(folds), 2) / within
 
 
-def fit(pairs: pd.DataFrame, seed: int) -> LogisticRegression:
+def fit(pairs: pd.DataFrame, seed: int, family: str = LOGISTIC) -> Any:
     """Fit on train-side pairs; raise ValueError if any row's split is not 'train'.
 
     Args:
         pairs: Pairs with their features, as from :func:`training_pairs`.
-        seed: The seed of the regression.
+        seed: The seed of the model.
+        family: ``"logistic"`` or ``"boosted_trees"``.
 
     Returns:
-        The fitted logistic regression, with scikit-learn's defaults and no class weights.
+        The fitted model, with the fixed settings of its family and no class weights.
 
     Raises:
-        ValueError: if a pair is not on the train side, or the pairs hold one class only.
+        ValueError: if a pair is not on the train side, the pairs hold one class only, or
+            the family is unknown.
     """
     _only_train(pairs)
     if pairs["same_site"].nunique() < 2:
         raise ValueError("the pairs hold one class only: positives and negatives are needed")
-    model = LogisticRegression(random_state=seed)
+    model = _estimator(family, seed)
     model.fit(pairs[list(FEATURE_NAMES)].to_numpy(), pairs["same_site"].to_numpy())
     return model
 
 
-def cross_validate(pairs: pd.DataFrame, k: int, seed: int) -> pd.DataFrame:
-    """Return out-of-fold probabilities, folds and weights for every validating pair.
+def fold_pairs(
+    pairs: pd.DataFrame, k: int, seed: int
+) -> Iterator[tuple[int, pd.DataFrame, pd.DataFrame]]:
+    """Yield, for each fold that validates something, its fitting and validating pairs.
 
     In fold *f* a pair validates when both its sites are in *f*, fits when neither is, and is
     left out when exactly one is.
@@ -141,20 +161,17 @@ def cross_validate(pairs: pd.DataFrame, k: int, seed: int) -> pd.DataFrame:
     Args:
         pairs: Pairs with their features, as from :func:`training_pairs`.
         k: The number of folds.
-        seed: The seed of the folds and of every fit.
+        seed: The seed of the folds.
 
-    Returns:
-        The validating pairs with the columns ``fold``, ``probability`` and ``weight`` added:
-        1 for a same-site pair, W for a pair of two different sites.
+    Yields:
+        The fold, its fitting pairs and its validating pairs.
 
     Raises:
         ValueError: if a pair is not on the train side, or a fold cannot be fitted.
     """
     _only_train(pairs)
     folds = site_folds(pd.concat([pairs["site_a"], pairs["site_b"]]), k, seed)
-    weight = different_site_weight(folds)
     fold_a, fold_b = pairs["site_a"].map(folds), pairs["site_b"].map(folds)
-    parts = []
     for fold in range(k):
         validating = pairs.loc[(fold_a == fold) & (fold_b == fold)]
         if validating.empty:
@@ -165,7 +182,33 @@ def cross_validate(pairs: pd.DataFrame, k: int, seed: int) -> pd.DataFrame:
                 f"fold {fold} cannot be fitted: outside it the train side holds no "
                 "same-site pair; too few annotated sites have two names"
             )
-        model = fit(fitting, seed)
+        yield fold, fitting, validating
+
+
+def cross_validate(pairs: pd.DataFrame, k: int, seed: int, family: str = LOGISTIC) -> pd.DataFrame:
+    """Return out-of-fold probabilities, folds and weights for every validating pair.
+
+    Args:
+        pairs: Pairs with their features, as from :func:`training_pairs`.
+        k: The number of folds.
+        seed: The seed of the folds and of every fit.
+        family: ``"logistic"`` or ``"boosted_trees"``.
+
+    Returns:
+        The validating pairs of :func:`fold_pairs` with the columns ``fold``,
+        ``probability`` and ``weight`` added: 1 for a same-site pair, W for a pair of two
+        different sites.
+
+    Raises:
+        ValueError: if a pair is not on the train side, or a fold cannot be fitted.
+    """
+    _only_train(pairs)
+    weight = different_site_weight(
+        site_folds(pd.concat([pairs["site_a"], pairs["site_b"]]), k, seed)
+    )
+    parts = []
+    for fold, fitting, validating in fold_pairs(pairs, k, seed):
+        model = fit(fitting, seed, family)
         probability = model.predict_proba(validating[list(FEATURE_NAMES)].to_numpy())[:, 1]
         parts.append(validating.assign(fold=fold, probability=probability))
     out = pd.concat(parts, ignore_index=True)
@@ -245,21 +288,23 @@ class PairClassifier:
     """A fitted pair classifier with its decision threshold.
 
     Attributes:
-        model: The logistic regression, fitted on every train-side pair.
+        model: The fitted model, on every train-side pair.
         threshold: The probability at or above which two names are linked.
         feature_names: The features, in the model's order.
         training_fingerprint: Of the train-side pairs it was fitted on.
         out_of_fold: Pooled precision, recall and F1 and per-fold F1 at the threshold.
         frozen_inputs: SHA-256 of the annotation, the split and the campus dictionary when
             the model was trained; ADR-006 freezes all three from that moment.
+        family: The model's family, ``"logistic"`` or ``"boosted_trees"``.
     """
 
-    model: LogisticRegression
+    model: Any
     threshold: float
     feature_names: tuple[str, ...]
     training_fingerprint: str
     out_of_fold: dict[str, float]
     frozen_inputs: dict[str, str]
+    family: str = LOGISTIC
 
     def predict_proba(self, pairs: pd.DataFrame, left: str, right: str) -> pd.Series:
         """Return the probability that each pair of names is one site.
@@ -326,7 +371,11 @@ class TrainingResult:
 
 
 def train(
-    name_pairs: pd.DataFrame, seed: int, frozen_inputs: Mapping[str, str], k: int = FOLDS
+    name_pairs: pd.DataFrame,
+    seed: int,
+    frozen_inputs: Mapping[str, str],
+    k: int = FOLDS,
+    family: str = LOGISTIC,
 ) -> TrainingResult:
     """Cross-validate by site, choose the threshold, then fit on every train-side pair.
 
@@ -336,6 +385,7 @@ def train(
         frozen_inputs: Output of
             :func:`siteforge.entity_resolution.annotation.frozen_inputs`, kept in the model.
         k: The number of folds.
+        family: ``"logistic"`` or ``"boosted_trees"``; phase 76 selects it.
 
     Returns:
         The classifier and its training measurements.
@@ -346,15 +396,16 @@ def train(
     pairs = training_pairs(name_pairs)
     sites = pd.concat([pairs["site_a"], pairs["site_b"]])
     weight = different_site_weight(site_folds(sites, k, seed))
-    out_of_fold = cross_validate(pairs, k, seed)
+    out_of_fold = cross_validate(pairs, k, seed, family)
     threshold = choose_threshold(out_of_fold)
     classifier = PairClassifier(
-        model=fit(pairs, seed),
+        model=fit(pairs, seed, family),
         threshold=threshold,
         feature_names=FEATURE_NAMES,
         training_fingerprint=training_fingerprint(name_pairs),
         out_of_fold=out_of_fold_metrics(out_of_fold, threshold, k),
         frozen_inputs=dict(frozen_inputs),
+        family=family,
     )
     names = pd.concat([pairs["name_a"], pairs["name_b"]])
     counts = {
