@@ -69,19 +69,32 @@ Widening the scope means amending ADR-013 first.
 | 11 | `phase-108-deliverable-2.md` | Deliverable 2 document and its English version, notebook, README | Done |
 | 12 | `phase-60-er-blocking.md` | Candidate generation | Done |
 | 13 | `phase-70-er-similarity.md` | Name-similarity features and the unsupervised baseline | Done |
-| 14 | `phase-75-pair-classifier.md` | The pair classifier, trained on the train side | Code done; training needs HUMAN-01 and HUMAN-02 |
-| 15 | `phase-80-er-clustering.md` | Canonical site identifiers | Code done; a real run needs the trained classifier and HUMAN-01 |
-| 16 | `phase-90-er-evaluation.md` | Evaluation on the test side against three baselines | Code done; the run needs HUMAN-02 and phase 75's model |
+| 14 | `phase-74-training-readiness.md` | Guards before any real fit, the ADR-006 amendment on development names, Deliverable 2's frozen manifests | Pending |
+| 15 | `phase-76-model-selection.md` | Baselines and two model families compared in the train-side cross-validation, with calibration | Pending; the real run needs HUMAN-01 and HUMAN-02 |
+| 16 | `phase-75-pair-classifier.md` | The pair classifier, trained on the train side | Code done; training needs phase 76's choice |
+| 17 | `phase-78-tracking-registry.md` | Run records, the model registry with signature and aliases, promotion (ADR-017) | Pending |
+| 18 | `phase-85-batch-inference.md` | Batch prediction with typed contracts; the lifecycle smoke test in CI | Pending |
+| 19 | `phase-80-er-clustering.md` | Canonical site identifiers | Code done; its real run is phase 110's |
+| 20 | `phase-90-er-evaluation.md` | Evaluation on the test side against three baselines | Code done; the run needs the trained model |
+| 21 | `phase-92-evaluation-record.md` | The evaluation's record, verdict, reproduction and error review | Pending |
+| 22 | `phase-110-experience-profile.md` | Resolved sites of the cohort and the experience profile | Pending; runs after the evaluation |
+| 23 | `phase-115-deliverable-3.md` | Deliverable 3 document and its English version, notebook, figures, model card | Pending |
 
-Orders 1 to 11 are the data and the labels, and close Deliverable 2. Orders 12 to 16 are
-the model and its evaluation.
+Orders 1 to 11 are the data and the labels, and close Deliverable 2. Orders 12 to 23 are
+the model, its evaluation and the product's output, and close Deliverable 3.
 
-Three more phases are **reduced by ADR-013 and must be rewritten before they run**. Each
-carries a notice saying what stays in scope:
+**The order of the real run** is stricter than the order of the code, because of what each
+step is allowed to have seen (ADR-006, ADR-017): the freeze; model selection (76);
+training (75); registration and promotion (78); the single evaluation (90, 92); the
+resolved sites and the profile (110); the error review (92); the deliverable (115). Each
+step waits for the author's order.
+
+Two more phases are **reduced by ADR-013 and must be rewritten before they run**. Each
+carries a notice saying what stays in scope. The third, phase 110, has been rewritten and
+is in the table above.
 
 | Phase | What stays |
 |---|---|
-| `phase-110-features.md` | The experience profile: trials per resolved site and indication, with NCT identifiers |
 | `phase-160-api.md` | An API that resolves a name, lists sites by indication with their evidence, and returns one site |
 | `phase-180-reproducibility.md` | Packaging for that API and the final README |
 
@@ -101,8 +114,8 @@ reached.
 | id | Task | Blocks | Status |
 |----|------|--------|--------|
 | HUMAN-00 | Confirm access to the data source and read its terms of use | `phase-15` | **Done** (2026-12-10, ADR-014): the registry's API needs no account; the terms are recorded |
-| HUMAN-01 | Write by hand the campus dictionary, `data/annotations/campus_dictionary.csv`: each research institute or foundation and its parent hospital | `phase-75` (real training) | Verification done (2026-08-30, ADR-006): institutes are not in the Catálogo Nacional de Hospitales. The dictionary itself is outstanding |
-| HUMAN-02 | Annotate the sampled names into `data/annotations/site_gold_standard.csv` | `phase-75`, `phase-90` | Template drawn 2026-12-10: 476 names (276 head, 100 mid, 100 tail). Head stratum annotated and split round 1 written on 2026-12-10: 79 sites, 32 in training and 47 in test. The 200 middle and tail names are outstanding; guide in `data/annotations/README.md` |
+| HUMAN-01 | Write by hand the campus dictionary, `data/annotations/campus_dictionary.csv`: each research institute or foundation and its parent hospital | `phase-76` (the first fit on real pairs) | Verification done (2026-08-30, ADR-006): institutes are not in the Catálogo Nacional de Hospitales. The dictionary itself is outstanding |
+| HUMAN-02 | Annotate the sampled names into `data/annotations/site_gold_standard.csv` | `phase-76`, `phase-90` | Template drawn 2026-12-10: 476 names (276 head, 100 mid, 100 tail). Head stratum annotated and split round 1 written on 2026-12-10: 79 sites, 32 in training and 47 in test. The 200 middle and tail names are outstanding; guide in `data/annotations/README.md` |
 
 **HUMAN-02.** Phase 50 draws the sample once — 276 head names, 100 middle, 100 tail, seed
 42 — and writes a template with the three columns the author fills in. Whatever is drawn is
@@ -119,8 +132,14 @@ not. `scripts/split_gold_standard.py` then shows a dry run of the round, and wri
 when the author passes `--round`. Names
 annotated later join by a later round and never move a site that already has a side.
 
-**The freeze.** Before phase 75 trains on real pairs, the author confirms that the sample,
-the labels, the split and the campus dictionary are final. Nothing is added afterwards. A
+**Round 2 and the extension** (ADR-006, amended 2026-12-12). Once the middle and tail names
+are annotated and validated, only the dry run of round 2 is run. Its counts per stratum and
+side are what the author decides on: whether to add 100 tail names. If so, they are drawn
+(phase 74), annotated, and one round 2 assigns everything. No round is written before that
+decision. A development name that lands on a test-side site is left out of the pairs.
+
+**The freeze.** Before phase 76 fits anything on real pairs, the author confirms that the
+sample, the labels, the split and the campus dictionary are final. Nothing is added afterwards. A
 labelling error found later may be corrected, but training and evaluation are then rerun
 and the report says so.
 

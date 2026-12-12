@@ -348,6 +348,35 @@ trains that model. Where a rule below differs from the text above, the rule belo
   supply a large share of the positive pairs. Intervals are computed by resampling sites,
   and every metric is reported next to its count of positive pairs.
 
+**Amended 2026-12-12 — a development name on a test-side site.** Round 1 assigned sides
+from the head stratum alone. Eighteen sampled names that were still pending normalize to a
+fixture name (measured 2026-12-12), and at least two of them may, by their wording, be
+annotated into sites that round 1 put on the test side. "Development sites go to train"
+cannot hold for a site that already has a side, and "no assigned site ever changes side"
+stays. So a development name annotated into a site that is already on the test side is
+**excluded from every pair** and counted in the pipeline manifest
+(`annotation.names.excluded_development`). The site keeps its side and its other names. The
+split script no longer stops for this case; a development site with no side yet still goes
+to train, as before. The count is reported wherever pairs are counted, never matched.
+
+**Amended 2026-12-12 — round 2, the extension decision and reproduction.**
+
+- **Order.** Once the 476 names are annotated and validated, only the dry run of round 2 is
+  run. Its counts per stratum and side — sites, names, pairs and positive pairs — are the
+  "label counts" the extension of the sample is decided from. If the author extends it, the
+  new names are drawn and annotated, and a single round 2 then assigns everything. No round
+  is written before that decision.
+- **Reproduction is not a second evaluation.** Recomputing the evaluation with the frozen
+  inputs unchanged, and a model whose training fingerprint and frozen hashes equal the
+  recorded ones, is a reproduction: it compares with the committed record, writes nothing
+  and stops on a difference. Refitting the train side after the freeze is a reproduction
+  too. Neither may change a choice.
+- **Reading errors changes nothing.** After the evaluation the author may read the model's
+  errors. Within the deliverable that reports the evaluation, no code, threshold,
+  dictionary entry or label changes as a result. A label the reading puts in doubt is
+  listed in the report and left as it is: a correction prompted by the model's errors is
+  biased towards the model.
+
 ---
 
 ## ADR-007 — Test fixtures are a documented exception to the no-versioned-data rule
@@ -386,6 +415,24 @@ from a database. Their `_meta` header carries the extraction date and the API da
 in place of a dump version. Raw whole records are already covered by `data/sample/`, so the
 only fixture file is the one holding the name pathologies (phase 30).
 
+**Amended 2026-12-12 — frozen manifests and run records.** Two more kinds of small
+generated file are committed, on the same reasoning.
+
+- `data/manifests/entrega-NN/` holds byte-identical copies of the manifests as they stood
+  at a deliverable's tag. A submitted deliverable is immutable, so its figures stay tied to
+  a source that no longer changes; a test pins the SHA-256 of each copy.
+- The model's run records: `reports/model_selection.json`, `reports/training.json`,
+  `reports/er_evaluation.json`, `models/registry.json`,
+  `data/manifests/resolution_bronze.json`, and their Markdown renderings. They hold counts,
+  metrics, thresholds and fingerprints. The evaluation report and the profile example also
+  quote a few dozen facility names and NCT identifiers, with the attribution of ADR-014 and
+  with titled names withheld (ADR-015).
+
+One hand-written example input for batch inference lives under `tests/fixtures/`, built only
+from names already in the fixture of phase 30. A record carries no clock time, path or run
+identifier, so a rerun on the same inputs differs at most by floating-point rounding
+(ADR-017).
+
 ---
 
 ## ADR-008 — Temporal split, never random
@@ -422,6 +469,13 @@ deferred, there is no model for this count to be the baseline of. The same quant
 the product's output: the trials a resolved site took part in, in the requested indication,
 with their NCT identifiers. It states where a site has worked, not how it performed. The
 `start_date` cut-off above returns with ADR-001, if prediction is ever resumed.
+
+**Amended 2026-12-12 — where the profile is computed.** The profile is computed from
+`site_experience`, a table of model output kept outside Gold (`data/resolved/`, ignored;
+its manifest is committed): one row per resolved site and trial. Gold's `site_trials` keeps
+the normalized name as `site_key`, because Gold is pinned by fingerprint and must not depend
+on a trained model. `site_resolution` maps each `site_key` to its resolved site. Phase 110
+builds the three tables.
 
 ---
 
@@ -545,6 +599,26 @@ Classification of the phases:
 ADR-001, ADR-008, ADR-010, ADR-011 and ADR-012 are deferred. ADR-009 becomes the experience
 profile. LightGBM, OR-Tools and Streamlit leave the stack; PostgreSQL and SQLAlchemy left it
 with the 2026-12-10 amendment of ADR-002.
+
+**Amended 2026-12-12 — how "a more complex model" and "beats" are read.** Both readings are
+fixed here, before any model is fitted on real pairs.
+
+- **The second model.** One other family is compared, in the train-side cross-validation
+  only: gradient-boosted trees (`HistGradientBoostingClassifier` with early stopping off,
+  the same seed and every other setting at scikit-learn's default; no search), on the same
+  pairs, folds, weights and threshold grid as logistic regression. It is selected only if
+  its pooled out-of-fold F1 exceeds logistic regression's by more than the spread between
+  folds, read as the difference between logistic regression's highest and lowest per-fold
+  F1 among the folds where F1 is defined. A tie, or fewer than two such folds, selects
+  logistic regression. The rule is code (phase 76) and is not overridden by hand. The
+  family that is not selected is never scored on the test side.
+- **"Beats".** For each of `mid` and `tail`, and each baseline, the verdict comes from the
+  difference in F1 on the test side and its interval over the site resamples of ADR-006:
+  **met** when the difference is positive and its 95 % interval excludes zero; **higher,
+  not shown** when it is positive and the interval includes zero; **not met** when it is
+  zero or negative; **not measurable** when the stratum holds no positive test pair. The
+  success criterion is met only if the verdict is *met* for the three baselines in both
+  strata. ADR-017 fixes what follows from each outcome.
 
 **Resuming recruitment prediction** requires solving three problems first:
 
@@ -713,3 +787,64 @@ method that uses the registry alone; this is a ceiling for the experience profil
 wherever coverage is. A placeholder of a rare shape may still escape the list. The
 annotation measures it: a sampled name the annotator marks `MASKED` that the list does not
 match is a miss, reported by stratum in phase 90.
+
+---
+
+## ADR-017 — Model versions, promotion, and what the test side may decide
+
+**Context.** ADR-013 says the pair classifier is the model that later phases track, register
+and serve. Deliverable 3 trains it for the first time. Two things must be fixed before
+then: how a version of the model is recorded and promoted, and what happens if the
+evaluation on the test side does not bear the choice out. Decided afterwards, either would
+be decided knowing the result.
+
+**Decision.**
+
+- **Registry.** One registered model, `siteforge-pair-classifier`, in the MLflow Model
+  Registry of the local store (`mlflow.db`, ignored by git). Every version takes two names
+  and returns the probability that they are one site, and the decision at its own
+  threshold. That signature is stored with the version.
+- **Versions.** Version 1 is baseline B3 of ADR-006 wrapped as a model: its score is the
+  mean of the three similarities and its threshold 0.85. It is tagged `role=baseline` and
+  holds the alias `champion` first. The classifier selected and trained on the train side
+  is registered next, with the alias `challenger`. Each version carries its family,
+  threshold, training fingerprint, frozen-input hashes, data snapshot and out-of-fold
+  metrics.
+- **Promotion.** `scripts/promote_model.py` is run by the author; its criterion is
+  automatic. It moves `champion` to the challenger only if the challenger's pooled,
+  weighted out-of-fold F1 on the train side is strictly greater than the champion's on the
+  same validating pairs. It refuses when the two versions were not measured on the same
+  training fingerprint. Without `--promote` it only reports. It never reads the test side,
+  and it runs before the evaluation.
+- **Evidence in the repository.** The local store is not versioned, so the scripts write
+  `models/registry.json`: the versions, the aliases and the promotion decision with both
+  metrics (ADR-007). A CI step runs the whole cycle — train, register, promote, predict —
+  on synthetic pairs.
+- **What the test side may decide: nothing.** The evaluation of ADR-006 is an assessment,
+  not a step of selection. These rules are fixed before it runs and are not changed after.
+  1. The alias `champion` does not move as a result of the evaluation, whatever it shows.
+     Moving it then would be choosing a system on the test side.
+  2. The table of resolved sites and the example profile (phase 110) are built with the
+     champion as it stood before the evaluation, in every outcome.
+  3. The deliverable states the verdict of ADR-013 for each stratum and baseline, with the
+     figures and their intervals. Where the verdict is not *met* it says so in those words,
+     both where it reports the evaluation and where it states the decision, and it claims
+     no improvement there. It says that the product example uses the system chosen on
+     train-side evidence, and gives that system's test-side figures beside the best
+     baseline's, so that the cost of the choice can be read.
+  4. If the classifier was not promoted, B3 is the champion. The evaluation still scores
+     the classifier, because ADR-013's criterion is about it, and it also reports the
+     end-to-end figures of the champion.
+  5. After the evaluation, nothing under `src/siteforge/entity_resolution/`, no threshold,
+     no dictionary entry and no label changes within that deliverable. A later change is a
+     new version, evaluated on a test side that has already been seen, and reported as
+     such.
+- **Records are compared, not regenerated.** A committed record is checked against a new
+  run: fingerprints, counts and thresholds exactly; metrics within 0.01, the difference
+  scikit-learn may show between platforms. A check writes nothing.
+
+**Consequences.** The repository shows which system the product uses and why, even to a
+reader who never opens MLflow. A disappointing evaluation cannot be repaired within the
+deliverable that reports it: it is reported (ADR-013), and the next version starts from a
+test side that is no longer unseen. The chain guard applies to the champion's score as
+ADR-013 defines it.
