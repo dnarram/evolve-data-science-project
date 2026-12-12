@@ -11,11 +11,11 @@ to the annotated file. All logic lives in ``siteforge.entity_resolution.annotati
 """
 
 import argparse
-import json
 import sys
 from pathlib import Path
 
 from siteforge.config import get_settings
+from siteforge.datasets.pairs import pair_count_table, pairs_from_frames
 from siteforge.entity_resolution.annotation import (
     ANNOTATED_FILE,
     SPLIT_FILE,
@@ -25,7 +25,9 @@ from siteforge.entity_resolution.annotation import (
     append_split,
     assign_split,
     development_sites,
+    excluded_development_names,
     load_gold_standard,
+    read_development_names,
     read_split,
     split_counts,
 )
@@ -39,10 +41,8 @@ def main() -> None:
     parser.add_argument("--round", type=int, help="write this round; it must be the next one")
     args = parser.parse_args()
 
-    if not args.fixture.exists():
-        sys.exit(f"{args.fixture} is missing: run phase 30 first")
-    development_names = {row["name"] for row in json.loads(args.fixture.read_text())["rows"]}
     try:
+        development_names = read_development_names(args.fixture)
         gold = load_gold_standard(
             args.annotations / ANNOTATED_FILE, args.annotations / TEMPLATE_FILE
         )
@@ -61,15 +61,25 @@ def main() -> None:
         + ", ".join(f"{statuses.get(s, 0)} {s}" for s in ("site", "masked", "ambiguous", "pending"))
         + " names"
     )
+    # What the author decides with (ADR-006): the pairs every round written so far, and the
+    # one about to be written, would give, and the development names left out of them.
+    excluded = sorted(excluded_development_names(gold, extended, development_names))
+    pairs = pair_count_table(pairs_from_frames(gold, extended, development_names))
     if new.empty:
         print("No annotated site is waiting for a side: nothing to assign (HUMAN-02).")
+        print("Pairs as the split stands:")
+        print(pairs.to_string(index=False))
+        print(f"Development names on test-side sites, in no pair: {excluded}")
         if args.round is not None:
             sys.exit("Refused: there is no round to write.")
         return
     round_number = int(new["round"].iloc[0])
     developed = sorted(development_sites(gold, development_names) & set(new["site_id"]))
     print(f"Round {round_number} would assign {len(new)} sites; development sites: {developed}")
-    print(split_counts(gold, extended.iloc[len(split) :]).to_string(index=False))
+    print(split_counts(gold, extended.iloc[len(split) :], development_names).to_string(index=False))
+    print(f"Pairs with every round up to {round_number}:")
+    print(pairs.to_string(index=False))
+    print(f"Development names on test-side sites, in no pair: {excluded}")
 
     if args.round is None:
         print(f"Dry run: nothing written. To write it: --round {round_number}")

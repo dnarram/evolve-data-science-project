@@ -1,15 +1,22 @@
+from pathlib import Path
+
 import pandas as pd
 import pandera.errors
 import pytest
 
 from siteforge.datasets.contracts import validate
+from siteforge.datasets.io import read_table, write_table
 from siteforge.datasets.pairs import (
     PAIR_COLUMNS,
     build_name_pairs,
+    check_pairs_current,
     empty_pairs,
+    pair_count_table,
     pair_counts,
     pair_stratum,
+    pairs_from_annotation,
 )
+from tests.entity_resolution.workspace import write_annotations
 
 
 def _named(*rows: tuple[str, str, str, str]) -> pd.DataFrame:
@@ -96,3 +103,41 @@ def test_the_contract_rejects_a_wrong_label(named: pd.DataFrame) -> None:
     pairs.loc[0, "same_site"] = not pairs.loc[0, "same_site"]
     with pytest.raises(pandera.errors.SchemaErrors):
         validate("name_pairs", pairs)
+
+
+# --- one way to build the pairs, and no stale pairs (phase 74) --------------------------------
+
+
+def test_pairs_from_annotation_leave_out_development_names_on_test_sites(tmp_path: Path) -> None:
+    sides = [("a", "test"), ("b", "test")]
+    annotations = write_annotations(tmp_path, ["a", "a", "a", "b"], sides)
+    everyone = pairs_from_annotation(annotations, set())
+    assert len(everyone) == 6 and int(everyone["same_site"].sum()) == 3
+    pairs = pairs_from_annotation(annotations, {"Hospital 0"})
+    assert "Hospital 0" not in set(pairs["name_a"]) | set(pairs["name_b"])
+    assert len(pairs) == 3 and int(pairs["same_site"].sum()) == 1
+    assert set(pairs["split"]) == {"test"}  # the site keeps its side
+
+
+def test_check_pairs_current(tmp_path: Path) -> None:
+    sides = [("a", "train"), ("b", "train")]
+    annotations = write_annotations(tmp_path / "annotations", ["a", "a", "b", "b"], sides)
+    built = pairs_from_annotation(annotations, set())
+    # what the scripts hold is the table read back from disk
+    on_disk = read_table(write_table(built, tmp_path / "name_pairs.parquet"))
+    check_pairs_current(on_disk, annotations, set())
+    write_annotations(tmp_path / "annotations", ["a", "a", "b", "a"], sides)  # one label moves
+    with pytest.raises(ValueError, match="name_pairs is stale"):
+        check_pairs_current(on_disk, annotations, set())
+    with pytest.raises(ValueError, match="gives 6 today"):
+        check_pairs_current(empty_pairs(), annotations, set())
+
+
+def test_pair_count_table_agrees_with_pair_counts(named: pd.DataFrame) -> None:
+    pairs = build_name_pairs(named)
+    table = pair_count_table(pairs)
+    counts = pair_counts(pairs)
+    assert len(table) == 6 and table["pairs"].sum() == len(pairs)
+    for row in table.itertuples():
+        assert counts[row.split][row.pair_stratum] == {"pairs": row.pairs, "positive": row.positive}
+    assert table.set_index("split")["names"].to_dict() == {"train": 3, "test": 4}

@@ -222,7 +222,7 @@ def test_build_report(name_pairs: pd.DataFrame, model: PairClassifier) -> None:
     split = gold.drop_duplicates("site_id")[["site_id", "side"]].rename(columns={"side": "split"})
     clusters = {name: name.split()[0].rstrip("e") for name in gold["name"]}
     report = ev.build_report(
-        name_pairs, model, gold, split, {"coverage": 0.706},
+        name_pairs, model, gold, split, set(), {"coverage": 0.706},
         pd.DataFrame({"stratum": ["all"], "n_positive": [30], "kept": [30], "recall": [1.0]}),
         {"end_to_end": clusters}, n_resamples=50, seed=42, reason="checking the rerun line",
     )  # fmt: skip
@@ -282,6 +282,32 @@ def test_the_script_refuses_a_stale_model(
     result = _run(tmp_path)
     assert result.returncode != 0 and "stale" in result.stderr
     assert not (tmp_path / "er.md").exists()
+
+
+def test_the_script_refuses_pairs_older_than_the_annotation(
+    tmp_path: Path, name_pairs: pd.DataFrame, model: PairClassifier
+) -> None:
+    # The model matches the pairs and the frozen files, but the annotation in this workspace
+    # is still all pending: these pairs were not built from it.
+    _workspace(tmp_path, name_pairs, model)
+    split = tmp_path / "data" / "annotations" / SPLIT_FILE
+    split.write_text("site_id,split,round,stratum\n", encoding="utf-8")
+    replace(model, frozen_inputs=frozen_inputs(split.parent)).save(tmp_path / "model.joblib")
+    result = _run(tmp_path)
+    assert result.returncode != 0 and "name_pairs is stale" in result.stderr
+    assert not (tmp_path / "er.md").exists()
+
+
+def test_evaluated_once_does_not_depend_on_the_output_path(tmp_path: Path) -> None:
+    # The committed report exists: writing somewhere else is still a second evaluation.
+    (tmp_path / "reports").mkdir()
+    (tmp_path / "reports" / "er_evaluation.md").write_text("the evaluation\n", encoding="utf-8")
+    result = subprocess.run(
+        [sys.executable, str(SCRIPT), "--out", str(tmp_path / "elsewhere.md")],
+        cwd=tmp_path, capture_output=True, text=True, check=False,
+    )  # fmt: skip
+    assert result.returncode != 0 and "evaluated once" in result.stderr
+    assert not (tmp_path / "elsewhere.md").exists()
 
 
 def test_pair_weights_follow_the_draw_counts() -> None:

@@ -108,6 +108,7 @@ Each run writes `manifest.json` beside the tables, with no clock time in it: the
 snapshot and content fingerprint, the rows and fingerprint of every table, the Silver
 summary, the coverage (the share of facility rows whose name is `named`), the distinct raw
 and normalized names, the rows left out of `site_trials` by reason, and the state of the
-annotation — names by status, sites, sites still without a side, rounds of the split, and
-pairs and positive pairs per side and pair stratum. Copies are committed as
+annotation — names by status, the development names left out of the pairs because their
+site is on the test side (ADR-006), sites, sites still without a side, rounds of the split,
+and pairs and positive pairs per side and pair stratum. Copies are committed as
 `data/manifests/pipeline_sample.json` and `data/manifests/pipeline_bronze.json`.

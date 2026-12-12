@@ -17,7 +17,8 @@ from pathlib import Path
 
 from siteforge.config import get_settings
 from siteforge.datasets.contracts import read_valid_table
-from siteforge.entity_resolution.annotation import frozen_inputs
+from siteforge.datasets.pairs import check_pairs_current
+from siteforge.entity_resolution.annotation import check_ready_to_fit, read_development_names
 from siteforge.entity_resolution.classifier import FOLDS, log_run, train
 
 
@@ -28,6 +29,7 @@ def main() -> None:
     parser.add_argument("--out", type=Path, default=Path("models/pair_classifier.joblib"))
     parser.add_argument("--manifest", type=Path, default=Path("data/manifests/bronze.json"))
     parser.add_argument("--annotations", type=Path, default=Path("data/annotations"))
+    parser.add_argument("--fixture", type=Path, default=Path("tests/fixtures/er_cases.json"))
     parser.add_argument("--tracking-uri", default="sqlite:///mlflow.db")
     parser.add_argument(
         "--annotation-final",
@@ -44,16 +46,26 @@ def main() -> None:
     for needed, remedy in (
         (args.pairs, "run `uv run siteforge pipeline --source bronze`"),
         (args.manifest, "run `uv run python scripts/extract_bronze.py`"),
+        (args.fixture, "the fixture is built in phase 30"),
     ):
         if not needed.exists():
             sys.exit(f"Blocked: {needed} not found; {remedy}")
     # Everything that can fail is read before training, so no trained model is thrown away.
     snapshot_id = json.loads(args.manifest.read_text(encoding="utf-8"))["snapshot_id"]
-    frozen = frozen_inputs(args.annotations)
+    name_pairs = read_valid_table("name_pairs", args.pairs)
+    try:
+        # The three frozen files must exist and every annotated site must have a side.
+        frozen = check_ready_to_fit(args.annotations)
+    except ValueError as error:
+        sys.exit(f"Blocked: {error}")
+    try:
+        check_pairs_current(name_pairs, args.annotations, read_development_names(args.fixture))
+    except ValueError as error:
+        sys.exit(f"Refused: {error}")
 
     seed = get_settings().random_seed
     try:
-        result = train(read_valid_table("name_pairs", args.pairs), seed, frozen)
+        result = train(name_pairs, seed, frozen)
     except ValueError as error:
         sys.exit(f"Blocked: {error}")
     classifier = result.classifier

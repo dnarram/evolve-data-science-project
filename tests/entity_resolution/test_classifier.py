@@ -9,6 +9,7 @@ import pytest
 from siteforge.datasets.io import write_table
 from siteforge.datasets.pairs import build_name_pairs, empty_pairs
 from siteforge.entity_resolution import classifier as c
+from tests.entity_resolution.workspace import write_annotations
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = ROOT / "scripts" / "train_pair_classifier.py"
@@ -283,8 +284,44 @@ def test_the_script_refuses_without_the_authors_word() -> None:
     assert result.returncode != 0 and "--annotation-final" in result.stderr
 
 
+def _train(
+    tmp_path: Path, annotations: Path, pairs: pd.DataFrame
+) -> subprocess.CompletedProcess[str]:
+    path = write_table(pairs, tmp_path / "name_pairs.parquet")
+    return _run(
+        "--annotation-final", "--pairs", str(path), "--annotations", str(annotations),
+        "--out", str(tmp_path / "m.joblib"), "--tracking-uri", f"sqlite:///{tmp_path / 'm.db'}",
+    )  # fmt: skip
+
+
 def test_the_script_is_blocked_without_train_pairs(tmp_path: Path) -> None:
-    pairs = write_table(empty_pairs(), tmp_path / "name_pairs.parquet")
-    result = _run("--annotation-final", "--pairs", str(pairs), "--out", str(tmp_path / "m.joblib"))
+    annotations = write_annotations(tmp_path / "annotations", ["", ""])
+    result = _train(tmp_path, annotations, empty_pairs())
     assert result.returncode != 0 and "HUMAN-02" in result.stderr
+    assert not (tmp_path / "m.joblib").exists()
+
+
+def test_the_script_is_blocked_without_the_campus_dictionary(tmp_path: Path) -> None:
+    # Training freezes the dictionary (ADR-006): an absent file must not be frozen as absent.
+    annotations = write_annotations(tmp_path / "annotations", ["", ""], dictionary=False)
+    result = _train(tmp_path, annotations, empty_pairs())
+    assert result.returncode != 0 and "HUMAN-01" in result.stderr
+    assert "campus_dictionary.csv not found" in result.stderr
+    assert not (tmp_path / "m.joblib").exists()
+
+
+def test_the_script_is_blocked_while_a_site_has_no_side(tmp_path: Path) -> None:
+    annotations = write_annotations(tmp_path / "annotations", ["a", "b"], [("a", "train")])
+    result = _train(tmp_path, annotations, empty_pairs())
+    assert result.returncode != 0 and "1 annotated sites have no side" in result.stderr
+    assert not (tmp_path / "m.joblib").exists()
+
+
+def test_the_script_refuses_pairs_older_than_the_annotation(tmp_path: Path) -> None:
+    # Four names of two train sites give six pairs today; the file on disk holds none.
+    sides = [("a", "train"), ("b", "train")]
+    annotations = write_annotations(tmp_path / "annotations", ["a", "a", "b", "b"], sides)
+    result = _train(tmp_path, annotations, empty_pairs())
+    assert result.returncode != 0 and "name_pairs is stale" in result.stderr
+    assert "gives 6 today" in result.stderr
     assert not (tmp_path / "m.joblib").exists()

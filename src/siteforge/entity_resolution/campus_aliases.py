@@ -15,6 +15,8 @@ from typing import Final
 
 import pandas as pd
 
+from siteforge.entity_resolution.normalize import normalize_name
+
 logger = logging.getLogger(__name__)
 
 DICTIONARY_COLUMNS: Final[tuple[str, ...]] = ("institute_token", "hospital_token", "campus")
@@ -43,7 +45,10 @@ def load_campus_dictionary(path: Path) -> dict[str, str]:
         warning naming HUMAN-01, when the file does not exist yet.
 
     Raises:
-        ValueError: if a column is missing, a cell is empty or an institute token repeats.
+        ValueError: if a column is missing, a cell is empty, an institute token repeats, or
+            a token, once lower-cased, is not exactly one normalized token. A token with an
+            accent or of two words would never match a normalized name, and its row would
+            do nothing.
     """
     if not path.exists():
         logger.warning("%s not found: the campus dictionary is HUMAN-01; no alias applied", path)
@@ -56,6 +61,17 @@ def load_campus_dictionary(path: Path) -> dict[str, str]:
     hospital = frame["hospital_token"].str.strip().str.lower()
     if (institute == "").any() or (hospital == "").any():
         raise ValueError(f"{path}: every row needs an institute_token and a hospital_token")
+    malformed = [
+        f"line {line}: {token!r}"
+        for column in (institute, hospital)
+        for line, token in zip(column.index + 2, column, strict=True)
+        if tokens(normalize_name(token)) != {token}
+    ]
+    if malformed:
+        raise ValueError(
+            f"{path}: each token must be one word as it appears in a normalized name, "
+            f"without accents, such as 'vhio' or 'hebron': {sorted(malformed)}"
+        )
     if institute.duplicated().any():
         raise ValueError(
             f"{path}: institute tokens repeat: {sorted(set(institute[institute.duplicated()]))}"
