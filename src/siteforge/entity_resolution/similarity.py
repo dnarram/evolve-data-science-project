@@ -10,6 +10,7 @@ such as ``Universitarsi``.
 """
 
 from collections import Counter
+from dataclasses import dataclass
 from math import sqrt
 from typing import Final
 
@@ -138,3 +139,31 @@ def baseline_same_site(a: str, b: str) -> bool:
         ``True`` when the names are linked.
     """
     return score_pair(a, b) >= BASELINE_THRESHOLD
+
+
+@dataclass(frozen=True)
+class BaselineScorer:
+    """Baseline B3 behind the interface clustering expects of a classifier (ADR-017).
+
+    When the trained classifier is not promoted, B3 is the champion and the product's sites
+    are resolved with it. Its score is the mean of the three similarities, not a probability.
+
+    Attributes:
+        threshold: The score at or above which two names are linked: 0.85 (ADR-006).
+    """
+
+    threshold: float = BASELINE_THRESHOLD
+
+    def predict_proba(self, pairs: pd.DataFrame, left: str, right: str) -> pd.Series:
+        """Return the B3 score of each pair of normalized names.
+
+        Args:
+            pairs: A frame with one pair of normalized names per row.
+            left: The column holding one name.
+            right: The column holding the other.
+
+        Returns:
+            One score per row, with the frame's index.
+        """
+        scores = [score_pair(a, b) for a, b in zip(pairs[left], pairs[right], strict=True)]
+        return pd.Series(scores, index=pairs.index, name="probability", dtype="float64")

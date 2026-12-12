@@ -30,6 +30,13 @@ TEST: Final[str] = "test"
 SYSTEMS: Final[tuple[str, ...]] = ("b1", "b2", "b3", "model")
 STRATA_AND_ALL: Final[tuple[str, ...]] = (*PAIR_STRATA, "all")
 RESAMPLES: Final[int] = 1000
+BASELINES: Final[tuple[str, ...]] = ("b1", "b2", "b3")
+# ADR-013: the success criterion is read in these two strata.
+CRITERION_STRATA: Final[tuple[str, ...]] = ("mid", "tail")
+MET: Final[str] = "met"
+HIGHER_NOT_SHOWN: Final[str] = "higher, not shown"
+NOT_MET: Final[str] = "not met"
+NOT_MEASURABLE: Final[str] = "not measurable"
 
 
 def held_out_pairs(name_pairs: pd.DataFrame) -> pd.DataFrame:
@@ -252,10 +259,10 @@ def site_bootstrap(
     return pd.DataFrame(rows)
 
 
-def blocking_recall_by_stratum(
+def blocking_kept(
     test_pairs: pd.DataFrame, records: pd.DataFrame, candidates: set[tuple[int, int]]
-) -> pd.DataFrame:
-    """Return, per pair stratum, the share of positive test pairs kept by blocking.
+) -> pd.Series:
+    """Return whether blocking proposes each pair as a candidate.
 
     A pair whose two names normalize to one string counts as kept. A name absent from
     ``records`` cannot be a candidate.
@@ -266,7 +273,7 @@ def blocking_recall_by_stratum(
         candidates: Phase 60's candidate pairs over ``records``.
 
     Returns:
-        Columns ``stratum``, ``n_positive``, ``kept`` and ``recall``, with an ``all`` row.
+        One boolean per pair, with the frame's index.
     """
     position = {name: i for i, name in enumerate(records["name_normalized"])}
 
@@ -278,27 +285,41 @@ def blocking_recall_by_stratum(
         i, j = sorted((position[a], position[b]))
         return (i, j) in candidates
 
+    names = zip(test_pairs["name_a_normalized"], test_pairs["name_b_normalized"], strict=True)
+    return pd.Series([kept(a, b) for a, b in names], index=test_pairs.index, dtype=bool)
+
+
+def blocking_recall_by_stratum(
+    test_pairs: pd.DataFrame, records: pd.DataFrame, candidates: set[tuple[int, int]]
+) -> pd.DataFrame:
+    """Return, per pair stratum, the share of positive test pairs kept by blocking.
+
+    Args:
+        test_pairs: The test-side pairs.
+        records: Phase 60's frame over the whole cohort.
+        candidates: Phase 60's candidate pairs over ``records``.
+
+    Returns:
+        Columns ``stratum``, ``n_positive``, ``kept`` and ``recall``, with an ``all`` row.
+    """
+    kept = blocking_kept(test_pairs, records, candidates).to_numpy(dtype=bool)
+    truth = test_pairs["same_site"].to_numpy(dtype=bool)
     rows = []
     for stratum, mask in _stratum_rows(test_pairs).items():
-        positive = test_pairs.loc[mask & test_pairs["same_site"].to_numpy(dtype=bool)]
-        n_kept = sum(
-            kept(a, b)
-            for a, b in zip(
-                positive["name_a_normalized"], positive["name_b_normalized"], strict=True
-            )
-        )
+        n_positive = int((mask & truth).sum())
+        n_kept = int((mask & truth & kept).sum())
         rows.append(
             {
                 "stratum": stratum,
-                "n_positive": len(positive),
+                "n_positive": n_positive,
                 "kept": n_kept,
-                "recall": n_kept / len(positive) if len(positive) else math.nan,
+                "recall": n_kept / n_positive if n_positive else math.nan,
             }
         )
     return pd.DataFrame(rows)
 
 
-def system_same_site(test_pairs: pd.DataFrame, clusters: dict[str, str]) -> pd.Series:
+def system_same_site(test_pairs: pd.DataFrame, clusters: Mapping[str, str]) -> pd.Series:
     """Return whether the full pipeline put both names of each pair in one site.
 
     Args:
@@ -353,10 +374,11 @@ def masked_detection(gold: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def worst_errors(pairs: pd.DataFrame, n: int = 10) -> tuple[pd.DataFrame, pd.DataFrame]:
+def worst_errors(pairs: pd.DataFrame, n: int = 20) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Return the model's most confident false merges and its least confident missed merges.
 
-    Names carrying a physician's title are withheld (ADR-015).
+    Names carrying a physician's title are withheld (ADR-015). No site identifier is shown:
+    it would be derived from the name.
 
     Args:
         pairs: Output of :func:`predict_systems`.
@@ -364,36 +386,144 @@ def worst_errors(pairs: pd.DataFrame, n: int = 10) -> tuple[pd.DataFrame, pd.Dat
 
     Returns:
         False merges, most probable first; missed merges, least probable first. Columns
-        ``name_a``, ``name_b`` and ``probability``.
+        ``name_a``, ``name_b``, ``pair_stratum`` and ``probability``.
     """
-    columns = ["name_a", "name_b", "probability"]
+    columns = ["name_a", "name_b", "pair_stratum", "probability"]
     truth = pairs["same_site"].astype(bool)
     false_merges = pairs.loc[pairs["model"] & ~truth].nlargest(n, "probability")[columns]
     missed = pairs.loc[~pairs["model"] & truth].nsmallest(n, "probability")[columns]
+    shown = []
     for frame in (false_merges, missed):
+        frame = frame.assign(pair_stratum=frame["pair_stratum"].astype(str))
         for column in ("name_a", "name_b"):
             frame[column] = withhold_person_names(frame[column])
-    return false_merges.reset_index(drop=True), missed.reset_index(drop=True)
+        shown.append(frame.reset_index(drop=True))
+    return shown[0], shown[1]
 
 
-def _format(value: float) -> str:
-    return "—" if math.isnan(value) else f"{value:.3f}"
+def error_summary(pairs: pd.DataFrame, end_to_end: pd.Series, blocked: pd.Series) -> pd.DataFrame:
+    """Count the classifier's test-side errors by pair stratum and kind, and what becomes of them.
+
+    Args:
+        pairs: Output of :func:`predict_systems`.
+        end_to_end: Whether the whole pipeline puts each pair in one site
+            (:func:`system_same_site`).
+        blocked: Whether blocking proposes each pair (:func:`blocking_kept`).
+
+    Returns:
+        One row per stratum, then ``all``, and per kind, ``false_merge`` and
+        ``missed_merge``: ``n``, the classifier's errors of that kind; ``put_right``, how many
+        clustering and the campus dictionary put right end to end; ``lost_in_blocking``, how
+        many missed merges blocking never proposed, 0 for false merges.
+    """
+    truth = pairs["same_site"].to_numpy(dtype=bool)
+    model = pairs["model"].to_numpy(dtype=bool)
+    together = end_to_end.to_numpy(dtype=bool)
+    proposed = blocked.to_numpy(dtype=bool)
+    kinds = {
+        "false_merge": (model & ~truth, ~together, np.zeros(len(pairs), dtype=bool)),
+        "missed_merge": (~model & truth, together, ~proposed),
+    }
+    rows = []
+    for stratum, mask in _stratum_rows(pairs).items():
+        for kind, (wrong, right_in_the_end, lost) in kinds.items():
+            rows.append(
+                {
+                    "stratum": stratum,
+                    "kind": kind,
+                    "n": int((mask & wrong).sum()),
+                    "put_right": int((mask & wrong & right_in_the_end).sum()),
+                    "lost_in_blocking": int((mask & wrong & lost).sum()),
+                }
+            )
+    return pd.DataFrame(rows)
 
 
-def build_report(
+def criterion_verdict(differences: pd.DataFrame, positives: Mapping[str, int]) -> dict[str, Any]:
+    """Return ADR-013's verdict per stratum and baseline, and whether the criterion is met.
+
+    For ``mid`` and ``tail`` and each baseline: *met* when the classifier's F1 exceeds the
+    baseline's and the 95 % interval of the difference excludes zero; *higher, not shown*
+    when it is higher and the interval includes zero; *not met* when it is equal or lower;
+    *not measurable* when the stratum holds no positive test pair. The criterion is met only
+    if every verdict is *met*.
+
+    Args:
+        differences: One row per stratum and baseline: ``stratum``, ``baseline``,
+            ``difference`` (classifier minus baseline, in F1), ``low`` and ``high``.
+        positives: The number of positive test pairs of each stratum.
+
+    Returns:
+        ``{"strata": {stratum: {baseline: {"difference", "low", "high", "verdict"}}},
+        "met": bool}``.
+    """
+    strata: dict[str, dict[str, dict[str, Any]]] = {}
+    for row in differences.to_dict(orient="records"):
+        stratum, baseline = str(row["stratum"]), str(row["baseline"])
+        if stratum not in CRITERION_STRATA:
+            continue
+        difference, low = float(row["difference"]), float(row["low"])
+        if not positives.get(stratum, 0) or math.isnan(difference):
+            verdict = NOT_MEASURABLE
+        elif difference <= 0:
+            verdict = NOT_MET
+        elif not math.isnan(low) and low > 0:
+            verdict = MET
+        else:
+            verdict = HIGHER_NOT_SHOWN
+        strata.setdefault(stratum, {})[baseline] = {
+            "difference": difference,
+            "low": low,
+            "high": float(row["high"]),
+            "verdict": verdict,
+        }
+    verdicts = [cell["verdict"] for cells in strata.values() for cell in cells.values()]
+    complete = set(strata) == set(CRITERION_STRATA) and all(
+        set(cells) == set(BASELINES) for cells in strata.values()
+    )
+    return {"strata": strata, "met": complete and all(v == MET for v in verdicts)}
+
+
+def _differences(results: pd.DataFrame, intervals: pd.DataFrame) -> pd.DataFrame:
+    f1 = {
+        (str(row["system"]), str(row["stratum"])): float(row["f1"])
+        for row in results.to_dict(orient="records")
+    }
+    bounds = {
+        (str(row["stratum"]), str(row["quantity"])): (float(row["low"]), float(row["high"]))
+        for row in intervals.to_dict(orient="records")
+    }
+    rows = []
+    for stratum in CRITERION_STRATA:
+        for baseline in BASELINES:
+            low, high = bounds[(stratum, f"model_minus_{baseline}_f1")]
+            rows.append(
+                {
+                    "stratum": stratum,
+                    "baseline": baseline,
+                    "difference": f1[("model", stratum)] - f1[(baseline, stratum)],
+                    "low": low,
+                    "high": high,
+                }
+            )
+    return pd.DataFrame(rows)
+
+
+def evaluation_record(
     name_pairs: pd.DataFrame,
     classifier: PairClassifier,
     gold: pd.DataFrame,
     split: pd.DataFrame,
     development_names: Collection[str],
-    pipeline_manifest: dict[str, Any],
-    blocking: pd.DataFrame,
-    end_to_end: dict[str, dict[str, str]],
+    pipeline_manifest: Mapping[str, Any],
+    champion: Mapping[str, Any],
     n_resamples: int,
     seed: int,
+    blocking: pd.Series | None = None,
+    end_to_end: Mapping[str, Mapping[str, str]] | None = None,
     reason: str | None = None,
-) -> str:
-    """Write the evaluation report as Markdown.
+) -> dict[str, Any]:
+    """Return one entry of the evaluation record: everything the single evaluation measured.
 
     Args:
         name_pairs: The Gold table of the same name.
@@ -403,23 +533,34 @@ def build_report(
         development_names: The names of ``tests/fixtures/er_cases.json``; those on a
             test-side site are in no pair and are not counted on a side (ADR-006).
         pipeline_manifest: The manifest of the Bronze pipeline run.
-        blocking: Output of :func:`blocking_recall_by_stratum`.
-        end_to_end: ``resolve_sites`` outputs, by label: as it is, without the campus
-            dictionary, without the chain guard.
+        champion: The champion's ``version``, ``role`` and ``family``, and the classifier's
+            ``model_version``, from the registry snapshot (ADR-017).
         n_resamples: Resamples of the site bootstrap.
         seed: Its seed.
-        reason: Why the report is written again, when it is.
+        blocking: Whether blocking proposes each test pair, from :func:`blocking_kept`, in
+            the order of the test-side pairs; ``None`` without the cohort's tables.
+        end_to_end: ``resolve_sites`` outputs, by label: as it is, without the campus
+            dictionary, without the chain guard, and of the champion when it is not the
+            classifier; ``None`` without the cohort's tables.
+        reason: Why the test side is evaluated again, when it is.
 
     Returns:
-        The report.
+        The entry: the model and the champion, the counts, each system by pair stratum, the
+        bootstrap intervals, blocking recall, masked detection, coverage, the verdict of
+        ADR-013 and the classifier's errors. With no cohort table, the entry holds the
+        pairwise part only and lists what it skipped.
+
+    Raises:
+        ValueError: if the model is stale or there is no test-side pair.
     """
     check_fingerprint(classifier, name_pairs)
     pairs = predict_systems(held_out_pairs(name_pairs), classifier)
-    for label, clusters in end_to_end.items():
-        pairs[label] = system_same_site(pairs, clusters).to_numpy()
-    systems = [*SYSTEMS, *end_to_end]
+    labels = list(end_to_end or {})
+    for label in labels:
+        pairs[label] = system_same_site(pairs, (end_to_end or {})[label]).to_numpy()
+    systems = [*SYSTEMS, *labels]
     status = annotation_status(gold)
-    counts = (
+    names = (
         pd.crosstab(gold["stratum"], status)
         .reindex(index=["head", "mid", "tail"], columns=["site", "masked", "ambiguous", "pending"])
         .fillna(0)
@@ -437,18 +578,157 @@ def build_report(
         .agg(pairs="size", positive="sum")
         .reset_index()
     )
+    by_side = by_side.astype({"split": str, "pair_stratum": str})
     by_side["positive_share"] = by_side["positive"] / by_side["pairs"]
-    test_positive = pairs.loc[pairs["same_site"].astype(bool)]
-    largest = test_positive["site_a"].value_counts()
-    largest_share = largest.iloc[0] / len(test_positive) if len(test_positive) else math.nan
+    positive = pairs.loc[pairs["same_site"].astype(bool)]
+    largest = positive["site_a"].value_counts()
 
     results = pd.concat(
         [evaluate_by_stratum(pairs, s).assign(system=s) for s in systems], ignore_index=True
     )
     intervals = site_bootstrap(pairs, systems, n_resamples, seed)
-    coefficients = dict(zip(classifier.feature_names, classifier.model.coef_[0], strict=True))
+    n_positive = results[results["system"] == "model"].set_index("stratum")["n_positive"]
     false_merges, missed = worst_errors(pairs)
+    skipped = []
+    if blocking is None or end_to_end is None:
+        skipped = ["blocking recall", "end-to-end systems", "the error summary"]
+    errors: dict[str, Any] = {
+        "false_merges": false_merges.to_dict(orient="records"),
+        "missed_merges": missed.to_dict(orient="records"),
+    }
+    entry: dict[str, Any] = {
+        "model": {
+            "version": champion.get("model_version"),
+            "family": classifier.family,
+            "threshold": classifier.threshold,
+            "training_fingerprint": classifier.training_fingerprint,
+            "frozen_inputs": dict(classifier.frozen_inputs),
+            "out_of_fold": dict(classifier.out_of_fold),
+        },
+        "champion": {key: champion.get(key) for key in ("version", "role", "family")},
+        "seed": seed,
+        "n_resamples": n_resamples,
+        "counts": {
+            "names": names.to_dict(orient="records"),
+            "sides": sides.to_dict(orient="records"),
+            "pairs": by_side.to_dict(orient="records"),
+            "largest_test_site_share": largest.iloc[0] / len(positive)
+            if len(positive)
+            else math.nan,
+        },
+        "systems": results[
+            ["system", "stratum", "precision", "recall", "f1", "n_pairs", "n_positive"]
+        ].to_dict(orient="records"),
+        "intervals": intervals.to_dict(orient="records"),
+        "masked": masked_detection(gold).to_dict(orient="records"),
+        "coverage": float(pipeline_manifest["coverage"]),
+        "verdict": criterion_verdict(
+            _differences(results, intervals),
+            {str(stratum): int(count) for stratum, count in n_positive.items()},
+        ),
+        "errors": errors,
+        "skipped": skipped,
+        "rerun_reason": reason,
+    }
+    if not skipped and blocking is not None and end_to_end is not None:
+        kept = blocking.to_numpy(dtype=bool)
+        truth = pairs["same_site"].to_numpy(dtype=bool)
+        recall = []
+        for stratum, mask in _stratum_rows(pairs).items():
+            n, k = int((mask & truth).sum()), int((mask & truth & kept).sum())
+            recall.append(
+                {"stratum": stratum, "n_positive": n, "kept": k, "recall": k / n if n else math.nan}
+            )
+        entry["blocking"] = recall
+        errors["summary"] = error_summary(
+            pairs, pairs["end_to_end"], pd.Series(kept, index=pairs.index)
+        ).to_dict(orient="records")
+    return entry
 
+
+def comparable(entry: Mapping[str, Any], pairwise_only: bool) -> dict[str, Any]:
+    """Return what a reproduction compares of an entry (ADR-006, ADR-017).
+
+    The lists of worst errors are left out: they are examples, and two platforms may order
+    two errors of nearly equal score differently. So are the rerun reason and the list of
+    skipped parts, which describe the run and not the result.
+
+    Args:
+        entry: An entry of the record, or one just computed.
+        pairwise_only: Whether to keep only what needs no cohort table.
+
+    Returns:
+        The whole result, or :func:`pairwise_part` of it.
+    """
+    if pairwise_only:
+        return pairwise_part(entry)
+    kept = {
+        key: value
+        for key, value in entry.items()
+        if key not in ("errors", "skipped", "rerun_reason")
+    }
+    kept["error_summary"] = entry["errors"].get("summary")
+    return kept
+
+
+def pairwise_part(entry: Mapping[str, Any]) -> dict[str, Any]:
+    """Return the part of an entry that needs no cohort table.
+
+    Args:
+        entry: An entry of the record, or one just computed.
+
+    Returns:
+        The model, the champion, the counts, the four pairwise systems with their intervals,
+        masked detection, coverage and the verdict.
+    """
+
+    def pairwise(quantity: str) -> bool:
+        return not quantity.startswith("end_to_end") and "_minus_end_to_end" not in quantity
+
+    kept = {
+        key: entry[key]
+        for key in ("model", "champion", "seed", "n_resamples", "counts", "masked", "coverage")
+    }
+    kept["systems"] = [row for row in entry["systems"] if row["system"] in SYSTEMS]
+    kept["intervals"] = [row for row in entry["intervals"] if pairwise(row["quantity"])]
+    kept["verdict"] = entry["verdict"]
+    return kept
+
+
+def _figure(value: Any) -> str:
+    missing = value is None or (isinstance(value, float) and math.isnan(value))
+    return "n/a" if missing else f"{value:.3f}"
+
+
+def _table(rows: Sequence[Mapping[str, Any]], shares: Collection[str] = ()) -> str:
+    """Render rows as Markdown: integers as they are, floats with three decimals."""
+    shown = []
+    for row in rows:
+        cells = {}
+        for key, value in row.items():
+            if isinstance(value, bool) or isinstance(value, str):
+                cells[key] = str(value)
+            elif isinstance(value, int):
+                cells[key] = f"{value:,}"
+            elif key in shares and value is not None:
+                cells[key] = f"{value:.1%}"
+            else:
+                cells[key] = _figure(value)
+        shown.append(cells)
+    return markdown_table(pd.DataFrame(shown))
+
+
+def render_report(runs: Sequence[Mapping[str, Any]]) -> str:
+    """Render the evaluation record as Markdown: the last run, and the reason of each rerun.
+
+    Args:
+        runs: The entries of the record, oldest first.
+
+    Returns:
+        The report. Figures have three decimals; one that cannot be computed reads "n/a".
+    """
+    entry = runs[-1]
+    model, champion, verdict = entry["model"], entry["champion"], entry["verdict"]
     lines = [
         "# Site-identification evaluation — test side",
         "",
@@ -456,26 +736,30 @@ def build_report(
         "here fits, tunes or chooses a threshold (ADR-006, ADR-013).",
         "",
     ]
-    if reason:
-        lines += [f"**Rerun.** {reason}", ""]
+    for number, run in enumerate(runs[1:], start=2):
+        lines += [f"**Rerun {number}.** {run['rerun_reason']}", ""]
+    rows = []
+    for stratum, cells in verdict["strata"].items():
+        for baseline, cell in cells.items():
+            rows.append({"stratum": stratum, "against": baseline, **cell})
     lines += [
         "## 1. Counts",
         "",
-        markdown_table(counts),
+        _table(entry["counts"]["names"]),
         "",
-        markdown_table(sides),
+        _table(entry["counts"]["sides"]),
         "",
-        markdown_table(by_side, {"positive_share": ".1%"}),
+        _table(entry["counts"]["pairs"], shares={"positive_share"}),
         "",
-        f"The largest test site supplies {_format(largest_share)} of the test positives.",
+        f"The largest test site supplies {_figure(entry['counts']['largest_test_site_share'])} "
+        "of the test positives.",
         "",
         "## 2. The classifier",
         "",
-        f"Threshold {classifier.threshold:.2f}; coefficients "
-        + ", ".join(f"{k} {v:+.3f}" for k, v in coefficients.items())
-        + "; out-of-fold "
-        + ", ".join(f"{k} {_format(v)}" for k, v in classifier.out_of_fold.items())
-        + ".",
+        f"Family `{model['family']}`, registry version {model['version']}; threshold "
+        f"{model['threshold']:.2f}; out-of-fold F1 {_figure(model['out_of_fold'].get('f1'))}. "
+        f"The champion when the evaluation ran was version {champion['version']} "
+        f"(`{champion['family']}`, {champion['role']}).",
         "",
         "## 3. Systems by pair stratum",
         "",
@@ -483,37 +767,51 @@ def build_report(
         "pair classifier; `end_to_end*` are blocking, classifier, clustering and campus "
         "dictionary together.",
         "",
-        markdown_table(
-            results[["system", "stratum", "precision", "recall", "f1", "n_pairs", "n_positive"]]
-        ),
+        _table(entry["systems"]),
         "",
-        f"Intervals from {n_resamples} site resamples (2.5–97.5 %); `model_minus_*` is the F1 "
-        "difference on the same resamples, and `n_nan` counts the resamples left out because "
-        "the quantity was undefined.",
+        f"Intervals from {entry['n_resamples']} site resamples (2.5–97.5 %); `model_minus_*` is "
+        "the F1 difference on the same resamples, and `n_nan` counts the resamples left out "
+        "because the quantity was undefined.",
         "",
-        markdown_table(intervals),
+        _table(entry["intervals"]),
+        "",
+        "### The verdict of ADR-013",
+        "",
+        "The classifier must beat the three baselines on F1 in the `mid` and `tail` strata. "
+        "`difference` is the classifier's F1 minus the baseline's.",
+        "",
+        _table(rows) if rows else "No stratum could be judged.",
+        "",
+        f"**Success criterion: {'met' if verdict['met'] else 'not met'}.**",
         "",
         "## 4. Blocking recall on the positive test pairs",
         "",
-        markdown_table(blocking),
+        _table(entry["blocking"]) if "blocking" in entry else "Not computed in this run.",
         "",
         "## 5. Names without a site",
         "",
         "ADR-016's review read head names: head figures are in-sample.",
         "",
-        markdown_table(masked_detection(gold)),
+        _table(entry["masked"]),
         "",
-        f"Coverage (ADR-013): {pipeline_manifest['coverage']:.1%} of facility rows.",
+        f"Coverage (ADR-013): {entry['coverage']:.1%} of facility rows.",
         "",
-        "## 6. Worst residual errors of the model",
+        "## 6. The classifier's errors",
         "",
-        "False merges:",
+        "`put_right` counts the errors that clustering and the campus dictionary put right end "
+        "to end; `lost_in_blocking`, the missed merges that blocking never proposed.",
         "",
-        markdown_table(false_merges),
+        _table(entry["errors"]["summary"])
+        if "summary" in entry["errors"]
+        else "Not computed in this run.",
         "",
-        "Missed merges:",
+        "Most confident false merges:",
         "",
-        markdown_table(missed),
+        _table(entry["errors"]["false_merges"]) if entry["errors"]["false_merges"] else "None.",
+        "",
+        "Least confident missed merges:",
+        "",
+        _table(entry["errors"]["missed_merges"]) if entry["errors"]["missed_merges"] else "None.",
         "",
         "---",
         "",

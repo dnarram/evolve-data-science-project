@@ -76,7 +76,7 @@ Widening the scope means amending ADR-013 first.
 | 18 | `phase-85-batch-inference.md` | Batch prediction with typed contracts; the lifecycle smoke test in CI | Done; a prediction on real names needs the trained model |
 | 19 | `phase-80-er-clustering.md` | Canonical site identifiers | Code done; its real run is phase 110's |
 | 20 | `phase-90-er-evaluation.md` | Evaluation on the test side against three baselines | Code done; the run needs the trained model |
-| 21 | `phase-92-evaluation-record.md` | The evaluation's record, verdict, reproduction and error review | Pending |
+| 21 | `phase-92-evaluation-record.md` | The evaluation's record, verdict, reproduction and error review | Code done; the run needs the trained model and the author's order |
 | 22 | `phase-110-experience-profile.md` | Resolved sites of the cohort and the experience profile | Pending; runs after the evaluation |
 | 23 | `phase-115-deliverable-3.md` | Deliverable 3 document and its English version, notebook, figures, model card | Pending |
 
