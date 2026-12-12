@@ -7,6 +7,7 @@ canonical sample once, writes the template the author fills in, checks what come
 """
 
 import csv
+import json
 import math
 import random
 import unicodedata
@@ -380,18 +381,18 @@ def assign_split(
     Returns:
         The existing rows, unchanged and first, then the new round.
 
+    A development site that an earlier round put on the test side keeps its side: its
+    development names are left out of the pairs instead (:func:`excluded_development_names`).
+
     Raises:
         ValueError: naming the sites, if the split holds a site no longer annotated as a
-            site (renamed or merged), or a development site already on the test side.
+            site (renamed or merged).
     """
     sites = _sites(gold)
     gone = sorted(set(split["site_id"]) - set(sites["site_id"]))
     if gone:
         raise ValueError(f"sites in the split are no longer in the annotation: {gone}")
     developed = development_sites(gold, development_names)
-    on_test = sorted(set(split.loc[split["split"] == "test", "site_id"]) & developed)
-    if on_test:
-        raise ValueError(f"development sites are already on the test side: {on_test}")
     new = sites[~sites["site_id"].isin(set(split["site_id"]))]
     if new.empty:
         return split
@@ -434,23 +435,52 @@ def append_split(split: pd.DataFrame, path: Path) -> int:
     return len(added)
 
 
-def names_with_side(gold: pd.DataFrame, split: pd.DataFrame) -> pd.DataFrame:
-    """Return name, site_id, stratum and split for annotated names whose site has a side.
+def excluded_development_names(
+    gold: pd.DataFrame, split: pd.DataFrame, development_names: Collection[str]
+) -> set[str]:
+    """Return the annotated names that are development names of a site on the test side.
 
-    A name annotated after its site was assigned inherits the side here, with no new row in
-    the split. Names whose site has no side yet are left out, and so are masked, ambiguous
-    and pending names.
+    Such a name enters no pair (ADR-006, amended 2026-12-12): the system was built on it, so
+    it cannot test the system, and its site, already assigned, does not change side.
 
     Args:
         gold: Output of :func:`load_gold_standard`.
         split: Output of :func:`read_split` or :func:`assign_split`.
+        development_names: The names of ``tests/fixtures/er_cases.json``.
+
+    Returns:
+        The raw names, among those annotated with a site.
+    """
+    developed = {normalize_name(name) for name in development_names} - {""}
+    named = gold[annotation_status(gold) == "site"]
+    on_test = set(split.loc[split["split"] == "test", "site_id"])
+    hit = named["name"].map(normalize_name).isin(developed) & named["site_id"].isin(on_test)
+    return set(named.loc[hit, "name"])
+
+
+def names_with_side(
+    gold: pd.DataFrame, split: pd.DataFrame, development_names: Collection[str]
+) -> pd.DataFrame:
+    """Return name, site_id, stratum and split for the annotated names that enter pairs.
+
+    A name annotated after its site was assigned inherits the side here, with no new row in
+    the split. Names whose site has no side yet are left out, and so are masked, ambiguous
+    and pending names, and the development names of test-side sites
+    (:func:`excluded_development_names`).
+
+    Args:
+        gold: Output of :func:`load_gold_standard`.
+        split: Output of :func:`read_split` or :func:`assign_split`.
+        development_names: The names of ``tests/fixtures/er_cases.json``. Required, so that
+            the exclusion can never be skipped by omission.
 
     Returns:
         One row per name; ``stratum`` is the name's own stratum.
     """
     named = gold[annotation_status(gold) == "site"]
     sides = split.set_index("site_id")["split"]
-    with_side = named[named["site_id"].isin(sides.index)]
+    excluded = excluded_development_names(gold, split, development_names)
+    with_side = named[named["site_id"].isin(sides.index) & ~named["name"].isin(excluded)]
     return pd.DataFrame(
         {
             "name": with_side["name"].to_numpy(),
@@ -477,17 +507,93 @@ def frozen_inputs(annotations: Path) -> dict[str, str]:
     }
 
 
-def split_counts(gold: pd.DataFrame, split: pd.DataFrame) -> pd.DataFrame:
+def read_development_names(fixture: Path) -> set[str]:
+    """Return the names the system is developed against: those of the phase 30 fixture.
+
+    Args:
+        fixture: ``tests/fixtures/er_cases.json``.
+
+    Returns:
+        The raw names of its rows.
+
+    Raises:
+        FileNotFoundError: if the fixture does not exist, naming phase 30.
+    """
+    if not fixture.exists():
+        raise FileNotFoundError(f"{fixture} not found: the fixture is built in phase 30")
+    return {row["name"] for row in json.loads(fixture.read_text(encoding="utf-8"))["rows"]}
+
+
+def load_annotation(annotations: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Return the annotation and the split held in a directory.
+
+    Without the author's file every sampled name is still pending, as in the template.
+
+    Args:
+        annotations: The directory holding the template, the annotation and the split.
+
+    Returns:
+        The annotation, from :func:`load_gold_standard`, and the split, from
+        :func:`read_split`.
+    """
+    template = annotations / TEMPLATE_FILE
+    annotated = annotations / ANNOTATED_FILE
+    gold = load_gold_standard(annotated if annotated.exists() else template, template)
+    return gold, read_split(annotations / SPLIT_FILE)
+
+
+def check_ready_to_fit(annotations: Path) -> dict[str, str]:
+    """Return the frozen-input digests, or say what is missing before a fit on real pairs.
+
+    Fitting on real pairs freezes the annotation, the split and the campus dictionary
+    (ADR-006), so all three must exist and every annotated site must have a side.
+
+    Args:
+        annotations: The directory holding the three files.
+
+    Returns:
+        Output of :func:`frozen_inputs`, with no file absent.
+
+    Raises:
+        ValueError: naming each absent file and the task that produces it, or the number of
+            annotated sites still without a side.
+    """
+    frozen = frozen_inputs(annotations)
+    absent = [name for name, digest in frozen.items() if digest == "absent"]
+    if absent:
+        tasks = {
+            ANNOTATED_FILE: "it is HUMAN-02",
+            SPLIT_FILE: "a split round writes it (phase 55)",
+            "campus_dictionary.csv": "it is HUMAN-01",
+        }
+        raise ValueError(
+            "; ".join(f"{annotations / name} not found: {tasks[name]}" for name in absent)
+        )
+    gold, split = load_annotation(annotations)
+    sites = set(gold.loc[annotation_status(gold) == "site", "site_id"])
+    unsided = len(sites - set(split["site_id"]))
+    if unsided:
+        raise ValueError(
+            f"{unsided} annotated sites have no side: a split round is pending (ADR-006)"
+        )
+    return frozen
+
+
+def split_counts(
+    gold: pd.DataFrame, split: pd.DataFrame, development_names: Collection[str]
+) -> pd.DataFrame:
     """Count sites and names per side and site stratum, as a round reports them.
 
     Args:
         gold: Output of :func:`load_gold_standard`.
         split: Output of :func:`read_split` or :func:`assign_split`.
+        development_names: The names of ``tests/fixtures/er_cases.json``.
 
     Returns:
         Columns ``stratum``, ``split``, ``sites`` and ``names``, strata from tail to head.
+        ``names`` counts the names that enter pairs.
     """
-    names = names_with_side(gold, split).groupby("site_id").size()
+    names = names_with_side(gold, split, development_names).groupby("site_id").size()
     counted = split.assign(names=split["site_id"].map(names).fillna(0).astype("int64"))
     table = counted.groupby(["stratum", "split"], as_index=False).agg(
         sites=("site_id", "size"), names=("names", "sum")

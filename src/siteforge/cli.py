@@ -27,6 +27,9 @@ SOURCES: Final[dict[str, tuple[Path, Path, Path]]] = {
     ),
 }
 ANNOTATIONS: Final[Path] = Path("data/annotations")
+# The names the system is developed against (phase 30); the pipeline keeps those that sit on
+# a test-side site out of the pairs (ADR-006).
+FIXTURE: Final[Path] = Path("tests/fixtures/er_cases.json")
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -55,6 +58,7 @@ def build_parser() -> argparse.ArgumentParser:
 
 def _pipeline(source: str, out: Path | None) -> int:
     from siteforge.config import get_settings
+    from siteforge.entity_resolution.annotation import read_development_names
     from siteforge.pipeline import run_pipeline
 
     records, manifest_path, default_out = SOURCES[source]
@@ -62,7 +66,14 @@ def _pipeline(source: str, out: Path | None) -> int:
         print(f"{records} not found; run scripts/extract_bronze.py first")
         return 1
     destination = out or default_out
-    manifest = run_pipeline(records, manifest_path, ANNOTATIONS, destination, get_settings())
+    manifest = run_pipeline(
+        records,
+        manifest_path,
+        ANNOTATIONS,
+        destination,
+        get_settings(),
+        read_development_names(FIXTURE),
+    )
     print(f"Wrote Silver and Gold tables and manifest.json to {destination}")
     for table, entry in manifest["tables"].items():
         print(f"  {table}: {entry['rows']:,} rows")

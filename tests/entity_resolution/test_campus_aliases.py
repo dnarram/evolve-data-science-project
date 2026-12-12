@@ -41,6 +41,13 @@ def test_loading_the_dictionary(tmp_path: Path) -> None:
         ("institute_token,campus\nvhio,x\n", "missing columns"),
         ("institute_token,hospital_token,campus\nvhio,,x\n", "needs"),
         ("institute_token,hospital_token,campus\nvhio,hebron,x\nvhio,paz,y\n", "repeat"),
+        # a token that can never equal a token of a normalized name does nothing: refuse it
+        ("institute_token,hospital_token,campus\nvhio,hebrón,x\n", r"line 2: 'hebrón'"),
+        (
+            "institute_token,hospital_token,campus\nvhir,hebron,x\nidibaps,clinic barcelona,y\n",
+            r"line 3: 'clinic barcelona'",
+        ),
+        ("institute_token,hospital_token,campus\nd'hebron,hebron,x\n", r"line 2: .*d.+hebron"),
     ],
 )
 def test_a_malformed_dictionary_raises(tmp_path: Path, content: str, message: str) -> None:

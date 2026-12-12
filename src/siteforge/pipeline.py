@@ -7,10 +7,9 @@ input give the same file.
 """
 
 import json
+from collections.abc import Collection
 from pathlib import Path
 from typing import Any, Final
-
-import pandas as pd
 
 from siteforge.config import Settings
 from siteforge.datasets.contracts import validate
@@ -21,18 +20,13 @@ from siteforge.datasets.gold import (
     gold_exclusions,
 )
 from siteforge.datasets.io import table_fingerprint, write_table
-from siteforge.datasets.pairs import build_name_pairs, pair_counts
+from siteforge.datasets.pairs import pair_counts, pairs_from_frames
 from siteforge.datasets.silver import build_silver, silver_summary
 from siteforge.entity_resolution.annotation import (
-    ANNOTATED_FILE,
-    SPLIT_FILE,
-    TEMPLATE_FILE,
     annotation_status,
-    load_gold_standard,
-    names_with_side,
-    read_split,
+    excluded_development_names,
+    load_annotation,
 )
-from siteforge.entity_resolution.normalize import normalize_name
 from siteforge.ingestion.bronze import read_jsonl
 from siteforge.ingestion.manifest import verify_pinned
 
@@ -48,16 +42,13 @@ TABLE_KEYS: Final[dict[str, tuple[str, ...]]] = {
 }
 
 
-def _annotation(annotations: Path) -> tuple[pd.DataFrame, pd.DataFrame]:
-    template = annotations / TEMPLATE_FILE
-    annotated = annotations / ANNOTATED_FILE
-    # Without the author's file every sampled name is still pending, as in the template.
-    gold = load_gold_standard(annotated if annotated.exists() else template, template)
-    return gold, read_split(annotations / SPLIT_FILE)
-
-
 def run_pipeline(
-    source: Path, source_manifest: Path, annotations: Path, out: Path, settings: Settings
+    source: Path,
+    source_manifest: Path,
+    annotations: Path,
+    out: Path,
+    settings: Settings,
+    development_names: Collection[str],
 ) -> dict[str, Any]:
     """Run Bronze to Silver to Gold, validate every contract and return the manifest.
 
@@ -69,6 +60,8 @@ def run_pipeline(
         annotations: The directory holding the template, the annotation and the split.
         out: Output directory.
         settings: Settings; ``country`` selects the facility rows.
+        development_names: The names of ``tests/fixtures/er_cases.json``. Those annotated
+            into a test-side site enter no pair (ADR-006); the manifest counts them.
 
     Returns:
         The manifest written to ``<out>/manifest.json``.
@@ -93,12 +86,10 @@ def run_pipeline(
         )
 
     silver = build_silver(records, settings)
-    gold, split = _annotation(annotations)
-    named = names_with_side(gold, split)
-    named = named.assign(name_normalized=named["name"].map(normalize_name))
+    gold, split = load_annotation(annotations)
     site_names = build_site_names(silver.facility_rows)
     site_trials = build_site_trials(silver.facility_rows, silver.trials)
-    name_pairs = build_name_pairs(named)
+    name_pairs = pairs_from_frames(gold, split, development_names)
     tables = {
         "silver/trials": silver.trials,
         "silver/facility_rows": silver.facility_rows,
@@ -138,7 +129,11 @@ def run_pipeline(
         "exclusions": {"site_trials": gold_exclusions(silver.facility_rows, site_trials)},
         "annotation": {
             "names": {
-                s: int(statuses.get(s, 0)) for s in ("site", "masked", "ambiguous", "pending")
+                **{s: int(statuses.get(s, 0)) for s in ("site", "masked", "ambiguous", "pending")},
+                # Counted among "site": development names left out of the pairs (ADR-006).
+                "excluded_development": len(
+                    excluded_development_names(gold, split, development_names)
+                ),
             },
             "sites": len(sites),
             "sites_without_side": len(sites - set(split["site_id"])),

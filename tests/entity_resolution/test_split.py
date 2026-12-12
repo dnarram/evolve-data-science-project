@@ -14,12 +14,18 @@ from siteforge.entity_resolution.annotation import (
     TEMPLATE_FILE,
     append_split,
     assign_split,
+    check_ready_to_fit,
     development_sites,
     empty_split,
+    excluded_development_names,
+    frozen_inputs,
+    load_annotation,
     names_with_side,
+    read_development_names,
     read_split,
     split_counts,
 )
+from tests.entity_resolution.workspace import write_annotations
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = ROOT / "scripts" / "split_gold_standard.py"
@@ -122,7 +128,7 @@ def test_a_late_name_inherits_its_sites_side(gold: pd.DataFrame) -> None:
     split = assign_split(gold, empty_split(), set(), 0.4, seed=42)
     late = pd.concat([gold, _gold(("T 0 bis", "tail", "t-0"))], ignore_index=True)
     assert assign_split(late, split, set(), 0.4, seed=42) is split
-    sides = names_with_side(late, split).set_index("name")["split"]
+    sides = names_with_side(late, split, set()).set_index("name")["split"]
     assert sides["T 0 bis"] == sides["T 0"]
 
 
@@ -135,7 +141,7 @@ def test_reserved_and_pending_names_get_no_side() -> None:
     )
     split = assign_split(gold, empty_split(), set(), 0.4, seed=42)
     assert split["site_id"].tolist() == ["site-a"]
-    assert names_with_side(gold, split)["name"].tolist() == ["A"]
+    assert names_with_side(gold, split, set())["name"].tolist() == ["A"]
 
 
 def test_a_site_that_left_the_annotation_raises(gold: pd.DataFrame) -> None:
@@ -145,12 +151,40 @@ def test_a_site_that_left_the_annotation_raises(gold: pd.DataFrame) -> None:
         assign_split(renamed, split, set(), 0.4, seed=42)
 
 
-def test_a_development_site_already_on_test_raises(gold: pd.DataFrame) -> None:
+def test_a_development_name_on_a_test_site_is_left_out_and_the_site_stays(
+    gold: pd.DataFrame,
+) -> None:
+    # ADR-006, amended 2026-12-12: the site keeps its side; the name enters no pair.
     split = assign_split(gold, empty_split(), set(), 0.4, seed=42)
     on_test = split.loc[split["split"] == "test", "site_id"].iloc[0]
-    name = gold.loc[gold["site_id"] == on_test, "name"].iloc[0]
-    with pytest.raises(ValueError, match=f"already on the test side: \\['{on_test}'\\]"):
-        assign_split(gold, split, {name}, 0.4, seed=42)
+    late = pd.concat(
+        [gold, _gold(("Late spelling", "tail", on_test), ("Other late", "tail", on_test))],
+        ignore_index=True,
+    )
+    development = {"late  SPELLING"}  # matched once normalized, as development sites are
+    assert assign_split(late, split, development, 0.4, seed=42) is split
+    assert excluded_development_names(late, split, development) == {"Late spelling"}
+    kept = names_with_side(late, split, development)
+    assert "Late spelling" not in set(kept["name"])
+    assert set(kept.loc[kept["site_id"] == on_test, "split"]) == {"test"}
+    assert "Other late" in set(kept["name"])
+    # without the development names nothing is left out: the argument is what excludes
+    assert "Late spelling" in set(names_with_side(late, split, set())["name"])
+
+
+def test_a_development_name_on_a_train_site_stays_in_the_pairs(gold: pd.DataFrame) -> None:
+    split = assign_split(gold, empty_split(), set(), 0.4, seed=42)
+    on_train = split.loc[split["split"] == "train", "site_id"].iloc[0]
+    name = gold.loc[gold["site_id"] == on_train, "name"].iloc[0]
+    assert excluded_development_names(gold, split, {name}) == set()
+    assert name in set(names_with_side(gold, split, {name})["name"])
+
+
+def test_a_new_development_site_still_goes_to_train(gold: pd.DataFrame) -> None:
+    first = assign_split(gold, empty_split(), set(), 0.4, seed=42)
+    grown = pd.concat([gold, _gold(("Fresh", "tail", "fresh"))], ignore_index=True)
+    second = assign_split(grown, first, {"Fresh"}, 0.4, seed=42)
+    assert second.set_index("site_id").loc["fresh", "split"] == "train"
 
 
 def test_the_split_file_is_append_only(gold: pd.DataFrame, tmp_path: Path) -> None:
@@ -171,9 +205,48 @@ def test_the_split_file_is_append_only(gold: pd.DataFrame, tmp_path: Path) -> No
 
 def test_split_counts(gold: pd.DataFrame) -> None:
     split = assign_split(gold, empty_split(), set(), 0.4, seed=42)
-    counts = split_counts(gold, split)
+    counts = split_counts(gold, split, set())
     assert counts["sites"].sum() == 10 and counts["names"].sum() == 10
     assert counts["stratum"].tolist()[:2] == ["tail", "tail"]
+
+
+# --- the gate before a fit on real pairs (phase 74) --------------------------------------
+
+
+def test_ready_to_fit_returns_the_digests_of_the_three_frozen_files(tmp_path: Path) -> None:
+    annotations = write_annotations(tmp_path, ["a", "b"], [("a", "train"), ("b", "test")])
+    frozen = check_ready_to_fit(annotations)
+    assert frozen == frozen_inputs(annotations) and "absent" not in frozen.values()
+    assert set(frozen) == {ANNOTATED_FILE, SPLIT_FILE, "campus_dictionary.csv"}
+
+
+def test_not_ready_to_fit_names_what_is_missing(tmp_path: Path) -> None:
+    annotations = write_annotations(tmp_path, ["a", "b"], [("a", "train")], dictionary=False)
+    with pytest.raises(ValueError, match="campus_dictionary.csv not found: it is HUMAN-01"):
+        check_ready_to_fit(annotations)
+    write_annotations(tmp_path, ["a", "b"], [("a", "train")])
+    with pytest.raises(ValueError, match="1 annotated sites have no side"):
+        check_ready_to_fit(annotations)
+    (annotations / SPLIT_FILE).unlink()
+    with pytest.raises(ValueError, match="a split round writes it"):
+        check_ready_to_fit(annotations)
+
+
+def test_load_annotation_falls_back_to_the_template(tmp_path: Path) -> None:
+    annotations = write_annotations(tmp_path, ["a", "MASKED"], [("a", "train")])
+    gold, split = load_annotation(annotations)
+    assert gold["site_id"].tolist() == ["a", "MASKED"] and split["site_id"].tolist() == ["a"]
+    (annotations / ANNOTATED_FILE).unlink()
+    pending, _ = load_annotation(annotations)
+    assert pending["site_id"].isna().all()
+
+
+def test_development_names_come_from_the_fixture(tmp_path: Path) -> None:
+    fixture = tmp_path / "er_cases.json"
+    fixture.write_text(json.dumps({"rows": [{"name": "A"}, {"name": "B"}]}), encoding="utf-8")
+    assert read_development_names(fixture) == {"A", "B"}
+    with pytest.raises(FileNotFoundError, match="phase 30"):
+        read_development_names(tmp_path / "none.json")
 
 
 # --- the script, end to end, in temporary directories ------------------------------------
@@ -223,6 +296,22 @@ def test_script_dry_run_writes_nothing(tmp_path: Path) -> None:
     assert not (annotations / SPLIT_FILE).exists()
 
 
+def test_script_dry_run_shows_the_pairs_the_author_decides_with(tmp_path: Path) -> None:
+    # Six names of three sites: the round's sides are not written, yet its pairs are shown.
+    annotations, fixture = _workspace(tmp_path, ["a", "a", "b", "b", "c", "c"])
+    result = _run(annotations, fixture)
+    assert result.returncode == 0, result.stderr
+    assert "Pairs with every round up to 1:" in result.stdout
+    header = "split pair_stratum  pairs  positive  names  sites"
+    assert header in result.stdout
+    table = result.stdout.split(header)[1]
+    rows = [line.split() for line in table.splitlines() if line.split()[:2] in (
+        ["train", "tail"], ["test", "tail"])]  # fmt: skip
+    assert sum(int(row[3]) for row in rows) == 3  # one positive pair per site
+    assert "Development names on test-side sites, in no pair: []" in result.stdout
+    assert not (annotations / SPLIT_FILE).exists()
+
+
 def test_script_refuses_a_wrong_round_and_writes_the_right_one(tmp_path: Path) -> None:
     annotations, fixture = _workspace(tmp_path, ["a", "b", "c"])
     wrong = _run(annotations, fixture, "--round", "2")
@@ -244,7 +333,7 @@ def test_script_with_nothing_annotated_names_the_human_task(tmp_path: Path) -> N
 def test_script_needs_the_fixture_and_the_annotation(tmp_path: Path) -> None:
     annotations, fixture = _workspace(tmp_path, ["a"])
     missing_fixture = _run(annotations, tmp_path / "none.json")
-    assert missing_fixture.returncode != 0 and "run phase 30 first" in missing_fixture.stderr
+    assert missing_fixture.returncode != 0 and "phase 30" in missing_fixture.stderr
     (annotations / ANNOTATED_FILE).unlink()
     missing_annotation = _run(annotations, fixture)
     assert missing_annotation.returncode != 0 and "HUMAN-02" in missing_annotation.stderr

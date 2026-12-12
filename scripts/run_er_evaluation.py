@@ -16,12 +16,14 @@ from pathlib import Path
 
 from siteforge.config import get_settings
 from siteforge.datasets.contracts import read_valid_table
+from siteforge.datasets.pairs import check_pairs_current
 from siteforge.entity_resolution.annotation import (
     ANNOTATED_FILE,
     SPLIT_FILE,
     TEMPLATE_FILE,
     frozen_inputs,
     load_gold_standard,
+    read_development_names,
     read_split,
 )
 from siteforge.entity_resolution.blocking import candidate_pairs, name_records
@@ -37,6 +39,9 @@ from siteforge.entity_resolution.evaluate import (
     held_out_pairs,
 )
 
+# The committed report: "evaluated once" is keyed to it, whatever --out says.
+REPORT = Path("reports/er_evaluation.md")
+
 
 def main() -> None:
     """Check the inputs, evaluate and write the report."""
@@ -46,12 +51,14 @@ def main() -> None:
     parser.add_argument(
         "--manifest", type=Path, default=Path("data/manifests/pipeline_bronze.json")
     )
-    parser.add_argument("--out", type=Path, default=Path("reports/er_evaluation.md"))
+    parser.add_argument("--out", type=Path, default=REPORT)
+    parser.add_argument("--fixture", type=Path, default=Path("tests/fixtures/er_cases.json"))
     parser.add_argument("--rerun", help="why the test side is evaluated again")
     args = parser.parse_args()
 
-    if args.out.exists() and not args.rerun:
-        sys.exit(f"Refused: {args.out} exists and the test side is evaluated once; give --rerun")
+    done = next((path for path in (REPORT, args.out) if path.exists()), None)
+    if done and not args.rerun:
+        sys.exit(f"Refused: {done} exists and the test side is evaluated once; give --rerun")
     annotations = args.data / "annotations"
     tables = {
         "name_pairs": args.data / "gold" / "name_pairs.parquet",
@@ -62,10 +69,12 @@ def main() -> None:
         *((path, "run `uv run siteforge pipeline --source bronze`") for path in tables.values()),
         (args.manifest, "run `uv run siteforge pipeline --source bronze`"),
         (annotations / ANNOTATED_FILE, "the annotation is HUMAN-02"),
+        (args.fixture, "the fixture is built in phase 30"),
     ):
         if not needed.exists():
             sys.exit(f"Blocked: {needed} not found; {remedy}")
     name_pairs = read_valid_table("name_pairs", tables["name_pairs"])
+    development_names = read_development_names(args.fixture)
     try:
         held_out_pairs(name_pairs)
         gold = load_gold_standard(annotations / ANNOTATED_FILE, annotations / TEMPLATE_FILE)
@@ -77,6 +86,7 @@ def main() -> None:
     try:
         check_fingerprint(classifier, name_pairs)
         check_frozen(classifier, frozen_inputs(annotations))
+        check_pairs_current(name_pairs, annotations, development_names)
     except ValueError as error:
         sys.exit(f"Refused: {error}")
     records = name_records(
@@ -94,6 +104,7 @@ def main() -> None:
         classifier,
         gold,
         read_split(annotations / SPLIT_FILE),
+        development_names,
         json.loads(args.manifest.read_text(encoding="utf-8")),
         blocking_recall_by_stratum(held_out_pairs(name_pairs), records, candidate_pairs(records)),
         end_to_end,

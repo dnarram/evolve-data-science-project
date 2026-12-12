@@ -7,7 +7,7 @@ resampling sites, because pairs from one site are not independent.
 """
 
 import math
-from collections.abc import Mapping, Sequence
+from collections.abc import Collection, Mapping, Sequence
 from typing import Any, Final
 
 import numpy as np
@@ -385,6 +385,7 @@ def build_report(
     classifier: PairClassifier,
     gold: pd.DataFrame,
     split: pd.DataFrame,
+    development_names: Collection[str],
     pipeline_manifest: dict[str, Any],
     blocking: pd.DataFrame,
     end_to_end: dict[str, dict[str, str]],
@@ -399,6 +400,8 @@ def build_report(
         classifier: The trained classifier; its fingerprint must match ``name_pairs``.
         gold: The annotation, from ``load_gold_standard``.
         split: The split, from ``read_split``.
+        development_names: The names of ``tests/fixtures/er_cases.json``; those on a
+            test-side site are in no pair and are not counted on a side (ADR-006).
         pipeline_manifest: The manifest of the Bronze pipeline run.
         blocking: Output of :func:`blocking_recall_by_stratum`.
         end_to_end: ``resolve_sites`` outputs, by label: as it is, without the campus
@@ -424,7 +427,7 @@ def build_report(
         .reset_index()
     )
     sides = (
-        names_with_side(gold, split)
+        names_with_side(gold, split, development_names)
         .groupby("split")
         .agg(sites=("site_id", "nunique"), names=("name", "size"))
         .reset_index()

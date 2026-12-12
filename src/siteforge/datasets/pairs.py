@@ -5,12 +5,16 @@ Two annotated names on the same side form a pair, positive when they carry the s
 not exist. A pair's stratum is that of its rarer name.
 """
 
+from collections.abc import Collection
 from itertools import combinations
+from pathlib import Path
 from typing import Final
 
 import pandas as pd
 
-from siteforge.entity_resolution.annotation import SIDES
+from siteforge.datasets.io import table_fingerprint
+from siteforge.entity_resolution.annotation import SIDES, load_annotation, names_with_side
+from siteforge.entity_resolution.normalize import normalize_name
 
 PAIR_COLUMNS: Final[tuple[str, ...]] = (
     "name_a",
@@ -25,6 +29,8 @@ PAIR_COLUMNS: Final[tuple[str, ...]] = (
 )
 # From the rarest stratum to the most frequent: a pair takes the first of its two names'.
 PAIR_STRATA: Final[tuple[str, ...]] = ("tail", "mid", "head")
+# The primary key of the table, which also orders its rows for fingerprinting.
+PAIR_KEY: Final[tuple[str, ...]] = ("name_a", "name_b")
 
 
 def pair_stratum(stratum_a: str, stratum_b: str) -> str:
@@ -100,6 +106,62 @@ def build_name_pairs(named: pd.DataFrame) -> pd.DataFrame:
     return _typed(pd.DataFrame(rows, columns=list(PAIR_COLUMNS)))
 
 
+def pairs_from_frames(
+    gold: pd.DataFrame, split: pd.DataFrame, development_names: Collection[str]
+) -> pd.DataFrame:
+    """Return `name_pairs` from an annotation and a split already read.
+
+    Args:
+        gold: The annotation, from ``load_gold_standard``.
+        split: The split, from ``read_split`` or ``assign_split``.
+        development_names: The names of ``tests/fixtures/er_cases.json``; those that sit on
+            a test-side site enter no pair (ADR-006).
+
+    Returns:
+        Output of :func:`build_name_pairs`.
+    """
+    named = names_with_side(gold, split, development_names)
+    return build_name_pairs(named.assign(name_normalized=named["name"].map(normalize_name)))
+
+
+def pairs_from_annotation(annotations: Path, development_names: Collection[str]) -> pd.DataFrame:
+    """Return `name_pairs` as the pipeline builds it, from the files of the annotation.
+
+    Args:
+        annotations: The directory holding the template, the annotation and the split.
+        development_names: The names of ``tests/fixtures/er_cases.json``.
+
+    Returns:
+        Output of :func:`build_name_pairs`.
+    """
+    gold, split = load_annotation(annotations)
+    return pairs_from_frames(gold, split, development_names)
+
+
+def check_pairs_current(
+    name_pairs: pd.DataFrame, annotations: Path, development_names: Collection[str]
+) -> None:
+    """Refuse a pair table that was not built from the annotation as it is now.
+
+    A model must never be trained or evaluated on pairs that predate a change of label or
+    of split, while recording the digests of the changed files.
+
+    Args:
+        name_pairs: The Gold table of the same name, as read from disk.
+        annotations: The directory holding the template, the annotation and the split.
+        development_names: The names of ``tests/fixtures/er_cases.json``.
+
+    Raises:
+        ValueError: if the table differs from what the annotation gives today.
+    """
+    current = pairs_from_annotation(annotations, development_names)
+    if table_fingerprint(name_pairs, PAIR_KEY) != table_fingerprint(current, PAIR_KEY):
+        raise ValueError(
+            f"name_pairs is stale: it holds {len(name_pairs)} pairs, and the annotation in "
+            f"{annotations} gives {len(current)} today; rerun the pipeline"
+        )
+
+
 def pair_counts(pairs: pd.DataFrame) -> dict[str, dict[str, dict[str, int]]]:
     """Count pairs and positive pairs per side and pair stratum.
 
@@ -120,3 +182,34 @@ def pair_counts(pairs: pd.DataFrame) -> dict[str, dict[str, dict[str, int]]]:
                 "positive": int(cell["same_site"].sum()),
             }
     return counts
+
+
+def pair_count_table(pairs: pd.DataFrame) -> pd.DataFrame:
+    """Return :func:`pair_counts` as a table, with the names and sites behind each side.
+
+    Args:
+        pairs: Output of :func:`build_name_pairs`.
+
+    Returns:
+        One row per side and pair stratum, strata from tail to head: ``split``,
+        ``pair_stratum``, ``pairs`` and ``positive``; and, repeated on the rows of a side,
+        the ``names`` and ``sites`` that side holds.
+    """
+    counts = pair_counts(pairs)
+    rows: list[dict[str, object]] = []
+    for side in SIDES:
+        members = pairs[pairs["split"] == side]
+        names = set(members["name_a"]) | set(members["name_b"])
+        sites = set(members["site_a"]) | set(members["site_b"])
+        for stratum in PAIR_STRATA:
+            rows.append(
+                {
+                    "split": side,
+                    "pair_stratum": stratum,
+                    "pairs": counts[side][stratum]["pairs"],
+                    "positive": counts[side][stratum]["positive"],
+                    "names": len(names),
+                    "sites": len(sites),
+                }
+            )
+    return pd.DataFrame(rows)

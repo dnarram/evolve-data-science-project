@@ -101,7 +101,13 @@ word with its hospital, so that clustering can join them (ADR-003, phase 80). Co
 | `hospital_token` | A word that identifies the parent hospital | `hebron` |
 | `campus` | The campus, for a human reader | `Vall d'Hebron` |
 
-It is needed before the classifier is trained (phase 75), not before you start annotating.
+It is needed before any model is fitted on real pairs (phase 76), not before you start
+annotating: the scripts refuse to fit without it.
+
+Each token is **one word, as it appears in a normalized name**: no accent, no apostrophe, no
+space (`hebron`, not `Hebrón` nor `vall d'hebron`). Capitals do not matter. The loader
+rejects any other token and names its line, because such a token would match no name and
+its row would do nothing.
 
 One institute token maps to one hospital. An institute with several sites, such as the
 Institut Català d'Oncologia (Bellvitge, Badalona, Girona), cannot be expressed and must not
