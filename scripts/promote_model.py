@@ -1,0 +1,70 @@
+"""Decide whether the challenger replaces the champion, and say so (phase 78, ADR-017).
+
+Usage:
+    uv run python scripts/promote_model.py                      # the decision; nothing changes
+    uv run python scripts/promote_model.py --promote            # apply it in the local store
+    uv run python scripts/promote_model.py --promote --record   # and write the snapshot, once
+
+The author runs it; the criterion is automatic. The challenger becomes the champion only if
+its pooled, weighted out-of-fold F1 on the train side is strictly greater than the
+champion's, and both were measured on the same training pairs. It never reads the test side
+and runs before the evaluation; afterwards the alias does not move.
+
+The local store is not versioned, so ``--record`` writes ``models/registry.json``: the
+versions, the aliases and the decision. Without it, the script compares the registry with
+the committed snapshot and writes nothing. All logic lives in
+``siteforge.entity_resolution.registry``.
+"""
+
+import argparse
+import sys
+from pathlib import Path
+
+from siteforge.entity_resolution.records import canonical, differences, read_record, write_record
+from siteforge.entity_resolution.registry import promote, registry_snapshot
+
+
+def main() -> None:
+    """Print the promotion decision, apply it if told to, and record or check the registry."""
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--tracking-uri", default="sqlite:///mlflow.db")
+    parser.add_argument("--registry", type=Path, default=Path("models/registry.json"))
+    parser.add_argument("--promote", action="store_true", help="move the alias if the rule allows")
+    parser.add_argument("--record", action="store_true", help="write the snapshot; only once")
+    args = parser.parse_args()
+    if args.record and args.registry.exists():
+        sys.exit(f"Refused: {args.registry} exists; a record is written once (ADR-017)")
+    try:
+        decision = promote(args.tracking_uri, apply=args.promote)
+    except ValueError as error:
+        sys.exit(f"Blocked: {error}")
+    print(
+        f"Champion: version {decision['champion_version']}, out-of-fold F1 "
+        f"{decision['champion_f1']:.3f}. Challenger: version {decision['challenger_version']}, "
+        f"out-of-fold F1 {decision['challenger_f1']:.3f}."
+    )
+    print(f"Rule: {decision['reason']}.")
+    if decision["applied"]:
+        print(f"Promoted: the champion is now version {decision['challenger_version']}.")
+    elif decision["promote"]:
+        print("Dry run: nothing changed. To apply it: --promote")
+    else:
+        print("The champion stays.")
+
+    if not args.promote and not args.record:
+        return  # a dry run decides nothing, so the registry is not compared with its snapshot
+    snapshot = canonical(registry_snapshot(args.tracking_uri))
+    if args.record:
+        print(f"Wrote {write_record(snapshot, args.registry)}")
+        return
+    if not args.registry.exists():
+        print(f"No snapshot at {args.registry} to compare with; nothing written.")
+        return
+    found = differences(read_record(args.registry), snapshot)
+    if found:
+        sys.exit("Not reproduced; nothing written:\n" + "\n".join(f"  {line}" for line in found))
+    print(f"Reproduced {args.registry}; nothing written.")
+
+
+if __name__ == "__main__":
+    main()

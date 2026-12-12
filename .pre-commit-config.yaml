@@ -45,4 +45,4 @@ repos:
     hooks:
       - id: detect-secrets
         args: ["--baseline", ".secrets.baseline"]
-        exclude: ^(data/manifests/|uv\.lock$)
+        exclude: ^(data/manifests/|reports/.*\.json$|models/registry\.json$|uv\.lock$)
