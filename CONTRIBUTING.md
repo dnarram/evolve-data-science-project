@@ -11,7 +11,8 @@ SiteForge is a Master's thesis project, built phase by phase from the plan in
   stacked: each targets the branch of the one before.
 - A pull request is merged only when CI is green.
 - Commit messages are in English and use conventional prefixes: `feat:`, `fix:`, `docs:`,
-  `test:`, `ci:`, `refactor:`.
+  `test:`, `ci:`, `refactor:`, and `data:` for a change of annotation or of a pinned
+  manifest.
 
 ## Setting up
 

@@ -3,8 +3,9 @@
 Usage:
     uv run python scripts/make_figures.py
 
-Reads only data/manifests/pipeline_bronze.json, so it needs no local data. All drawing lives
-in ``siteforge.datasets.figures``.
+Reads only data/manifests/entrega-02/pipeline_bronze.json, the manifest as it stood at the
+deliverable's tag (ADR-007), so it needs no local data and the figure of a submitted
+deliverable does not move. All drawing lives in ``siteforge.datasets.figures``.
 """
 
 import argparse
@@ -32,7 +33,7 @@ def main() -> None:
     """Write both figures and print where."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument(
-        "--manifest", type=Path, default=Path("data/manifests/pipeline_bronze.json")
+        "--manifest", type=Path, default=Path("data/manifests/entrega-02/pipeline_bronze.json")
     )
     args = parser.parse_args()
     manifest = json.loads(args.manifest.read_text(encoding="utf-8"))

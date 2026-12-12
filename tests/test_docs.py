@@ -1,5 +1,6 @@
 """The documents a reader follows: their links resolve and their figures agree (phase 108)."""
 
+import hashlib
 import json
 import re
 from collections import Counter
@@ -84,7 +85,19 @@ def test_the_english_version_points_to_the_graded_document() -> None:
 # --- every figure comes from a generated, committed source -------------------------------
 
 REPORT = ROOT / "reports" / "eda_data_quality.md"
-MANIFESTS = ("bronze.json", "sample.json", "pipeline_bronze.json")
+# Deliverable 2 is submitted and immutable, so its figures are read from the manifests as
+# they stood at its tag, not from the live ones, which change as the annotation advances
+# (ADR-007). Each copy is pinned by its SHA-256.
+DELIVERABLE_2_MANIFESTS = ROOT / "data" / "manifests" / "entrega-02"
+# These are content digests, not credentials: the comments tell the secret scan so.
+MANIFESTS = {
+    # pragma: allowlist nextline secret
+    "bronze.json": "e2c57d5294f3ab43120561b245c3745916faff7943a92e3fbc55db1599d3ef68",
+    # pragma: allowlist nextline secret
+    "sample.json": "1a6e35c030476aca0059c98826b905c7ca7039ab7e04d5edb2181999153edcb2",
+    # pragma: allowlist nextline secret
+    "pipeline_bronze.json": "bf52c7f4e357054899872b87936cc6547046f70eb5035f644e8f695f26f4b701",
+}
 # Numbers that no generated source holds, each with where it is recorded.
 RECORDED_ELSEWHERE = {
     "2023",  # the date of the registry's terms of use (ADR-014)
@@ -103,7 +116,7 @@ def _leaves(node: object) -> list[object]:
 def _generated_figures() -> set[str]:
     figures = set(_numbers(REPORT, thousands=",", decimal="."))
     for name in MANIFESTS:
-        manifest = json.loads((ROOT / "data" / "manifests" / name).read_text(encoding="utf-8"))
+        manifest = json.loads((DELIVERABLE_2_MANIFESTS / name).read_text(encoding="utf-8"))
         for leaf in _leaves(manifest):
             if isinstance(leaf, bool):
                 continue
@@ -112,6 +125,12 @@ def _generated_figures() -> set[str]:
             elif isinstance(leaf, float):
                 figures.add(f"{leaf * 100:.1f}")  # a share, quoted as a percentage
     return figures
+
+
+@pytest.mark.parametrize(("name", "digest"), sorted(MANIFESTS.items()))
+def test_the_manifests_of_deliverable_2_are_those_of_its_tag(name: str, digest: str) -> None:
+    content = (DELIVERABLE_2_MANIFESTS / name).read_bytes()
+    assert hashlib.sha256(content).hexdigest() == digest
 
 
 def test_every_figure_of_deliverable_2_is_in_a_generated_source() -> None:
