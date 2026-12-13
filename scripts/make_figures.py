@@ -5,9 +5,10 @@ Usage:
 
 Deliverable 2's figure reads only data/manifests/entrega-02/pipeline_bronze.json, the
 manifest as it stood at the deliverable's tag (ADR-007), so the figure of a submitted
-deliverable does not move. Deliverable 3's three figures read the committed records of the
-model: the evaluation, the selection, and the pipeline and resolution manifests (phase 115).
-None needs local data. All drawing lives in ``siteforge.datasets.figures``.
+deliverable does not move. Deliverable 3's three figures read the records of the model as
+they stood at its tag, from the entrega-03/ copies: the evaluation's first run, the
+selection, and the pipeline and resolution manifests (phases 115 and 116). None needs local
+data. All drawing lives in ``siteforge.datasets.figures``.
 """
 
 import argparse
@@ -100,8 +101,8 @@ def main() -> None:
     parser.add_argument(
         "--manifest", type=Path, default=Path("data/manifests/entrega-02/pipeline_bronze.json")
     )
-    parser.add_argument("--reports", type=Path, default=Path("reports"))
-    parser.add_argument("--manifests", type=Path, default=Path("data/manifests"))
+    parser.add_argument("--reports", type=Path, default=Path("reports/entrega-03"))
+    parser.add_argument("--manifests", type=Path, default=Path("data/manifests/entrega-03"))
     args = parser.parse_args()
 
     manifest = _read(args.manifest)
@@ -113,8 +114,8 @@ def main() -> None:
     for dest, labels in LABELS.items():
         print(f"Wrote {plot_name_funnel(dict(zip(labels, values, strict=True)), dest)}")
 
-    # The evaluation holds one run (ADR-006); its figures are those of that run.
-    run = _read(args.reports / "er_evaluation.json")["runs"][-1]
+    # Deliverable 3 reports the first run, the only one at its tag (ADR-006).
+    run = _read(args.reports / "er_evaluation.json")["runs"][0]
     selection = _read(args.reports / "model_selection.json")
     pipeline = _read(args.manifests / "pipeline_bronze.json")
     resolution = _read(args.manifests / "resolution_bronze.json")
