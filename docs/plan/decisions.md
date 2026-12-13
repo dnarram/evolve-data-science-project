@@ -1108,3 +1108,60 @@ on 2026-12-14, replaces "run 2" above.
 - **The freeze.** The code under `src/siteforge/entity_resolution/` is frozen from the
   train-side choice of the key to that analysis, and from then on.
 - **The champion.** It is unchanged: registry version 2.
+
+---
+
+## ADR-018 — The front end: the rules that bind its code
+
+**Context.** ADR-013, amended on 2026-12-14, brings a minimal front end into the MVP. The
+brief of Deliverable 4 asks for its design and its reasons; the reasons are the
+deliverable's. This ADR holds only the rules that the mockup and, later, the application
+must obey, so that a test or a review can check them.
+
+**Decision.**
+
+- **Evidence first.** Every row of sites carries NCT identifiers, each linked to
+  `https://clinicaltrials.gov/study/<nct_id>`. A count shown without its evidence is a
+  defect.
+- **Cautions are always visible.** Three one-line cautions sit above the results:
+  experience is not performance; what a site is under the chosen key (ADR-013); the cohort
+  is partial, with its coverage. Their full text is on the same page, never behind a
+  control that hides it.
+- **No rank, and an honest order.** The table of sites follows ADR-013: ordered by
+  trials, labelled as not a ranking, with the count read as "at least" under B2.
+- **Uncertainty is text.** A flag is a word and a symbol, never colour alone. A site's
+  detail lists its spellings and its possible unmerged variants, so that a reader who
+  knows the hospitals can judge.
+- **No business logic in the interface.** Pure functions in `siteforge.api.views` turn
+  tables into plain data, and the templates only render them. The application of the
+  final project serves the same functions and templates.
+- **Titled names are withheld everywhere** (ADR-015): the name, the identifier, the
+  spellings and any link. A withheld site has no detail page.
+- **Attribution on every page** (ADR-014): the source, the date ClinicalTrials.gov
+  processed the data, and the modifications.
+- **One language, Spanish.**
+  - The text a user reads in the templates is Spanish. This is the one exception to
+    English in code, and `CONTRIBUTING.md` states it.
+  - Identifiers, comments and tests stay in English.
+  - MeSH terms are shown in English, as the registry gives them, and the page says so.
+- **Plain pages.**
+  - No JavaScript: native controls, rendered on the server.
+  - The address carries the query, so a result is deterministic and can be shared.
+- **Readable.**
+  - Text meets WCAG AA contrast, and a test computes it from the style sheet's colours.
+  - Every control works from the keyboard.
+  - The palette is that of `siteforge.datasets.figures`. No logo.
+- **One chart.** The bar of the trial count in each row. There is no time series, because
+  the cohort keeps only trials whose actual enrollment is reported (ADR-002), so recent
+  years are under-represented and would read as a decline. There is no map, because
+  coordinates are municipal centroids (ADR-004).
+- **Errors say what to do.**
+  - An unknown term gets a message beside the field, and the text typed is kept.
+  - No result gets the number of sites without the phase filter.
+  - A failure gets a plain page.
+- **Not tested with users.** The design rests on the author's experience in
+  clinical-trial operations, and every document says so.
+
+**Consequences.** The mockup is the first rendering of the product, not a drawing of it:
+its views and templates are the ones the final project serves. A change to what the page
+shows starts here.
