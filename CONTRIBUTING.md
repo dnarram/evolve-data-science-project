@@ -31,8 +31,11 @@ uv run pytest
 ```
 
 The suite needs no network and no data beyond the committed sample. Tests that need a full
-local extract carry the `data` marker and are deselected by default; run them with
-`uv run pytest -m data` after `uv run python scripts/extract_bronze.py`.
+local extract carry the `data` marker and are deselected by default. They compare with the
+pinned manifests, so they need the frozen extract attached to the
+[`entrega-03` release](https://github.com/dnarram/evolve-data-science-project/releases/tag/entrega-03),
+placed as the README shows; then run `uv run pytest -m data`. A fresh extraction gives other
+counts, and those tests fail.
 
 ## Before opening a pull request
 

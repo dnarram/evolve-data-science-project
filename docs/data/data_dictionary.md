@@ -61,8 +61,9 @@ that Gold is self-sufficient.
 
 ### site_names
 
-One row is a distinct facility name of the cohort, blank names excluded: the names the
-model will resolve, and the frame the annotation sample was drawn from (ADR-006).
+One row is a distinct facility name of the cohort, blank names excluded. It is the frame
+the annotation sample was drawn from (ADR-006), and every name the model resolves, except
+sponsor placeholders and names that normalize to nothing.
 
 | Column | Type | Meaning |
 |---|---|---|
