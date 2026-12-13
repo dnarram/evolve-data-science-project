@@ -434,6 +434,16 @@ ADR-016 quotes: the fixture holds no placeholder, because a placeholder identifi
 identifier, so a rerun on the same inputs differs at most by floating-point rounding
 (ADR-017).
 
+**Amended 2026-12-13 — records after a deliverable's tag.** A later version may change
+what a run record holds. The records a deliverable quotes are then copied byte for byte, as
+they stood at its tag, under `reports/entrega-NN/`, `models/entrega-NN/` and
+`data/manifests/entrega-NN/`. A test pins each copy's SHA-256, and the deliverable's tests
+read the copies.
+
+On `main`, a write-once record is recorded again only by a later version, from the same
+inputs and an empty store, in its own commit that says why. `reports/er_evaluation.json` is
+never recorded again: a later evaluation is appended to its runs (ADR-006).
+
 ---
 
 ## ADR-008 — Temporal split, never random
