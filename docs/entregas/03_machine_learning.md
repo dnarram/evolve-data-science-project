@@ -12,7 +12,6 @@
 | Fecha | Diciembre de 2026 |
 | Idea seleccionada | SiteForge |
 | Decisión núcleo | Dado un protocolo (indicación y fase), qué centros españoles tienen experiencia demostrable en ensayos parecidos, y qué ensayos lo acreditan |
-| Modelo elegido | Regresión logística sobre tres similitudes entre dos nombres de centro |
 | Resultado | Supera a las tres líneas base en los estratos medio y de cola, con intervalos que excluyen el cero; el sistema completo aún no es utilizable |
 | Snapshot de datos | 2026-12-09T10:00:05 (fecha en que ClinicalTrials.gov procesó los datos) |
 
@@ -30,22 +29,21 @@ Esta entrega parte del Gold de la [Entrega 2](02_datos_y_preparacion.md): la tab
 
 **Entrada.** La anotación se reparte por centros entre entrenamiento y prueba, y cada fila de `name_pairs` combina dos nombres anotados del mismo conjunto: 40.030 pares. En entrenamiento hay 701 positivos y 12.994 negativos; en prueba, 689 positivos entre 26.335. El modelo solo usa tres similitudes entre los dos nombres normalizados, de 0 a 1: `token_set` (palabras en común, sin importar el orden), `jaro_winkler` (caracteres, premiando un comienzo común) y `char_trigram` (grupos de tres letras en común).
 
-**Objetivo y salida.** El objetivo es `same_site`: verdadero si el autor anotó los dos nombres con el mismo centro. El modelo devuelve una puntuación de 0 a 1 y la decisión «mismo centro» cuando alcanza el umbral.
+**Objetivo y salida.** El objetivo es `same_site`: verdadero si el autor anotó los dos nombres con el mismo centro. El modelo devuelve una puntuación de 0 a 1 y una decisión.
 
 **Disponible al usarlo.** Solo los dos nombres: la normalización y las similitudes se calculan en el momento, sin la etiqueta, la ciudad ni el ensayo.
 
 **Fugas controladas.**
 - Reparto **por centro**: cada centro anotado está entero en entrenamiento (44 centros, 166 nombres) o en prueba (64 centros, 230 nombres), así que el modelo se mide con hospitales que no ha visto.
-- La validación cruzada también va por centro, y el umbral se elige fuera de pliegue.
 - Muestra, etiquetas, reparto y diccionario de campus (cada instituto de investigación con su hospital) se congelaron antes del primer ajuste; el conjunto de prueba se evaluó una sola vez.
 - Los dos nombres de centros de prueba que sirvieron para desarrollar la normalización no entran en ningún par.
 - No hay variables geográficas: la ciudad está mal informada y no prueba la identidad.
 
 **Sesgos y calidad.**
 - Solo se resuelven nombres identificables: el 70,6 % de las filas de centro.
-- La muestra está estratificada por frecuencia: 276 nombres frecuentes (10 apariciones o más), 100 medios (de 2 a 9) y 100 de cola (una). Los resultados se dan por estrato.
+- La muestra está estratificada por frecuencia: 276 nombres frecuentes (10 apariciones o más), 100 medios (de 2 a 9) y 100 de cola (una).
 - Anotó una sola persona. De los 476 nombres, 61 son rótulos de promotor que no nombran ningún centro («Research Site») y 17, ambiguos.
-- Un solo centro aporta el 19,7 % de los positivos de prueba.
+- Un solo centro aporta el 19,7 % de los positivos de prueba, y Vall d'Hebron, la mitad de los de entrenamiento.
 
 ## 3. Baseline y selección de modelos
 
@@ -59,7 +57,7 @@ Tres líneas base sin entrenamiento y dos modelos, medidos sobre los mismos pare
 
 Cada línea base aísla una pieza: el registro tal cual, la normalización y las similitudes sin aprendizaje; si el modelo no supera a B3, entrenar no aporta nada.
 
-Los dos modelos usan su configuración por defecto, sin búsqueda de hiperparámetros. La validación cruzada tiene cinco pliegues por centro dentro del conjunto de entrenamiento. Solo se validan los pares con los dos nombres en el mismo pliegue: 2.992, entre ellos los 701 positivos. Por eso cada par de centros distintos pesa 5,5, lo que recupera la proporción de clases del entrenamiento. La regla de elección se fijó antes de ajustar nada (ADR-013): los árboles solo ganan si su F1 supera al de la logística en más de lo que esta varía entre pliegues.
+Los dos modelos usan su configuración por defecto (los árboles, sin parada temprana), sin búsqueda de hiperparámetros. La validación cruzada tiene cinco pliegues por centro dentro del conjunto de entrenamiento. Solo se validan los pares con los dos nombres en el mismo pliegue: 2.992, entre ellos los 701 positivos. Por eso cada par de centros distintos pesa 5,5, lo que recupera aproximadamente la proporción de clases del entrenamiento. La regla de elección se fijó antes de ajustar nada (ADR-013): los árboles solo ganan si su F1 supera al de la logística en más de lo que esta varía entre pliegues.
 
 | Sistema | Precisión | Exhaustividad | F1 | Umbral |
 |---|---|---|---|---|
@@ -71,7 +69,7 @@ Los dos modelos usan su configuración por defecto, sin búsqueda de hiperparám
 
 *Tabla 1. Resultados fuera de pliegue, en el conjunto de entrenamiento.*
 
-Los árboles quedan 0,015 por debajo y la logística varía 0,240 entre pliegues: **se elige la regresión logística**.
+Los árboles quedan 0,015 por debajo y la logística varía 0,240 entre pliegues: **se elige la regresión logística**. Con esa variación la regla no podía elegir los árboles, que tampoco superan a la logística en ningún pliegue ni estrato.
 
 ![F1 fuera de pliegue según el umbral](img/03_f1_por_umbral.png)
 
@@ -83,7 +81,7 @@ Los árboles quedan 0,015 por debajo y la logística varía 0,240 entre pliegues
 
 ## 4. Validación y evaluación
 
-**Estrategia.** El conjunto de prueba, 64 de los 108 centros anotados, no se usó para ajustar ni elegir nada y se evaluó **una sola vez**; `scripts/run_er_evaluation.py --verify` lo reproduce sin escribir nada. Las métricas son precisión, exhaustividad y F1 de la clase «mismo centro», que es rara: del 2,3 % al 2,8 % de los pares de prueba. Una unión falsa atribuye a un centro ensayos ajenos y una perdida le resta experiencia; el F1 equilibra ambos errores. Cada cifra tiene un intervalo del 95 % sobre 1.000 remuestreos de centros de prueba (figura 2), porque los pares de un mismo centro no son independientes.
+**Estrategia.** El conjunto de prueba, 64 de los 108 centros anotados, no se usó para ajustar ni elegir nada y se evaluó **una sola vez**; `scripts/run_er_evaluation.py --verify` lo reproduce sin escribir nada; la parte de extremo a extremo, con el extracto que acompaña a la etiqueta. Las métricas son precisión, exhaustividad y F1 de la clase «mismo centro», que es rara: del 2,3 % al 2,8 % de los pares de prueba. Una unión falsa atribuye a un centro ensayos ajenos y una perdida le resta experiencia; el F1 equilibra ambos errores. Cada cifra tiene un intervalo del 95 % sobre 1.000 remuestreos de centros de prueba (figura 2), porque los pares de un mismo centro no son independientes.
 
 | Estrato | B1 | B2 | B3 | Clasificador |
 |---|---|---|---|---|
@@ -100,11 +98,11 @@ Los árboles quedan 0,015 por debajo y la logística varía 0,240 entre pliegues
 
 *Figura 2. F1 en el conjunto de prueba, con su intervalo del 95 %. Los intervalos de dos sistemas se solapan, pero el de su diferencia, medida sobre los mismos remuestreos, excluye el cero.*
 
-**Del par al centro.** El bloqueo elige qué pares de la cohorte comparar, el clasificador los puntúa, una agrupación los une y el diccionario de campus añade los institutos. El bloqueo conserva 613 de los 689 pares positivos de prueba (0,890). Pero, de extremo a extremo, la precisión cae a 0,050 con una exhaustividad de 0,974; sin la guarda, a 0,029. La agrupación es transitiva: basta una cadena de enlaces, cada uno entre nombres parecidos, para unir hospitales distintos. En la cohorte completa, el mayor centro resuelto reúne 3.255 de las 5.735 grafías distintas, rótulos de promotor incluidos. Según la tabla `sites` del perfil, entre ellas están las del 12 de Octubre, La Paz, el Clínico San Carlos, el Gregorio Marañón, el Virgen del Rocío y Vall d'Hebron, que la anotación separa.
+**Del par al centro.** El bloqueo elige qué pares de la cohorte comparar, el clasificador los puntúa, una agrupación los une y el diccionario de campus añade los institutos. El bloqueo conserva 613 de los 689 pares positivos de prueba (0,890). Pero, de extremo a extremo, la precisión cae a 0,050 con una exhaustividad de 0,974; sin la guarda, a 0,029. La agrupación es transitiva: basta una cadena de enlaces, cada uno entre nombres parecidos, para unir hospitales distintos. En la cohorte completa, el mayor centro resuelto reúne 3.255 de las 5.735 grafías distintas, un total que incluye los rótulos de promotor. Según la tabla `sites`, entre ellas están las del 12 de Octubre, La Paz y Vall d'Hebron, que la anotación separa.
 
 ![De las filas de centro a los centros resueltos](img/03_embudo_de_nombres.png)
 
-*Figura 3. El embudo de la Entrega 2, ampliado: 2.812 nombres normalizados asignados a un centro forman 384 centros resueltos, uno de ellos encadenado.*
+*Figura 3. El embudo de la Entrega 2, ampliado: 2.812 nombres normalizados asignados a un centro forman 384 centros resueltos, varios de ellos encadenados.*
 
 **Errores.** En prueba hay 75 uniones falsas y 256 perdidas; el bloqueo nunca propuso 76 de estas. El autor leyó las 20 uniones falsas con mayor puntuación y las 20 perdidas con menor puntuación, con una lista cerrada de categorías fijada antes de evaluar:
 
@@ -116,7 +114,7 @@ Los árboles quedan 0,015 por debajo y la logística varía 0,240 entre pliegues
 
 *Tabla 3. Lectura de los errores: `generic`, nombre genérico; `abbreviation`, sigla; `campus`, instituto o servicio frente a su hospital.*
 
-Las uniones falsas emparejan nombres genéricos que solo se distinguen por la ciudad: 11 de las 20 incluyen «Complexo Hospitalario Universitario», que ni siquiera la nombra. Las perdidas son solo dos centros, con nombres sin ninguna palabra en común y puntuación 0,000: la sigla «IVO» frente a «Instituto Valenciano de Oncología», y «ICO Badalona» frente a «Hospital Germans Trias i Pujol», donde está ese servicio de oncología. La ciudad, excluida por mal informada, es candidata para la siguiente versión. Ninguna lectura pone en duda la anotación.
+Las uniones falsas emparejan nombres genéricos que solo se distinguen por la ciudad: 11 de las 20 incluyen «Complexo Hospitalario Universitario» sin ciudad. Las 20 perdidas leídas son de solo dos centros, con nombres sin ninguna palabra en común y puntuación 0,000: la sigla «IVO» frente a «Instituto Valenciano de Oncología», y «ICO Badalona» frente a «Hospital Germans Trias i Pujol», donde está ese servicio de oncología. La ciudad, excluida por mal informada, es candidata para la siguiente versión. Ninguna lectura pone en duda la anotación.
 
 **Limitaciones.**
 - El conjunto de prueba es pequeño: 64 centros.
@@ -126,11 +124,11 @@ Las uniones falsas emparejan nombres genéricos que solo se distinguen por la ci
 
 ## 5. Decisión y uso en el producto
 
-**Solución elegida.** La regresión logística, versión 2 del registro de modelos. Ganó con la regla fijada de antemano, es el modelo más sencillo y, en prueba, supera a las tres líneas base donde el producto más lo necesita: los nombres poco frecuentes, que son la mayoría.
+**Solución elegida.** La regresión logística, versión 2 del registro de modelos. Es el modelo más sencillo, los árboles no lo superan y, en prueba, supera a las tres líneas base donde el producto más lo necesita: los nombres poco frecuentes, que son la mayoría.
 
 **Qué mejora.** Frente a B3, la mejor línea base, el F1 en prueba sube de 0,628 a 0,723; la precisión, de 0,745 a 0,852, y la exhaustividad, de 0,543 a 0,628.
 
-**¿Basta para el MVP? Todavía no.** El clasificador cumple; el sistema completo, no. En el ejemplo de perfil («Carcinoma, Non-Small-Cell Lung», 279 ensayos), el centro encadenado se atribuye 274. Las reglas fijadas antes de evaluar (ADR-017) impiden cambiar nada en esta entrega. La siguiente versión sustituirá la agrupación por otra que no encadene, por ejemplo aplicando la guarda a toda unión con un grupo grande, y se evaluará sobre un conjunto de prueba ya visto, lo que se declarará.
+**¿Basta para el MVP? Todavía no.** El clasificador cumple; el sistema completo, no. En el ejemplo de perfil («Carcinoma, Non-Small-Cell Lung», 279 ensayos), el mayor centro encadenado se atribuye 274, y los puestos 2 y 5 también unen hospitales que la anotación separa. Las reglas fijadas antes de evaluar (ADR-017) impiden cambiar nada en esta entrega. La siguiente versión sustituirá la agrupación por otra que no encadene y se evaluará sobre un conjunto de prueba ya visto, lo que se declarará.
 
 **Lo que consumirá el frontal.**
 
@@ -140,13 +138,14 @@ Las uniones falsas emparejan nombres genéricos que solo se distinguen por la ci
 | Centro resuelto: identificador, nombre y grafías | Qué nombres trata el sistema como un hospital | Lo forma la agrupación, que hoy encadena hospitales distintos |
 | Perfil de experiencia | Por centro e indicación (y fase, si se pide), el número de ensayos y sus NCT | Experiencia no es rendimiento; la cohorte es parcial; los nombres vacíos y los rótulos de promotor no tienen predicción |
 
-La inferencia es por lotes: `scripts/predict_pairs.py` puntúa un fichero de pares con el campeón del registro de modelos. El notebook 02 reproduce la selección y el entrenamiento sin datos locales.
+La inferencia es por lotes: `scripts/predict_pairs.py` puntúa un fichero de pares con el campeón del registro de modelos.
 
 ---
 
 - [Notebook: el clasificador de pares](../../notebooks/02_pair_classifier.ipynb)
 - [Selección de modelos](../../reports/model_selection.md), [entrenamiento](../../reports/training.md) y [evaluación](../../reports/er_evaluation.md)
 - [Ejemplo de perfil de experiencia](../../reports/experience_profile.md)
+- [Lectura de los errores, por el autor](../../data/annotations/error_review.csv)
 - [Ficha del modelo](../model_card.md) y [registro de versiones](../../models/registry.json)
 - [Gold de la Entrega 2: diccionario de datos](../data/data_dictionary.md)
 - [Decisiones de diseño (ADR)](../plan/decisions.md)
