@@ -968,3 +968,26 @@ above are fixed in version 2 (phase 116), before it is measured. Rule 5 freezes 
 an evaluation to the deliverable that reports it; for version 2, the code under
 `src/siteforge/entity_resolution/` is frozen from the train-side choice of the clustering
 to run 2, and from run 2 onwards.
+
+**Audit of 2026-12-13, before submission: more known gaps.** A second audit read the whole
+package and the tests. These defects sit in code that rule 5 freezes, or concern tests and
+cleanup. None changes a committed figure except the first, and that one barely. All are
+fixed in version 2 (phase 116):
+
+- **"C.H.U." normalization.** `normalize_name` turns "C.H.U. de Santiago" into "c.hospital
+  universitario de santiago": the H.U. rule runs before the C.H. rule. It touches five
+  distinct names and six facility rows of the cohort, and would merge two normalized keys.
+- **Robustness of `normalize_name`.**
+  - A name in decomposed Unicode (NFD) can normalize differently from its composed form.
+    No cohort name does today.
+  - A doubled typographic apostrophe survives.
+- **Inputs and records.**
+  - `read_split` reads the slugs `null` and `nan` as missing values.
+  - `records.canonical` turns numpy integers and booleans into floats.
+  - The exact-comparison keys omit `baseline_b3_strict_threshold`.
+  - Fold metrics sort lexically, which misorders folds from eleven on.
+- **Cleanup.**
+  - Two unused constants.
+  - The blocking recall that the evaluation computes inline duplicates a tested function.
+  - Three tests print a report but assert nothing.
+  - `entity_resolution/__init__` still describes the package as unbuilt.
