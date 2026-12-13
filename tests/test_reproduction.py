@@ -77,9 +77,12 @@ def test_the_registry_snapshot_is_of_this_training(training: dict[str, Any]) -> 
     assert trained["threshold"] == training["threshold"]
     assert trained["strict_threshold"] == training["strict_threshold"]
     assert baseline["strict_threshold"] == training["baseline_b3_strict_threshold"]
+    # Every version says on which pairs it was measured (ADR-017): the same for both.
     for version in (baseline, trained):
         assert version["training_fingerprint"] == training["training_fingerprint"]
-    assert trained["frozen_inputs"] == training["frozen_inputs"]
+        assert version["frozen_inputs"] == training["frozen_inputs"]
+        assert version["snapshot_id"] == training["snapshot_id"]
+        assert (version["seed"], version["k"]) == (training["seed"], training["k"])
     # ADR-017: promotion compares out-of-fold F1 on the same training pairs, nothing else.
     promotion = registry["promotion"]
     assert promotion["same_pairs"] and promotion["promote"]
