@@ -1,0 +1,1549 @@
+{
+  "runs": [
+    {
+      "blocking": [
+        {
+          "kept": 224,
+          "n_positive": 253,
+          "recall": 0.885375,
+          "stratum": "tail"
+        },
+        {
+          "kept": 129,
+          "n_positive": 152,
+          "recall": 0.848684,
+          "stratum": "mid"
+        },
+        {
+          "kept": 260,
+          "n_positive": 284,
+          "recall": 0.915493,
+          "stratum": "head"
+        },
+        {
+          "kept": 613,
+          "n_positive": 689,
+          "recall": 0.889695,
+          "stratum": "all"
+        }
+      ],
+      "champion": {
+        "family": "logistic",
+        "role": "trained",
+        "version": 2
+      },
+      "counts": {
+        "largest_test_site_share": 0.197388,
+        "names": [
+          {
+            "ambiguous": 9,
+            "masked": 26,
+            "pending": 0,
+            "site": 241,
+            "stratum": "head"
+          },
+          {
+            "ambiguous": 4,
+            "masked": 18,
+            "pending": 0,
+            "site": 78,
+            "stratum": "mid"
+          },
+          {
+            "ambiguous": 4,
+            "masked": 17,
+            "pending": 0,
+            "site": 79,
+            "stratum": "tail"
+          }
+        ],
+        "pairs": [
+          {
+            "pair_stratum": "tail",
+            "pairs": 4917,
+            "positive": 271,
+            "positive_share": 0.055115,
+            "split": "train"
+          },
+          {
+            "pair_stratum": "mid",
+            "pairs": 4122,
+            "positive": 191,
+            "positive_share": 0.046337,
+            "split": "train"
+          },
+          {
+            "pair_stratum": "head",
+            "pairs": 4656,
+            "positive": 239,
+            "positive_share": 0.051332,
+            "split": "train"
+          },
+          {
+            "pair_stratum": "tail",
+            "pairs": 9315,
+            "positive": 253,
+            "positive_share": 0.02716,
+            "split": "test"
+          },
+          {
+            "pair_stratum": "mid",
+            "pairs": 6724,
+            "positive": 152,
+            "positive_share": 0.022606,
+            "split": "test"
+          },
+          {
+            "pair_stratum": "head",
+            "pairs": 10296,
+            "positive": 284,
+            "positive_share": 0.027584,
+            "split": "test"
+          }
+        ],
+        "sides": [
+          {
+            "names": 230,
+            "sites": 64,
+            "split": "test"
+          },
+          {
+            "names": 166,
+            "sites": 44,
+            "split": "train"
+          }
+        ]
+      },
+      "coverage": 0.705732,
+      "errors": {
+        "false_merges": [
+          {
+            "name_a": "Complejo Hospitalario Universitario Vigo",
+            "name_b": "Complexo Hospitalario Universitario",
+            "pair_stratum": "tail",
+            "probability": 0.748196
+          },
+          {
+            "name_a": "Complejo Hospitalario Universitario de Vigo",
+            "name_b": "Complexo Hospitalario Universitario",
+            "pair_stratum": "tail",
+            "probability": 0.716115
+          },
+          {
+            "name_a": "Complejo Hospitalario Universitario A Coruna",
+            "name_b": "Complexo Hospitalario Universitario",
+            "pair_stratum": "tail",
+            "probability": 0.705373
+          },
+          {
+            "name_a": "Complejo Hospitalario Universitario A Coruña",
+            "name_b": "Complexo Hospitalario Universitario",
+            "pair_stratum": "tail",
+            "probability": 0.705373
+          },
+          {
+            "name_a": "Complexo Hospitalario Universitario",
+            "name_b": "Complexo Hospitalario Universitario A Coruña",
+            "pair_stratum": "tail",
+            "probability": 0.705373
+          },
+          {
+            "name_a": "Consorcio Hospital General Universitario de Valencia",
+            "name_b": "Hospital General Universitario de Elche",
+            "pair_stratum": "head",
+            "probability": 0.681628
+          },
+          {
+            "name_a": "Complejo Hospitalario Universitario de Albacete",
+            "name_b": "Complexo Hospitalario Universitario",
+            "pair_stratum": "tail",
+            "probability": 0.673214
+          },
+          {
+            "name_a": "Complejo Hospitalario Universitario de Albacete; Servicio de Oncologia",
+            "name_b": "Complexo Hospitalario Universitario",
+            "pair_stratum": "tail",
+            "probability": 0.673214
+          },
+          {
+            "name_a": "Complejo Hospitalario Universitario de Santiago",
+            "name_b": "Complexo Hospitalario Universitario",
+            "pair_stratum": "tail",
+            "probability": 0.673214
+          },
+          {
+            "name_a": "Consorci Hospital General Universitari de València",
+            "name_b": "Hospital General Universitario de Elche",
+            "pair_stratum": "mid",
+            "probability": 0.65784
+          },
+          {
+            "name_a": "Complejo Hospitalario Universitario A Coruña (CHUAC)",
+            "name_b": "Complexo Hospitalario Universitario",
+            "pair_stratum": "tail",
+            "probability": 0.620634
+          },
+          {
+            "name_a": "Complejo Hospitalario Universitario de Santiago (CHUS)",
+            "name_b": "Complexo Hospitalario Universitario",
+            "pair_stratum": "tail",
+            "probability": 0.600211
+          },
+          {
+            "name_a": "Complejo Hospitalario Universitario de Santiago (CHUS) ; Servicio de Oncologia",
+            "name_b": "Complexo Hospitalario Universitario",
+            "pair_stratum": "tail",
+            "probability": 0.600211
+          },
+          {
+            "name_a": "Consorcio Hospital General Universitario de Valencia",
+            "name_b": "Hospital Universitario de Jaén",
+            "pair_stratum": "head",
+            "probability": 0.577828
+          },
+          {
+            "name_a": "Complejo Hospitalario Universitario de Albacete",
+            "name_b": "Complejo Hospitalario Universitario de Vigo",
+            "pair_stratum": "head",
+            "probability": 0.571137
+          },
+          {
+            "name_a": "Complejo Hospitalario Universitario de Albacete; Servicio de Oncologia",
+            "name_b": "Complejo Hospitalario Universitario de Vigo",
+            "pair_stratum": "tail",
+            "probability": 0.571137
+          },
+          {
+            "name_a": "Complejo Hospitalario Universitario de Vigo",
+            "name_b": "Complexo Hospitalario Universitario de Ourense",
+            "pair_stratum": "head",
+            "probability": 0.564979
+          },
+          {
+            "name_a": "Consorci Hospital General Universitari de València",
+            "name_b": "Hospital Universitario de Jaén",
+            "pair_stratum": "mid",
+            "probability": 0.557631
+          },
+          {
+            "name_a": "Complejo Hospitalario Universitario A Coruna",
+            "name_b": "Complejo Hospitalario Universitario Vigo",
+            "pair_stratum": "tail",
+            "probability": 0.534309
+          },
+          {
+            "name_a": "Complejo Hospitalario Universitario A Coruña",
+            "name_b": "Complejo Hospitalario Universitario Vigo",
+            "pair_stratum": "tail",
+            "probability": 0.534309
+          }
+        ],
+        "missed_merges": [
+          {
+            "name_a": "IVO",
+            "name_b": "Inst. Valenciano de Oncologia",
+            "pair_stratum": "mid",
+            "probability": 9e-06
+          },
+          {
+            "name_a": "IVO",
+            "name_b": "Instituto Valenciano Oncologia; Oncologia Medica",
+            "pair_stratum": "mid",
+            "probability": 1.7e-05
+          },
+          {
+            "name_a": "Fundacion Instituto Valenciano de Oncologia",
+            "name_b": "IVO",
+            "pair_stratum": "mid",
+            "probability": 1.9e-05
+          },
+          {
+            "name_a": "Fundacion Instituto Valenciano de Oncologia, Servicio de Oncologia",
+            "name_b": "IVO",
+            "pair_stratum": "tail",
+            "probability": 1.9e-05
+          },
+          {
+            "name_a": "Fundación Instituto Valenciano de Oncología",
+            "name_b": "IVO",
+            "pair_stratum": "mid",
+            "probability": 1.9e-05
+          },
+          {
+            "name_a": "IVO",
+            "name_b": "Instituto Valenciano de Oncologia",
+            "pair_stratum": "mid",
+            "probability": 2.4e-05
+          },
+          {
+            "name_a": "IVO",
+            "name_b": "Instituto Valenciano de Oncologia ( Site 0331)",
+            "pair_stratum": "tail",
+            "probability": 2.4e-05
+          },
+          {
+            "name_a": "IVO",
+            "name_b": "Instituto Valenciano de Oncología",
+            "pair_stratum": "mid",
+            "probability": 2.4e-05
+          },
+          {
+            "name_a": "Fundación IVO",
+            "name_b": "Instituto Valenciano de Oncologia",
+            "pair_stratum": "mid",
+            "probability": 5.9e-05
+          },
+          {
+            "name_a": "Fundación IVO",
+            "name_b": "Instituto Valenciano de Oncologia ( Site 0331)",
+            "pair_stratum": "tail",
+            "probability": 5.9e-05
+          },
+          {
+            "name_a": "Fundación IVO",
+            "name_b": "Instituto Valenciano de Oncología",
+            "pair_stratum": "mid",
+            "probability": 5.9e-05
+          },
+          {
+            "name_a": "Fundación IVO",
+            "name_b": "Inst. Valenciano de Oncologia",
+            "pair_stratum": "mid",
+            "probability": 7.4e-05
+          },
+          {
+            "name_a": "Fundación IVO",
+            "name_b": "Instituto Valenciano Oncologia; Oncologia Medica",
+            "pair_stratum": "mid",
+            "probability": 9.3e-05
+          },
+          {
+            "name_a": "Hospital Germans Trias i Pujol",
+            "name_b": "ICO Badalona",
+            "pair_stratum": "head",
+            "probability": 0.000101
+          },
+          {
+            "name_a": "Hosp. Univ. Germans Trias I Pujol",
+            "name_b": "ICO Badalona",
+            "pair_stratum": "head",
+            "probability": 0.000115
+          },
+          {
+            "name_a": "Hospital Universitari Germans Trias I Pujol",
+            "name_b": "ICO Badalona",
+            "pair_stratum": "mid",
+            "probability": 0.000115
+          },
+          {
+            "name_a": "Hospital Universitari Germans Trias i Pujol",
+            "name_b": "ICO Badalona",
+            "pair_stratum": "head",
+            "probability": 0.000115
+          },
+          {
+            "name_a": "Hospital Universitari Germans Trias i Pujol; Servicio de Oncologia",
+            "name_b": "ICO Badalona",
+            "pair_stratum": "head",
+            "probability": 0.000115
+          },
+          {
+            "name_a": "Hospital Universitario Germans Trias i Pujol",
+            "name_b": "ICO Badalona",
+            "pair_stratum": "head",
+            "probability": 0.000115
+          },
+          {
+            "name_a": "Hospital Universitario Germans Trias i Pujol (Site # 194)",
+            "name_b": "ICO Badalona",
+            "pair_stratum": "tail",
+            "probability": 0.000115
+          }
+        ],
+        "summary": [
+          {
+            "kind": "false_merge",
+            "lost_in_blocking": 0,
+            "n": 28,
+            "put_right": 0,
+            "stratum": "tail"
+          },
+          {
+            "kind": "missed_merge",
+            "lost_in_blocking": 29,
+            "n": 104,
+            "put_right": 98,
+            "stratum": "tail"
+          },
+          {
+            "kind": "false_merge",
+            "lost_in_blocking": 0,
+            "n": 11,
+            "put_right": 0,
+            "stratum": "mid"
+          },
+          {
+            "kind": "missed_merge",
+            "lost_in_blocking": 23,
+            "n": 73,
+            "put_right": 61,
+            "stratum": "mid"
+          },
+          {
+            "kind": "false_merge",
+            "lost_in_blocking": 0,
+            "n": 36,
+            "put_right": 0,
+            "stratum": "head"
+          },
+          {
+            "kind": "missed_merge",
+            "lost_in_blocking": 24,
+            "n": 79,
+            "put_right": 79,
+            "stratum": "head"
+          },
+          {
+            "kind": "false_merge",
+            "lost_in_blocking": 0,
+            "n": 75,
+            "put_right": 0,
+            "stratum": "all"
+          },
+          {
+            "kind": "missed_merge",
+            "lost_in_blocking": 76,
+            "n": 256,
+            "put_right": 238,
+            "stratum": "all"
+          }
+        ]
+      },
+      "intervals": [
+        {
+          "high": null,
+          "low": null,
+          "n_nan": 1000,
+          "quantity": "b1_precision",
+          "stratum": "tail"
+        },
+        {
+          "high": 0.0,
+          "low": 0.0,
+          "n_nan": 0,
+          "quantity": "b1_recall",
+          "stratum": "tail"
+        },
+        {
+          "high": 0.0,
+          "low": 0.0,
+          "n_nan": 0,
+          "quantity": "b1_f1",
+          "stratum": "tail"
+        },
+        {
+          "high": 1.0,
+          "low": 1.0,
+          "n_nan": 0,
+          "quantity": "b2_precision",
+          "stratum": "tail"
+        },
+        {
+          "high": 0.32476,
+          "low": 0.084111,
+          "n_nan": 0,
+          "quantity": "b2_recall",
+          "stratum": "tail"
+        },
+        {
+          "high": 0.490293,
+          "low": 0.155171,
+          "n_nan": 0,
+          "quantity": "b2_f1",
+          "stratum": "tail"
+        },
+        {
+          "high": 0.972357,
+          "low": 0.447295,
+          "n_nan": 0,
+          "quantity": "b3_precision",
+          "stratum": "tail"
+        },
+        {
+          "high": 0.671334,
+          "low": 0.355701,
+          "n_nan": 0,
+          "quantity": "b3_recall",
+          "stratum": "tail"
+        },
+        {
+          "high": 0.75,
+          "low": 0.428097,
+          "n_nan": 0,
+          "quantity": "b3_f1",
+          "stratum": "tail"
+        },
+        {
+          "high": 1.0,
+          "low": 0.595222,
+          "n_nan": 0,
+          "quantity": "model_precision",
+          "stratum": "tail"
+        },
+        {
+          "high": 0.765728,
+          "low": 0.44569,
+          "n_nan": 0,
+          "quantity": "model_recall",
+          "stratum": "tail"
+        },
+        {
+          "high": 0.828072,
+          "low": 0.54659,
+          "n_nan": 0,
+          "quantity": "model_f1",
+          "stratum": "tail"
+        },
+        {
+          "high": 0.09531,
+          "low": 0.039313,
+          "n_nan": 0,
+          "quantity": "end_to_end_precision",
+          "stratum": "tail"
+        },
+        {
+          "high": 1.0,
+          "low": 0.923567,
+          "n_nan": 0,
+          "quantity": "end_to_end_recall",
+          "stratum": "tail"
+        },
+        {
+          "high": 0.173702,
+          "low": 0.075575,
+          "n_nan": 0,
+          "quantity": "end_to_end_f1",
+          "stratum": "tail"
+        },
+        {
+          "high": 0.09531,
+          "low": 0.039313,
+          "n_nan": 0,
+          "quantity": "end_to_end_no_dictionary_precision",
+          "stratum": "tail"
+        },
+        {
+          "high": 1.0,
+          "low": 0.923567,
+          "n_nan": 0,
+          "quantity": "end_to_end_no_dictionary_recall",
+          "stratum": "tail"
+        },
+        {
+          "high": 0.173702,
+          "low": 0.075575,
+          "n_nan": 0,
+          "quantity": "end_to_end_no_dictionary_f1",
+          "stratum": "tail"
+        },
+        {
+          "high": 0.040174,
+          "low": 0.024595,
+          "n_nan": 0,
+          "quantity": "end_to_end_no_guard_precision",
+          "stratum": "tail"
+        },
+        {
+          "high": 1.0,
+          "low": 0.923567,
+          "n_nan": 0,
+          "quantity": "end_to_end_no_guard_recall",
+          "stratum": "tail"
+        },
+        {
+          "high": 0.077187,
+          "low": 0.047961,
+          "n_nan": 0,
+          "quantity": "end_to_end_no_guard_f1",
+          "stratum": "tail"
+        },
+        {
+          "high": 0.828072,
+          "low": 0.54659,
+          "n_nan": 0,
+          "quantity": "model_minus_b1_f1",
+          "stratum": "tail"
+        },
+        {
+          "high": 0.482808,
+          "low": 0.258108,
+          "n_nan": 0,
+          "quantity": "model_minus_b2_f1",
+          "stratum": "tail"
+        },
+        {
+          "high": 0.186283,
+          "low": 0.042881,
+          "n_nan": 0,
+          "quantity": "model_minus_b3_f1",
+          "stratum": "tail"
+        },
+        {
+          "high": 0.715917,
+          "low": 0.423088,
+          "n_nan": 0,
+          "quantity": "model_minus_end_to_end_f1",
+          "stratum": "tail"
+        },
+        {
+          "high": 0.715917,
+          "low": 0.423088,
+          "n_nan": 0,
+          "quantity": "model_minus_end_to_end_no_dictionary_f1",
+          "stratum": "tail"
+        },
+        {
+          "high": 0.77089,
+          "low": 0.484459,
+          "n_nan": 0,
+          "quantity": "model_minus_end_to_end_no_guard_f1",
+          "stratum": "tail"
+        },
+        {
+          "high": null,
+          "low": null,
+          "n_nan": 1000,
+          "quantity": "b1_precision",
+          "stratum": "mid"
+        },
+        {
+          "high": 0.0,
+          "low": 0.0,
+          "n_nan": 0,
+          "quantity": "b1_recall",
+          "stratum": "mid"
+        },
+        {
+          "high": 0.0,
+          "low": 0.0,
+          "n_nan": 0,
+          "quantity": "b1_f1",
+          "stratum": "mid"
+        },
+        {
+          "high": 1.0,
+          "low": 1.0,
+          "n_nan": 0,
+          "quantity": "b2_precision",
+          "stratum": "mid"
+        },
+        {
+          "high": 0.231496,
+          "low": 0.058824,
+          "n_nan": 0,
+          "quantity": "b2_recall",
+          "stratum": "mid"
+        },
+        {
+          "high": 0.375958,
+          "low": 0.111111,
+          "n_nan": 0,
+          "quantity": "b2_f1",
+          "stratum": "mid"
+        },
+        {
+          "high": 0.98693,
+          "low": 0.666667,
+          "n_nan": 0,
+          "quantity": "b3_precision",
+          "stratum": "mid"
+        },
+        {
+          "high": 0.573636,
+          "low": 0.266123,
+          "n_nan": 0,
+          "quantity": "b3_recall",
+          "stratum": "mid"
+        },
+        {
+          "high": 0.70085,
+          "low": 0.4,
+          "n_nan": 0,
+          "quantity": "b3_f1",
+          "stratum": "mid"
+        },
+        {
+          "high": 1.0,
+          "low": 0.666667,
+          "n_nan": 0,
+          "quantity": "model_precision",
+          "stratum": "mid"
+        },
+        {
+          "high": 0.659344,
+          "low": 0.382294,
+          "n_nan": 0,
+          "quantity": "model_recall",
+          "stratum": "mid"
+        },
+        {
+          "high": 0.757751,
+          "low": 0.522837,
+          "n_nan": 0,
+          "quantity": "model_f1",
+          "stratum": "mid"
+        },
+        {
+          "high": 0.063643,
+          "low": 0.027793,
+          "n_nan": 0,
+          "quantity": "end_to_end_precision",
+          "stratum": "mid"
+        },
+        {
+          "high": 1.0,
+          "low": 0.762376,
+          "n_nan": 0,
+          "quantity": "end_to_end_recall",
+          "stratum": "mid"
+        },
+        {
+          "high": 0.119526,
+          "low": 0.053992,
+          "n_nan": 0,
+          "quantity": "end_to_end_f1",
+          "stratum": "mid"
+        },
+        {
+          "high": 0.063643,
+          "low": 0.027793,
+          "n_nan": 0,
+          "quantity": "end_to_end_no_dictionary_precision",
+          "stratum": "mid"
+        },
+        {
+          "high": 1.0,
+          "low": 0.762376,
+          "n_nan": 0,
+          "quantity": "end_to_end_no_dictionary_recall",
+          "stratum": "mid"
+        },
+        {
+          "high": 0.119526,
+          "low": 0.053992,
+          "n_nan": 0,
+          "quantity": "end_to_end_no_dictionary_f1",
+          "stratum": "mid"
+        },
+        {
+          "high": 0.034097,
+          "low": 0.020059,
+          "n_nan": 0,
+          "quantity": "end_to_end_no_guard_precision",
+          "stratum": "mid"
+        },
+        {
+          "high": 1.0,
+          "low": 0.762376,
+          "n_nan": 0,
+          "quantity": "end_to_end_no_guard_recall",
+          "stratum": "mid"
+        },
+        {
+          "high": 0.065945,
+          "low": 0.039328,
+          "n_nan": 0,
+          "quantity": "end_to_end_no_guard_f1",
+          "stratum": "mid"
+        },
+        {
+          "high": 0.757751,
+          "low": 0.522837,
+          "n_nan": 0,
+          "quantity": "model_minus_b1_f1",
+          "stratum": "mid"
+        },
+        {
+          "high": 0.48903,
+          "low": 0.309523,
+          "n_nan": 0,
+          "quantity": "model_minus_b2_f1",
+          "stratum": "mid"
+        },
+        {
+          "high": 0.189476,
+          "low": 0.007147,
+          "n_nan": 0,
+          "quantity": "model_minus_b3_f1",
+          "stratum": "mid"
+        },
+        {
+          "high": 0.681347,
+          "low": 0.441474,
+          "n_nan": 0,
+          "quantity": "model_minus_end_to_end_f1",
+          "stratum": "mid"
+        },
+        {
+          "high": 0.681347,
+          "low": 0.441474,
+          "n_nan": 0,
+          "quantity": "model_minus_end_to_end_no_dictionary_f1",
+          "stratum": "mid"
+        },
+        {
+          "high": 0.700044,
+          "low": 0.474729,
+          "n_nan": 0,
+          "quantity": "model_minus_end_to_end_no_guard_f1",
+          "stratum": "mid"
+        },
+        {
+          "high": null,
+          "low": null,
+          "n_nan": 1000,
+          "quantity": "b1_precision",
+          "stratum": "head"
+        },
+        {
+          "high": 0.0,
+          "low": 0.0,
+          "n_nan": 0,
+          "quantity": "b1_recall",
+          "stratum": "head"
+        },
+        {
+          "high": 0.0,
+          "low": 0.0,
+          "n_nan": 0,
+          "quantity": "b1_f1",
+          "stratum": "head"
+        },
+        {
+          "high": 1.0,
+          "low": 1.0,
+          "n_nan": 0,
+          "quantity": "b2_precision",
+          "stratum": "head"
+        },
+        {
+          "high": 0.3433,
+          "low": 0.182543,
+          "n_nan": 0,
+          "quantity": "b2_recall",
+          "stratum": "head"
+        },
+        {
+          "high": 0.51113,
+          "low": 0.308729,
+          "n_nan": 0,
+          "quantity": "b2_f1",
+          "stratum": "head"
+        },
+        {
+          "high": 0.91077,
+          "low": 0.466601,
+          "n_nan": 0,
+          "quantity": "b3_precision",
+          "stratum": "head"
+        },
+        {
+          "high": 0.797921,
+          "low": 0.502696,
+          "n_nan": 0,
+          "quantity": "b3_recall",
+          "stratum": "head"
+        },
+        {
+          "high": 0.803242,
+          "low": 0.500854,
+          "n_nan": 0,
+          "quantity": "b3_f1",
+          "stratum": "head"
+        },
+        {
+          "high": 0.97095,
+          "low": 0.656627,
+          "n_nan": 0,
+          "quantity": "model_precision",
+          "stratum": "head"
+        },
+        {
+          "high": 0.871799,
+          "low": 0.583735,
+          "n_nan": 0,
+          "quantity": "model_recall",
+          "stratum": "head"
+        },
+        {
+          "high": 0.877867,
+          "low": 0.652191,
+          "n_nan": 0,
+          "quantity": "model_f1",
+          "stratum": "head"
+        },
+        {
+          "high": 0.083775,
+          "low": 0.03375,
+          "n_nan": 0,
+          "quantity": "end_to_end_precision",
+          "stratum": "head"
+        },
+        {
+          "high": 1.0,
+          "low": 1.0,
+          "n_nan": 0,
+          "quantity": "end_to_end_recall",
+          "stratum": "head"
+        },
+        {
+          "high": 0.154598,
+          "low": 0.065297,
+          "n_nan": 0,
+          "quantity": "end_to_end_f1",
+          "stratum": "head"
+        },
+        {
+          "high": 0.083775,
+          "low": 0.03375,
+          "n_nan": 0,
+          "quantity": "end_to_end_no_dictionary_precision",
+          "stratum": "head"
+        },
+        {
+          "high": 1.0,
+          "low": 1.0,
+          "n_nan": 0,
+          "quantity": "end_to_end_no_dictionary_recall",
+          "stratum": "head"
+        },
+        {
+          "high": 0.154598,
+          "low": 0.065297,
+          "n_nan": 0,
+          "quantity": "end_to_end_no_dictionary_f1",
+          "stratum": "head"
+        },
+        {
+          "high": 0.041312,
+          "low": 0.022413,
+          "n_nan": 0,
+          "quantity": "end_to_end_no_guard_precision",
+          "stratum": "head"
+        },
+        {
+          "high": 1.0,
+          "low": 1.0,
+          "n_nan": 0,
+          "quantity": "end_to_end_no_guard_recall",
+          "stratum": "head"
+        },
+        {
+          "high": 0.079346,
+          "low": 0.043844,
+          "n_nan": 0,
+          "quantity": "end_to_end_no_guard_f1",
+          "stratum": "head"
+        },
+        {
+          "high": 0.877867,
+          "low": 0.652191,
+          "n_nan": 0,
+          "quantity": "model_minus_b1_f1",
+          "stratum": "head"
+        },
+        {
+          "high": 0.471599,
+          "low": 0.257657,
+          "n_nan": 0,
+          "quantity": "model_minus_b2_f1",
+          "stratum": "head"
+        },
+        {
+          "high": 0.219008,
+          "low": 0.017595,
+          "n_nan": 0,
+          "quantity": "model_minus_b3_f1",
+          "stratum": "head"
+        },
+        {
+          "high": 0.782151,
+          "low": 0.552273,
+          "n_nan": 0,
+          "quantity": "model_minus_end_to_end_f1",
+          "stratum": "head"
+        },
+        {
+          "high": 0.782151,
+          "low": 0.552273,
+          "n_nan": 0,
+          "quantity": "model_minus_end_to_end_no_dictionary_f1",
+          "stratum": "head"
+        },
+        {
+          "high": 0.815845,
+          "low": 0.594203,
+          "n_nan": 0,
+          "quantity": "model_minus_end_to_end_no_guard_f1",
+          "stratum": "head"
+        },
+        {
+          "high": null,
+          "low": null,
+          "n_nan": 1000,
+          "quantity": "b1_precision",
+          "stratum": "all"
+        },
+        {
+          "high": 0.0,
+          "low": 0.0,
+          "n_nan": 0,
+          "quantity": "b1_recall",
+          "stratum": "all"
+        },
+        {
+          "high": 0.0,
+          "low": 0.0,
+          "n_nan": 0,
+          "quantity": "b1_f1",
+          "stratum": "all"
+        },
+        {
+          "high": 1.0,
+          "low": 1.0,
+          "n_nan": 0,
+          "quantity": "b2_precision",
+          "stratum": "all"
+        },
+        {
+          "high": 0.293052,
+          "low": 0.132633,
+          "n_nan": 0,
+          "quantity": "b2_recall",
+          "stratum": "all"
+        },
+        {
+          "high": 0.453272,
+          "low": 0.234204,
+          "n_nan": 0,
+          "quantity": "b2_f1",
+          "stratum": "all"
+        },
+        {
+          "high": 0.921693,
+          "low": 0.504943,
+          "n_nan": 0,
+          "quantity": "b3_precision",
+          "stratum": "all"
+        },
+        {
+          "high": 0.685339,
+          "low": 0.412559,
+          "n_nan": 0,
+          "quantity": "b3_recall",
+          "stratum": "all"
+        },
+        {
+          "high": 0.750647,
+          "low": 0.480834,
+          "n_nan": 0,
+          "quantity": "b3_f1",
+          "stratum": "all"
+        },
+        {
+          "high": 0.973256,
+          "low": 0.666617,
+          "n_nan": 0,
+          "quantity": "model_precision",
+          "stratum": "all"
+        },
+        {
+          "high": 0.756503,
+          "low": 0.509632,
+          "n_nan": 0,
+          "quantity": "model_recall",
+          "stratum": "all"
+        },
+        {
+          "high": 0.818686,
+          "low": 0.611271,
+          "n_nan": 0,
+          "quantity": "model_f1",
+          "stratum": "all"
+        },
+        {
+          "high": 0.078509,
+          "low": 0.035681,
+          "n_nan": 0,
+          "quantity": "end_to_end_precision",
+          "stratum": "all"
+        },
+        {
+          "high": 1.0,
+          "low": 0.913043,
+          "n_nan": 0,
+          "quantity": "end_to_end_recall",
+          "stratum": "all"
+        },
+        {
+          "high": 0.145154,
+          "low": 0.068902,
+          "n_nan": 0,
+          "quantity": "end_to_end_f1",
+          "stratum": "all"
+        },
+        {
+          "high": 0.078509,
+          "low": 0.035681,
+          "n_nan": 0,
+          "quantity": "end_to_end_no_dictionary_precision",
+          "stratum": "all"
+        },
+        {
+          "high": 1.0,
+          "low": 0.913043,
+          "n_nan": 0,
+          "quantity": "end_to_end_no_dictionary_recall",
+          "stratum": "all"
+        },
+        {
+          "high": 0.145154,
+          "low": 0.068902,
+          "n_nan": 0,
+          "quantity": "end_to_end_no_dictionary_f1",
+          "stratum": "all"
+        },
+        {
+          "high": 0.036998,
+          "low": 0.023593,
+          "n_nan": 0,
+          "quantity": "end_to_end_no_guard_precision",
+          "stratum": "all"
+        },
+        {
+          "high": 1.0,
+          "low": 0.913043,
+          "n_nan": 0,
+          "quantity": "end_to_end_no_guard_recall",
+          "stratum": "all"
+        },
+        {
+          "high": 0.071357,
+          "low": 0.046089,
+          "n_nan": 0,
+          "quantity": "end_to_end_no_guard_f1",
+          "stratum": "all"
+        },
+        {
+          "high": 0.818686,
+          "low": 0.611271,
+          "n_nan": 0,
+          "quantity": "model_minus_b1_f1",
+          "stratum": "all"
+        },
+        {
+          "high": 0.45466,
+          "low": 0.296878,
+          "n_nan": 0,
+          "quantity": "model_minus_b2_f1",
+          "stratum": "all"
+        },
+        {
+          "high": 0.179469,
+          "low": 0.035794,
+          "n_nan": 0,
+          "quantity": "model_minus_b3_f1",
+          "stratum": "all"
+        },
+        {
+          "high": 0.721972,
+          "low": 0.504467,
+          "n_nan": 0,
+          "quantity": "model_minus_end_to_end_f1",
+          "stratum": "all"
+        },
+        {
+          "high": 0.721972,
+          "low": 0.504467,
+          "n_nan": 0,
+          "quantity": "model_minus_end_to_end_no_dictionary_f1",
+          "stratum": "all"
+        },
+        {
+          "high": 0.760337,
+          "low": 0.556793,
+          "n_nan": 0,
+          "quantity": "model_minus_end_to_end_no_guard_f1",
+          "stratum": "all"
+        }
+      ],
+      "masked": [
+        {
+          "ambiguous": 4,
+          "annotated": 100,
+          "both": 16,
+          "flagged": 16,
+          "marked_masked": 17,
+          "precision": 1.0,
+          "recall": 0.941176,
+          "stratum": "tail"
+        },
+        {
+          "ambiguous": 4,
+          "annotated": 100,
+          "both": 15,
+          "flagged": 15,
+          "marked_masked": 18,
+          "precision": 1.0,
+          "recall": 0.833333,
+          "stratum": "mid"
+        },
+        {
+          "ambiguous": 9,
+          "annotated": 276,
+          "both": 26,
+          "flagged": 26,
+          "marked_masked": 26,
+          "precision": 1.0,
+          "recall": 1.0,
+          "stratum": "head"
+        },
+        {
+          "ambiguous": 17,
+          "annotated": 476,
+          "both": 57,
+          "flagged": 57,
+          "marked_masked": 61,
+          "precision": 1.0,
+          "recall": 0.934426,
+          "stratum": "all"
+        }
+      ],
+      "model": {
+        "family": "logistic",
+        "frozen_inputs": {
+          "campus_dictionary.csv": "f2ef434bdbdc9e9d15011bf387436cda0495dcfcdc495b80ac1fc93d3eba3d21",
+          "site_gold_standard.csv": "97888e8adf33cdfe12d2e9a6cb00fe7195c94d905283a030106ca16a4096b8e3",
+          "site_split.csv": "3bcf60d8d2b888d988ce96f137e81b5035bf7fc7992902ef45f997df64d74358"
+        },
+        "out_of_fold": {
+          "f1": 0.838581,
+          "f1_fold_0": 0.939203,
+          "f1_fold_1": 0.699187,
+          "f1_fold_2": 0.774194,
+          "f1_fold_3": 0.823529,
+          "f1_fold_4": 0.932039,
+          "precision": 0.950316,
+          "recall": 0.750357
+        },
+        "strict_threshold": 0.6,
+        "threshold": 0.35,
+        "training_fingerprint": "bf17c7a4679be299645e8bd8f9833230b51cea672587a897fd1c82a2bb9cf88c",
+        "version": 2
+      },
+      "n_resamples": 1000,
+      "rerun_reason": null,
+      "seed": 42,
+      "skipped": [],
+      "systems": [
+        {
+          "f1": 0.0,
+          "n_pairs": 9315,
+          "n_positive": 253,
+          "precision": null,
+          "recall": 0.0,
+          "stratum": "tail",
+          "system": "b1"
+        },
+        {
+          "f1": 0.0,
+          "n_pairs": 6724,
+          "n_positive": 152,
+          "precision": null,
+          "recall": 0.0,
+          "stratum": "mid",
+          "system": "b1"
+        },
+        {
+          "f1": 0.0,
+          "n_pairs": 10296,
+          "n_positive": 284,
+          "precision": null,
+          "recall": 0.0,
+          "stratum": "head",
+          "system": "b1"
+        },
+        {
+          "f1": 0.0,
+          "n_pairs": 26335,
+          "n_positive": 689,
+          "precision": null,
+          "recall": 0.0,
+          "stratum": "all",
+          "system": "b1"
+        },
+        {
+          "f1": 0.307692,
+          "n_pairs": 9315,
+          "n_positive": 253,
+          "precision": 1.0,
+          "recall": 0.181818,
+          "stratum": "tail",
+          "system": "b2"
+        },
+        {
+          "f1": 0.252874,
+          "n_pairs": 6724,
+          "n_positive": 152,
+          "precision": 1.0,
+          "recall": 0.144737,
+          "stratum": "mid",
+          "system": "b2"
+        },
+        {
+          "f1": 0.390935,
+          "n_pairs": 10296,
+          "n_positive": 284,
+          "precision": 1.0,
+          "recall": 0.242958,
+          "stratum": "head",
+          "system": "b2"
+        },
+        {
+          "f1": 0.331719,
+          "n_pairs": 26335,
+          "n_positive": 689,
+          "precision": 1.0,
+          "recall": 0.198839,
+          "stratum": "all",
+          "system": "b2"
+        },
+        {
+          "f1": 0.592417,
+          "n_pairs": 9315,
+          "n_positive": 253,
+          "precision": 0.739645,
+          "recall": 0.494071,
+          "stratum": "tail",
+          "system": "b3"
+        },
+        {
+          "f1": 0.563877,
+          "n_pairs": 6724,
+          "n_positive": 152,
+          "precision": 0.853333,
+          "recall": 0.421053,
+          "stratum": "mid",
+          "system": "b3"
+        },
+        {
+          "f1": 0.682657,
+          "n_pairs": 10296,
+          "n_positive": 284,
+          "precision": 0.717054,
+          "recall": 0.651408,
+          "stratum": "head",
+          "system": "b3"
+        },
+        {
+          "f1": 0.628044,
+          "n_pairs": 26335,
+          "n_positive": 689,
+          "precision": 0.74502,
+          "recall": 0.542816,
+          "stratum": "all",
+          "system": "b3"
+        },
+        {
+          "f1": 0.693023,
+          "n_pairs": 9315,
+          "n_positive": 253,
+          "precision": 0.841808,
+          "recall": 0.588933,
+          "stratum": "tail",
+          "system": "model"
+        },
+        {
+          "f1": 0.652893,
+          "n_pairs": 6724,
+          "n_positive": 152,
+          "precision": 0.877778,
+          "recall": 0.519737,
+          "stratum": "mid",
+          "system": "model"
+        },
+        {
+          "f1": 0.780952,
+          "n_pairs": 10296,
+          "n_positive": 284,
+          "precision": 0.850622,
+          "recall": 0.721831,
+          "stratum": "head",
+          "system": "model"
+        },
+        {
+          "f1": 0.723475,
+          "n_pairs": 26335,
+          "n_positive": 689,
+          "precision": 0.852362,
+          "recall": 0.628447,
+          "stratum": "all",
+          "system": "model"
+        },
+        {
+          "f1": 0.108167,
+          "n_pairs": 9315,
+          "n_positive": 253,
+          "precision": 0.057255,
+          "recall": 0.976285,
+          "stratum": "tail",
+          "system": "end_to_end"
+        },
+        {
+          "f1": 0.076461,
+          "n_pairs": 6724,
+          "n_positive": 152,
+          "precision": 0.039886,
+          "recall": 0.921053,
+          "stratum": "mid",
+          "system": "end_to_end"
+        },
+        {
+          "f1": 0.096895,
+          "n_pairs": 10296,
+          "n_positive": 284,
+          "precision": 0.050914,
+          "recall": 1.0,
+          "stratum": "head",
+          "system": "end_to_end"
+        },
+        {
+          "f1": 0.095238,
+          "n_pairs": 26335,
+          "n_positive": 689,
+          "precision": 0.050067,
+          "recall": 0.973875,
+          "stratum": "all",
+          "system": "end_to_end"
+        },
+        {
+          "f1": 0.108167,
+          "n_pairs": 9315,
+          "n_positive": 253,
+          "precision": 0.057255,
+          "recall": 0.976285,
+          "stratum": "tail",
+          "system": "end_to_end_no_dictionary"
+        },
+        {
+          "f1": 0.076461,
+          "n_pairs": 6724,
+          "n_positive": 152,
+          "precision": 0.039886,
+          "recall": 0.921053,
+          "stratum": "mid",
+          "system": "end_to_end_no_dictionary"
+        },
+        {
+          "f1": 0.096895,
+          "n_pairs": 10296,
+          "n_positive": 284,
+          "precision": 0.050914,
+          "recall": 1.0,
+          "stratum": "head",
+          "system": "end_to_end_no_dictionary"
+        },
+        {
+          "f1": 0.095238,
+          "n_pairs": 26335,
+          "n_positive": 689,
+          "precision": 0.050067,
+          "recall": 0.973875,
+          "stratum": "all",
+          "system": "end_to_end_no_dictionary"
+        },
+        {
+          "f1": 0.060473,
+          "n_pairs": 9315,
+          "n_positive": 253,
+          "precision": 0.031203,
+          "recall": 0.976285,
+          "stratum": "tail",
+          "system": "end_to_end_no_guard"
+        },
+        {
+          "f1": 0.050161,
+          "n_pairs": 6724,
+          "n_positive": 152,
+          "precision": 0.025783,
+          "recall": 0.921053,
+          "stratum": "mid",
+          "system": "end_to_end_no_guard"
+        },
+        {
+          "f1": 0.058316,
+          "n_pairs": 10296,
+          "n_positive": 284,
+          "precision": 0.030034,
+          "recall": 1.0,
+          "stratum": "head",
+          "system": "end_to_end_no_guard"
+        },
+        {
+          "f1": 0.057128,
+          "n_pairs": 26335,
+          "n_positive": 689,
+          "precision": 0.029427,
+          "recall": 0.973875,
+          "stratum": "all",
+          "system": "end_to_end_no_guard"
+        }
+      ],
+      "verdict": {
+        "met": true,
+        "strata": {
+          "mid": {
+            "b1": {
+              "difference": 0.652893,
+              "high": 0.757751,
+              "low": 0.522837,
+              "verdict": "met"
+            },
+            "b2": {
+              "difference": 0.400019,
+              "high": 0.48903,
+              "low": 0.309523,
+              "verdict": "met"
+            },
+            "b3": {
+              "difference": 0.089016,
+              "high": 0.189476,
+              "low": 0.007147,
+              "verdict": "met"
+            }
+          },
+          "tail": {
+            "b1": {
+              "difference": 0.693023,
+              "high": 0.828072,
+              "low": 0.54659,
+              "verdict": "met"
+            },
+            "b2": {
+              "difference": 0.385331,
+              "high": 0.482808,
+              "low": 0.258108,
+              "verdict": "met"
+            },
+            "b3": {
+              "difference": 0.100606,
+              "high": 0.186283,
+              "low": 0.042881,
+              "verdict": "met"
+            }
+          }
+        }
+      }
+    }
+  ]
+}
