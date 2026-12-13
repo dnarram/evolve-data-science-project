@@ -26,9 +26,14 @@ classifier ("are these two names the same site?") on the test side of a hand ann
 stratum, against three baselines — plus the share of facility rows that can be given an
 identity at all.
 
-Recruitment prediction, the stop-reason classifier, portfolio optimization and the demo UI
-are **future work**. Their phase files are kept in `docs/plan/future/` and are not executed.
-Widening the scope means amending ADR-013 first.
+Recruitment prediction, the stop-reason classifier and portfolio optimization are **future
+work**. Their phase files are kept in `docs/plan/future/` and are not executed. Widening the
+scope means amending ADR-013 first.
+
+A minimal front end is in scope since the amendment of 2026-12-14: one flow, from an
+indication to the sites with their evidence and to one site's detail. It is designed in
+Deliverable 4 and implemented for the final project; its rules are ADR-018. The Streamlit
+demo of `future/phase-170-ui.md` is superseded and is not executed.
 
 ## Execution protocol
 
@@ -82,18 +87,26 @@ Widening the scope means amending ADR-013 first.
 | 22 | `phase-110-experience-profile.md` | Resolved sites of the cohort and the experience profile | Done: `reports/experience_profile.md`; its limitation goes into the deliverable |
 | 23 | `phase-115-deliverable-3.md` | Deliverable 3 document and its English version, notebook, figures, model card | Done, and audited before the tag |
 | 24 | `phase-116-version-2-groundwork.md` | Deliverable 3's records frozen; the audits' gaps fixed | In progress: the records are frozen and the gaps fixed; the C.H.U. normalization fix remains, because it changes Gold's fingerprints |
-| 25 | `phase-117-clustering-selection.md` | Clustering candidates C1 and C2 beside C0, chosen on the train side | Pending |
-| 26 | `phase-119-second-evaluation.md` | The chosen clustering on the test side already seen; resolution and profile | Pending |
+| 25 | `phase-117-clustering-selection.md` | The product's site key (B2, C0, C1 or C2) and its two signals of uncertainty, chosen and measured on the train side | Pending |
+| 26 | `phase-119-second-evaluation.md` | The chosen key's post-evaluation analysis, in its own record; resolution and profile | Pending |
+| 27 | `phase-124-mockup.md` | The front end's views and templates; the static mockup rendered from real output | Pending |
+| 28 | `phase-125-deliverable-4.md` | Deliverable 4 document and its English version; the audit before the tag | Pending |
 
 Orders 1 to 11 are the data and the labels, and close Deliverable 2. Orders 12 to 23 are
 the model, its evaluation and the product's output, and close Deliverable 3. Orders 24 to 26
-are version 2 (ADR-013, amended 2026-12-13): a clustering that does not chain.
+are version 2 (ADR-013, amended 2026-12-13 and 2026-12-14): the site key the product shows.
+Orders 27 and 28 are the front end's design, and close Deliverable 4.
 
 **Version 2's real run** keeps the same discipline. The code of phases 116, 117 and 119 is
 merged first, with phase 116's records recorded again. Then come the train-side choice of
-the clustering (R1), run 2 on the test side already seen (R2), and the resolution and
-profile (R3). Each waits for the author's order. If C0 wins at R1, version 2 stops there
-and says so. Nothing under `src/siteforge/entity_resolution/` changes from R1 onwards.
+the site key (R1), the post-evaluation analysis on the test side already seen (R2), and the
+resolution and profile (R3). Each waits for the author's order. After R1 the author reads
+the record, and the largest site's shares first, before R2 is ordered. Nothing under
+`src/siteforge/entity_resolution/` changes from R1 onwards.
+
+**The mockup's order.** The views and templates of phase 124 are written and tested on
+synthetic tables, and can be merged before R1. Its data record, pages and captures come
+after R3, because they show the resolved sites. The deliverable (125) comes last.
 
 **Reading the phase files.** Each phase file is the specification as it was executed. Where
 an amendment in `decisions.md` later changed a decision, the amendment prevails, and some
@@ -120,15 +133,16 @@ is in the table above.
 
 | Phase | What stays |
 |---|---|
-| `phase-160-api.md` | An API that resolves a name, lists sites by indication with their evidence, and returns one site |
-| `phase-180-reproducibility.md` | Packaging for that API and the final README |
+| `phase-160-api.md` | An API that resolves a name, lists sites by indication with their evidence, and returns one site; it serves the views and templates of phase 124 |
+| `phase-180-reproducibility.md` | Packaging for that API and its pages, and the final README |
 
 `phase-10-ingestion.md` is an optional offline alternative — restoring the AACT dump
 locally — and is not on the MVP path (ADR-002).
 
 Future work, in `docs/plan/future/`, not executed: `phase-100-labels.md`,
 `phase-120-model.md`, `phase-130-stop-classifier.md`, `phase-140-sensitivity.md`,
-`phase-150-optimization.md`, `phase-170-ui.md`.
+`phase-150-optimization.md`. `phase-170-ui.md` is kept there too, superseded by ADR-013's
+amendment of 2026-12-14.
 
 ## The human track
 

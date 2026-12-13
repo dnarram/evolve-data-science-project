@@ -143,7 +143,11 @@ Deliberately left out of the MVP, so that one decision can be demonstrated prope
   one trial, which the registry does not provide.
 - **A classifier of trials stopped for insufficient recruitment.**
 - **Choosing a set of sites under count, budget and geographic constraints.**
-- **A demo interface.**
+
+A minimal front end is in scope, and does not exist yet: one flow, from an indication to
+the sites with their evidence and to one site's detail. It is designed in Deliverable 4
+and implemented for the final project ([ADR-018](docs/plan/decisions.md)). A map, a time
+series and a second language stay out of it.
 
 ---
 

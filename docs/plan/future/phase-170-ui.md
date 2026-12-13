@@ -1,8 +1,10 @@
 # Phase 170 — Streamlit demo
 
-> **Status: future work (ADR-013).** This phase is outside the MVP and must not be
-> implemented. It is kept as it was designed in August 2026, before the scope was cut,
-> so paths, counts and cross-references in it may be out of date.
+> **Status: superseded (ADR-013, amended 2026-12-14).** This phase must not be
+> implemented. The MVP's front end is the minimal one of ADR-018, designed in phases 124
+> and 125; Streamlit stays out of the stack. The file is kept as it was designed in August
+> 2026, before the scope was cut, so paths, counts and cross-references in it may be out of
+> date.
 
 ## Goal
 
