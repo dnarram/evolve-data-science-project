@@ -229,7 +229,22 @@ and batch inference reads one CSV and writes another. GitHub Actions runs the qu
 on every pull request: tests, both notebooks and a training-to-prediction smoke test on
 synthetic pairs.
 
-To rebuild the data from the registry (about ten requests):
+To reproduce every reported figure exactly, the end-to-end ones included, use the frozen
+extract they come from. It is attached to the
+[`entrega-03` release](https://github.com/dnarram/evolve-data-science-project/releases/tag/entrega-03)
+as `studies.jsonl.gz`, with its attribution and checksums:
+
+```bash
+mkdir -p data/bronze && gunzip -c studies.jsonl.gz > data/bronze/studies.jsonl
+shasum -a 256 data/bronze/studies.jsonl   # equals "fingerprint" in data/manifests/bronze.json
+uv run siteforge pipeline --source bronze # the cohort's Silver and Gold, as the manifests record them
+```
+
+With the cohort's tables in place, `run_er_evaluation.py --verify` also checks blocking and
+the end-to-end figures, and `build_experience_profile.py` reproduces the resolution
+manifest. Neither writes anything.
+
+To extract today's data from the registry instead (about ten requests):
 
 ```bash
 uv run python scripts/extract_bronze.py   # writes data/bronze/ and refreshes the manifests
