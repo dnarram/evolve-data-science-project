@@ -681,14 +681,16 @@ Three candidates are fixed before any of them is measured:
 In all three, the campus dictionary is applied after clustering, as in version 1. B2, the
 normalized key of Deliverable 2, is reported beside them as a reference, not a candidate.
 
-**The choice uses the train side only.** The cohort's names are clustered whole; test-side
+**The choice uses the train side only** *(the rule is replaced by the amendment of
+2026-12-14 below)*. The cohort's names are clustered whole; test-side
 names enter without their labels. Each candidate is then scored end to end on the
 train-side pairs of `name_pairs`: pairwise precision, recall and F1, with the number of
 sites and the spellings of the largest. The candidate with the highest F1, rounded to three
 decimals, is chosen; a tie goes to the simpler, in the order C0, C1, C2. If C0 is chosen,
 version 2 changes nothing and says so.
 
-**Then the test side, already seen.** The chosen clustering is evaluated as run 2 of
+**Then the test side, already seen** *(replaced by the amendment of 2026-12-14 below: no
+run is appended)*. The chosen clustering is evaluated as run 2 of
 `reports/er_evaluation.json` (`--rerun`, ADR-006), beside run 1, which stays. The pairwise
 figures repeat run 1's, because the classifier is the same; the end-to-end figures are new.
 They are reported with their intervals as measured on a test side already seen. No success
@@ -706,6 +708,95 @@ test side.
 - **The phases added since the classification above.** Phases 74, 76, 78, 85, 92 and 115
   are core: the model and its evaluation, and Deliverable 3. Phases 116, 117 and 119 are
   core too: version 2.
+
+**Amended 2026-12-14 — the product's site key, its uncertainty, and a minimal front end.**
+Deliverable 4 asks for the design of the front end, and the final project for a working
+MVP. A front end cannot show the sites of version 1. This amendment fixes what the product
+will show, before any candidate is measured. It replaces the two paragraphs marked above
+in the amendment of 2026-12-13; the definitions of C0, C1 and C2 stand.
+
+It is written knowing version 1's results: end to end on the test side, C0 reached a
+precision of 0.050 and B2 an F1 of 0.332 (`reports/er_evaluation.md`), and one site
+gathered 3,255 spellings. So it is not a pre-registration in the strict sense. Every
+document that quotes its outcome says so.
+
+*The candidates*, from the simplest: B2, C0, C1 and C2. B2 is the normalized name of
+Deliverable 2 used as the key, with no clustering and no campus dictionary.
+
+*The choice, on the train side only.*
+
+- The cohort's names are resolved whole; test-side names enter without their labels.
+- Each candidate is scored end to end on the train-side pairs of `name_pairs`: pairwise
+  precision, recall and F1.
+- A candidate is **eligible** only if its precision is at least B2's minus 0.05.
+  - The margin is not a new number. It is 1 minus the guard level of 0.95 that this ADR
+    fixed before any name was annotated.
+  - It also equals the shortfall of the classifier's own out-of-fold precision (0.950,
+    `reports/training.json`).
+  - In words: a clustering may not add false merges to those the classifier already makes.
+- B2 is always eligible. Among the eligible, the highest F1 at three decimals is chosen; a
+  tie goes to the simpler. If no clustering is eligible, B2 is chosen.
+
+The clusterings are scored on pairs the classifier was fitted on, and B2 is not. That bias
+favours the clusterings, and the record says so.
+
+*Reported with the choice, deciding nothing:* for each candidate, the largest site's share
+of the named spellings and of the site–trial rows. After the choice, the author reads the
+chosen key's shares against B2's before anything else runs.
+
+*The test side.* No run is added to `reports/er_evaluation.json`, which keeps its single
+run. The test-side figures of the chosen key are a **post-evaluation analysis**. They go in
+their own record, `reports/er_post_evaluation.{json,md}`, labelled as computed on a test
+side already seen, and are never mixed with the evaluation's tables. No success criterion
+is set for them.
+
+*Two signals of uncertainty.* They use one constant that already exists, the champion's
+strict threshold (0.60). It is not tuned after the signals are measured.
+
+- **`strict_groups`**, per site: the number of groups its names fall into when only links
+  at or above the strict threshold are followed, before the campus dictionary. A site with
+  more than one is flagged as a possible mixture.
+- **`site_links`**, a table: the pairs of distinct sites joined by at least one pair of
+  names scoring at or above the strict threshold, and not merged. These are possible
+  unmerged variants. Their trials are never added together.
+
+What each signal means depends on the chosen key:
+
+- **Under a clustering**, the first signal is the relevant one. The second holds what the
+  clustering left apart.
+- **Under B2**, the first is always 1 and is not shown. The second is the real
+  uncertainty: a hospital split across keys. Every count is then a lower bound.
+- **Under B2 the trained model stays in the product**: it proposes the unmerged variants,
+  scores two names on request, and measures what merging would add.
+
+Both signals are measured when the key is chosen, on the train side only:
+
+- the precision of the pairs inside flagged sites against unflagged ones;
+- the share of `site_links` between train-side names that join one annotated site.
+
+If a signal does not separate, the deliverable says so.
+
+*What the table of sites says.* This is fixed here too, for both outcomes.
+
+- **Order.** By number of trials, descending; ties alphabetical.
+- **No rank column.** A rank would claim a precision that neither key has. The table is
+  labelled "ordered by demonstrated trials; not a ranking of sites".
+- **Under B2.** The count is headed "at least", with the caution "a hospital written in
+  several ways appears in several rows; see its possible unmerged variants".
+- **Under a clustering.** The caution is "each count depends on which names the model has
+  joined; see each site's spellings".
+
+*A minimal front end enters the MVP.*
+
+- **One flow.** An indication and, optionally, a phase; the sites with their evidence; one
+  site's detail.
+- **When.** It is designed in Deliverable 4 (phases 124 and 125) and implemented for the
+  final project. Phase 160, a front-end phase and phase 180 are rewritten before they run.
+- **What stays out.** A map, recruitment prediction, a portfolio, and Streamlit in the
+  stack.
+- **Phase 170.** `docs/plan/future/phase-170-ui.md` is superseded by this amendment and
+  is not executed.
+- **Rules.** The rules that bind the front end's code are ADR-018.
 
 **Resuming recruitment prediction** requires solving three problems first:
 
