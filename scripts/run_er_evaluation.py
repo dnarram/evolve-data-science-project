@@ -11,7 +11,8 @@ It needs the trained classifier, the registry snapshot that says which version i
 refuses a stale model, a changed frozen input and stale pairs (ADR-006).
 
 The test side is evaluated once: with a record in place the script refuses to run again,
-whatever ``--reports`` says, unless ``--rerun`` gives the reason, which the record keeps.
+whatever ``--reports`` says and wherever it runs from, unless ``--rerun`` gives the reason,
+which the record keeps.
 
 ``--verify`` is a reproduction, not a second evaluation: it recomputes with the frozen
 inputs, compares with the last entry of the record — fingerprints, counts and threshold
@@ -55,8 +56,10 @@ from siteforge.entity_resolution.evaluate import (
 from siteforge.entity_resolution.records import canonical, differences, read_record, write_record
 from siteforge.entity_resolution.similarity import BaselineScorer
 
-# The committed record: "evaluated once" is keyed to it, whatever --reports says.
-RECORD = Path("reports/er_evaluation.json")
+# The committed record: "evaluated once" is keyed to it, whatever --reports says and
+# whichever directory the script runs from (phase 74).
+ROOT = Path(__file__).resolve().parents[1]
+RECORD = ROOT / "reports" / "er_evaluation.json"
 BASELINE = "baseline"
 
 

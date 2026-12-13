@@ -1,5 +1,6 @@
 import json
 import math
+import shutil
 import subprocess
 import sys
 from dataclasses import replace
@@ -481,15 +482,21 @@ def _cohort(tmp_path: Path, champion: int = 2) -> Path:
     return data
 
 
+def _script(workspace: Path) -> Path:
+    """Copy the script into a workspace: it keys its record to the folder above its own."""
+    copy = workspace / "scripts" / SCRIPT.name
+    copy.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(SCRIPT, copy)
+    return copy
+
+
 def _run(tmp_path: Path, *extra: str) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
-        [sys.executable, str(SCRIPT), "--data", str(tmp_path / "data"),
+        [sys.executable, str(_script(tmp_path)), "--data", str(tmp_path / "data"),
          "--model", str(tmp_path / "model.joblib"), "--registry", str(tmp_path / "registry.json"),
          "--manifest", str(tmp_path / "manifest.json"),
          "--fixture", str(tmp_path / "er_cases.json"),
          "--reports", str(tmp_path / "reports"), *extra],
-        # Run from the workspace: from the repository root, the committed record of the real
-        # evaluation would make the script refuse, as it must (evaluated once, ADR-006).
         cwd=tmp_path, capture_output=True, text=True, check=False,
     )  # fmt: skip
 
@@ -584,12 +591,24 @@ def test_the_script_refuses_what_it_must(tmp_path: Path) -> None:
 
 
 def test_evaluated_once_does_not_depend_on_the_reports_directory(tmp_path: Path) -> None:
-    # The committed record exists: writing somewhere else is still a second evaluation.
+    # The record exists: writing somewhere else is still a second evaluation.
     (tmp_path / "reports").mkdir()
     (tmp_path / "reports" / "er_evaluation.json").write_text('{"runs": []}\n', encoding="utf-8")
     result = subprocess.run(
-        [sys.executable, str(SCRIPT), "--reports", str(tmp_path / "elsewhere")],
+        [sys.executable, str(_script(tmp_path)), "--reports", str(tmp_path / "elsewhere")],
         cwd=tmp_path, capture_output=True, text=True, check=False,
     )  # fmt: skip
     assert result.returncode != 0 and "evaluated once" in result.stderr
     assert not (tmp_path / "elsewhere").exists()
+
+
+def test_evaluated_once_does_not_depend_on_the_working_directory(tmp_path: Path) -> None:
+    # The repository's own script, run from elsewhere with a fresh --reports, still finds the
+    # committed record of the single evaluation and refuses (phase 74).
+    assert (ROOT / "reports" / "er_evaluation.json").exists()
+    result = subprocess.run(
+        [sys.executable, str(SCRIPT), "--reports", str(tmp_path / "fresh")],
+        cwd=tmp_path, capture_output=True, text=True, check=False,
+    )  # fmt: skip
+    assert result.returncode != 0 and "evaluated once" in result.stderr
+    assert not (tmp_path / "fresh").exists()
