@@ -488,7 +488,9 @@ def _run(tmp_path: Path, *extra: str) -> subprocess.CompletedProcess[str]:
          "--manifest", str(tmp_path / "manifest.json"),
          "--fixture", str(tmp_path / "er_cases.json"),
          "--reports", str(tmp_path / "reports"), *extra],
-        cwd=ROOT, capture_output=True, text=True, check=False,
+        # Run from the workspace: from the repository root, the committed record of the real
+        # evaluation would make the script refuse, as it must (evaluated once, ADR-006).
+        cwd=tmp_path, capture_output=True, text=True, check=False,
     )  # fmt: skip
 
 

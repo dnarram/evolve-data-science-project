@@ -75,8 +75,8 @@ Widening the scope means amending ADR-013 first.
 | 17 | `phase-78-tracking-registry.md` | Run records, the model registry with signature and aliases, promotion (ADR-017) | Done: `models/registry.json` (the trained model is the champion) |
 | 18 | `phase-85-batch-inference.md` | Batch prediction with typed contracts; the lifecycle smoke test in CI | Done |
 | 19 | `phase-80-er-clustering.md` | Canonical site identifiers | Code done; its real run is phase 110's |
-| 20 | `phase-90-er-evaluation.md` | Evaluation on the test side against three baselines | Code done; the run needs the author's order |
-| 21 | `phase-92-evaluation-record.md` | The evaluation's record, verdict, reproduction and error review | Code done; the run needs the author's order |
+| 20 | `phase-90-er-evaluation.md` | Evaluation on the test side against three baselines | Done: `reports/er_evaluation.md`; the criterion of ADR-013 is met |
+| 21 | `phase-92-evaluation-record.md` | The evaluation's record, verdict, reproduction and error review | Done, except the author's reading of the errors |
 | 22 | `phase-110-experience-profile.md` | Resolved sites of the cohort and the experience profile | Code done; the run comes after the evaluation, on the author's order |
 | 23 | `phase-115-deliverable-3.md` | Deliverable 3 document and its English version, notebook, figures, model card | Pending |
 
