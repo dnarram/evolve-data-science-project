@@ -16,46 +16,40 @@
 
 > This is the English version of the coursework document submitted in Spanish. The Spanish file is the graded deliverable; this version is provided for reference.
 
-This deliverable starts from the Gold of Deliverable 2: the table `name_pairs`, now with the whole sample annotated, 476 names from the three frequency strata. Every figure comes from a generated, committed record.
+This deliverable starts from the Gold of [Deliverable 2](02_data_and_preparation.md): the table `name_pairs`, now with the whole sample annotated, 476 names from the three frequency strata.
 
 ## 1. What problem the model solves
 
-**The feature.** The experience profile counts the trials each site took part in, but the registry does not identify sites: one hospital appears under dozens of spellings ("Hospital Universitari Vall d'Hebron", "Hosp Univ Vall D Hebron", "VHIO"…). Deterministic normalization only reduces the 5,735 distinct names to 3,607. Unless they are joined, a hospital's experience is split across its spellings and looks smaller than it is.
+**The feature.** A site's experience profile is the trials it took part in for an indication, with their identifiers (NCT). But the registry does not identify sites: one hospital appears under dozens of spellings ("Hospital Universitari Vall d'Hebron", "Hosp Univ Vall D Hebron"…). Deterministic normalization only reduces the 5,735 distinct names to 3,607. Unless they are joined, a hospital's experience is split across its spellings and looks smaller than it is.
 
-**Who uses it, and for what.** The sponsor of a small or mid-sized trial, or an academic group, looking for Spanish sites with experience in an indication. With the result they shortlist sites and see the trials (NCT) that prove it, instead of searching the registry by hand.
+**Who uses it, and for what.** It is used by the sponsor of a small or mid-sized trial, or an academic group, looking for Spanish sites with experience in an indication. With the result they shortlist sites and see the trials that prove that experience, without searching the registry by hand.
 
 **Type of problem.** Binary classification of pairs of names: do they designate the same site? A deterministic rule, not a learned one, then groups the pairs into sites.
 
 ## 2. Input and output data
 
-**Input.** Each row of `name_pairs` is a pair of annotated names on the same side of the split: 40,030 pairs. Training holds 701 positives and 12,994 negatives; test, 689 positives among 26,335. The model only uses three similarities between the two normalized names, from 0 to 1:
-
-| Variable | What it measures |
-|---|---|
-| `token_set` | The overlap of the two sets of words, regardless of order |
-| `jaro_winkler` | Character agreement, rewarding a common beginning |
-| `char_trigram` | The cosine between the counts of three-letter groups |
+**Input.** The annotation is split by site between training and test, and each row of `name_pairs` combines two annotated names of the same set: 40,030 pairs. Training holds 701 positives and 12,994 negatives; test, 689 positives among 26,335. The model only uses three similarities between the two normalized names, from 0 to 1: `token_set` (words in common, regardless of order), `jaro_winkler` (characters, rewarding a common beginning) and `char_trigram` (three-letter groups in common).
 
 **Target and output.** The target is `same_site`: true if the author annotated both names with the same site. The model returns a score from 0 to 1 and the decision "same site" when the score reaches the threshold.
 
-**Available at the moment of use.** Only the two names as the registry publishes them: normalization and similarities are computed on the fly. No variable depends on the label, the city or the trial.
+**Available at the moment of use.** Only the two names: normalization and similarities are computed on the spot, without the label, the city or the trial.
 
 **Leakage controls.**
-- Split **by site**: each annotated site is whole on the training side (44 sites, 166 names) or on the test side (64 sites, 230 names), so the model is measured on hospitals it has not seen.
+- Split **by site**: each annotated site is whole in training (44 sites, 166 names) or in test (64 sites, 230 names), so the model is measured on hospitals it has not seen.
 - Cross-validation is by site too, and the threshold is chosen out of fold.
-- Sample, labels, split and campus dictionary were frozen before the first fit; the test side was evaluated once.
-- The 2 names of test sites that served to develop the normalization enter no pair.
+- Sample, labels, split and campus dictionary (each research institute with its hospital) were frozen before the first fit; the test set was evaluated once.
+- The two names of test sites that served to develop the normalization enter no pair.
 - There are no geographic variables: the city is poorly recorded and does not prove identity.
 
 **Bias and quality.**
 - Only identifiable names are resolved: 70.6 % of facility rows.
-- The sample is stratified by frequency (276 frequent, 100 middle, 100 tail); results are given per stratum.
-- One person annotated: 61 names are sponsor placeholders and 17 are ambiguous.
+- The sample is stratified by frequency: 276 frequent names (10 occurrences or more), 100 middle (2 to 9) and 100 tail (one). Results are given per stratum.
+- One person annotated. Of the 476 names, 61 are sponsor placeholders that name no site ("Research Site") and 17 are ambiguous.
 - A single site supplies 19.7 % of the test positives.
 
 ## 3. Baseline and model selection
 
-Three references with no training and two models, measured on the same pairs:
+Three baselines with no training and two models, measured on the same pairs:
 
 - **B1**: the same name as registered.
 - **B2**: the same name after normalization.
@@ -63,9 +57,9 @@ Three references with no training and two models, measured on the same pairs:
 - **Logistic regression**: linear and interpretable.
 - **Boosted trees** (`HistGradientBoostingClassifier`): they capture non-linear relations.
 
-Each reference isolates one piece: the registry as it is (B1), normalization (B2) and the similarities without learning (B3). If the model does not beat B3, training adds nothing.
+Each baseline isolates one piece: the registry as it is, normalization, and the similarities without learning; if the model does not beat B3, training adds nothing.
 
-Both models use their default settings, with no hyperparameter search. Cross-validation has 5 folds by site inside the training side: 2,992 validating pairs, 701 positive. A pair of two different sites weighs 5.5, so that validation keeps the class balance of training. The selection rule was fixed before anything was fitted (ADR-013): the trees win only if their F1 exceeds the logistic regression's by more than the latter varies between folds.
+Both models use their default settings, with no hyperparameter search. Cross-validation has five folds by site inside the training set. Only pairs with both names in the same fold are validated: 2,992, among them the 701 positives. That is why each pair of two different sites weighs 5.5, which restores the class balance of training. The selection rule was fixed before anything was fitted (ADR-013): the trees win only if their F1 exceeds the logistic regression's by more than the latter varies between folds.
 
 | System | Precision | Recall | F1 | Threshold |
 |---|---|---|---|---|
@@ -75,21 +69,21 @@ Both models use their default settings, with no hyperparameter search. Cross-val
 | **Logistic regression** | 0.950 | 0.750 | **0.839** | 0.35 |
 | Boosted trees | 0.958 | 0.722 | 0.823 | 0.80 |
 
-*Table 1. Out-of-fold results, on the training side.*
+*Table 1. Out-of-fold results, on the training set.*
 
-The trees fall 0.015 short and the logistic regression varies by 0.240 between folds: **logistic regression is selected**, which is also the simpler model.
+The trees fall 0.015 short and the logistic regression varies by 0.240 between folds: **logistic regression is selected**.
 
 ![Out-of-fold F1 against the threshold](img/03_f1_by_threshold.png)
 
 *Figure 1. Out-of-fold F1 against the threshold, with the threshold each family chose.*
 
-**Calibration and coefficients.** The logistic regression's score is not a calibrated probability (Brier 0.020; trees, 0.016): no same-site pair reaches 0.95. The chain guard, which stops a weak link from joining two groups of 10 names or more, required 0.95. Before training it was amended to read that value as the observed share of correct links, which gives a strict threshold of 0.60. The Jaro-Winkler coefficient is negative in every fit (−7.942), because the three similarities are correlated; the variable is kept.
+**Calibration and coefficients.** The logistic regression's score is not a calibrated probability: no same-site pair reaches 0.95. The chain guard, which stops a weak link from joining two groups of 10 names or more, required 0.95. After the out-of-fold scores were seen, and before the final fit and the evaluation, it was amended to read that value as the observed share of correct links, which gives a strict threshold of 0.60. The Jaro-Winkler coefficient is negative in every fit (−7.942 in the final one), because the three similarities are correlated; the variable is kept.
 
-**Registry and promotion.** In the model registry (MLflow), version 1 is B3 and version 2 the logistic regression. The promotion rule compares their out-of-fold F1 on the same training pairs, 0.839 against 0.761. Version 2 became the champion before the evaluation.
+**Model registry.** In MLflow, the logistic regression (version 2) replaced B3 (version 1) as the model in use, the "champion", before the evaluation: its out-of-fold F1 was higher (0.839 against 0.761).
 
 ## 4. Validation and evaluation
 
-**Strategy.** The test side, 60 % of the sites, took part in nothing earlier and was evaluated **once**, with the champion already promoted. A verification mode repeats the computation and compares it without writing. The metrics are precision, recall and F1 of the class "same site", which is rare: between 2.3 % and 2.8 % of test pairs, depending on the stratum. Each figure has a 95 % interval over 1,000 resamples of test sites (figure 2), because the pairs of one site are not independent.
+**Strategy.** The test set, 64 of the 108 annotated sites, was used to fit or choose nothing and was evaluated **once**; `scripts/run_er_evaluation.py --verify` reproduces it without writing anything. The metrics are precision, recall and F1 of the class "same site", which is rare: 2.3 % to 2.8 % of test pairs. A false merge credits a site with trials that are not its own and a missed merge takes experience away from it; F1 balances both errors. Each figure has a 95 % interval over 1,000 resamples of test sites (figure 2), because the pairs of one site are not independent.
 
 | Stratum | B1 | B2 | B3 | Classifier |
 |---|---|---|---|---|
@@ -98,21 +92,21 @@ The trees fall 0.015 short and the logistic regression varies by 0.240 between f
 | Frequent | 0.000 | 0.391 | 0.683 | 0.781 |
 | All | 0.000 | 0.332 | 0.628 | 0.723 |
 
-*Table 2. F1 on the test side.*
+*Table 2. F1 on the test set. A pair's stratum is that of its less frequent name.*
 
-**Verdict of ADR-013: met.** In the middle and tail strata the classifier beats each baseline, and the interval of each difference excludes zero. The narrowest differences are against B3: 0.089 in the middle stratum (0.007 to 0.189) and 0.101 in the tail (0.043 to 0.186). Overall, against B3, precision rises from 0.745 to 0.852 and recall from 0.543 to 0.628.
+**Verdict: criterion met.** The success criterion, fixed before starting (ADR-013), requires beating the three baselines on F1 in the middle and tail strata, with an interval of the difference that excludes zero. It holds in all six cases. The smallest differences are against B3: 0.089 in the middle stratum (0.007 to 0.189) and 0.101 in the tail (0.043 to 0.186).
 
 ![Test-side F1 by stratum and system](img/03_f1_by_stratum.png)
 
-*Figure 2. Test-side F1 with its 95 % interval, by stratum.*
+*Figure 2. F1 on the test set, with its 95 % interval. The intervals of two systems overlap, but that of their difference, measured on the same resamples, excludes zero.*
 
-**From pair to site.** The product needs sites, not pairs. Blocking proposes candidate pairs, the classifier scores them, clustering joins them and the campus dictionary adds the research institutes. Blocking keeps 613 of the 689 positive test pairs (0.890). But end to end, precision falls to 0.050 at a recall of 0.974; without the guard, to 0.029. Clustering is transitive: a chain of links, each between similar names, is enough to join distinct hospitals. In the full cohort, the largest resolved site gathers 3,255 of the 5,735 distinct names. Among them are those of 12 de Octubre, La Paz, Clínico San Carlos, Gregorio Marañón, Virgen del Rocío and Vall d'Hebron, which the annotation keeps apart.
+**From pair to site.** Blocking chooses which pairs of the cohort to compare, the classifier scores them, clustering joins them and the campus dictionary adds the institutes. Blocking keeps 613 of the 689 positive test pairs (0.890). But end to end, precision falls to 0.050 at a recall of 0.974; without the guard, to 0.029. Clustering is transitive: a chain of links, each between similar names, is enough to join distinct hospitals. In the full cohort, the largest resolved site gathers 3,255 of the 5,735 distinct spellings, sponsor placeholders included. According to the profile's `sites` table, among them are those of 12 de Octubre, La Paz, Clínico San Carlos, Gregorio Marañón, Virgen del Rocío and Vall d'Hebron, which the annotation keeps apart.
 
 ![From facility rows to resolved sites](img/03_name_funnel.png)
 
-*Figure 3. The funnel of Deliverable 2, extended: 2,812 names assigned to a site form 384 resolved sites.*
+*Figure 3. The funnel of Deliverable 2, extended: 2,812 normalized names assigned to a site form 384 resolved sites, one of them chained.*
 
-**Errors.** On the test side there are 75 false merges and 256 missed merges; blocking never proposed 76 of the latter. The author read the 20 most confident false merges and the 20 least confident missed merges against a closed list of categories, fixed before the evaluation (phase 92):
+**Errors.** On the test set there are 75 false merges and 256 missed ones; blocking never proposed 76 of the latter. The author read the 20 false merges with the highest score and the 20 missed merges with the lowest score, against a closed list of categories fixed before the evaluation:
 
 | Category | False merges | Missed merges |
 |---|---|---|
@@ -120,33 +114,33 @@ The trees fall 0.015 short and the logistic regression varies by 0.240 between f
 | `abbreviation` | 0 | 13 |
 | `campus` | 0 | 7 |
 
-*Table 3. Reading of the errors, by category.*
+*Table 3. Reading of the errors: `generic`, a generic name; `abbreviation`, an acronym; `campus`, an institute or service against its hospital.*
 
-The false merges pair generic names that differ only by city, such as "Complejo Hospitalario Universitario de Vigo" and "Complexo Hospitalario Universitario", which does not even name one. The missed merges pair names with no word in common, all scoring 0.000: the acronym "IVO" against "Instituto Valenciano de Oncología", and "ICO Badalona", the oncology service housed in Hospital Germans Trias i Pujol. The campus dictionary cannot hold the ICO, because it has several sites. No reading puts the annotation in doubt, and none changes anything.
+The false merges pair generic names that differ only by city: 11 of the 20 include "Complexo Hospitalario Universitario", which does not even name one. The missed merges are only two sites, with names sharing no word and scoring 0.000: the acronym "IVO" against "Instituto Valenciano de Oncología", and "ICO Badalona" against "Hospital Germans Trias i Pujol", where that oncology service is housed. The city, excluded as poorly recorded, is a candidate for the next version. No reading puts the annotation in doubt.
 
 **Limitations.**
-- One person annotated the sample, and the test side is small: 64 sites, one of which supplies 19.7 % of the positives.
-- The interval against B3 in the middle stratum starts at 0.007: the improvement is real, but its size is uncertain.
-- Placeholder detection is always right (precision 1.000) but does not find them all (recall 0.934): those it misses pass for sites.
-- Calibration was only measured on the training side.
+- The test set is small: 64 sites.
+- The interval against B3 in the middle stratum starts at 0.007: the improvement is positive, but it may be small.
+- Some sponsor placeholders escape detection (recall 0.833 in the middle stratum and 0.941 in the tail) and pass for sites.
+- Selection optimized pairwise F1, not the quality of the sites that clustering produces.
 
 ## 5. Decision and use in the product
 
-**Chosen solution.** Logistic regression, version 2 of the registry. It won under the rule fixed in advance, it is the simpler model and, on the test side, it beats the three references where the product needs it most: infrequent names.
+**Chosen solution.** Logistic regression, version 2 of the model registry. It won under the rule fixed in advance, it is the simpler model and, on the test set, it beats the three baselines where the product needs it most: infrequent names, which are the majority.
 
-**What it improves.** Against B3, the best reference, test-side F1 rises from 0.628 to 0.723, with higher precision and higher recall: it joins more spellings of each hospital and makes fewer false merges.
+**What it improves.** Against B3, the best baseline, test-side F1 rises from 0.628 to 0.723; precision from 0.745 to 0.852, and recall from 0.543 to 0.628.
 
-**Is it enough for the MVP? Not yet.** The classifier meets its criterion; the whole system does not. In the profile example ("Carcinoma, Non-Small-Cell Lung", 279 trials), the chained site is credited with 274. The rules fixed before the evaluation (ADR-017) forbid changing anything in this deliverable. The next version will replace the clustering with one that does not chain, for example by applying the guard to every merge into a large group, and will be evaluated on a test side already seen, saying so.
+**Is it enough for the MVP? Not yet.** The classifier meets its criterion; the whole system does not. In the profile example ("Carcinoma, Non-Small-Cell Lung", 279 trials), the chained site is credited with 274. The rules fixed before the evaluation (ADR-017) forbid changing anything in this deliverable. The next version will replace the clustering with one that does not chain, for example by applying the guard to every merge into a large group, and will be evaluated on a test set already seen, which will be stated.
 
 **What the front end will consume.**
 
 | Output | Meaning | Caution |
 |---|---|---|
-| Score of a pair (0 to 1) and decision at threshold 0.35 | How much two names resemble the annotated pairs of one site | Not a calibrated probability: it depends on the class balance of the training pairs |
-| Resolved site: identifier, name and spellings | Which names the system treats as one hospital | Today it chains hospitals; a link is not a site until clustering decides |
-| Experience profile | Per site and indication, the number of trials and their NCT | Experience is not performance; the cohort is partial; blank or masked names get no prediction |
+| Score of a pair (0 to 1) and decision at threshold 0.35 | Confidence that they are the same site | Not calibrated: it reflects the class balance of training |
+| Resolved site: identifier, name and spellings | Which names the system treats as one hospital | Clustering forms it, and today it chains distinct hospitals |
+| Experience profile | Per site and indication (and phase, if asked), the number of trials and their NCT | Experience is not performance; the cohort is partial; blank names and sponsor placeholders get no prediction |
 
-Inference is batch: `scripts/predict_pairs.py` scores a file of pairs with the registry's champion. Notebook 02 reproduces the selection and the training from the committed annotation, with no local data.
+Inference is batch: `scripts/predict_pairs.py` scores a file of pairs with the champion of the model registry. Notebook 02 reproduces the selection and the training with no local data.
 
 ---
 
