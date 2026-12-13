@@ -31,3 +31,29 @@ def test_pipeline_without_the_records_fails(
     monkeypatch.setitem(cli.SOURCES, "bronze", missing)
     assert main(["pipeline", "--source", "bronze"]) == 1
     assert "extract_bronze.py" in capsys.readouterr().out
+
+
+def test_importing_the_package_switches_mlflow_telemetry_off() -> None:
+    # The suite and the scripts need no network (CONTRIBUTING.md): MLflow must not report
+    # usage. MLflow also stays quiet under a test runner or in CI, so those markers are
+    # removed to see what the package itself does; a value the user sets is kept.
+    import os
+    import subprocess
+    import sys
+
+    quiet = {"MLFLOW_DISABLE_TELEMETRY", "PYTEST_CURRENT_TEST", "CI", "GITHUB_ACTIONS"}
+    env = {k: v for k, v in os.environ.items() if k not in quiet and k != "DO_NOT_TRACK"}
+    probe = "import siteforge, mlflow.telemetry.utils as u; print(u.is_telemetry_disabled())"
+    result = subprocess.run(
+        [sys.executable, "-c", probe], env=env, capture_output=True, text=True, check=True
+    )
+    assert result.stdout.strip() == "True"
+    read = "import os, siteforge; print(os.environ['MLFLOW_DISABLE_TELEMETRY'])"
+    kept = subprocess.run(
+        [sys.executable, "-c", read],
+        env={**env, "MLFLOW_DISABLE_TELEMETRY": "false"},
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert kept.stdout.strip() == "false"

@@ -48,7 +48,7 @@ uv run pytest --nbmake notebooks/
 
 CI also audits the locked dependencies with `pip-audit` and scans every tracked file with
 `detect-secrets`. If a new file is flagged as a false positive, update `.secrets.baseline`
-with `uvx --from detect-secrets detect-secrets scan --baseline .secrets.baseline` and
+with `uvx --from detect-secrets==1.5.0 detect-secrets scan --baseline .secrets.baseline` and
 explain why in the pull request.
 
 ## Project rules
