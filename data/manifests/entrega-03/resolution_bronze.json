@@ -1,0 +1,31 @@
+{
+  "champion": {
+    "family": "logistic",
+    "role": "trained",
+    "version": 2
+  },
+  "example": {
+    "mesh_term": "Carcinoma, Non-Small-Cell Lung",
+    "sites": 54,
+    "trials": 279
+  },
+  "largest_site_variants": 3255,
+  "placeholder_shaped_sites": 2,
+  "site_keys": 2812,
+  "sites": 384,
+  "snapshot_id": "2026-12-09T10:00:05",
+  "tables": {
+    "site_experience": {
+      "fingerprint": "c3fa44d1b20fe6e1b5c5d5227c6a941e28e64401b645e1cf44f7c89917f117ae",
+      "rows": 5587
+    },
+    "site_resolution": {
+      "fingerprint": "1d734a566474cb726da2cf0b0607424d57511e5a44788ece2238174d7ccd40d2",
+      "rows": 2812
+    },
+    "sites": {
+      "fingerprint": "5c3b507914000686dbf51e958840397271c31930105bce6302e9c2110c0889d4",
+      "rows": 384
+    }
+  }
+}
