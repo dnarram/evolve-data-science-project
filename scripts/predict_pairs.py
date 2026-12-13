@@ -5,10 +5,10 @@ Usage:
 
 An example input is ``tests/fixtures/pair_requests.csv``. The input is a CSV with exactly two
 columns, ``name_a`` and ``name_b``: names as the registry gives them. The output adds, for
-each pair, what the model compared, a ``status``, the ``probability`` that the two names are
-one site, the decision ``same_site`` at the model's threshold, and the ``model_version`` that
-answered. The model is the registry's champion unless ``--model-uri`` names another version
-(ADR-017).
+each pair, what the model compared, a ``status``, the score ``probability`` that the two
+names are one site, the decision ``same_site`` at the model's threshold, and the
+``model_version`` that answered. The model is the registry's champion unless
+``--model-uri`` names another version (ADR-017).
 
 Read the score with care. It is a probability under the class balance of the annotated train
 pairs, not of arbitrary pairs. A link between two names is not yet a site: links are not
@@ -50,6 +50,9 @@ def main() -> None:
         requests = validate_requests(read_requests(args.input))
     except InvalidRequestError as error:
         print(f"Invalid input, nothing written: {error}", file=sys.stderr)
+        sys.exit(INVALID_INPUT)
+    except UnicodeDecodeError:
+        print("Invalid input, nothing written: the file is not UTF-8 text", file=sys.stderr)
         sys.exit(INVALID_INPUT)
     try:
         model, version = load_model(args.model_uri, args.tracking_uri)
