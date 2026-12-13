@@ -1,0 +1,71 @@
+# Model card: SiteForge pair classifier
+
+Every figure here is copied from a committed record: `reports/model_selection.json`, `reports/training.json`, `reports/er_evaluation.json`, `models/registry.json` or a manifest under `data/manifests/`.
+
+## Model
+
+| | |
+|---|---|
+| Name in the registry | `siteforge-pair-classifier`, version 2, alias `champion` |
+| Task | Binary classification of a pair of facility names: are they the same site? |
+| Family | Logistic regression (scikit-learn), default settings, no hyperparameter search |
+| Features | Three similarities between the two normalized names: `token_set`, `jaro_winkler`, `char_trigram` |
+| Output | `probability`, a score from 0 to 1, and `same_site`, true at 0.35 or more |
+| Chain guard | Strict threshold 0.60: a link below it never joins two sites of 10 names or more (ADR-013) |
+| Version 1 | Baseline B3, the mean of the three similarities at 0.85, with no training |
+| Inference | Batch: `scripts/predict_pairs.py` reads a CSV of `name_a`, `name_b` and loads the champion from the registry |
+
+## Intended use
+
+SiteForge reports which Spanish hospitals have experience in trials of an indication, with the trials (NCT identifiers) that prove it. The registry has no site identifier, so the same hospital appears under many names. The classifier scores pairs of names; a deterministic clustering joins them into sites. Its users are sponsors of small and mid-sized trials and academic groups choosing sites.
+
+It is not meant for names outside the cohort's language and country, for deciding anything about people, or for predicting how many patients a site will recruit.
+
+## Training data
+
+- **Source.** The Gold table `name_pairs` of Deliverable 2, from ClinicalTrials.gov as processed on 2026-12-09T10:00:05.
+- **Labels.** The author annotated a stratified sample of 476 names with their site. The annotation, the split and the campus dictionary were frozen before the first fit; their SHA-256 digests are recorded with the model in `models/registry.json`.
+- **Split.** By site: 44 sites and 166 names for training, 64 sites and 230 names for test.
+- **Training pairs.** 701 same-site pairs and 12,994 others.
+- **Validation.** Five folds by site inside the training side. A validating pair of two different sites weighs 5.5. The threshold is chosen out of fold.
+
+## Metrics
+
+Out of fold, on the training side (2,992 validating pairs, 701 same-site):
+
+| System | Precision | Recall | F1 |
+|---|---|---|---|
+| B3 | 0.932 | 0.643 | 0.761 |
+| Logistic regression | 0.950 | 0.750 | 0.839 |
+| Boosted trees, not selected | 0.958 | 0.722 | 0.823 |
+
+On the test side, evaluated once (26,335 pairs, 689 same-site). The F1 interval is 95 % over 1,000 resamples of test sites:
+
+| Pair stratum | F1, B3 | F1, classifier | Classifier's F1 interval | Difference with B3 (interval) |
+|---|---|---|---|---|
+| Middle | 0.564 | 0.653 | 0.523 to 0.758 | 0.089 (0.007 to 0.189) |
+| Tail | 0.592 | 0.693 | 0.547 to 0.828 | 0.101 (0.043 to 0.186) |
+
+The success criterion of ADR-013 is met: in the middle and tail strata, the classifier beats B1, B2 and B3, and every interval of the difference excludes zero. Over all test pairs, its F1 is 0.723 against B3's 0.628, with precision 0.852 and recall 0.628.
+
+## Limitations
+
+- **End to end, the system chains hospitals.** With blocking, clustering over the whole cohort and the campus dictionary, test-side precision falls to 0.050 at a recall of 0.974. The largest resolved site of the cohort gathers 3,255 of its 5,735 distinct names. The classifier is ready; the clustering is not.
+- **Small test side.** It has 64 sites, and the largest supplies 19.7 % of the positive pairs. The interval against B3 in the middle stratum starts at 0.007.
+- **One annotator**, and 17 names that even the annotation could not assign.
+- **Collinear features.** The coefficient of `jaro_winkler` is negative in every fit (−7.942). The feature is kept and the fact reported.
+- **Coverage.** Only 70.6 % of facility rows carry a name that can identify a site. Blank names and sponsor placeholders get no prediction. Placeholder detection has precision 1.000 and recall 0.934.
+
+## What the score is not
+
+- **Not a calibrated probability.** It is learned under the class balance of the annotated training pairs. No same-site pair reaches 0.95, which is why the chain guard reads its 0.95 through calibration (Brier 0.020).
+- **Not a site.** A link between two names becomes a site only when clustering decides.
+- **Not performance.** Experience in trials says where a site has worked, not how many patients it will recruit.
+
+## Ethics and data
+
+The extraction requests no field that names a person (ADR-015). Facility names that carry a physician's title are institutions' names as the registry publishes them; they are withheld from every generated report. The data are used under the ClinicalTrials.gov Terms and Conditions.
+
+## Reproduce
+
+`notebooks/02_pair_classifier.ipynb` refits the selection and the training from the committed annotation and checks both records, with no local data. With the cohort extracted, `scripts/run_er_evaluation.py --verify` reproduces the evaluation and writes nothing.

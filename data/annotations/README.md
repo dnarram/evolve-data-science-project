@@ -13,6 +13,7 @@ classifier (ADR-006, ADR-013 in `docs/plan/decisions.md`). Nobody labels a pair 
 | `site_gold_standard.csv` | Your copy of the template, with your annotations | You |
 | `campus_dictionary.csv` | Research institutes and foundations, with their parent hospital (HUMAN-01) | You decide each row |
 | `site_split.csv` | Which side, train or test, each site is on | The split script, when you decide (phase 55) |
+| `error_review.csv` | The classifier's 20 most confident false merges and 20 least confident missed merges, to read (phase 92) | You fill `category` and `reason` |
 
 ## Columns
 
@@ -116,6 +117,35 @@ One institute token maps to one hospital. An institute with several sites, such 
 Institut Català d'Oncologia (Bellvitge, Badalona, Girona), cannot be expressed and must not
 be listed: its row would pull every one of its sites into a single hospital. Annotate each
 of its sites as its own `site_id` instead.
+
+## Error review (phase 92)
+
+After the single evaluation, `error_review.csv` lists the classifier's 20 most confident
+false merges and 20 least confident missed merges on the test side. The names and their
+order are copied from `reports/er_evaluation.json`. Read each pair and give it **one**
+category from the closed list below. The list was fixed in phase 92 before any error
+existed.
+
+| Category | Meaning |
+|---|---|
+| `abbreviation` | An acronym or shortened form against the full name |
+| `language` | The same name in Spanish, Catalan, Galician, Basque or English |
+| `campus` | A research institute or foundation against its hospital (ADR-003) |
+| `appended` | A department, a sponsor code or a city added to the name |
+| `generic` | A name shared by several hospitals, or too generic to tell |
+| `same_group` | Two hospitals of one group or network |
+| `typo` | A misspelling |
+| `doubtful_label` | The reading puts the annotation itself in doubt |
+| `other` | None of the above; write a one-line reason in `reason` |
+
+Write the category exactly as in the table, in lower case. `reason` is required for
+`other` and optional otherwise. Edit only `category` and `reason`: do not add, delete,
+reorder or rename rows or columns. Save as CSV in UTF-8; commas or semicolons are both
+read.
+
+Reading the errors changes nothing (ADR-006, ADR-017): no label, dictionary entry,
+threshold or code. A `doubtful_label` is listed in Deliverable 3 and left as it is. The
+file is committed byte for byte as you save it.
 
 ## Source and terms
 

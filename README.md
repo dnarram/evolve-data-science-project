@@ -35,6 +35,7 @@ them.
 |---|---|---|---|---|
 | 1 | Initial product ideas | Submitted | [`docs/entregas/01_ideas_producto.md`](docs/entregas/01_ideas_producto.md) | [`docs/en/01_product_ideas.md`](docs/en/01_product_ideas.md) |
 | 2 | Data and preparation | Ready for submission | [`docs/entregas/02_datos_y_preparacion.md`](docs/entregas/02_datos_y_preparacion.md) | [`docs/en/02_data_and_preparation.md`](docs/en/02_data_and_preparation.md) |
+| 3 | Machine learning | In preparation | [`docs/entregas/03_machine_learning.md`](docs/entregas/03_machine_learning.md) | [`docs/en/03_machine_learning.md`](docs/en/03_machine_learning.md) |
 
 Everything outside `docs/entregas/` is written in English.
 
@@ -66,9 +67,11 @@ Every decision is recorded as a short ADR in
 | Candidate generation: which pairs of names are worth comparing | Built |
 | Name similarities, and the untrained baseline built on them | Built |
 | Annotation sample, guide and train/test split by site | Built — [guide](data/annotations/README.md) |
-| Pair classifier, clustering into sites and evaluation against the baselines | Code built and tested on synthetic pairs; not yet run on real labels |
 | Hand annotation of the 476 sampled names | Done: the three strata are annotated and split by site in two rounds |
-| A trained model and its measured results | Not yet: nothing has been trained |
+| Model selection, training, registry and promotion, on the train side | Done — [selection](reports/model_selection.md), [training](reports/training.md), [registry snapshot](models/registry.json), [model card](docs/model_card.md), [notebook](notebooks/02_pair_classifier.ipynb) |
+| The single evaluation on the test side | Done — [`reports/er_evaluation.md`](reports/er_evaluation.md) |
+| Batch inference with the registered model | Built — `scripts/predict_pairs.py` |
+| Resolved sites of the cohort and the experience profile | Run — [example](reports/experience_profile.md); end to end, the clustering still chains hospitals |
 
 ### Measured so far
 
@@ -86,6 +89,16 @@ On the full cohort, data of 2026-12-09 ([manifest](data/manifests/pipeline_bronz
 | Split by site, in two rounds | 44 sites in training, 64 in test |
 | Labelled name pairs | 40,030: 13,695 for training (701 positive) and 26,335 for test (689 positive). Two names the system was developed on belong to test-side sites and enter no pair |
 
+The model, from the committed records:
+
+| Measure | Value |
+|---|---|
+| Selected model | Logistic regression on three name similarities; out-of-fold F1 0.839 against 0.823 for boosted trees and 0.761 for the untrained baseline B3 ([selection](reports/model_selection.md)) |
+| Test-side F1, middle stratum | 0.653 against B3's 0.564; difference 0.089 (95 % interval 0.007 to 0.189) |
+| Test-side F1, tail stratum | 0.693 against B3's 0.592; difference 0.101 (95 % interval 0.043 to 0.186) |
+| Success criterion of ADR-013 | Met: the classifier beats all three baselines in both strata, every interval excluding zero ([evaluation](reports/er_evaluation.md)) |
+| End to end: blocking, clustering and campus dictionary | Precision 0.050 at recall 0.974: clustering chains distinct hospitals. The largest resolved site gathers 3,255 of the 5,735 names ([profile example](reports/experience_profile.md)) |
+
 ### Known limitations, stated up front
 
 - **Experience is not performance.** The registry publishes enrollment per trial, not per
@@ -98,6 +111,10 @@ On the full cohort, data of 2026-12-09 ([manifest](data/manifests/pipeline_bronz
   6,046): it leaves out non-interventional studies, trials before 2010 and, above all,
   trials whose enrollment figure is still an estimate. Ongoing experience is therefore
   missing.
+- **The resolved sites are not yet usable.** The classifier meets its criterion, but the
+  clustering that turns its links into sites is transitive and chains distinct hospitals
+  into one site. Under ADR-017 nothing changes after the evaluation; a clustering that does
+  not chain is the next version's work.
 - **Coordinates are municipal centroids**, not site locations: the Madrid centroid alone
   carries 5,400 rows and 1,457 distinct names. They may suggest which names to compare,
   never that two names are the same site.
@@ -135,9 +152,10 @@ Deliberately left out of the MVP, so that one decision can be demonstrated prope
 ├── src/siteforge/         # Application code
 ├── tests/                 # Test suite; runs with no network and no local data
 ├── scripts/               # Thin command-line entry points
-├── notebooks/             # A narrated walkthrough from Bronze to Gold
+├── notebooks/             # Narrated walkthroughs: Bronze to Gold, and the pair classifier
 ├── data/                  # Ignored by git, except manifests, a small sample and annotations
-├── reports/               # Generated reports
+├── models/                # The registry snapshot; the trained model itself is not versioned
+├── reports/               # Generated reports and records
 └── docs/
     ├── entregas/          # Coursework deliverables (Spanish, as submitted)
     ├── en/                # English versions of deliverables
@@ -173,6 +191,37 @@ uv run pytest -q                          # the suite runs offline too
 The demo writes its tables and a manifest to `data/sample_run/`. The
 [notebook](notebooks/01_bronze_to_gold.ipynb) walks through the same flow step by step.
 
+### Train the model and get a prediction
+
+The labelled pairs are built from the committed annotation, so the sample run above is
+enough to train. Each command compares what it computes with the committed record and
+writes nothing under `reports/` or `models/`:
+
+```bash
+uv run python scripts/select_model.py --pairs data/sample_run/gold/name_pairs.parquet --annotation-final
+uv run python scripts/train_pair_classifier.py --pairs data/sample_run/gold/name_pairs.parquet --annotation-final
+uv run python scripts/promote_model.py --promote   # the champion, by ADR-017's rule
+uv run python scripts/predict_pairs.py --input tests/fixtures/pair_requests.csv --out predictions.csv
+uv run python scripts/run_er_evaluation.py --verify   # the evaluation's pairwise part, reproduced
+```
+
+Inference is **batch**: `predict_pairs.py` reads a CSV of `name_a` and `name_b`, loads the
+registry's `champion` and writes, for each pair, both normalized names, the score
+(`probability`), the decision (`same_site`) and the model version. An invalid input stops
+it with exit code 2 and nothing written.
+
+A run leaves:
+
+- the trained model in `models/pair_classifier.joblib`;
+- an MLflow store in `mlflow.db` with the runs, their artifacts and the registered versions.
+  The registered model has a signature, and the aliases are `champion` and `challenger`.
+  Inspect it with `uv run mlflow ui --backend-store-uri sqlite:///mlflow.db`.
+
+Neither is versioned. What is versioned is the evidence: `reports/model_selection.json`,
+`reports/training.json` and `models/registry.json`. They hold the data snapshot, the
+training fingerprint, the digests of the frozen annotation, the threshold and the metrics.
+The [model card](docs/model_card.md) summarizes them.
+
 To rebuild the data from the registry (about ten requests):
 
 ```bash
@@ -203,11 +252,15 @@ The scripts under `scripts/` are thin entry points; all logic is in the package:
 |---|---|
 | `extract_bronze.py` | Extracts the cohort from the registry and writes the manifests and the sample |
 | `run_eda.py` | Rebuilds the data-quality report from the Bronze extract |
-| `make_figures.py` | Redraws the figures of Deliverable 2 from the pipeline manifest |
+| `make_figures.py` | Redraws the figures of Deliverables 2 and 3 from the committed manifests and records |
 | `sample_gold_standard.py` | Draws the annotation sample; it refuses to overwrite the committed template |
 | `split_gold_standard.py` | Assigns annotated sites to train or test. A dry run unless `--round N` is given |
-| `train_pair_classifier.py` | Trains the pair classifier. It refuses to run without `--annotation-final`, because training freezes the annotation |
-| `run_er_evaluation.py` | Evaluates once on the test side. It refuses to replace an existing report without `--rerun "reason"` |
+| `select_model.py` | Compares the baselines and the two model families in the train-side cross-validation, and applies the selection rule |
+| `train_pair_classifier.py` | Trains the selected family and registers it. It refuses to run without `--annotation-final`, because training freezes the annotation |
+| `promote_model.py` | Decides whether the challenger becomes the champion. A dry run unless `--promote` is given |
+| `predict_pairs.py` | Scores a CSV of name pairs with the registry's champion, in batch |
+| `run_er_evaluation.py` | Evaluates once on the test side. It refuses a second run without `--rerun "reason"`; `--verify` reproduces it and writes nothing |
+| `build_experience_profile.py` | Resolves the cohort's names into sites with the champion and writes the profile example |
 | `build_fixtures.py` | Built the frozen test fixture; it refuses to rebuild it without `--refreeze` |
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the project's rules and the pull-request

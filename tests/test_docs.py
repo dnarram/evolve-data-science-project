@@ -1,6 +1,8 @@
 """The documents a reader follows: their links resolve and their figures agree (phase 108)."""
 
+import csv
 import hashlib
+import io
 import json
 import re
 from collections import Counter
@@ -11,12 +13,18 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 SPANISH = ROOT / "docs" / "entregas" / "02_datos_y_preparacion.md"
 ENGLISH = ROOT / "docs" / "en" / "02_data_and_preparation.md"
+SPANISH_3 = ROOT / "docs" / "entregas" / "03_machine_learning.md"
+ENGLISH_3 = ROOT / "docs" / "en" / "03_machine_learning.md"
+MODEL_CARD = ROOT / "docs" / "model_card.md"
 LINKED_DOCUMENTS = (
     ROOT / "README.md",
     ROOT / "data" / "README.md",
     ROOT / "docs" / "data" / "data_dictionary.md",
     SPANISH,
     ENGLISH,
+    SPANISH_3,
+    ENGLISH_3,
+    MODEL_CARD,
 )
 SECTIONS = (
     "## 1. Qué datos necesita el producto",
@@ -25,6 +33,19 @@ SECTIONS = (
     "## 4. Del dato bruto al dato utilizable",
     "## 5. Riesgos y limitaciones",
 )
+# The brief of Deliverable 3 fixes its five headings word for word (phase 115).
+SECTIONS_3 = (
+    "## 1. Qué problema resuelve el modelo",
+    "## 2. Datos de entrada y salida",
+    "## 3. Baseline y selección de modelos",
+    "## 4. Validación y evaluación",
+    "## 5. Decisión y uso en el producto",
+)
+# Each deliverable: its graded Spanish file, its English version and its five headings.
+DELIVERABLES = {
+    "2": (SPANISH, ENGLISH, SECTIONS),
+    "3": (SPANISH_3, ENGLISH_3, SECTIONS_3),
+}
 _LINK = re.compile(r"\]\(([^)\s]+)\)")
 _NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
 
@@ -47,9 +68,11 @@ def _numbers(document: Path, thousands: str, decimal: str) -> Counter[str]:
     return Counter(group.sub("", token).replace(decimal, ".") for token in _NUMBER.findall(visible))
 
 
-def test_both_versions_of_deliverable_2_hold_the_same_numbers() -> None:
-    spanish = _numbers(SPANISH, thousands=".", decimal=",")
-    english = _numbers(ENGLISH, thousands=",", decimal=".")
+@pytest.mark.parametrize("number", sorted(DELIVERABLES))
+def test_both_versions_of_a_deliverable_hold_the_same_numbers(number: str) -> None:
+    graded, translation, _ = DELIVERABLES[number]
+    spanish = _numbers(graded, thousands=".", decimal=",")
+    english = _numbers(translation, thousands=",", decimal=".")
     assert spanish - english == Counter(), "only in the Spanish version"
     assert english - spanish == Counter(), "only in the English version"
 
@@ -60,13 +83,15 @@ def test_number_formats_are_read_as_the_same_value() -> None:
     assert re.sub(r"\.(?=\d{3}(?!\d))", "", "2.0.5") == "2.0.5"
 
 
-def test_deliverable_2_has_its_five_sections_in_order() -> None:
+@pytest.mark.parametrize("number", sorted(DELIVERABLES))
+def test_a_deliverable_has_its_five_sections_in_order(number: str) -> None:
+    graded, _, sections = DELIVERABLES[number]
     headings = [
         line
-        for line in SPANISH.read_text(encoding="utf-8").splitlines()
+        for line in graded.read_text(encoding="utf-8").splitlines()
         if re.match(r"## \d\. ", line)
     ]
-    assert headings == list(SECTIONS)
+    assert headings == list(sections)
 
 
 def test_section_5_has_three_to_five_lines() -> None:
@@ -76,9 +101,11 @@ def test_section_5_has_three_to_five_lines() -> None:
     assert 3 <= len(lines) <= 5
 
 
-def test_the_english_version_points_to_the_graded_document() -> None:
-    text = ENGLISH.read_text(encoding="utf-8")
-    assert "(../entregas/02_datos_y_preparacion.md)" in text
+@pytest.mark.parametrize("number", sorted(DELIVERABLES))
+def test_the_english_version_points_to_the_graded_document(number: str) -> None:
+    graded, translation, _ = DELIVERABLES[number]
+    text = translation.read_text(encoding="utf-8")
+    assert f"(../entregas/{graded.name})" in text
     assert "The Spanish file is the graded deliverable" in text
 
 
@@ -152,3 +179,127 @@ def test_notebook_02_never_scores_the_test_side() -> None:
     assert not [name for name in TEST_SIDE_SCORING if name in text]
     # It reads the test side's figures from the record instead.
     assert "reports/er_evaluation.json" in text
+
+
+def _words(document: Path) -> int:
+    """Count words as Deliverable 2 did: tokens holding a letter or a digit, tables included."""
+    return sum(
+        1 for token in document.read_text(encoding="utf-8").split() if re.search(r"\w", token)
+    )
+
+
+def test_deliverable_3_keeps_to_2000_words() -> None:
+    assert _words(SPANISH_3) <= 2000
+    assert _words(SPANISH) == 2000  # the count that Deliverable 2 was held to
+
+
+# The committed records Deliverable 3 and the model card may quote (phase 115).
+RECORDS_3 = (
+    ROOT / "reports" / "model_selection.json",
+    ROOT / "reports" / "training.json",
+    ROOT / "reports" / "er_evaluation.json",
+    ROOT / "models" / "registry.json",
+    ROOT / "data" / "manifests" / "resolution_bronze.json",
+    ROOT / "data" / "manifests" / "pipeline_bronze.json",
+)
+# Their Markdown renderings, which hold a few counts the JSON keeps as lists.
+RENDERED_3 = (
+    ROOT / "reports" / "model_selection.md",
+    ROOT / "reports" / "training.md",
+    ROOT / "reports" / "er_evaluation.md",
+    ROOT / "reports" / "experience_profile.md",
+)
+
+
+def _record_figures() -> set[str]:
+    """Return every figure of the records, in each form a document may quote it."""
+    figures: set[str] = set()
+    for path in RENDERED_3:
+        figures |= set(_numbers(path, thousands=",", decimal="."))
+    for path in RECORDS_3:
+        for leaf in _leaves(json.loads(path.read_text(encoding="utf-8"))):
+            if isinstance(leaf, bool) or leaf is None:
+                continue
+            if isinstance(leaf, int):
+                figures.add(str(leaf))
+            elif isinstance(leaf, float):
+                # as recorded; a metric to three decimals; a threshold to two; a percentage
+                figures |= {str(abs(leaf)), f"{abs(leaf):.3f}", f"{abs(leaf):.2f}"}
+                figures.add(f"{leaf * 100:.1f}")
+    return figures
+
+
+@pytest.mark.parametrize(
+    ("document", "thousands", "decimal"),
+    [(SPANISH_3, ".", ","), (ENGLISH_3, ",", "."), (MODEL_CARD, ",", ".")],
+    ids=["spanish", "english", "model_card"],
+)
+def test_every_figure_of_deliverable_3_is_in_a_committed_record(
+    document: Path, thousands: str, decimal: str
+) -> None:
+    quoted = _numbers(document, thousands=thousands, decimal=decimal)
+    figures = {n for n in quoted if "." in n or int(n) > 100}
+    assert figures - _record_figures() - RECORDED_ELSEWHERE == set()
+
+
+# --- the author's error review (phase 92) ------------------------------------------------------
+
+ERROR_REVIEW = ROOT / "data" / "annotations" / "error_review.csv"
+# Phase 92's closed list, fixed before any error existed.
+CATEGORIES = (
+    "abbreviation",
+    "language",
+    "campus",
+    "appended",
+    "generic",
+    "same_group",
+    "typo",
+    "doubtful_label",
+    "other",
+)
+KINDS = {"false_merge": "false_merges", "missed_merge": "missed_merges"}
+
+
+def _review() -> list[dict[str, str]]:
+    """Read the review as the author saved it: UTF-8, commas or semicolons."""
+    text = ERROR_REVIEW.read_text(encoding="utf-8-sig")
+    dialect = csv.Sniffer().sniff(text.splitlines()[0], delimiters=",;")
+    return list(csv.DictReader(io.StringIO(text), dialect=dialect))
+
+
+def test_the_review_holds_the_errors_of_the_record_in_order() -> None:
+    run = json.loads((ROOT / "reports" / "er_evaluation.json").read_text(encoding="utf-8"))
+    errors = run["runs"][0]["errors"]
+    expected = [
+        (kind, str(rank), pair["name_a"], pair["name_b"], pair["pair_stratum"])
+        for kind, key in KINDS.items()
+        for rank, pair in enumerate(errors[key], start=1)
+    ]
+    found = [(r["kind"], r["rank"], r["name_a"], r["name_b"], r["pair_stratum"]) for r in _review()]
+    assert found == expected
+
+
+def test_every_error_has_one_category_of_the_closed_list() -> None:
+    rows = _review()
+    assert [r["rank"] for r in rows if r["category"].strip() not in CATEGORIES] == []
+    assert [
+        r["rank"] for r in rows if r["category"].strip() == "other" and not r["reason"].strip()
+    ] == []
+
+
+def _category_counts(document: Path) -> dict[str, tuple[int, int]]:
+    """Read the deliverable's table of categories: false merges, then missed merges."""
+    row = re.compile(r"^\| `(\w+)` \| (\d+) \| (\d+) \|$")
+    found = (row.match(line) for line in document.read_text(encoding="utf-8").splitlines())
+    return {m[1]: (int(m[2]), int(m[3])) for m in found if m and m[1] in CATEGORIES}
+
+
+@pytest.mark.parametrize("document", [SPANISH_3, ENGLISH_3], ids=["spanish", "english"])
+def test_deliverable_3_quotes_the_review_as_saved(document: Path) -> None:
+    counted = Counter((r["category"].strip(), r["kind"]) for r in _review())
+    expected = {
+        category: (counted[(category, "false_merge")], counted[(category, "missed_merge")])
+        for category in CATEGORIES
+        if counted[(category, "false_merge")] or counted[(category, "missed_merge")]
+    }
+    assert _category_counts(document) == expected

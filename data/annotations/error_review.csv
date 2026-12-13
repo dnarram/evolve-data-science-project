@@ -1,0 +1,41 @@
+kind,rank,name_a,name_b,pair_stratum,category,reason
+false_merge,1,Complejo Hospitalario Universitario Vigo,Complexo Hospitalario Universitario,tail,generic,Nombre truncado sin ciudad; solo la ciudad del registro lo sitúa en Ourense.
+false_merge,2,Complejo Hospitalario Universitario de Vigo,Complexo Hospitalario Universitario,tail,generic,Nombre truncado sin ciudad; solo la ciudad del registro lo sitúa en Ourense.
+false_merge,3,Complejo Hospitalario Universitario A Coruna,Complexo Hospitalario Universitario,tail,generic,Nombre truncado sin ciudad; solo la ciudad del registro lo sitúa en Ourense.
+false_merge,4,Complejo Hospitalario Universitario A Coruña,Complexo Hospitalario Universitario,tail,generic,Nombre truncado sin ciudad; solo la ciudad del registro lo sitúa en Ourense.
+false_merge,5,Complexo Hospitalario Universitario,Complexo Hospitalario Universitario A Coruña,tail,generic,Nombre truncado sin ciudad; solo la ciudad del registro lo sitúa en Ourense.
+false_merge,6,Consorcio Hospital General Universitario de Valencia,Hospital General Universitario de Elche,head,generic,Comparten la fórmula «Hospital General Universitario de»; solo cambia la ciudad.
+false_merge,7,Complejo Hospitalario Universitario de Albacete,Complexo Hospitalario Universitario,tail,generic,Nombre truncado sin ciudad; solo la ciudad del registro lo sitúa en Ourense.
+false_merge,8,Complejo Hospitalario Universitario de Albacete; Servicio de Oncologia,Complexo Hospitalario Universitario,tail,generic,Nombre truncado sin ciudad; solo la ciudad del registro lo sitúa en Ourense.
+false_merge,9,Complejo Hospitalario Universitario de Santiago,Complexo Hospitalario Universitario,tail,generic,Nombre truncado sin ciudad; solo la ciudad del registro lo sitúa en Ourense.
+false_merge,10,Consorci Hospital General Universitari de València,Hospital General Universitario de Elche,mid,generic,Comparten la fórmula «Hospital General Universitario de»; solo cambia la ciudad. Uno está en catalán.
+false_merge,11,Complejo Hospitalario Universitario A Coruña (CHUAC),Complexo Hospitalario Universitario,tail,generic,Nombre truncado sin ciudad; solo la ciudad del registro lo sitúa en Ourense.
+false_merge,12,Complejo Hospitalario Universitario de Santiago (CHUS),Complexo Hospitalario Universitario,tail,generic,Nombre truncado sin ciudad; solo la ciudad del registro lo sitúa en Ourense.
+false_merge,13,Complejo Hospitalario Universitario de Santiago (CHUS) ; Servicio de Oncologia,Complexo Hospitalario Universitario,tail,generic,Nombre truncado sin ciudad; solo la ciudad del registro lo sitúa en Ourense.
+false_merge,14,Consorcio Hospital General Universitario de Valencia,Hospital Universitario de Jaén,head,generic,Comparten la fórmula «Hospital Universitario de»; solo cambia la ciudad.
+false_merge,15,Complejo Hospitalario Universitario de Albacete,Complejo Hospitalario Universitario de Vigo,head,generic,Comparten la fórmula «Complejo Hospitalario Universitario de»; solo cambia la ciudad.
+false_merge,16,Complejo Hospitalario Universitario de Albacete; Servicio de Oncologia,Complejo Hospitalario Universitario de Vigo,tail,generic,Comparten la fórmula «Complejo Hospitalario Universitario de»; solo cambia la ciudad. Uno añade además el servicio.
+false_merge,17,Complejo Hospitalario Universitario de Vigo,Complexo Hospitalario Universitario de Ourense,head,generic,Comparten la fórmula «Complejo Hospitalario Universitario de»; solo cambia la ciudad. Uno está en gallego.
+false_merge,18,Consorci Hospital General Universitari de València,Hospital Universitario de Jaén,mid,generic,Comparten la fórmula «Hospital Universitario de»; solo cambia la ciudad. Uno está en catalán.
+false_merge,19,Complejo Hospitalario Universitario A Coruna,Complejo Hospitalario Universitario Vigo,tail,generic,Comparten la fórmula «Complejo Hospitalario Universitario de»; solo cambia la ciudad.
+false_merge,20,Complejo Hospitalario Universitario A Coruña,Complejo Hospitalario Universitario Vigo,tail,generic,Comparten la fórmula «Complejo Hospitalario Universitario de»; solo cambia la ciudad.
+missed_merge,1,IVO,Inst. Valenciano de Oncologia,mid,abbreviation,IVO es la sigla de Instituto Valenciano de Oncología.
+missed_merge,2,IVO,Instituto Valenciano Oncologia; Oncologia Medica,mid,abbreviation,IVO es la sigla de Instituto Valenciano de Oncología.
+missed_merge,3,Fundacion Instituto Valenciano de Oncologia,IVO,mid,abbreviation,IVO es la sigla de Instituto Valenciano de Oncología.
+missed_merge,4,"Fundacion Instituto Valenciano de Oncologia, Servicio de Oncologia",IVO,tail,abbreviation,IVO es la sigla de Instituto Valenciano de Oncología. El otro nombre añade además el servicio (appended).
+missed_merge,5,Fundación Instituto Valenciano de Oncología,IVO,mid,abbreviation,IVO es la sigla de Instituto Valenciano de Oncología.
+missed_merge,6,IVO,Instituto Valenciano de Oncologia,mid,abbreviation,IVO es la sigla de Instituto Valenciano de Oncología.
+missed_merge,7,IVO,Instituto Valenciano de Oncologia ( Site 0331),tail,abbreviation,IVO es la sigla de Instituto Valenciano de Oncología. El otro nombre añade además un código del promotor (appended).
+missed_merge,8,IVO,Instituto Valenciano de Oncología,mid,abbreviation,IVO es la sigla de Instituto Valenciano de Oncología.
+missed_merge,9,Fundación IVO,Instituto Valenciano de Oncologia,mid,abbreviation,«Fundación IVO» es la forma abreviada del Instituto Valenciano de Oncología.
+missed_merge,10,Fundación IVO,Instituto Valenciano de Oncologia ( Site 0331),tail,abbreviation,«Fundación IVO» es la forma abreviada del Instituto Valenciano de Oncología. El otro nombre añade además un código del promotor.
+missed_merge,11,Fundación IVO,Instituto Valenciano de Oncología,mid,abbreviation,«Fundación IVO» es la forma abreviada del Instituto Valenciano de Oncología.
+missed_merge,12,Fundación IVO,Inst. Valenciano de Oncologia,mid,abbreviation,«Fundación IVO» es la forma abreviada del Instituto Valenciano de Oncología.
+missed_merge,13,Fundación IVO,Instituto Valenciano Oncologia; Oncologia Medica,mid,abbreviation,«Fundación IVO» es la forma abreviada del Instituto Valenciano de Oncología.
+missed_merge,14,Hospital Germans Trias i Pujol,ICO Badalona,head,campus,ICO Badalona es el servicio de oncología instalado dentro de este hospital.
+missed_merge,15,Hosp. Univ. Germans Trias I Pujol,ICO Badalona,head,campus,ICO Badalona es el servicio de oncología instalado dentro de este hospital.
+missed_merge,16,Hospital Universitari Germans Trias I Pujol,ICO Badalona,mid,campus,ICO Badalona es el servicio de oncología instalado dentro de este hospital.
+missed_merge,17,Hospital Universitari Germans Trias i Pujol,ICO Badalona,head,campus,ICO Badalona es el servicio de oncología instalado dentro de este hospital.
+missed_merge,18,Hospital Universitari Germans Trias i Pujol; Servicio de Oncologia,ICO Badalona,head,campus,ICO Badalona es el servicio de oncología instalado dentro de este hospital.
+missed_merge,19,Hospital Universitario Germans Trias i Pujol,ICO Badalona,head,campus,ICO Badalona es el servicio de oncología instalado dentro de este hospital.
+missed_merge,20,Hospital Universitario Germans Trias i Pujol (Site # 194),ICO Badalona,tail,campus,ICO Badalona es el servicio de oncología instalado dentro de este hospital.
