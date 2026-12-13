@@ -23,7 +23,7 @@ It is not meant for names outside the cohort's language and country, for decidin
 
 ## Training data
 
-- **Source.** The Gold table `name_pairs` of Deliverable 2, from ClinicalTrials.gov as processed on 2026-12-09T10:00:05.
+- **Source.** The Gold table `name_pairs`, built as in Deliverable 2 from the completed annotation (40,030 pairs), from ClinicalTrials.gov as processed on 2026-12-09T10:00:05.
 - **Labels.** The author annotated a stratified sample of 476 names with their site. The annotation, the split and the campus dictionary were frozen before the first fit; their SHA-256 digests are recorded with the model in `models/registry.json`.
 - **Split.** By site: 44 sites and 166 names for training, 64 sites and 230 names for test.
 - **Training pairs.** 701 same-site pairs and 12,994 others.
@@ -50,7 +50,7 @@ The success criterion of ADR-013 is met: in the middle and tail strata, the clas
 
 ## Limitations
 
-- **End to end, the system chains hospitals.** With blocking, clustering over the whole cohort and the campus dictionary, test-side precision falls to 0.050 at a recall of 0.974. The largest resolved site of the cohort gathers 3,255 of its 5,735 distinct spellings, sponsor placeholders included. The classifier is ready; the clustering is not.
+- **End to end, the system chains hospitals.** With blocking, clustering over the whole cohort and the campus dictionary, test-side precision falls to 0.050 at a recall of 0.974. The largest resolved site of the cohort gathers 3,255 of its 5,735 distinct spellings, a total that includes the sponsor placeholders no site gathers, and other sites also join hospitals that the annotation keeps apart. The classifier is ready; the clustering is not.
 - **Small test side.** It has 64 sites, and the largest supplies 19.7 % of the positive pairs. The interval against B3 in the middle stratum starts at 0.007.
 - **One annotator**, and 17 names that even the annotation could not assign.
 - **Collinear features.** The coefficient of `jaro_winkler` is negative in every fit (−7.942). The feature is kept and the fact reported.
@@ -68,4 +68,4 @@ The extraction requests no field that names a person (ADR-015). Facility names t
 
 ## Reproduce
 
-`notebooks/02_pair_classifier.ipynb` refits the selection and the training from the committed annotation and checks both records, with no local data. With the cohort extracted, `scripts/run_er_evaluation.py --verify` reproduces the evaluation and writes nothing.
+`notebooks/02_pair_classifier.ipynb` refits the selection and the training from the committed annotation and checks both records, with no local data. With the frozen extract of the `entrega-03` release in place and the model trained as the README shows, `scripts/run_er_evaluation.py --verify` reproduces the whole evaluation, end to end included, and writes nothing.

@@ -377,6 +377,13 @@ to train, as before. The count is reported wherever pairs are counted, never mat
   listed in the report and left as it is: a correction prompted by the model's errors is
   biased towards the model.
 
+**Amended 2026-12-13 — where the freeze fell.** The freeze above is written as falling
+"before phase 75". The first fit on real pairs was phase 76's model selection, which
+already demands `--annotation-final` and records the frozen hashes
+(`reports/model_selection.json`). So the freeze fell before phase 76, and a correction found
+afterwards reruns phases 76 to 90. The author also decided, on 2026-12-13 and from the
+label counts alone, not to add tail names; the sample stayed at 476.
+
 ---
 
 ## ADR-007 — Test fixtures are a documented exception to the no-versioned-data rule
@@ -688,6 +695,18 @@ They are reported with their intervals as measured on a test side already seen. 
 criterion is set for them: any threshold chosen after run 1 would be a number read off the
 test side.
 
+**Amended 2026-12-13 — two readings after the audit before submission.**
+
+- **The selection rule could not choose the boosted trees.** Logistic regression's F1
+  varied by 0.240 between folds, so the trees would have needed a pooled F1 above 1. The
+  rule was fixed before any fit and is not changed. Its choice is read together with the
+  record: the trees beat logistic regression in no fold and in no stratum
+  (`reports/model_selection.md`). A rule for a later comparison must be able to choose
+  either side.
+- **The phases added since the classification above.** Phases 74, 76, 78, 85, 92 and 115
+  are core: the model and its evaluation, and Deliverable 3. Phases 116, 117 and 119 are
+  core too: version 2.
+
 **Resuming recruitment prediction** requires solving three problems first:
 
 1. *A constant target.* ADR-001's rate is identical for every site of a trial, so a ranking
@@ -949,3 +968,28 @@ above are fixed in version 2 (phase 116), before it is measured. Rule 5 freezes 
 an evaluation to the deliverable that reports it; for version 2, the code under
 `src/siteforge/entity_resolution/` is frozen from the train-side choice of the clustering
 to run 2, and from run 2 onwards.
+
+**Audit of 2026-12-13, before submission: more known gaps.** A second audit read the whole
+package and the tests. These defects sit in code that rule 5 freezes, or concern tests and
+cleanup. None changes a committed figure except the first, and that one barely. All are
+fixed in version 2 (phase 116):
+
+- **"C.H.U." normalization.** `normalize_name` turns "C.H.U. de Santiago" into "c.hospital
+  universitario de santiago": the H.U. rule runs before the C.H. rule. It touches five
+  distinct names and six facility rows of the cohort, and would merge two normalized keys.
+- **Robustness of `normalize_name`.**
+  - A name in decomposed Unicode (NFD) can normalize differently from its composed form.
+    No cohort name does today.
+  - A doubled typographic apostrophe survives.
+- **Inputs and records.**
+  - `read_split` reads the slugs `null` and `nan` as missing values.
+  - `records.canonical` turns numpy integers and booleans into floats.
+  - The exact-comparison keys omit `baseline_b3_strict_threshold`.
+  - Fold metrics sort lexically, which misorders folds from eleven on.
+  - Renderings follow a dictionary's order, while records are written with sorted keys,
+    so rendering run 1 again from its record would permute its columns.
+- **Cleanup.**
+  - Two unused constants.
+  - The blocking recall that the evaluation computes inline duplicates a tested function.
+  - Three tests print a report but assert nothing.
+  - `entity_resolution/__init__` still describes the package as unbuilt.

@@ -126,7 +126,7 @@ def main() -> None:
     needed = [
         (args.manifest, "run `uv run siteforge pipeline --source bronze`"),
         (annotations / ANNOTATED_FILE, "the annotation is HUMAN-02"),
-        (args.fixture, "the fixture is built in phase 30"),
+        (args.fixture, "the fixture is committed: `git restore tests/fixtures/er_cases.json`"),
     ]
     if not args.verify:
         # The evaluation itself needs the cohort; a reproduction may check the pairwise part.

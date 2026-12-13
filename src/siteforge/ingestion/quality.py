@@ -103,7 +103,7 @@ def cohort_frame(records: Iterable[dict[str, Any]], country: str) -> pd.DataFram
 
 
 def basic_normalize(name: str) -> str:
-    """Apply ADR-002's basic normalization: drop every non-alphanumeric ASCII character.
+    """Apply ADR-002's basic normalization: keep only ASCII letters and digits.
 
     Args:
         name: A raw facility name.

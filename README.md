@@ -12,7 +12,7 @@ enrolling zero or one patient — after the sponsor has already paid the fixed c
 contracts, ethics approval, training and site initiation.
 
 The public trial registry records which sites took part in which trials, but it has no
-site identifier: the same hospital appears under hundreds of spellings, so its track
+site identifier: the same hospital appears under dozens of spellings, so its track
 record cannot simply be counted. SiteForge works on that gap, and answers one question
 with evidence:
 
@@ -34,10 +34,11 @@ them.
 | # | Deliverable | Status | Submitted (ES) | English |
 |---|---|---|---|---|
 | 1 | Initial product ideas | Submitted | [`docs/entregas/01_ideas_producto.md`](docs/entregas/01_ideas_producto.md) | [`docs/en/01_product_ideas.md`](docs/en/01_product_ideas.md) |
-| 2 | Data and preparation | Ready for submission | [`docs/entregas/02_datos_y_preparacion.md`](docs/entregas/02_datos_y_preparacion.md) | [`docs/en/02_data_and_preparation.md`](docs/en/02_data_and_preparation.md) |
+| 2 | Data and preparation | Submitted | [`docs/entregas/02_datos_y_preparacion.md`](docs/entregas/02_datos_y_preparacion.md) | [`docs/en/02_data_and_preparation.md`](docs/en/02_data_and_preparation.md) |
 | 3 | Machine learning | Ready for submission | [`docs/entregas/03_machine_learning.md`](docs/entregas/03_machine_learning.md) | [`docs/en/03_machine_learning.md`](docs/en/03_machine_learning.md) |
 
-Everything outside `docs/entregas/` is written in English.
+Everything outside `docs/entregas/` is written in English, apart from the author's notes in
+the annotation files.
 
 ---
 
@@ -97,7 +98,7 @@ The model, from the committed records:
 | Test-side F1, middle pair stratum | 0.653 against B3's 0.564; difference 0.089 (95 % interval 0.007 to 0.189) |
 | Test-side F1, tail pair stratum | 0.693 against B3's 0.592; difference 0.101 (95 % interval 0.043 to 0.186) |
 | Success criterion of ADR-013 | Met: the classifier beats all three baselines in both strata, every interval excluding zero ([evaluation](reports/er_evaluation.md)) |
-| End to end: blocking, clustering and campus dictionary | Precision 0.050 at recall 0.974: clustering chains distinct hospitals. The largest resolved site gathers 3,255 of the 5,735 distinct spellings, sponsor placeholders included ([profile example](reports/experience_profile.md), [manifest](data/manifests/pipeline_bronze.json)) |
+| End to end: blocking, clustering and campus dictionary | Precision 0.050 at recall 0.974: clustering chains distinct hospitals. The largest resolved site gathers 3,255 of the 5,735 distinct spellings, a total that includes the sponsor placeholders no site gathers ([evaluation](reports/er_evaluation.md), [resolution manifest](data/manifests/resolution_bronze.json)) |
 
 ### Known limitations, stated up front
 
@@ -112,9 +113,10 @@ The model, from the committed records:
   trials whose enrollment figure is still an estimate. Ongoing experience is therefore
   missing.
 - **The resolved sites are not yet usable.** The classifier meets its criterion, but the
-  clustering that turns its links into sites is transitive and chains distinct hospitals
-  into one site. Under ADR-017 nothing changes after the evaluation; a clustering that does
-  not chain is the next version's work.
+  clustering that turns its links into sites is transitive and chains distinct hospitals:
+  the largest resolved site gathers 3,255 spellings, and others also join hospitals that the
+  annotation keeps apart. Under ADR-017 nothing changes after the evaluation; a clustering
+  that does not chain is the next version's work.
 - **Coordinates are municipal centroids**, not site locations: the Madrid centroid alone
   carries 5,400 rows and 1,457 distinct names. They may suggest which names to compare,
   never that two names are the same site.
@@ -163,8 +165,6 @@ Deliberately left out of the MVP, so that one decision can be demonstrated prope
     └── plan/              # Phase-by-phase plan and architecture decision records
 ```
 
-Directories appear as the corresponding phase is implemented.
-
 ### How the work is organised
 
 The work proceeds phase by phase. `docs/plan/` holds one self-contained file per phase,
@@ -206,9 +206,11 @@ uv run python scripts/run_er_evaluation.py --verify   # the evaluation's pairwis
 ```
 
 Inference is **batch**: `predict_pairs.py` reads a CSV of `name_a` and `name_b`, loads the
-registry's `champion` and writes, for each pair, both normalized names, the score
-(`probability`), the decision (`same_site`) and the model version. An invalid input stops
-it with exit code 2 and nothing written.
+registry's `champion` and writes, for each pair, both normalized names, a `status`, the
+score (`probability`), the decision (`same_site`) and the model version. A pair with a
+sponsor placeholder gets the status `masked`, and one with a name that normalizes to
+nothing gets `blank`; neither is scored. An invalid input stops it with exit code 2 and
+nothing written.
 
 A run leaves:
 
@@ -242,7 +244,7 @@ uv run siteforge pipeline --source bronze # the cohort's Silver and Gold, as the
 
 With the cohort's tables in place, `run_er_evaluation.py --verify` also checks blocking and
 the end-to-end figures, and `build_experience_profile.py` reproduces the resolution
-manifest. Neither writes anything.
+manifest. Neither writes a versioned file.
 
 To extract today's data from the registry instead (about ten requests):
 
@@ -256,8 +258,9 @@ The registry is updated daily, so a fresh extraction gives slightly different co
 committed manifest records the data timestamp and fingerprint the reported figures come
 from ([`data/README.md`](data/README.md)). A fresh extraction rewrites
 `data/manifests/bronze.json` and `data/manifests/sample.json`, so the tests that compare a
-run with the pinned manifests (`tests/test_pipeline_smoke.py`) fail until
-`git restore data/manifests data/sample` brings the pinned snapshot back.
+run with the pinned manifests and records (`tests/test_pipeline_smoke.py`,
+`tests/test_reproduction.py`) fail until `git restore data/manifests data/sample` brings
+the pinned snapshot back.
 
 Development commands:
 
@@ -282,7 +285,7 @@ The scripts under `scripts/` are thin entry points; all logic is in the package:
 | `promote_model.py` | Decides whether the challenger becomes the champion. A dry run unless `--promote` is given |
 | `predict_pairs.py` | Scores a CSV of name pairs with the registry's champion, in batch |
 | `run_er_evaluation.py` | Evaluates once on the test side. It refuses a second run without `--rerun "reason"`; `--verify` reproduces it and writes nothing |
-| `build_experience_profile.py` | Resolves the cohort's names into sites with the champion and writes the profile example |
+| `build_experience_profile.py` | Resolves the cohort's names into sites with the champion, in `data/resolved/`, and compares the result with the resolution manifest; `--record` wrote that manifest and the profile example, once |
 | `build_fixtures.py` | Built the frozen test fixture; it refuses to rebuild it without `--refreeze` |
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the project's rules and the pull-request

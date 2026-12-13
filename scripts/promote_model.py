@@ -11,8 +11,8 @@ champion's, and both were measured on the same training pairs. It never reads th
 and runs before the evaluation; afterwards the alias does not move.
 
 The local store is not versioned, so ``--record`` writes ``models/registry.json``: the
-versions, the aliases and the decision. Without it, the script compares the registry with
-the committed snapshot and writes nothing. All logic lives in
+versions, the aliases and the decision. With ``--promote`` alone, the script compares the
+registry with the committed snapshot and writes nothing; a dry run only reports. All logic lives in
 ``siteforge.entity_resolution.registry``.
 """
 

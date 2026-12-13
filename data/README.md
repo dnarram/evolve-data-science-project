@@ -11,8 +11,9 @@ and ADR-007 for the exceptions.
 | `bronze/` | The cohort's study records exactly as the API returns them, one JSON object per line. The frozen extract the reported figures come from is attached to the [`entrega-03` release](https://github.com/dnarram/evolve-data-science-project/releases/tag/entrega-03) | No |
 | `silver/` | Typed tables with the cohort's sites in Spain: types change, values never do; rows are flagged, never dropped | No |
 | `gold/` | The tables the modelling phase consumes | No |
+| `resolved/` | Model output: `site_resolution`, `sites` and `site_experience`, built by `scripts/build_experience_profile.py` with the champion (ADR-009) | No |
 | `sample_run/` | Silver and Gold built from the sample by `siteforge pipeline --source sample` | No |
-| `manifests/` | Extraction metadata: API version and data timestamp, search, filters, funnel, counts, content fingerprints. No records. `manifests/entrega-NN/` holds the manifests as they stood at a deliverable's tag (ADR-007) | Yes |
+| `manifests/` | Extraction metadata (API version and data timestamp, search, filters, funnel, counts, content fingerprints), the pipeline's manifests, and `resolution_bronze.json`, which pins the resolved tables. No records. `manifests/entrega-NN/` holds the manifests as they stood at a deliverable's tag (ADR-007) | Yes |
 | `sample/` | A seeded sample of whole cohort records, untouched, so the pipeline runs on real data from a clean clone. Under 1 MB | Yes |
 | `annotations/` | Hand annotations used to train and evaluate site identification (ADR-006) | Yes |
 

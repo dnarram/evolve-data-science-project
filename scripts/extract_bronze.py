@@ -1,7 +1,8 @@
 """Extract the cohort's study records from the ClinicalTrials.gov API v2 into Bronze.
 
 Usage:
-    uv run python scripts/extract_bronze.py [--out data/bronze] [--sample-trials 25]
+    uv run python scripts/extract_bronze.py [--out data/bronze] [--sample-dir data/sample]
+        [--manifest-dir data/manifests] [--sample-trials 25]
 
 Writes the Bronze file, both manifests and the committed sample. No account is needed. All
 logic lives in ``siteforge.ingestion``.

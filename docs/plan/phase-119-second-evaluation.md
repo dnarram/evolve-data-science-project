@@ -16,6 +16,7 @@ reports/er_evaluation.json, .md                      (run 2 appended by the real
 data/manifests/resolution_bronze.json                (recorded again)
 reports/experience_profile.md                        (recorded again)
 tests/test_reproduction.py                           (modify: two runs)
+tests/test_docs.py                                   (modify: the model card against the live records too)
 README.md, docs/model_card.md                        (modify)
 ```
 
@@ -57,8 +58,8 @@ such field; renderings read it as C0, the clustering of version 1.
 ### T119.2 — The scripts read the chosen clustering
 
 `run_er_evaluation.py` and `build_experience_profile.py` read the chosen candidate from
-`reports/clustering_selection.json`. With `--rerun`, they refuse to run if that record is
-absent.
+`reports/clustering_selection.json`. The evaluation refuses `--rerun` without that record,
+and the profile script refuses `--record` without it.
 
 ### T119.3 — Run 2 (R2, on the author's order)
 

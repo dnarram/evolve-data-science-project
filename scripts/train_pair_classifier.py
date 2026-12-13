@@ -75,7 +75,7 @@ def main() -> None:
     for needed, remedy in (
         (args.pairs, "run `uv run siteforge pipeline --source bronze`"),
         (args.manifest, "run `uv run python scripts/extract_bronze.py`"),
-        (args.fixture, "the fixture is built in phase 30"),
+        (args.fixture, "the fixture is committed: `git restore tests/fixtures/er_cases.json`"),
     ):
         if not needed.exists():
             sys.exit(f"Blocked: {needed} not found; {remedy}")

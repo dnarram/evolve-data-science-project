@@ -47,8 +47,10 @@ Widening the scope means amending ADR-013 first.
   recorded in `decisions.md` can only change by editing `decisions.md` first.
 - Never invent data. If a phase needs a hand-annotated file that does not exist yet, stop.
 - **The test side of the annotation never trains or tunes anything** (ADR-006). It is
-  evaluated once, in phase 90. The sample, the labels, the split and the campus dictionary
-  are frozen from the moment phase 75 trains on real pairs.
+  evaluated once while unseen, in phase 90; version 2's run 2 (phase 119) is declared as
+  made on a test side already seen. The sample, the labels, the split and the campus
+  dictionary are frozen from the first fit on real pairs, phase 76 (ADR-006, amended
+  2026-12-13).
 - **A split round is the author's decision.** No phase assigns sides to the real
   annotation as a side effect (ADR-006, phase 55).
 
@@ -69,7 +71,7 @@ Widening the scope means amending ADR-013 first.
 | 11 | `phase-108-deliverable-2.md` | Deliverable 2 document and its English version, notebook, README | Done |
 | 12 | `phase-60-er-blocking.md` | Candidate generation | Done |
 | 13 | `phase-70-er-similarity.md` | Name-similarity features and the unsupervised baseline | Done |
-| 14 | `phase-74-training-readiness.md` | Guards before any real fit, the ADR-006 amendment on development names, Deliverable 2's frozen manifests | Done, except T74.6: the sample extension is built only if the author decides to extend |
+| 14 | `phase-74-training-readiness.md` | Guards before any real fit, the ADR-006 amendment on development names, Deliverable 2's frozen manifests | Done; T74.6 not built, because the author decided not to extend the sample (2026-12-13) |
 | 15 | `phase-76-model-selection.md` | Baselines and two model families compared in the train-side cross-validation, with calibration | Done: `reports/model_selection.md` (logistic regression selected) |
 | 16 | `phase-75-pair-classifier.md` | The pair classifier, trained on the train side | Done: `reports/training.md` |
 | 17 | `phase-78-tracking-registry.md` | Run records, the model registry with signature and aliases, promotion (ADR-017) | Done: `models/registry.json` (the trained model is the champion) |
@@ -88,11 +90,25 @@ the model, its evaluation and the product's output, and close Deliverable 3. Ord
 are version 2 (ADR-013, amended 2026-12-13): a clustering that does not chain.
 
 **Version 2's real run** keeps the same discipline. The code of phases 116, 117 and 119 is
-merged first. Then come the train-side choice of the clustering (R1), run 2 on the test
-side already seen (R2), and the resolution and profile (R3). Each waits for the author's
-order. Nothing under `src/siteforge/entity_resolution/` changes from R1 onwards.
+merged first, with phase 116's records recorded again. Then come the train-side choice of
+the clustering (R1), run 2 on the test side already seen (R2), and the resolution and
+profile (R3). Each waits for the author's order. If C0 wins at R1, version 2 stops there
+and says so. Nothing under `src/siteforge/entity_resolution/` changes from R1 onwards.
 
-**The order of the real run** is stricter than the order of the code, because of what each
+**Reading the phase files.** Each phase file is the specification as it was executed. Where
+an amendment in `decisions.md` later changed a decision, the amendment prevails, and some
+executed files still state the earlier version:
+
+- phases 00 and 05: AACT, its database settings and a `db` marker;
+- phases 30 and 55: development names on test-side sites (ADR-006, amended 2026-12-12);
+- phase 104: Gold's key replaced by the resolved identity (ADR-009, amended 2026-12-12);
+- phase 108: Deliverable 2's figures, now read from `data/manifests/entrega-02/`.
+
+Some acceptance commands no longer hold as written. Run-once scripts now refuse, as
+designed, and checks made before later phases added files no longer pass as written
+(phases 15, 30, 35, 50, 74, 104, 110 and 115).
+
+**The order of version 1's real run** is stricter than the order of the code, because of what each
 step is allowed to have seen (ADR-006, ADR-017): the freeze; model selection (76);
 training (75); registration and promotion (78); the single evaluation (90, 92); the
 resolved sites and the profile (110); the error review (92); the deliverable (115). Each

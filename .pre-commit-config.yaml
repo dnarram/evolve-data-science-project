@@ -5,9 +5,9 @@ repos:
       # Two kinds of file are committed exactly as they are and never rewritten by a hook:
       # the author's annotated file (ADR-006) and the submitted deliverables.
       - id: trailing-whitespace
-        exclude: ^(data/annotations/(site_gold_standard|error_review)\.csv|docs/(entregas|en)/0[12]_.*)$
+        exclude: ^(data/annotations/(site_gold_standard|error_review)\.csv|docs/(entregas|en)/0[123]_.*)$
       - id: end-of-file-fixer
-        exclude: ^(data/annotations/(site_gold_standard|error_review)\.csv|docs/(entregas|en)/0[12]_.*)$
+        exclude: ^(data/annotations/(site_gold_standard|error_review)\.csv|docs/(entregas|en)/0[123]_.*)$
       - id: check-yaml
       - id: check-merge-conflict
       - id: check-added-large-files
@@ -21,12 +21,12 @@ repos:
         name: ruff
         entry: uv run ruff check --fix
         language: system
-        types: [python]
+        types_or: [python, jupyter]
       - id: ruff-format
         name: ruff-format
         entry: uv run ruff format
         language: system
-        types: [python]
+        types_or: [python, jupyter]
       - id: mypy
         name: mypy
         entry: uv run mypy src

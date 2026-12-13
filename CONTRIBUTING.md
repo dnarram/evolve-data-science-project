@@ -6,8 +6,9 @@ SiteForge is a Master's thesis project, built phase by phase from the plan in
 ## Branches and pull requests
 
 - `main` is always green. Nothing is pushed to it directly.
-- One branch and one pull request per plan phase, named `<type>/<phase>-<subject>`, for
-  example `feat/15-bronze` or `docs/p1a-replan`. Pull requests that build on each other are
+- One branch and one pull request per plan phase or step, named `<type>/<phase>-<subject>`,
+  for example `feat/15-bronze`, or `<type>/<subject>` for a step outside a phase, such as
+  `fix/audit-deliverable-3`. Pull requests that build on each other are
   stacked: each targets the branch of the one before.
 - A pull request is merged only when CI is green.
 - Commit messages are in English and use conventional prefixes: `feat:`, `fix:`, `docs:`,
@@ -31,8 +32,11 @@ uv run pytest
 ```
 
 The suite needs no network and no data beyond the committed sample. Tests that need a full
-local extract carry the `data` marker and are deselected by default; run them with
-`uv run pytest -m data` after `uv run python scripts/extract_bronze.py`.
+local extract carry the `data` marker and are deselected by default. They compare with the
+pinned manifests, so they need the frozen extract attached to the
+[`entrega-03` release](https://github.com/dnarram/evolve-data-science-project/releases/tag/entrega-03),
+placed as the README shows; then run `uv run pytest -m data`. A fresh extraction gives other
+counts, and those tests fail.
 
 ## Before opening a pull request
 
@@ -48,7 +52,7 @@ uv run pytest --nbmake notebooks/
 
 CI also audits the locked dependencies with `pip-audit` and scans every tracked file with
 `detect-secrets`. If a new file is flagged as a false positive, update `.secrets.baseline`
-with `uvx --from detect-secrets detect-secrets scan --baseline .secrets.baseline` and
+with `uvx --from detect-secrets==1.5.0 detect-secrets scan --baseline .secrets.baseline` and
 explain why in the pull request.
 
 ## Project rules

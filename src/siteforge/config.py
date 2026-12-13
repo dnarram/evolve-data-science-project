@@ -9,8 +9,8 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     """Runtime configuration loaded from environment variables.
 
-    The cohort filters (ADR-002) live here rather than in SQL, so the scope can change
-    without touching any query. Enum values are uppercase, as in the registry (ADR-005).
+    The cohort filters (ADR-002) live here, so the scope can change without touching the
+    extraction code. Enum values are uppercase, as in the registry (ADR-005).
     """
 
     api_base_url: str = "https://clinicaltrials.gov/api/v2"
