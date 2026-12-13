@@ -695,6 +695,18 @@ They are reported with their intervals as measured on a test side already seen. 
 criterion is set for them: any threshold chosen after run 1 would be a number read off the
 test side.
 
+**Amended 2026-12-13 — two readings after the audit before submission.**
+
+- **The selection rule could not choose the boosted trees.** Logistic regression's F1
+  varied by 0.240 between folds, so the trees would have needed a pooled F1 above 1. The
+  rule was fixed before any fit and is not changed. Its choice is read together with the
+  record: the trees beat logistic regression in no fold and in no stratum
+  (`reports/model_selection.md`). A rule for a later comparison must be able to choose
+  either side.
+- **The phases added since the classification above.** Phases 74, 76, 78, 85, 92 and 115
+  are core: the model and its evaluation, and Deliverable 3. Phases 116, 117 and 119 are
+  core too: version 2.
+
 **Resuming recruitment prediction** requires solving three problems first:
 
 1. *A constant target.* ADR-001's rate is identical for every site of a trial, so a ranking
