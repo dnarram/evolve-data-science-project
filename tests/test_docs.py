@@ -177,6 +177,11 @@ TEST_SIDE_SCORING = ("held_out_pairs", "predict_systems", "evaluation_record")
 def test_notebook_02_never_scores_the_test_side() -> None:
     text = NOTEBOOK_02.read_text(encoding="utf-8")
     assert not [name for name in TEST_SIDE_SCORING if name in text]
+    # Its code neither imports the evaluation nor selects test-side rows by hand.
+    cells = json.loads(text)["cells"]
+    code = "\n".join("".join(c["source"]) for c in cells if c["cell_type"] == "code")
+    assert "entity_resolution.evaluate" not in code
+    assert not re.search(r"[\"']test[\"']", code)
     # It reads the test side's figures from the record instead.
     assert "reports/er_evaluation.json" in text
 
