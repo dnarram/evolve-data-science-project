@@ -377,6 +377,13 @@ to train, as before. The count is reported wherever pairs are counted, never mat
   listed in the report and left as it is: a correction prompted by the model's errors is
   biased towards the model.
 
+**Amended 2026-12-13 — where the freeze fell.** The freeze above is written as falling
+"before phase 75". The first fit on real pairs was phase 76's model selection, which
+already demands `--annotation-final` and records the frozen hashes
+(`reports/model_selection.json`). So the freeze fell before phase 76, and a correction found
+afterwards reruns phases 76 to 90. The author also decided, on 2026-12-13 and from the
+label counts alone, not to add tail names; the sample stayed at 476.
+
 ---
 
 ## ADR-007 — Test fixtures are a documented exception to the no-versioned-data rule
