@@ -85,3 +85,26 @@ def test_the_registry_snapshot_is_of_this_training(training: dict[str, Any]) -> 
     assert promotion["same_pairs"] and promotion["promote"]
     assert promotion["challenger_f1"] > promotion["champion_f1"]
     assert registry["aliases"]["champion"] == trained["version"]
+
+
+def test_the_evaluation_record_holds_one_run_of_the_trained_model() -> None:
+    # ADR-006: the test side is evaluated once; ADR-017: with the champion chosen before.
+    runs = read_record(REPORTS / "er_evaluation.json")["runs"]
+    assert len(runs) == 1 and runs[0]["rerun_reason"] is None
+    model, trained = runs[0]["model"], read_record(REPORTS / "training.json")
+    for key in ("family", "threshold", "strict_threshold", "training_fingerprint"):
+        assert model[key] == trained[key]
+    assert model["frozen_inputs"] == trained["frozen_inputs"]
+    assert differences(trained["out_of_fold"], model["out_of_fold"]) == []
+    champion = read_record(ROOT / "models" / "registry.json")["aliases"]["champion"]
+    resolution = read_record(ROOT / "data" / "manifests" / "resolution_bronze.json")
+    assert runs[0]["champion"]["version"] == model["version"] == champion
+    assert resolution["champion"]["version"] == champion  # the profile used that champion
+
+
+def test_every_record_names_the_annotation_as_it_is(frozen: dict[str, str]) -> None:
+    # The annotation, the split and the dictionary have not moved since the first fit.
+    for name in ("model_selection.json", "training.json"):
+        assert read_record(REPORTS / name)["frozen_inputs"] == frozen
+    evaluation = read_record(REPORTS / "er_evaluation.json")["runs"][0]
+    assert evaluation["model"]["frozen_inputs"] == frozen
