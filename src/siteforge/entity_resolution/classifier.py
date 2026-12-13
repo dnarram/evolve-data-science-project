@@ -21,6 +21,7 @@ from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.linear_model import LogisticRegression
 
 from siteforge.datasets.io import table_fingerprint
+from siteforge.entity_resolution.cluster import GUARD_LEVEL
 from siteforge.entity_resolution.similarity import FEATURE_NAMES, add_features
 
 TRAIN: Final[str] = "train"
@@ -32,6 +33,7 @@ PAIR_KEYS: Final[tuple[str, str]] = ("name_a", "name_b")
 LOGISTIC: Final[str] = "logistic"
 BOOSTED_TREES: Final[str] = "boosted_trees"
 FAMILIES: Final[tuple[str, ...]] = (LOGISTIC, BOOSTED_TREES)
+BINS: Final[int] = 10
 
 
 def _estimator(family: str, seed: int) -> Any:
@@ -282,6 +284,70 @@ def out_of_fold_metrics(out_of_fold: pd.DataFrame, threshold: float, k: int) -> 
     return metrics
 
 
+def score_bins(out_of_fold: pd.DataFrame, bins: int = BINS) -> pd.DataFrame:
+    """Return, per equal-width bin of the score, its weight and how often its pairs are one site.
+
+    Args:
+        out_of_fold: Output of :func:`cross_validate`: ``probability``, ``same_site`` and
+            ``weight``.
+        bins: The number of bins between 0 and 1; a score of exactly 1 is in the last.
+
+    Returns:
+        One row per bin, empty bins included: ``low``, ``high``, ``weight``, ``mean_score``
+        and ``observed_share``; the last two are ``nan`` for an empty bin.
+    """
+    score, weight = out_of_fold["probability"], out_of_fold["weight"]
+    index = (score * bins).astype(int).clip(upper=bins - 1)
+    actual = out_of_fold["same_site"].astype(bool)
+    rows = []
+    for position in range(bins):
+        inside = index == position
+        mass = float(weight[inside].sum())
+        positive = float(weight[inside & actual].sum())
+        rows.append(
+            {
+                "low": position / bins,
+                "high": (position + 1) / bins,
+                "weight": mass,
+                "mean_score": float((score[inside] * weight[inside]).sum()) / mass
+                if mass
+                else math.nan,
+                "observed_share": positive / mass if mass else math.nan,
+            }
+        )
+    return pd.DataFrame(rows)
+
+
+def calibrated_strict_threshold(
+    out_of_fold: pd.DataFrame, floor: float, level: float = GUARD_LEVEL
+) -> float:
+    """Return the chain guard's strict threshold for a scorer, read through calibration.
+
+    A score is not a calibrated probability, so ADR-013's 0.95 is a level: the strict
+    threshold is the lowest edge of the score's bins such that, out of fold, every bin at or
+    above it that holds a pair has a same-site share of at least ``level`` (amended
+    2026-12-13).
+
+    Args:
+        out_of_fold: Output of :func:`cross_validate`, or the same frame with another
+            scorer's ``probability``.
+        floor: The scorer's decision threshold; the strict threshold is never below it.
+        level: The same-site share a bin must reach.
+
+    Returns:
+        The strict threshold; 1.0 when no bin holding a pair reaches the level, which
+        forbids every merge of two large components.
+    """
+    edge, reached = 1.0, False
+    for row in reversed(score_bins(out_of_fold).to_dict(orient="records")):
+        if row["weight"] > 0:
+            if row["observed_share"] < level:
+                break
+            reached = True
+        edge = float(row["low"])
+    return max(edge, floor) if reached else 1.0
+
+
 @dataclass(frozen=True)
 class PairClassifier:
     """A fitted pair classifier with its decision threshold.
@@ -295,6 +361,8 @@ class PairClassifier:
         frozen_inputs: SHA-256 of the annotation, the split and the campus dictionary when
             the model was trained; ADR-006 freezes all three from that moment.
         family: The model's family, ``"logistic"`` or ``"boosted_trees"``.
+        strict_threshold: The score below which a link never joins two large components
+            (ADR-013), from :func:`calibrated_strict_threshold`; 1.0 forbids those merges.
     """
 
     model: Any
@@ -304,6 +372,7 @@ class PairClassifier:
     out_of_fold: dict[str, float]
     frozen_inputs: dict[str, str]
     family: str = LOGISTIC
+    strict_threshold: float = 1.0
 
     def predict_proba(self, pairs: pd.DataFrame, left: str, right: str) -> pd.Series:
         """Return the probability that each pair of names is one site.
@@ -405,6 +474,7 @@ def train(
         out_of_fold=out_of_fold_metrics(out_of_fold, threshold, k),
         frozen_inputs=dict(frozen_inputs),
         family=family,
+        strict_threshold=calibrated_strict_threshold(out_of_fold, threshold),
     )
     names = pd.concat([pairs["name_a"], pairs["name_b"]])
     counts = {

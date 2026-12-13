@@ -28,6 +28,7 @@ class _LastWord:
     """A scorer that links two names exactly when they end in the same word."""
 
     threshold = 0.5
+    strict_threshold = 1.0
 
     def predict_proba(self, pairs: pd.DataFrame, left: str, right: str) -> pd.Series:
         same = [
@@ -235,7 +236,7 @@ def _workspace(tmp_path: Path, evaluated: bool = True) -> Path:
         read_development_names(ROOT / "tests/fixtures/er_cases.json"),
     )  # fmt: skip
     versions = [{"version": 1, "role": "baseline", "family": "b3", "threshold": 0.85,
-                 "training_fingerprint": "p"}]  # fmt: skip
+                 "strict_threshold": 0.9, "training_fingerprint": "p"}]  # fmt: skip
     write_record({"versions": versions, "aliases": {"champion": 1}}, tmp_path / "registry.json")
     if evaluated:
         write_record({"runs": [{}]}, tmp_path / "reports" / "er_evaluation.json")

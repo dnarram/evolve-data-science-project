@@ -255,6 +255,68 @@ def test_load_refuses_another_object(tmp_path: Path) -> None:
         c.PairClassifier.load(tmp_path / "x.joblib")
 
 
+# --- the chain guard's strict threshold, read through calibration (ADR-013) ---------------
+
+
+def _bins(*shares: float | None) -> pd.DataFrame:
+    """One pair of weight 1 per score bin 0.05, 0.15…; a share of None leaves the bin empty."""
+    rows = []
+    for position, share in enumerate(shares):
+        if share is None:
+            continue
+        score = position / 10 + 0.05
+        rows.append({"probability": score, "same_site": True, "weight": share})
+        rows.append({"probability": score, "same_site": False, "weight": 1.0 - share})
+    return pd.DataFrame(rows)
+
+
+def test_score_bins() -> None:
+    table = c.score_bins(_bins(0.0, 0.25, None, 1.0))
+    assert len(table) == 10 and table["weight"].tolist()[:4] == [1.0, 1.0, 0.0, 1.0]
+    assert table["observed_share"].iloc[1] == pytest.approx(0.25)
+    assert math.isnan(table["observed_share"].iloc[2]) and math.isnan(table["mean_score"].iloc[9])
+    top = c.score_bins(pd.DataFrame({"probability": [1.0], "same_site": [True], "weight": [2.0]}))
+    assert top["weight"].iloc[9] == 2.0  # a score of exactly 1 is in the last bin
+
+
+def test_the_strict_threshold_is_the_lowest_score_that_stays_at_the_level() -> None:
+    # the shape the real train side showed: sure from 0.6 up, and nothing above 0.9
+    shares = (0.01, 0.04, 0.06, 0.56, 0.82, 0.89, 1.0, 1.0, 1.0, None)
+    assert c.calibrated_strict_threshold(_bins(*shares), floor=0.35) == pytest.approx(0.6)
+    # a bin below the level stops the walk down, even if lower bins are above it again
+    assert c.calibrated_strict_threshold(
+        _bins(0.0, 0.0, 0.0, 0.99, 0.5, 0.99, 0.99, 0.99, 0.99, 0.99), floor=0.2
+    ) == pytest.approx(0.5)
+    # exactly at the level counts
+    assert c.calibrated_strict_threshold(
+        _bins(0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.95, 0.95), floor=0.3
+    ) == pytest.approx(0.8)
+
+
+def test_the_strict_threshold_is_never_below_the_decision_threshold() -> None:
+    every_bin_sure = _bins(*([1.0] * 10))
+    assert c.calibrated_strict_threshold(every_bin_sure, floor=0.35) == 0.35
+    assert c.calibrated_strict_threshold(every_bin_sure, floor=0.0) == 0.0
+
+
+def test_no_bin_at_the_level_forbids_the_merges() -> None:
+    # the highest scores are not sure enough: 1.0, which no link below 1 reaches
+    assert c.calibrated_strict_threshold(_bins(0.0, 0.5, 0.9, None, None), floor=0.2) == 1.0
+    assert c.calibrated_strict_threshold(_bins(0.2), floor=0.05) == 1.0
+    # another level reads the same scores differently
+    assert c.calibrated_strict_threshold(_bins(0.0, 0.5, 0.9), floor=0.1, level=0.9) == (
+        pytest.approx(0.2)
+    )
+
+
+def test_training_stores_the_strict_threshold_of_its_own_scores(name_pairs: pd.DataFrame) -> None:
+    result = c.train(name_pairs, seed=42, frozen_inputs={})
+    classifier = result.classifier
+    expected = c.calibrated_strict_threshold(result.out_of_fold, classifier.threshold)
+    assert classifier.strict_threshold == expected
+    assert classifier.threshold <= classifier.strict_threshold <= 1.0
+
+
 # --- the script -------------------------------------------------------------------------------
 
 

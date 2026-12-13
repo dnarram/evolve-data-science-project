@@ -14,6 +14,7 @@ from siteforge.entity_resolution import classifier as c
 from siteforge.entity_resolution import evaluate as ev
 from siteforge.entity_resolution import selection as s
 from siteforge.entity_resolution.records import canonical, read_record, write_record
+from siteforge.entity_resolution.similarity import BASELINE_THRESHOLD, score_pair
 from tests.entity_resolution.workspace import synthetic_sites, write_annotations
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -158,6 +159,17 @@ def test_the_reading_of_the_strict_threshold() -> None:
     assert reading["positive_share"] == pytest.approx(0.25)  # 1 of 4 same-site weight
     nothing = s.strict_threshold_reading(frame, 0.99)
     assert math.isnan(nothing["precision"]) and nothing["positive_share"] == 0.0
+
+
+def test_baseline_b3_gets_its_strict_threshold_from_its_own_score(
+    out_of_fold: dict[str, pd.DataFrame],
+) -> None:
+    validating = out_of_fold[c.LOGISTIC]
+    strict = s.baseline_strict_threshold(validating)
+    names = zip(validating["name_a_normalized"], validating["name_b_normalized"], strict=True)
+    b3 = validating.assign(probability=[score_pair(a, b) for a, b in names])
+    assert strict == c.calibrated_strict_threshold(b3, BASELINE_THRESHOLD)
+    assert BASELINE_THRESHOLD <= strict <= 1.0
 
 
 # --- the record -------------------------------------------------------------------------------

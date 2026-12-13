@@ -20,9 +20,12 @@ from siteforge.entity_resolution.campus_aliases import apply_campus_aliases
 logger = logging.getLogger(__name__)
 
 # The chain guard of ADR-013, fixed before any name was annotated. Not tunable: a link below
-# STRICT_THRESHOLD never joins two components that each already hold GUARD_SIZE names.
+# the scorer's strict threshold never joins two components that each already hold GUARD_SIZE
+# names. GUARD_LEVEL is the same-site share a score must reach, out of fold, to be strict: a
+# score is not a calibrated probability, so 0.95 is a level, not a raw score (amended
+# 2026-12-13). Each scorer carries the strict threshold that the level gives it.
 GUARD_SIZE: Final[int] = 10
-STRICT_THRESHOLD: Final[float] = 0.95
+GUARD_LEVEL: Final[float] = 0.95
 
 SITE_TABLE_COLUMNS: Final[tuple[str, ...]] = ("site_id", "canonical_name", "n_variants", "variants")
 
@@ -60,7 +63,11 @@ class _Components:
 
 
 def cluster_sites(
-    scored_pairs: pd.DataFrame, records: pd.DataFrame, threshold: float, guard: bool = True
+    scored_pairs: pd.DataFrame,
+    records: pd.DataFrame,
+    threshold: float,
+    strict_threshold: float,
+    guard: bool = True,
 ) -> dict[str, str]:
     """Map every normalized name to a canonical site identifier.
 
@@ -68,7 +75,7 @@ def cluster_sites(
     a candidate pair; records is phase 60's frame, which those indexes refer to.
 
     Pairs at or above ``threshold`` are merged in descending score, ties by ``left_index``
-    then ``right_index``. With ``guard`` on, a pair below :data:`STRICT_THRESHOLD` whose two
+    then ``right_index``. With ``guard`` on, a pair below ``strict_threshold`` whose two
     components both hold :data:`GUARD_SIZE` names or more is skipped and logged. A site's
     identifier is the slug of its member name with the most occurrences, ties alphabetical;
     should two sites share a slug, the later ones, in name order, take the first free
@@ -78,6 +85,8 @@ def cluster_sites(
         scored_pairs: Candidate pairs with their scores.
         records: Output of :func:`siteforge.entity_resolution.blocking.name_records`.
         threshold: The minimum score of a link.
+        strict_threshold: The score below which a link never joins two large components;
+            the scorer's reading of :data:`GUARD_LEVEL`.
         guard: Whether the chain guard applies.
 
     Returns:
@@ -96,7 +105,7 @@ def cluster_sites(
         if a == b:
             continue
         large = min(components.size[a], components.size[b]) >= GUARD_SIZE
-        if guard and large and score < STRICT_THRESHOLD:
+        if guard and large and score < strict_threshold:
             logger.info(
                 "chain guard: %r and %r not merged (score %.3f)", names[left], names[right], score
             )
@@ -134,6 +143,10 @@ class Scorer(Protocol):
     def threshold(self) -> float:
         """The score at or above which two names are linked."""
 
+    @property
+    def strict_threshold(self) -> float:
+        """The score below which a link never joins two large components (ADR-013)."""
+
     def predict_proba(self, pairs: pd.DataFrame, left: str, right: str) -> pd.Series:
         """Return the score of each pair of normalized names."""
 
@@ -164,7 +177,9 @@ def resolve_sites(
     scored["score"] = (
         classifier.predict_proba(scored, "left_name", "right_name").to_numpy() if pairs else []
     )
-    clusters = cluster_sites(scored, records, classifier.threshold, guard)
+    clusters = cluster_sites(
+        scored, records, classifier.threshold, classifier.strict_threshold, guard
+    )
     return apply_campus_aliases(clusters, aliases)
 
 

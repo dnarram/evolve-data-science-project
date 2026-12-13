@@ -185,7 +185,8 @@ def versions(tracking_uri: str) -> list[dict[str, Any]]:
         tracking_uri: The MLflow store, such as ``sqlite:///mlflow.db``.
 
     Returns:
-        Per version: ``version``, ``role``, ``family``, ``threshold``, ``signature``,
+        Per version: ``version``, ``role``, ``family``, ``threshold``,
+        ``strict_threshold``, ``signature``,
         ``training_fingerprint``, ``frozen_inputs``, ``snapshot_id`` and ``out_of_fold``. No
         time, path or run identifier. Empty when the model is not registered yet.
     """
@@ -202,6 +203,7 @@ def versions(tracking_uri: str) -> list[dict[str, Any]]:
                 "role": tags.get("role", ""),
                 "family": tags.get("family", ""),
                 "threshold": _number(tags.get("threshold")),
+                "strict_threshold": _number(tags.get("strict_threshold")),
                 "signature": {
                     "inputs": {column.name: column.type.name for column in signature.inputs},
                     "outputs": {column.name: column.type.name for column in signature.outputs},
@@ -215,7 +217,9 @@ def versions(tracking_uri: str) -> list[dict[str, Any]]:
     return sorted(found, key=lambda entry: entry["version"])
 
 
-def register_baseline(tracking_uri: str, out_of_fold: Mapping[str, float], fingerprint: str) -> int:
+def register_baseline(
+    tracking_uri: str, out_of_fold: Mapping[str, float], fingerprint: str, strict_threshold: float
+) -> int:
     """Register baseline B3 as the first version, once, and record how it measures.
 
     The first call logs B3 as a model, tags it ``role=baseline`` and gives it the alias
@@ -228,6 +232,8 @@ def register_baseline(tracking_uri: str, out_of_fold: Mapping[str, float], finge
         out_of_fold: B3's weighted ``precision``, ``recall`` and ``f1`` on the validating
             pairs of the training it is compared with.
         fingerprint: The training fingerprint of those pairs.
+        strict_threshold: B3's strict threshold on those pairs (ADR-013), needed if it is
+            the champion.
 
     Returns:
         The baseline's version number.
@@ -242,7 +248,8 @@ def register_baseline(tracking_uri: str, out_of_fold: Mapping[str, float], finge
             number = _log_model(PairModel())
         _tag(client, number, {"role": BASELINE, "family": B3, "threshold": BASELINE_THRESHOLD})
         client.set_registered_model_alias(MODEL_NAME, CHAMPION, str(number))
-    _tag(client, number, {"training_fingerprint": fingerprint, **_metric_tags(out_of_fold)})
+    measured = {"training_fingerprint": fingerprint, "strict_threshold": repr(strict_threshold)}
+    _tag(client, number, {**measured, **_metric_tags(out_of_fold)})
     return number
 
 
@@ -267,6 +274,7 @@ def register_classifier(result: TrainingResult, context: RunContext, tracking_ur
         "role": TRAINED,
         "family": classifier.family,
         "threshold": classifier.threshold,
+        "strict_threshold": repr(classifier.strict_threshold),
         "training_fingerprint": classifier.training_fingerprint,
         "frozen_inputs": json.dumps(classifier.frozen_inputs, sort_keys=True),
         "snapshot_id": context.snapshot_id,
@@ -295,6 +303,7 @@ def register_classifier(result: TrainingResult, context: RunContext, tracking_ur
         if entry["role"] == TRAINED
         and entry["family"] == classifier.family
         and entry["threshold"] == classifier.threshold
+        and entry["strict_threshold"] == classifier.strict_threshold
         and entry["training_fingerprint"] == classifier.training_fingerprint
         and entry["frozen_inputs"] == classifier.frozen_inputs
     ]
@@ -414,7 +423,10 @@ def registry_snapshot(tracking_uri: str) -> dict[str, Any]:
 
 
 def training_record(
-    result: TrainingResult, context: RunContext, baseline: Mapping[str, float]
+    result: TrainingResult,
+    context: RunContext,
+    baseline: Mapping[str, float],
+    baseline_strict_threshold: float,
 ) -> dict[str, Any]:
     """Return the record of a training: what was fitted, on what, and how it measured.
 
@@ -422,9 +434,11 @@ def training_record(
         result: Output of ``classifier.train``.
         context: The seed, the folds and the data snapshot.
         baseline: B3's weighted metrics on the same validating pairs.
+        baseline_strict_threshold: B3's strict threshold on those pairs.
 
     Returns:
-        The family, the threshold, ``W``, the counts, the out-of-fold metrics of the
+        The family, the threshold, the strict threshold of the chain guard (ADR-013) for
+        the classifier and for B3, ``W``, the counts, the out-of-fold metrics of the
         classifier and of B3, the coefficients when the family is logistic regression, the
         training fingerprint, the frozen-input digests and the snapshot.
     """
@@ -434,6 +448,8 @@ def training_record(
         "seed": context.seed,
         "k": context.k,
         "threshold": classifier.threshold,
+        "strict_threshold": classifier.strict_threshold,
+        "baseline_b3_strict_threshold": baseline_strict_threshold,
         "W": result.weight,
         "counts": dict(result.counts),
         "out_of_fold": dict(classifier.out_of_fold),
@@ -489,6 +505,8 @@ def render_training(record: Mapping[str, Any]) -> str:
                 ("Folds", str(record["k"])),
                 ("W", f"{record['W']:.3f}"),
                 ("Threshold", f"{record['threshold']:.2f}"),
+                ("Strict threshold of the chain guard", f"{record['strict_threshold']:.2f}"),
+                ("Strict threshold for B3", f"{record['baseline_b3_strict_threshold']:.2f}"),
             ]
         ),
         "",

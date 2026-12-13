@@ -14,33 +14,36 @@ from typing import Any, Final
 import pandas as pd
 
 from siteforge.entity_resolution.classifier import (
+    BINS,
     BOOSTED_TREES,
     FAMILIES,
     FOLDS,
     LOGISTIC,
     THRESHOLD_GRID,
+    calibrated_strict_threshold,
     choose_threshold,
     cross_validate,
     different_site_weight,
     fit,
     fold_pairs,
     out_of_fold_metrics,
+    score_bins,
     site_folds,
     training_fingerprint,
     training_pairs,
     weighted_prf,
 )
-from siteforge.entity_resolution.cluster import STRICT_THRESHOLD
+from siteforge.entity_resolution.cluster import GUARD_LEVEL
 from siteforge.entity_resolution.similarity import (
     BASELINE_THRESHOLD,
     FEATURE_NAMES,
     baseline_same_site,
+    score_pair,
 )
 from siteforge.ingestion.report import markdown_table
 
 BASELINES: Final[tuple[str, ...]] = ("b1", "b2", "b3")
 STRATA: Final[tuple[str, ...]] = ("head", "mid", "tail")
-BINS: Final[int] = 10
 
 
 def _prf(out_of_fold: pd.DataFrame, predicted: pd.Series) -> dict[str, float]:
@@ -73,6 +76,23 @@ def baseline_out_of_fold(out_of_fold: pd.DataFrame) -> dict[str, dict[str, float
     return {name: _prf(out_of_fold, linked[name]) for name in BASELINES}
 
 
+def baseline_strict_threshold(out_of_fold: pd.DataFrame) -> float:
+    """Return the chain guard's strict threshold for baseline B3 (ADR-013, ADR-017).
+
+    B3 needs one when it is the champion. It is read through calibration like the
+    classifier's, on the same validating pairs and weights, from B3's own score.
+
+    Args:
+        out_of_fold: Output of ``cross_validate``.
+
+    Returns:
+        Output of ``calibrated_strict_threshold`` for B3's score, never below 0.85.
+    """
+    names = zip(out_of_fold["name_a_normalized"], out_of_fold["name_b_normalized"], strict=True)
+    scored = out_of_fold.assign(probability=[score_pair(a, b) for a, b in names])
+    return calibrated_strict_threshold(scored, BASELINE_THRESHOLD)
+
+
 def reliability_table(out_of_fold: pd.DataFrame, bins: int = BINS) -> pd.DataFrame:
     """Return, per equal-width bin of the score, how often its pairs are one site.
 
@@ -88,26 +108,10 @@ def reliability_table(out_of_fold: pd.DataFrame, bins: int = BINS) -> pd.DataFra
         total weight), ``mean_score`` and ``observed_share``; the last two are ``nan`` for an
         empty bin.
     """
-    score, weight = out_of_fold["probability"], out_of_fold["weight"]
-    index = (score * bins).astype(int).clip(upper=bins - 1)
-    total = float(weight.sum())
-    rows = []
-    for position in range(bins):
-        inside = index == position
-        mass = float(weight[inside].sum())
-        positive = float(weight[inside & out_of_fold["same_site"].astype(bool)].sum())
-        rows.append(
-            {
-                "low": position / bins,
-                "high": (position + 1) / bins,
-                "weight_share": mass / total if total else math.nan,
-                "mean_score": float((score[inside] * weight[inside]).sum()) / mass
-                if mass
-                else math.nan,
-                "observed_share": positive / mass if mass else math.nan,
-            }
-        )
-    return pd.DataFrame(rows)
+    table = score_bins(out_of_fold, bins)
+    total = float(table["weight"].sum())
+    table["weight_share"] = table["weight"] / total if total else math.nan
+    return table[["low", "high", "weight_share", "mean_score", "observed_share"]]
 
 
 def brier_score(out_of_fold: pd.DataFrame) -> float:
@@ -178,7 +182,7 @@ def family_summary(out_of_fold: pd.DataFrame, k: int) -> dict[str, Any]:
         "f1_by_stratum": by_stratum,
         "reliability": reliability_table(out_of_fold).to_dict(orient="records"),
         "brier": brier_score(out_of_fold),
-        "strict_threshold_reading": strict_threshold_reading(out_of_fold, STRICT_THRESHOLD),
+        "strict_threshold_reading": strict_threshold_reading(out_of_fold, GUARD_LEVEL),
     }
 
 
@@ -286,7 +290,9 @@ def compare_models(
         "seed": seed,
         "k": k,
         "W": different_site_weight(site_folds(sites, k, seed)),
-        "strict_threshold": STRICT_THRESHOLD,
+        # The level of ADR-013, read here as a raw score: what the record of the first fit
+        # showed, and why the guard is now read through calibration (amended 2026-12-13).
+        "strict_threshold": GUARD_LEVEL,
         "counts": {
             "names": int(names.nunique()),
             "sites": int(sites.nunique()),

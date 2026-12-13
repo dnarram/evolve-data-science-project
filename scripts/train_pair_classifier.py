@@ -36,7 +36,7 @@ from siteforge.entity_resolution.registry import (
     training_record,
     versions,
 )
-from siteforge.entity_resolution.selection import baseline_out_of_fold
+from siteforge.entity_resolution.selection import baseline_out_of_fold, baseline_strict_threshold
 
 
 def main() -> None:
@@ -104,8 +104,9 @@ def main() -> None:
         sys.exit(f"Blocked: {error}")
     classifier = result.classifier
     baseline = baseline_out_of_fold(result.out_of_fold)["b3"]
+    baseline_strict = baseline_strict_threshold(result.out_of_fold)
     context = RunContext(seed, FOLDS, snapshot_id)
-    record = canonical(training_record(result, context, baseline))
+    record = canonical(training_record(result, context, baseline, baseline_strict))
     report = render_training(record)
     print(report)
     print(f"Saved {classifier.save(args.out)}")
@@ -117,7 +118,9 @@ def main() -> None:
         rendered.write_text(report, encoding="utf-8")
         selection = [p for p in (selection_path, selection_path.with_suffix(".md")) if p.exists()]
         logged = RunContext(seed, FOLDS, snapshot_id, (written, rendered, *selection))
-        first = register_baseline(args.tracking_uri, baseline, classifier.training_fingerprint)
+        first = register_baseline(
+            args.tracking_uri, baseline, classifier.training_fingerprint, baseline_strict
+        )
         number = register_classifier(result, logged, args.tracking_uri)
     print(f"Registered: version {first} is baseline B3; version {number} is the challenger")
 

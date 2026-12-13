@@ -50,7 +50,7 @@ def _champion(registry: dict[str, Any], model: Path) -> tuple[dict[str, Any], Sc
     held = {entry["version"]: entry for entry in registry["versions"]}
     champion = held[registry["aliases"]["champion"]]
     if champion["role"] == BASELINE:
-        return champion, BaselineScorer()
+        return champion, BaselineScorer(strict_threshold=champion["strict_threshold"])
     if not model.exists():
         raise ValueError(f"{model} not found; the champion is the trained classifier")
     classifier = PairClassifier.load(model)
