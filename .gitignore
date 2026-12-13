@@ -50,7 +50,6 @@ mlflow.db
 *.pth
 models/*.bin
 models/*.txt
-!models/.gitkeep
 
 # Data (registry extracts and derived files are never versioned). Exclude data/*, not data/:
 # git cannot re-include a file whose parent directory is excluded (ADR-007).
@@ -75,3 +74,6 @@ data/*
 .DS_Store
 .AppleDouble
 .LSOverride
+
+# The dependency list CI exports to audit the lock
+requirements-audit.txt

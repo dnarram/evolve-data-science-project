@@ -6,8 +6,9 @@ SiteForge is a Master's thesis project, built phase by phase from the plan in
 ## Branches and pull requests
 
 - `main` is always green. Nothing is pushed to it directly.
-- One branch and one pull request per plan phase, named `<type>/<phase>-<subject>`, for
-  example `feat/15-bronze` or `docs/p1a-replan`. Pull requests that build on each other are
+- One branch and one pull request per plan phase or step, named `<type>/<phase>-<subject>`,
+  for example `feat/15-bronze`, or `<type>/<subject>` for a step outside a phase, such as
+  `fix/audit-deliverable-3`. Pull requests that build on each other are
   stacked: each targets the branch of the one before.
 - A pull request is merged only when CI is green.
 - Commit messages are in English and use conventional prefixes: `feat:`, `fix:`, `docs:`,
