@@ -78,7 +78,7 @@ Widening the scope means amending ADR-013 first.
 | 20 | `phase-90-er-evaluation.md` | Evaluation on the test side against three baselines | Done: `reports/er_evaluation.md`; the criterion of ADR-013 is met |
 | 21 | `phase-92-evaluation-record.md` | The evaluation's record, verdict, reproduction and error review | Done: the author's reading is `data/annotations/error_review.csv` |
 | 22 | `phase-110-experience-profile.md` | Resolved sites of the cohort and the experience profile | Done: `reports/experience_profile.md`; its limitation goes into the deliverable |
-| 23 | `phase-115-deliverable-3.md` | Deliverable 3 document and its English version, notebook, figures, model card | Done; the audit before the tag remains |
+| 23 | `phase-115-deliverable-3.md` | Deliverable 3 document and its English version, notebook, figures, model card | Done, and audited before the tag |
 
 Orders 1 to 11 are the data and the labels, and close Deliverable 2. Orders 12 to 23 are
 the model, its evaluation and the product's output, and close Deliverable 3.
