@@ -39,8 +39,10 @@ jobs:
       - name: Model lifecycle on synthetic pairs (train, register, promote, predict)
         run: uv run pytest -q tests/test_lifecycle_smoke.py --no-cov
 
-      - name: Notebook runs on the committed sample
-        run: uv run pytest -q --nbmake notebooks/01_bronze_to_gold.ipynb
+      # Notebook 01 on the committed sample; notebook 02 refits the train side from the
+      # committed annotation and reads the test side from its record.
+      - name: Notebooks run without local data
+        run: uv run pytest -q --nbmake notebooks/
         env:
           SITEFORGE_SOURCE: sample
 

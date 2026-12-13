@@ -138,3 +138,17 @@ def test_every_figure_of_deliverable_2_is_in_a_generated_source() -> None:
     quoted = _numbers(SPANISH, thousands=".", decimal=",")
     figures = {n for n in quoted if "." in n or int(n) > 100}
     assert figures - generated - RECORDED_ELSEWHERE == set()
+
+
+# --- Deliverable 3 -----------------------------------------------------------------------------
+
+NOTEBOOK_02 = ROOT / "notebooks" / "02_pair_classifier.ipynb"
+# What scores the test side: only the single evaluation may call them (ADR-006, phase 115).
+TEST_SIDE_SCORING = ("held_out_pairs", "predict_systems", "evaluation_record")
+
+
+def test_notebook_02_never_scores_the_test_side() -> None:
+    text = NOTEBOOK_02.read_text(encoding="utf-8")
+    assert not [name for name in TEST_SIDE_SCORING if name in text]
+    # It reads the test side's figures from the record instead.
+    assert "reports/er_evaluation.json" in text
