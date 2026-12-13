@@ -67,7 +67,7 @@ Every decision is recorded as a short ADR in
 | Name similarities, and the untrained baseline built on them | Built |
 | Annotation sample, guide and train/test split by site | Built — [guide](data/annotations/README.md) |
 | Pair classifier, clustering into sites and evaluation against the baselines | Code built and tested on synthetic pairs; not yet run on real labels |
-| Hand annotation of the 476 sampled names | The 276 most frequent names are annotated and split; the 200 of the middle and tail strata are pending |
+| Hand annotation of the 476 sampled names | Done: the three strata are annotated and split by site in two rounds |
 | A trained model and its measured results | Not yet: nothing has been trained |
 
 ### Measured so far
@@ -81,10 +81,10 @@ On the full cohort, data of 2026-12-09 ([manifest](data/manifests/pipeline_bronz
 | Distinct names after deterministic normalization | 3,607 |
 | Coverage: facility rows whose name can be given an identity | 70.6 % |
 | Site–trial participations in the experience table | 15,103 |
-| Sampled names annotated | 276 of 476: the whole frequent stratum. The middle and tail strata have no labels yet |
-| Annotated names by kind | 241 name a site (79 distinct sites), 26 are sponsor placeholders, 9 are ambiguous |
-| Split by site, round 1 | 32 sites in training, 47 in test |
-| Labelled name pairs | 14,952: 4,656 for training (239 positive) and 10,296 for test (284 positive) |
+| Sampled names annotated | 476 of 476: the frequent, middle and tail strata |
+| Annotated names by kind | 398 name a site (108 distinct sites), 61 are sponsor placeholders, 17 are ambiguous |
+| Split by site, in two rounds | 44 sites in training, 64 in test |
+| Labelled name pairs | 40,030: 13,695 for training (701 positive) and 26,335 for test (689 positive). Two names the system was developed on belong to test-side sites and enter no pair |
 
 ### Known limitations, stated up front
 
@@ -101,10 +101,11 @@ On the full cohort, data of 2026-12-09 ([manifest](data/manifests/pipeline_bronz
 - **Coordinates are municipal centroids**, not site locations: the Madrid centroid alone
   carries 5,400 rows and 1,457 distinct names. They may suggest which names to compare,
   never that two names are the same site.
-- **Labels are few, and so far only for frequent names.** The annotation is a stratified
-  sample of 476 names, of which the 276 that occur 10 times or more are annotated. Until
-  the middle and tail strata are annotated, nothing can be measured on rare names; and rare
-  spellings yield few positive pairs, so their results will carry wide intervals.
+- **Labels are few, and one person's.** The annotation is a stratified sample of 476 of
+  the 5,735 names, annotated by the author alone, with no second annotator to measure
+  agreement against. On the train side one hospital, Vall d'Hebron, supplies about half of
+  the positive pairs of rare names (it can be recomputed from the committed annotation and
+  split), so results are given by stratum, with intervals.
 
 Commercial platforms already address site selection using proprietary curated data
 behind expensive licences. This project does not claim to outperform them. It asks a

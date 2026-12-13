@@ -1,11 +1,11 @@
 {
   "annotation": {
     "names": {
-      "ambiguous": 9,
-      "excluded_development": 0,
-      "masked": 26,
-      "pending": 200,
-      "site": 241
+      "ambiguous": 17,
+      "excluded_development": 2,
+      "masked": 61,
+      "pending": 0,
+      "site": 398
     },
     "pairs": {
       "test": {
@@ -14,12 +14,12 @@
           "positive": 284
         },
         "mid": {
-          "pairs": 0,
-          "positive": 0
+          "pairs": 6724,
+          "positive": 152
         },
         "tail": {
-          "pairs": 0,
-          "positive": 0
+          "pairs": 9315,
+          "positive": 253
         }
       },
       "train": {
@@ -28,18 +28,18 @@
           "positive": 239
         },
         "mid": {
-          "pairs": 0,
-          "positive": 0
+          "pairs": 4122,
+          "positive": 191
         },
         "tail": {
-          "pairs": 0,
-          "positive": 0
+          "pairs": 4917,
+          "positive": 271
         }
       }
     },
-    "sites": 79,
+    "sites": 108,
     "sites_without_side": 0,
-    "split_rounds": 1
+    "split_rounds": 2
   },
   "coverage": 0.654639,
   "exclusions": {
@@ -70,8 +70,8 @@
   },
   "tables": {
     "gold/name_pairs": {
-      "fingerprint": "a9416daf7da420a76660a70b430b863899bf987a4f3c41b1c96ab638f6c46863",
-      "rows": 14952
+      "fingerprint": "a9b86349ee45f52959b5598d29b91cf6b492b55931615de480a3c9e0a2d35d7e",
+      "rows": 40030
     },
     "gold/site_names": {
       "fingerprint": "b22b3ffc20cc71b62f646f89633ef090b7036e91a26bc65e619ab086405d3d85",
