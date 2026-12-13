@@ -871,3 +871,28 @@ reader who never opens MLflow. A disappointing evaluation cannot be repaired wit
 deliverable that reports it: it is reported (ADR-013), and the next version starts from a
 test side that is no longer unseen. The chain guard applies to the champion's score as
 ADR-013 defines it.
+
+**Audit of 2026-12-13, before the tag `entrega-03`: known gaps.** Rule 5 freezes
+`src/siteforge/entity_resolution/` after the evaluation, so these gaps are recorded here,
+not fixed within Deliverable 3. None of them changes a committed record or figure.
+
+- **Version 1 (B3)** carries neither the frozen-input hashes nor the data snapshot that
+  every version should carry. Promotion is still comparable, because both versions carry
+  the same training fingerprint.
+- **"The same validating pairs"** is checked through the training fingerprint only. The
+  seed and the number of folds also decide those pairs, and a version does not store them.
+  The committed promotion compared two versions measured in one run, with one seed and one
+  number of folds.
+- **`score_bins`** puts a score one floating-point step below a bin edge into the upper
+  bin, while the chain guard compares with `<`. No train-side score lies on an edge, and
+  both strict thresholds reproduce.
+- **`reports/model_selection.md`** reads 0.95 as a raw score, as the guard did before the
+  amendment of 2026-12-13. The strict thresholds in use are in `reports/training.md`.
+- **`error_summary`** would count a false merge as put right even if blocking never
+  proposed it. The committed count is 0.
+- **`promote_model.py --promote`** can still move the alias in a local store after the
+  evaluation. The committed snapshot cannot change, because it is written once.
+- **`build_experience_profile.py`** takes the champion from the registry snapshot without
+  comparing it with the evaluation's. Both say version 2.
+
+The next version fixes them, and it is evaluated on a test side already seen (rule 5).
