@@ -451,6 +451,17 @@ On `main`, a write-once record is recorded again only by a later version, from t
 inputs and an empty store, in its own commit that says why. `reports/er_evaluation.json` is
 never recorded again: a later evaluation is appended to its runs (ADR-006).
 
+**Amended 2026-12-14 — the mockup's data.** The mockup of Deliverable 4 shows real
+product output. Three more kinds of small file are committed, on the same reasoning:
+
+- `reports/mockup_data.json`, a bounded record: about ten sites with a few NCT identifiers
+  each, and one site's detail;
+- the static pages and the shortlist file rendered from it, under `docs/mockup/`;
+- their captures, under `docs/entregas/img/`.
+
+They carry the attribution of ADR-014, withhold titled names (ADR-015) and are read by eye
+before they are committed. The examples are chosen by rule, never by hand.
+
 ---
 
 ## ADR-008 — Temporal split, never random
