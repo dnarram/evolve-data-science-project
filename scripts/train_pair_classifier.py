@@ -118,9 +118,7 @@ def main() -> None:
         rendered.write_text(report, encoding="utf-8")
         selection = [p for p in (selection_path, selection_path.with_suffix(".md")) if p.exists()]
         logged = RunContext(seed, FOLDS, snapshot_id, (written, rendered, *selection))
-        first = register_baseline(
-            args.tracking_uri, baseline, classifier.training_fingerprint, baseline_strict
-        )
+        first = register_baseline(args.tracking_uri, baseline, baseline_strict, classifier, logged)
         number = register_classifier(result, logged, args.tracking_uri)
     print(f"Registered: version {first} is baseline B3; version {number} is the challenger")
 

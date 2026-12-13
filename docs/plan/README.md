@@ -81,7 +81,7 @@ Widening the scope means amending ADR-013 first.
 | 21 | `phase-92-evaluation-record.md` | The evaluation's record, verdict, reproduction and error review | Done: the author's reading is `data/annotations/error_review.csv` |
 | 22 | `phase-110-experience-profile.md` | Resolved sites of the cohort and the experience profile | Done: `reports/experience_profile.md`; its limitation goes into the deliverable |
 | 23 | `phase-115-deliverable-3.md` | Deliverable 3 document and its English version, notebook, figures, model card | Done, and audited before the tag |
-| 24 | `phase-116-version-2-groundwork.md` | Deliverable 3's records frozen; the audits' gaps fixed | In progress: the records are frozen (T116.1) |
+| 24 | `phase-116-version-2-groundwork.md` | Deliverable 3's records frozen; the audits' gaps fixed | In progress: the records are frozen and the gaps fixed; the C.H.U. normalization fix remains, because it changes Gold's fingerprints |
 | 25 | `phase-117-clustering-selection.md` | Clustering candidates C1 and C2 beside C0, chosen on the train side | Pending |
 | 26 | `phase-119-second-evaluation.md` | The chosen clustering on the test side already seen; resolution and profile | Pending |
 

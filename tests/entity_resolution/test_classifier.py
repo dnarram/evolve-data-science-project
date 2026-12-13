@@ -3,6 +3,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import pytest
 
@@ -373,3 +374,24 @@ def test_the_script_refuses_pairs_older_than_the_annotation(tmp_path: Path) -> N
     assert result.returncode != 0 and "name_pairs is stale" in result.stderr
     assert "gives 6 today" in result.stderr
     assert not (tmp_path / "m.joblib").exists()
+
+
+# --- a score on a bin edge (ADR-017, audit of 2026-12-13) ----------------------------------
+
+
+def test_a_score_falls_in_the_bin_the_guard_implies() -> None:
+    below = float(np.nextafter(0.9, 0.0))  # the largest float under 0.9
+    frame = pd.DataFrame(
+        {"probability": [below, 0.9, 1.0], "same_site": [True] * 3, "weight": [1.0, 2.0, 4.0]}
+    )
+    table = c.score_bins(frame)
+    assert table["weight"].iloc[8] == 1.0  # below 0.9: the guard treats it as below
+    assert table["weight"].iloc[9] == 6.0  # 0.9 and 1.0
+
+
+def test_the_binning_rule_does_not_decide_the_strict_threshold() -> None:
+    # One different-site pair a single float step under 0.9 belongs with the pairs at 0.85.
+    below = float(np.nextafter(0.9, 0.0))
+    rows = [(0.95, True)] * 10 + [(0.85, True)] * 20 + [(below, False)] + [(0.1, False)] * 50
+    frame = pd.DataFrame(rows, columns=["probability", "same_site"]).assign(weight=1.0)
+    assert c.calibrated_strict_threshold(frame, floor=0.85) == pytest.approx(0.85)

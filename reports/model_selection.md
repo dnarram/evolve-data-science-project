@@ -34,7 +34,7 @@ The boosted model is selected only if its F1 exceeds that of logistic regression
 
 ## 5. Calibration
 
-A model's score is a probability under the class balance of the pairs it was fitted on, and fold models differ slightly in that balance from the final model (phase 75). The strict threshold of the chain guard is 0.95 (ADR-013).
+A model's score is a probability under the class balance of the pairs it was fitted on, and fold models differ slightly in that balance from the final model (phase 75). The table reads the chain guard's level, 0.95, as a raw score, as ADR-013 did before its amendment of 2026-12-13. The strict thresholds in use are read through calibration and are in the training record.
 
 | family | Brier | precision at strict | positives reaching strict |
 |---|---|---|---|
@@ -73,7 +73,7 @@ Reliability of `boosted_trees`:
 
 ## 6. Coefficients of logistic regression
 
-`all` is the fit on every train-side pair. All three coefficients should be positive.
+`all` is the fit on every train-side pair. A negative coefficient means the three similarities are collinear; it is reported, and the feature is kept (phase 75).
 
 | fit | intercept | token_set | jaro_winkler | char_trigram |
 |---|---|---|---|---|

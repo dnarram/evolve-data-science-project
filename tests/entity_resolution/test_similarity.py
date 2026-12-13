@@ -117,3 +117,5 @@ def test_report_the_separation(er_cases: list[dict[str, Any]]) -> None:
         )
 
     print(f"\nsame entity:      {describe(same)}\ndifferent entity: {describe(different)}")
+    # Names of one hospital resemble each other more than names of different hospitals.
+    assert statistics.median(same) > statistics.median(different)

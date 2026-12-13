@@ -37,7 +37,6 @@ BASELINE: Final[str] = "baseline"
 TRAINED: Final[str] = "trained"
 B3: Final[str] = "b3"
 INPUT_COLUMNS: Final[tuple[str, str]] = ("name_a", "name_b")
-OUTPUT_COLUMNS: Final[tuple[str, str]] = ("probability", "same_site")
 _REQUIREMENTS: Final[tuple[str, ...]] = ("mlflow", "pandas", "rapidfuzz", "scikit-learn")
 _METRICS: Final[tuple[str, ...]] = ("precision", "recall", "f1")
 
@@ -178,6 +177,26 @@ def _number(text: str | None) -> float:
     return math.nan if text is None else float(text)
 
 
+def _integer(text: str | None) -> int | None:
+    return None if text is None else int(text)
+
+
+def _measurement_tags(classifier: PairClassifier, context: RunContext) -> dict[str, Any]:
+    """Return what says on which pairs a version was measured (ADR-017).
+
+    The training fingerprint names the pairs; the seed and the number of folds decide which
+    of them validate, and with which weights. The frozen-input hashes and the data snapshot
+    say where the pairs come from.
+    """
+    return {
+        "training_fingerprint": classifier.training_fingerprint,
+        "frozen_inputs": json.dumps(classifier.frozen_inputs, sort_keys=True),
+        "snapshot_id": context.snapshot_id,
+        "seed": context.seed,
+        "k": context.k,
+    }
+
+
 def versions(tracking_uri: str) -> list[dict[str, Any]]:
     """Return what the registry holds about each version, oldest first.
 
@@ -186,9 +205,9 @@ def versions(tracking_uri: str) -> list[dict[str, Any]]:
 
     Returns:
         Per version: ``version``, ``role``, ``family``, ``threshold``,
-        ``strict_threshold``, ``signature``,
-        ``training_fingerprint``, ``frozen_inputs``, ``snapshot_id`` and ``out_of_fold``. No
-        time, path or run identifier. Empty when the model is not registered yet.
+        ``strict_threshold``, ``signature``, ``training_fingerprint``, ``frozen_inputs``,
+        ``snapshot_id``, ``seed``, ``k`` and ``out_of_fold``. No time, path or run
+        identifier. Empty when the model is not registered yet.
     """
     if not store_exists(tracking_uri):
         return []
@@ -211,6 +230,8 @@ def versions(tracking_uri: str) -> list[dict[str, Any]]:
                 "training_fingerprint": tags.get("training_fingerprint", ""),
                 "frozen_inputs": json.loads(tags.get("frozen_inputs", "{}")),
                 "snapshot_id": tags.get("snapshot_id", ""),
+                "seed": _integer(tags.get("seed")),
+                "k": _integer(tags.get("k")),
                 "out_of_fold": {name: _number(tags.get(f"oof_{name}")) for name in _METRICS},
             }
         )
@@ -218,22 +239,28 @@ def versions(tracking_uri: str) -> list[dict[str, Any]]:
 
 
 def register_baseline(
-    tracking_uri: str, out_of_fold: Mapping[str, float], fingerprint: str, strict_threshold: float
+    tracking_uri: str,
+    out_of_fold: Mapping[str, float],
+    strict_threshold: float,
+    classifier: PairClassifier,
+    context: RunContext,
 ) -> int:
     """Register baseline B3 as the first version, once, and record how it measures.
 
     The first call logs B3 as a model, tags it ``role=baseline`` and gives it the alias
     ``champion``. A later call registers nothing: it only refreshes the baseline's
-    out-of-fold metrics and the fingerprint of the pairs they were measured on, so that
-    promotion compares both models on the same pairs.
+    out-of-fold metrics and what says on which pairs they were measured, so that promotion
+    compares both models on the same validating pairs.
 
     Args:
         tracking_uri: The MLflow store.
         out_of_fold: B3's weighted ``precision``, ``recall`` and ``f1`` on the validating
             pairs of the training it is compared with.
-        fingerprint: The training fingerprint of those pairs.
         strict_threshold: B3's strict threshold on those pairs (ADR-013), needed if it is
             the champion.
+        classifier: The classifier of that training: its training fingerprint and frozen
+            inputs are B3's too.
+        context: The seed, the folds and the data snapshot of that training.
 
     Returns:
         The baseline's version number.
@@ -248,7 +275,10 @@ def register_baseline(
             number = _log_model(PairModel())
         _tag(client, number, {"role": BASELINE, "family": B3, "threshold": BASELINE_THRESHOLD})
         client.set_registered_model_alias(MODEL_NAME, CHAMPION, str(number))
-    measured = {"training_fingerprint": fingerprint, "strict_threshold": repr(strict_threshold)}
+    measured = {
+        **_measurement_tags(classifier, context),
+        "strict_threshold": repr(strict_threshold),
+    }
     _tag(client, number, {**measured, **_metric_tags(out_of_fold)})
     return number
 
@@ -256,9 +286,9 @@ def register_baseline(
 def register_classifier(result: TrainingResult, context: RunContext, tracking_uri: str) -> int:
     """Log a training run with its artifacts and register the classifier as ``challenger``.
 
-    A classifier identical to a registered version — same family, threshold, training
-    fingerprint and frozen inputs — is not registered again: that version becomes the
-    challenger.
+    A classifier identical to a registered version — same family, thresholds, training
+    fingerprint, frozen inputs, seed and folds — is not registered again: that version
+    becomes the challenger.
 
     Args:
         result: Output of ``classifier.train``.
@@ -275,9 +305,7 @@ def register_classifier(result: TrainingResult, context: RunContext, tracking_ur
         "family": classifier.family,
         "threshold": classifier.threshold,
         "strict_threshold": repr(classifier.strict_threshold),
-        "training_fingerprint": classifier.training_fingerprint,
-        "frozen_inputs": json.dumps(classifier.frozen_inputs, sort_keys=True),
-        "snapshot_id": context.snapshot_id,
+        **_measurement_tags(classifier, context),
     }
     params: dict[str, Any] = {
         "family": classifier.family,
@@ -306,6 +334,7 @@ def register_classifier(result: TrainingResult, context: RunContext, tracking_ur
         and entry["strict_threshold"] == classifier.strict_threshold
         and entry["training_fingerprint"] == classifier.training_fingerprint
         and entry["frozen_inputs"] == classifier.frozen_inputs
+        and (entry["seed"], entry["k"]) == (context.seed, context.k)
     ]
     with mlflow.start_run(run_name=f"train-{classifier.family}"):
         mlflow.log_params(params)
@@ -324,7 +353,8 @@ def promotion_decision(
     """Decide whether the challenger replaces the champion (ADR-017).
 
     It does only if its pooled, weighted out-of-fold F1 on the train side is strictly
-    greater than the champion's, and both were measured on the same training fingerprint.
+    greater than the champion's, and both were measured on the same validating pairs: the
+    same training fingerprint, seed and number of folds.
 
     Args:
         champion: The champion's entry from :func:`versions`.
@@ -336,11 +366,24 @@ def promotion_decision(
     """
     champion_f1 = float(champion["out_of_fold"]["f1"])
     challenger_f1 = float(challenger["out_of_fold"]["f1"])
-    same_pairs = champion["training_fingerprint"] == challenger["training_fingerprint"]
+    differing = [
+        name
+        for key, name in (
+            ("training_fingerprint", "training pairs"),
+            ("seed", "seed"),
+            ("k", "folds"),
+        )
+        if champion.get(key) != challenger.get(key)
+    ]
+    same_pairs = not differing
     if champion["version"] == challenger["version"]:
         promote, reason = False, "the challenger is already the champion"
     elif not same_pairs:
-        promote, reason = False, "refused: the two versions were not measured on the same pairs"
+        promote = False
+        reason = (
+            "refused: the two versions were not measured on the same pairs "
+            f"({', '.join(differing)} differ)"
+        )
     elif challenger_f1 > champion_f1:
         promote, reason = True, "the challenger's out-of-fold F1 is strictly greater"
     else:
@@ -487,7 +530,10 @@ def render_training(record: Mapping[str, Any]) -> str:
     """
     counts, measured = record["counts"], record["out_of_fold"]
     baseline = record["baseline_b3_out_of_fold"]
-    folds = sorted(key for key in measured if key.startswith("f1_fold_"))
+    folds = sorted(
+        (key for key in measured if key.startswith("f1_fold_")),
+        key=lambda key: int(key.rsplit("_", 1)[1]),
+    )
     lines = [
         "# Training of the pair classifier",
         "",

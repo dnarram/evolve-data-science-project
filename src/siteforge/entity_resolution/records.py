@@ -8,14 +8,19 @@ nothing.
 
 import json
 import math
+import numbers
 from collections.abc import Collection
 from pathlib import Path
 from typing import Any, Final
 
+import numpy as np
+
 # The difference scikit-learn may show in a metric between platforms.
 TOLERANCE: Final[float] = 0.01
 # Floats that are decisions or exact arithmetic, not measurements: compared exactly.
-EXACT: Final[frozenset[str]] = frozenset({"threshold", "strict_threshold", "W"})
+EXACT: Final[frozenset[str]] = frozenset(
+    {"threshold", "strict_threshold", "baseline_b3_strict_threshold", "W"}
+)
 DECIMALS: Final[int] = 6
 
 
@@ -32,9 +37,11 @@ def canonical(value: Any) -> Any:
         return {str(key): canonical(item) for key, item in value.items()}
     if isinstance(value, list | tuple):
         return [canonical(item) for item in value]
-    if isinstance(value, bool) or value is None or isinstance(value, str):
+    if value is None or isinstance(value, str):
         return value
-    if isinstance(value, int):
+    if isinstance(value, bool | np.bool_):
+        return bool(value)
+    if isinstance(value, numbers.Integral):  # numpy's integers too
         return int(value)
     number = float(value)
     return None if math.isnan(number) else round(number, DECIMALS)
@@ -109,4 +116,6 @@ def differences(
     )
     if is_metric and abs(committed - fresh) <= tolerance:
         return []
-    return [] if committed == fresh else [f"{where}: {committed!r} committed, {fresh!r} now"]
+    # A flag is never a number: Python would call True and 1.0 equal.
+    same = committed == fresh and isinstance(committed, bool) == isinstance(fresh, bool)
+    return [] if same else [f"{where}: {committed!r} committed, {fresh!r} now"]

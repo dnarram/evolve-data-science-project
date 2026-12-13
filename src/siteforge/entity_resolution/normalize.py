@@ -16,8 +16,8 @@ from typing import Final
 # Elsewhere a `?` usually stood for a dash; it is left as it is rather than guessed.
 _APOSTROPHES: Final[tuple[tuple[str, str], ...]] = (
     (r"(?<=\b[dlDL])\?(?=\w)", "'"),
-    (r"''", "'"),
     (r"[´`’‘ʼ′]", "'"),
+    (r"'{2,}", "'"),
 )
 
 # Sponsor-assigned site codes, matched case-insensitively wherever they appear.
@@ -199,7 +199,8 @@ def normalize_name(raw: str) -> str:
     Returns:
         The canonical form; an empty string for empty or whitespace-only input.
     """
-    name = unify_apostrophes(unescape_html(raw))
+    # Composed form first: a decomposed accent would hide a letter from the patterns below.
+    name = unify_apostrophes(unescape_html(unicodedata.normalize("NFC", raw)))
     name = strip_department_suffix(strip_sponsor_codes(name))
     name = canonicalize_legal_forms(fold_unicode(name))
     return collapse_whitespace(name).casefold()

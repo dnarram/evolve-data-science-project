@@ -255,7 +255,8 @@ def _workspace(tmp_path: Path, evaluated: bool = True) -> Path:
                  "strict_threshold": 0.9, "training_fingerprint": "p"}]  # fmt: skip
     write_record({"versions": versions, "aliases": {"champion": 1}}, tmp_path / "registry.json")
     if evaluated:
-        write_record({"runs": [{}]}, tmp_path / "reports" / "er_evaluation.json")
+        runs = [{"champion": {"version": 1, "role": "baseline", "family": "b3"}}]
+        write_record({"runs": runs}, tmp_path / "reports" / "er_evaluation.json")
     return data
 
 
@@ -333,3 +334,24 @@ def test_the_script_refuses_tables_and_models_that_are_not_the_pinned_ones(tmp_p
     other = _run(tmp_path, "--record")
     assert other.returncode != 0 and "is not the table of" in other.stderr
     assert not (tmp_path / "resolution.json").exists()
+
+
+def test_the_script_refuses_a_champion_the_evaluation_did_not_measure(tmp_path: Path) -> None:
+    # ADR-017: the product is built with the champion that was evaluated, not another one.
+    _workspace(tmp_path)
+    runs = [{"champion": {"version": 2, "role": "trained", "family": "logistic"}}]
+    write_record({"runs": runs}, tmp_path / "reports" / "er_evaluation.json")
+    result = _run(tmp_path, "--record")
+    assert result.returncode != 0 and "measured version 2" in result.stderr
+    assert not (tmp_path / "resolution.json").exists()
+
+
+def test_the_script_refuses_an_input_changed_since_the_freeze(tmp_path: Path) -> None:
+    _workspace(tmp_path)
+    registry = read_record(tmp_path / "registry.json")
+    registry["versions"][0]["frozen_inputs"] = {"campus_dictionary.csv": "0" * 64}
+    write_record(registry, tmp_path / "registry.json")
+    result = _run(tmp_path, "--record")
+    assert (
+        result.returncode != 0 and "campus_dictionary.csv changed since the freeze" in result.stderr
+    )

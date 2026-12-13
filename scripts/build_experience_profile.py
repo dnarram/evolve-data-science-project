@@ -33,6 +33,7 @@ from siteforge.datasets.experience import (
     resolution_manifest,
 )
 from siteforge.datasets.io import table_fingerprint, write_table
+from siteforge.entity_resolution.annotation import frozen_inputs
 from siteforge.entity_resolution.campus_aliases import load_campus_dictionary
 from siteforge.entity_resolution.classifier import PairClassifier
 from siteforge.entity_resolution.cluster import Scorer
@@ -113,8 +114,20 @@ def main() -> None:
             sys.exit(
                 f"Refused: {tables[name]} is not the table of {args.pipeline_manifest}; {rebuild}"
             )
+    evaluation = next(p for p in (args.reports / RECORD.name, RECORD) if p.exists())
     try:
         champion, scorer = _champion(read_record(args.registry), args.model)
+        # The system is the champion the evaluation measured, on the inputs frozen with it.
+        evaluated = read_record(evaluation)["runs"][-1].get("champion", {}).get("version")
+        if evaluated != champion["version"]:
+            raise ValueError(
+                f"the registry's champion is version {champion['version']}, but the evaluation "
+                f"({evaluation}) measured version {evaluated} (ADR-017)"
+            )
+        now = frozen_inputs(args.data / "annotations")
+        changed = [n for n, digest in champion.get("frozen_inputs", {}).items() if now[n] != digest]
+        if changed:
+            raise ValueError(f"{', '.join(sorted(changed))} changed since the freeze (ADR-006)")
         aliases = load_campus_dictionary(args.data / "annotations" / "campus_dictionary.csv")
     except ValueError as error:
         sys.exit(f"Refused: {error}")

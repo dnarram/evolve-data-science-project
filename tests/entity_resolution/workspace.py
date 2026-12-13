@@ -111,8 +111,9 @@ def registered_store(directory: Path, promoted: bool = True) -> str:
     uri = f"sqlite:///{directory / 'mlflow.db'}"
     baseline = baseline_out_of_fold(result.out_of_fold)["b3"]
     strict = baseline_strict_threshold(result.out_of_fold)
-    registry.register_baseline(uri, baseline, result.classifier.training_fingerprint, strict)
-    registry.register_classifier(result, registry.RunContext(42, 5, "2026-12-09T10:00:05"), uri)
+    context = registry.RunContext(42, 5, "2026-12-09T10:00:05")
+    registry.register_baseline(uri, baseline, strict, result.classifier, context)
+    registry.register_classifier(result, context, uri)
     if promoted:
         registry.promote(uri, apply=True)
     return uri

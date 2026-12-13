@@ -196,3 +196,21 @@ def test_report_collapse_rate(er_cases: list[dict[str, Any]]) -> None:
         f"\nfixture: {len(raw)} distinct raw names -> {len(normalized)} distinct normalized; "
         f"Vall d'Hebron family: {len(family)} -> {len({n.normalize_name(x) for x in family})}"
     )
+    assert len(normalized) < len(raw)  # normalization collapses spellings
+    assert len({n.normalize_name(x) for x in family}) < len(family)
+
+
+def test_a_decomposed_name_normalizes_like_its_composed_form() -> None:
+    # In NFD the accent is a separate character, which hid "Clínica" from the patterns.
+    import unicodedata
+
+    name = "Hospital del Mar, Unidad de Investigación Clínica"
+    composed = unicodedata.normalize("NFC", name)
+    decomposed = unicodedata.normalize("NFD", name)
+    assert composed != decomposed
+    assert n.normalize_name(decomposed) == n.normalize_name(composed)
+
+
+@pytest.mark.parametrize("apostrophes", ["’’", "´´", "'’", "''"])
+def test_doubled_apostrophes_become_one(apostrophes: str) -> None:
+    assert n.normalize_name(f"Vall d{apostrophes}Hebron") == n.normalize_name("Vall d'Hebron")

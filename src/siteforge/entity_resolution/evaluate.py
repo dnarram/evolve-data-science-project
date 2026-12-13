@@ -302,12 +302,25 @@ def blocking_recall_by_stratum(
     Returns:
         Columns ``stratum``, ``n_positive``, ``kept`` and ``recall``, with an ``all`` row.
     """
-    kept = blocking_kept(test_pairs, records, candidates).to_numpy(dtype=bool)
+    return recall_of_kept(test_pairs, blocking_kept(test_pairs, records, candidates))
+
+
+def recall_of_kept(test_pairs: pd.DataFrame, kept: pd.Series) -> pd.DataFrame:
+    """Return, per pair stratum, the share of positive test pairs that blocking kept.
+
+    Args:
+        test_pairs: The test-side pairs.
+        kept: Output of :func:`blocking_kept` for them.
+
+    Returns:
+        Columns ``stratum``, ``n_positive``, ``kept`` and ``recall``, with an ``all`` row.
+    """
+    proposed = kept.to_numpy(dtype=bool)
     truth = test_pairs["same_site"].to_numpy(dtype=bool)
     rows = []
     for stratum, mask in _stratum_rows(test_pairs).items():
         n_positive = int((mask & truth).sum())
-        n_kept = int((mask & truth & kept).sum())
+        n_kept = int((mask & truth & proposed).sum())
         rows.append(
             {
                 "stratum": stratum,
@@ -414,14 +427,16 @@ def error_summary(pairs: pd.DataFrame, end_to_end: pd.Series, blocked: pd.Series
         One row per stratum, then ``all``, and per kind, ``false_merge`` and
         ``missed_merge``: ``n``, the classifier's errors of that kind; ``put_right``, how many
         clustering and the campus dictionary put right end to end; ``lost_in_blocking``, how
-        many missed merges blocking never proposed, 0 for false merges.
+        many missed merges blocking never proposed, 0 for false merges. A false merge that
+        blocking never proposed ends apart because of blocking, so it is not counted as put
+        right.
     """
     truth = pairs["same_site"].to_numpy(dtype=bool)
     model = pairs["model"].to_numpy(dtype=bool)
     together = end_to_end.to_numpy(dtype=bool)
     proposed = blocked.to_numpy(dtype=bool)
     kinds = {
-        "false_merge": (model & ~truth, ~together, np.zeros(len(pairs), dtype=bool)),
+        "false_merge": (model & ~truth, ~together & proposed, np.zeros(len(pairs), dtype=bool)),
         "missed_merge": (~model & truth, together, ~proposed),
     }
     rows = []
@@ -632,18 +647,11 @@ def evaluation_record(
         "rerun_reason": reason,
     }
     if not skipped and blocking is not None and end_to_end is not None:
-        kept = blocking.to_numpy(dtype=bool)
-        truth = pairs["same_site"].to_numpy(dtype=bool)
-        recall = []
-        for stratum, mask in _stratum_rows(pairs).items():
-            n, k = int((mask & truth).sum()), int((mask & truth & kept).sum())
-            recall.append(
-                {"stratum": stratum, "n_positive": n, "kept": k, "recall": k / n if n else math.nan}
-            )
-        entry["blocking"] = recall
-        errors["summary"] = error_summary(
-            pairs, pairs["end_to_end"], pd.Series(kept, index=pairs.index)
-        ).to_dict(orient="records")
+        kept = pd.Series(blocking.to_numpy(dtype=bool), index=pairs.index)
+        entry["blocking"] = recall_of_kept(pairs, kept).to_dict(orient="records")
+        errors["summary"] = error_summary(pairs, pairs["end_to_end"], kept).to_dict(
+            orient="records"
+        )
     return entry
 
 
@@ -701,12 +709,31 @@ def _figure(value: Any) -> str:
     return "n/a" if missing else f"{value:.3f}"
 
 
-def _table(rows: Sequence[Mapping[str, Any]], shares: Collection[str] = ()) -> str:
+# The columns of each table of the report, in the order shown. A record is written with
+# sorted keys, so a table rendered from a record read back must not follow the keys' order.
+_NAMES: Final = ("stratum", "site", "masked", "ambiguous", "pending")
+_SIDES: Final = ("split", "sites", "names")
+_PAIRS: Final = ("split", "pair_stratum", "pairs", "positive", "positive_share")
+_SYSTEMS: Final = ("system", "stratum", "precision", "recall", "f1", "n_pairs", "n_positive")
+_INTERVALS: Final = ("stratum", "quantity", "low", "high", "n_nan")
+_VERDICT: Final = ("stratum", "against", "difference", "low", "high", "verdict")
+_BLOCKING: Final = ("stratum", "n_positive", "kept", "recall")
+_MASKED: Final = (
+    "stratum", "annotated", "marked_masked", "flagged", "both", "precision", "recall", "ambiguous",
+)  # fmt: skip
+_SUMMARY: Final = ("stratum", "kind", "n", "put_right", "lost_in_blocking")
+_WORST: Final = ("name_a", "name_b", "pair_stratum", "probability")
+
+
+def _table(
+    rows: Sequence[Mapping[str, Any]], columns: Sequence[str], shares: Collection[str] = ()
+) -> str:
     """Render rows as Markdown: integers as they are, floats with three decimals."""
     shown = []
     for row in rows:
         cells = {}
-        for key, value in row.items():
+        for key in columns:
+            value = row[key]
             if isinstance(value, bool) or isinstance(value, str):
                 cells[key] = str(value)
             elif isinstance(value, int):
@@ -746,11 +773,11 @@ def render_report(runs: Sequence[Mapping[str, Any]]) -> str:
     lines += [
         "## 1. Counts",
         "",
-        _table(entry["counts"]["names"]),
+        _table(entry["counts"]["names"], _NAMES),
         "",
-        _table(entry["counts"]["sides"]),
+        _table(entry["counts"]["sides"], _SIDES),
         "",
-        _table(entry["counts"]["pairs"], shares={"positive_share"}),
+        _table(entry["counts"]["pairs"], _PAIRS, shares={"positive_share"}),
         "",
         f"The largest test site supplies {_figure(entry['counts']['largest_test_site_share'])} "
         "of the test positives.",
@@ -768,32 +795,34 @@ def render_report(runs: Sequence[Mapping[str, Any]]) -> str:
         "pair classifier; `end_to_end*` are blocking, classifier, clustering and campus "
         "dictionary together.",
         "",
-        _table(entry["systems"]),
+        _table(entry["systems"], _SYSTEMS),
         "",
         f"Intervals from {entry['n_resamples']} site resamples (2.5–97.5 %); `model_minus_*` is "
         "the F1 difference on the same resamples, and `n_nan` counts the resamples left out "
         "because the quantity was undefined.",
         "",
-        _table(entry["intervals"]),
+        _table(entry["intervals"], _INTERVALS),
         "",
         "### The verdict of ADR-013",
         "",
         "The classifier must beat the three baselines on F1 in the `mid` and `tail` strata. "
         "`difference` is the classifier's F1 minus the baseline's.",
         "",
-        _table(rows) if rows else "No stratum could be judged.",
+        _table(rows, _VERDICT) if rows else "No stratum could be judged.",
         "",
         f"**Success criterion: {'met' if verdict['met'] else 'not met'}.**",
         "",
         "## 4. Blocking recall on the positive test pairs",
         "",
-        _table(entry["blocking"]) if "blocking" in entry else "Not computed in this run.",
+        _table(entry["blocking"], _BLOCKING)
+        if "blocking" in entry
+        else "Not computed in this run.",
         "",
         "## 5. Names without a site",
         "",
         "ADR-016's review read head names: head figures are in-sample.",
         "",
-        _table(entry["masked"]),
+        _table(entry["masked"], _MASKED),
         "",
         f"Coverage (ADR-013): {entry['coverage']:.1%} of facility rows.",
         "",
@@ -802,17 +831,21 @@ def render_report(runs: Sequence[Mapping[str, Any]]) -> str:
         "`put_right` counts the errors that clustering and the campus dictionary put right end "
         "to end; `lost_in_blocking`, the missed merges that blocking never proposed.",
         "",
-        _table(entry["errors"]["summary"])
+        _table(entry["errors"]["summary"], _SUMMARY)
         if "summary" in entry["errors"]
         else "Not computed in this run.",
         "",
         "Most confident false merges:",
         "",
-        _table(entry["errors"]["false_merges"]) if entry["errors"]["false_merges"] else "None.",
+        _table(entry["errors"]["false_merges"], _WORST)
+        if entry["errors"]["false_merges"]
+        else "None.",
         "",
         "Least confident missed merges:",
         "",
-        _table(entry["errors"]["missed_merges"]) if entry["errors"]["missed_merges"] else "None.",
+        _table(entry["errors"]["missed_merges"], _WORST)
+        if entry["errors"]["missed_merges"]
+        else "None.",
         "",
         "---",
         "",

@@ -23,7 +23,6 @@ ACCENT: Final[str] = "#B95319"
 # The second series colour, checked against ACCENT on BACKGROUND for lightness, chroma,
 # colour-blind separation and contrast. A third series has no validated colour: refused.
 SECOND: Final[str] = "#257DE0"
-TITLE_INK: Final[str] = "#162B43"
 TEXT_INK: Final[str] = "#2C3E50"
 AXIS_INK: Final[str] = "#64748B"
 GRID_INK: Final[str] = "#E2E8F0"

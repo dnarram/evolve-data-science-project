@@ -158,6 +158,8 @@ def test_report_with_a_stand_in_score(er_cases: list[dict[str, Any]]) -> None:
         f"\nstand-in score (B3 at 0.85): the {len(family)} Vall d'Hebron names fall into "
         f"{len(family_sites)} sites; negative pair split: {split}"
     )
+    assert set(sites) == set(names)  # every name gets a site
+    assert len(family_sites) < len(family)  # clustering gathers spellings of one hospital
 
 
 def test_resolve_sites_end_to_end() -> None:

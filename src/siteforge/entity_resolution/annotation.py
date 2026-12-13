@@ -320,7 +320,9 @@ def read_split(path: Path) -> pd.DataFrame:
     """
     if not path.exists():
         return empty_split()
-    split = pd.read_csv(path, dtype={"site_id": str, "split": str, "stratum": str})
+    split = pd.read_csv(
+        path, dtype={"site_id": str, "split": str, "stratum": str}, keep_default_na=False
+    )
     missing = [column for column in SPLIT_COLUMNS if column not in split.columns]
     if missing:
         raise ValueError(f"{path}: missing columns {missing}")

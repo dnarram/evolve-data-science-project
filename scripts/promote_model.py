@@ -7,8 +7,10 @@ Usage:
 
 The author runs it; the criterion is automatic. The challenger becomes the champion only if
 its pooled, weighted out-of-fold F1 on the train side is strictly greater than the
-champion's, and both were measured on the same training pairs. It never reads the test side
-and runs before the evaluation; afterwards the alias does not move.
+champion's, and both were measured on the same validating pairs. It never reads the test
+side and runs before the evaluation. Afterwards the alias does not move: once the evaluation
+record exists, ``--promote`` only reproduces the champion that was evaluated, and refuses
+any other before it changes anything.
 
 The local store is not versioned, so ``--record`` writes ``models/registry.json``: the
 versions, the aliases and the decision. With ``--promote`` alone, the script compares the
@@ -23,6 +25,9 @@ from pathlib import Path
 from siteforge.entity_resolution.records import canonical, differences, read_record, write_record
 from siteforge.entity_resolution.registry import promote, registry_snapshot
 
+# The evaluation's record, wherever the script runs from: after it, the champion is fixed.
+EVALUATION = Path(__file__).resolve().parents[1] / "reports" / "er_evaluation.json"
+
 
 def main() -> None:
     """Print the promotion decision, apply it if told to, and record or check the registry."""
@@ -35,6 +40,16 @@ def main() -> None:
     if args.record and args.registry.exists():
         sys.exit(f"Refused: {args.registry} exists; a record is written once (ADR-017)")
     try:
+        if args.promote and EVALUATION.exists():
+            # Decide first, apply after: nothing moves if the evaluated champion is another.
+            evaluated = read_record(EVALUATION)["runs"][-1]["champion"]["version"]
+            intended = promote(args.tracking_uri, apply=False)
+            if intended["promote"] and intended["challenger_version"] != evaluated:
+                sys.exit(
+                    f"Refused: the test side was evaluated with version {evaluated} as champion "
+                    f"({EVALUATION.name}); after the evaluation the alias does not move to "
+                    f"version {intended['challenger_version']} (ADR-017)"
+                )
         decision = promote(args.tracking_uri, apply=args.promote)
     except ValueError as error:
         sys.exit(f"Blocked: {error}")
