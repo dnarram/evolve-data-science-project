@@ -297,7 +297,10 @@ def score_bins(out_of_fold: pd.DataFrame, bins: int = BINS) -> pd.DataFrame:
         and ``observed_share``; the last two are ``nan`` for an empty bin.
     """
     score, weight = out_of_fold["probability"], out_of_fold["weight"]
-    index = (score * bins).astype(int).clip(upper=bins - 1)
+    # Compared with the edges, as the chain guard compares a score with a threshold:
+    # `int(score * bins)` would put a score one step below an edge into the upper bin.
+    edges = np.arange(1, bins) / bins
+    index = pd.Series(np.searchsorted(edges, score.to_numpy(), side="right"), index=score.index)
     actual = out_of_fold["same_site"].astype(bool)
     rows = []
     for position in range(bins):

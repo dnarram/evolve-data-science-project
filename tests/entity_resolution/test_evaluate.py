@@ -263,6 +263,27 @@ def test_error_summary_counts_every_error_and_what_becomes_of_it() -> None:
     assert table.loc[("all", "false_merge"), "lost_in_blocking"] == 0
     by_kind = table.drop(index="all", level="stratum").groupby("kind")["n"].sum()
     assert by_kind.to_dict() == {"false_merge": 2, "missed_merge": 3}
+    # A false merge that blocking never proposed ends apart because of blocking, not of
+    # clustering: it is not counted as put right.
+    unproposed = pd.Series([False, True, True, False, True, True])
+    again = ev.error_summary(pairs, end_to_end, unproposed).set_index(["stratum", "kind"])
+    assert again.loc[("tail", "false_merge"), "put_right"] == 0
+
+
+def test_the_recall_of_blocking_is_one_computation() -> None:
+    pairs = _errors()
+    kept = pd.Series([True, True, True, False, True, True])
+    table = ev.recall_of_kept(pairs, kept).set_index("stratum")
+    assert table.loc["all", ["n_positive", "kept"]].tolist() == [4, 3]
+    assert table.loc["tail", "recall"] == pytest.approx(0.5)
+
+
+def test_the_committed_report_is_its_record_rendered() -> None:
+    # A record is written with sorted keys; the report read back from it must not follow
+    # that order, or appending a run would reshuffle the first run's columns.
+    runs = read_record(ROOT / "reports" / "er_evaluation.json")["runs"]
+    committed = (ROOT / "reports" / "er_evaluation.md").read_text(encoding="utf-8")
+    assert ev.render_report(runs) == committed
 
 
 def test_worst_errors_withhold_titled_names_and_show_no_site() -> None:

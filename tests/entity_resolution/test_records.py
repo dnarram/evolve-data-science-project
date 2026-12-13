@@ -49,3 +49,18 @@ def test_a_change_of_structure_is_a_difference() -> None:
         {"g": [{"threshold": 0.5, "f1": 0.5}]}, {"g": [{"threshold": 0.5, "f1": 0.504}]}
     )
     assert in_a_list == []
+
+
+def test_integers_and_booleans_keep_their_type() -> None:
+    import numpy as np
+
+    made = canonical({"n": np.int64(3), "flag": np.bool_(True), "plain": 3, "yes": True})
+    assert made == {"n": 3, "flag": True, "plain": 3, "yes": True}
+    assert type(made["n"]) is int and type(made["flag"]) is bool
+    # A flag no longer compares equal to a number.
+    assert differences({"flag": True}, canonical({"flag": np.float64(1.0)})) != []
+
+
+def test_the_baseline_strict_threshold_is_compared_exactly() -> None:
+    committed = {"baseline_b3_strict_threshold": 0.9}
+    assert differences(committed, {"baseline_b3_strict_threshold": 0.905}) != []

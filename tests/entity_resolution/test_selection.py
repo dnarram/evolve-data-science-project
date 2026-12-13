@@ -233,6 +233,9 @@ def test_the_rendering_has_three_decimals_and_no_empty_figure(record: dict[str, 
     assert "nan" not in report.lower().replace("n/a", "")
     assert "|  |" not in report and "| |" not in report  # no empty cell
     assert "| b3 |" in report and "0.85, fixed" in report
+    # The record reads the guard's level as a raw score, and says so (ADR-013, amended).
+    assert "as a raw score" in report and "training record" in report
+    assert "should be positive" not in report and "collinear" in report
     long_figures = [t for t in report.replace("|", " ").split() if t.count(".") == 1
                     and t.replace(".", "").isdigit() and len(t.split(".")[1]) > 3]  # fmt: skip
     assert long_figures == []

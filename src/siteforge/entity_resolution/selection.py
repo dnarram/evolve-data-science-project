@@ -345,7 +345,10 @@ def render_selection(record: Mapping[str, Any]) -> str:
         }
         for family in FAMILIES
     ]
-    folds = sorted(key for key in families[LOGISTIC] if key.startswith("f1_fold_"))
+    folds = sorted(
+        (key for key in families[LOGISTIC] if key.startswith("f1_fold_")),
+        key=lambda key: int(key.rsplit("_", 1)[1]),
+    )
     per_fold = [
         {"family": family, **{fold[3:]: _figure(families[family][fold]) for fold in folds}}
         for family in FAMILIES
@@ -402,7 +405,9 @@ def render_selection(record: Mapping[str, Any]) -> str:
         "",
         "A model's score is a probability under the class balance of the pairs it was fitted "
         "on, and fold models differ slightly in that balance from the final model (phase 75). "
-        f"The strict threshold of the chain guard is {record['strict_threshold']:.2f} (ADR-013).",
+        f"The table reads the chain guard's level, {record['strict_threshold']:.2f}, as a raw "
+        "score, as ADR-013 did before its amendment of 2026-12-13. The strict thresholds in "
+        "use are read through calibration and are in the training record.",
         "",
         markdown_table(pd.DataFrame(calibration)),
     ]
@@ -429,7 +434,8 @@ def render_selection(record: Mapping[str, Any]) -> str:
         "",
         "## 6. Coefficients of logistic regression",
         "",
-        "`all` is the fit on every train-side pair. All three coefficients should be positive.",
+        "`all` is the fit on every train-side pair. A negative coefficient means the three "
+        "similarities are collinear; it is reported, and the feature is kept (phase 75).",
         "",
         markdown_table(pd.DataFrame(rows)),
         "",

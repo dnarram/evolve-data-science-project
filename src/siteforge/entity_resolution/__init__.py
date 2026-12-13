@@ -1,1 +1,1 @@
-"""Site identification: annotation tooling now; normalization and the pair classifier later."""
+"""Site identification: normalization, blocking, the pair classifier, clustering, evaluation."""

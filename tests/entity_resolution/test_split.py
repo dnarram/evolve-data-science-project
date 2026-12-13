@@ -337,3 +337,12 @@ def test_script_needs_the_fixture_and_the_annotation(tmp_path: Path) -> None:
     (annotations / ANNOTATED_FILE).unlink()
     missing_annotation = _run(annotations, fixture)
     assert missing_annotation.returncode != 0 and "HUMAN-02" in missing_annotation.stderr
+
+
+def test_a_site_called_null_or_nan_is_read_as_text(tmp_path: Path) -> None:
+    # Both are valid slugs; read as missing values, their sites would lose their side.
+    path = tmp_path / "site_split.csv"
+    path.write_text(
+        "site_id,split,round,stratum\nnull,train,1,tail\nnan,test,1,mid\n", encoding="utf-8"
+    )
+    assert read_split(path)["site_id"].tolist() == ["null", "nan"]

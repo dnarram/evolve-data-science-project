@@ -45,8 +45,9 @@ def _register(result: c.TrainingResult, directory: Path, *artifacts: Path) -> st
     uri = f"sqlite:///{directory / 'mlflow.db'}"
     baseline = baseline_out_of_fold(result.out_of_fold)["b3"]
     strict = baseline_strict_threshold(result.out_of_fold)
-    r.register_baseline(uri, baseline, result.classifier.training_fingerprint, strict)
-    r.register_classifier(result, r.RunContext(42, 5, SNAPSHOT_ID, artifacts), uri)
+    context = r.RunContext(42, 5, SNAPSHOT_ID, artifacts)
+    r.register_baseline(uri, baseline, strict, result.classifier, context)
+    r.register_classifier(result, context, uri)
     return uri
 
 
@@ -87,8 +88,11 @@ def test_a_version_carries_what_it_was_trained_on(store: str, result: c.Training
     baseline, trained = r.versions(store)
     fingerprint = result.classifier.training_fingerprint
     assert trained["training_fingerprint"] == fingerprint == baseline["training_fingerprint"]
-    assert trained["frozen_inputs"] == {"site_split.csv": "abc"}
-    assert trained["snapshot_id"] == SNAPSHOT_ID
+    # ADR-017: every version says on which pairs it was measured, the baseline included.
+    for version in (baseline, trained):
+        assert version["frozen_inputs"] == {"site_split.csv": "abc"}
+        assert version["snapshot_id"] == SNAPSHOT_ID
+        assert (version["seed"], version["k"]) == (42, 5)
     assert trained["out_of_fold"]["f1"] == pytest.approx(result.classifier.out_of_fold["f1"])
     b3 = baseline_out_of_fold(result.out_of_fold)["b3"]
     assert baseline["out_of_fold"]["f1"] == pytest.approx(b3["f1"])
@@ -140,8 +144,16 @@ def test_an_input_without_its_columns_is_rejected(store: str) -> None:
 # --- promotion ----------------------------------------------------------------------------------
 
 
-def _entry(version: int, f1: float, fingerprint: str = "p") -> dict[str, Any]:
-    return {"version": version, "out_of_fold": {"f1": f1}, "training_fingerprint": fingerprint}
+def _entry(
+    version: int, f1: float, fingerprint: str = "p", seed: int = 42, k: int = 5
+) -> dict[str, Any]:
+    return {
+        "version": version,
+        "out_of_fold": {"f1": f1},
+        "training_fingerprint": fingerprint,
+        "seed": seed,
+        "k": k,
+    }
 
 
 def test_promotion_needs_a_strictly_greater_f1_on_the_same_pairs() -> None:
@@ -154,6 +166,26 @@ def test_promotion_needs_a_strictly_greater_f1_on_the_same_pairs() -> None:
     assert "not measured on the same pairs" in other["reason"]
     same = r.promotion_decision(_entry(2, 0.9), _entry(2, 0.9))
     assert same["promote"] is False and "already the champion" in same["reason"]
+
+
+def test_promotion_refuses_another_seed_or_other_folds() -> None:
+    # The same training pairs validate differently under another seed or number of folds,
+    # so two F1 measured that way are not comparable (ADR-017).
+    seed = r.promotion_decision(_entry(1, 0.10), _entry(2, 0.99, seed=7))
+    assert seed["promote"] is False and seed["same_pairs"] is False
+    assert "seed differ" in seed["reason"]
+    folds = r.promotion_decision(_entry(1, 0.10), _entry(2, 0.99, k=3))
+    assert folds["promote"] is False and "folds differ" in folds["reason"]
+    both = r.promotion_decision(_entry(1, 0.10), _entry(2, 0.99, "q", seed=7))
+    assert "training pairs, seed differ" in both["reason"]
+
+
+def test_a_refit_under_another_seed_is_another_version(
+    result: c.TrainingResult, tmp_path: Path
+) -> None:
+    uri = _register(result, tmp_path)
+    r.register_classifier(result, r.RunContext(7, 5, SNAPSHOT_ID), uri)
+    assert [entry["seed"] for entry in r.versions(uri)] == [42, 42, 7]
 
 
 def test_a_dry_run_moves_nothing_and_promotion_moves_the_champion(
@@ -240,6 +272,11 @@ def test_the_training_record_and_its_rendering(result: c.TrainingResult) -> None
     assert record["baseline_b3_out_of_fold"]["f1"] == pytest.approx(baseline["f1"])
     report = r.render_training(record)
     assert "| b3 |" in report and f"| {c.LOGISTIC} |" in report and "Threshold | 0." in report
+    # Folds are listed in their own order, also from the eleventh on.
+    eleven = {f"f1_fold_{fold}": fold / 100 for fold in range(11)}
+    many = {**record, "out_of_fold": {**record["out_of_fold"], **eleven}}
+    listed = r.render_training(many).split("F1 of each fold: ")[1].split(".\n")[0]
+    assert listed == ", ".join(f"{fold / 100:.3f}" for fold in range(11))
     boosted = c.train(_named_pairs(result), 42, {}, family=c.BOOSTED_TREES)
     other = r.training_record(boosted, context, baseline, 0.9)
     assert "coefficients" not in other and "Coefficients" not in r.render_training(canonical(other))
@@ -341,3 +378,34 @@ def test_the_family_is_the_one_selection_chose(
     followed = _train(annotations, tmp_path, name_pairs)
     assert followed.returncode == 0, followed.stderr
     assert "| Family | `boosted_trees` |" in followed.stdout
+
+
+def test_after_the_evaluation_promotion_only_reproduces_its_champion(
+    result: c.TrainingResult, tmp_path: Path
+) -> None:
+    # The script keys the evaluation's record to the folder above its own, so a copy in a
+    # workspace sees the workspace's record (ADR-017, rule 1).
+    import shutil
+
+    script = tmp_path / "scripts" / "promote_model.py"
+    script.parent.mkdir()
+    shutil.copyfile(ROOT / "scripts" / "promote_model.py", script)
+    uri = _register(result, tmp_path)
+
+    def run(champion: int) -> subprocess.CompletedProcess[str]:
+        runs = [{"champion": {"version": champion}}]
+        write_record({"runs": runs}, tmp_path / "reports" / "er_evaluation.json")
+        return subprocess.run(
+            [sys.executable, str(script), "--tracking-uri", uri, "--promote",
+             "--registry", str(tmp_path / "none.json")],
+            cwd=tmp_path, capture_output=True, text=True, check=False,
+        )  # fmt: skip
+
+    refused = run(champion=1)  # the evaluation measured B3: version 2 may not take over
+    assert (
+        refused.returncode != 0 and "after the evaluation the alias does not move" in refused.stderr
+    )
+    assert r.aliases(uri)["champion"] == 1  # nothing moved
+    allowed = run(champion=2)  # the evaluation measured version 2: promoting reproduces it
+    assert allowed.returncode == 0, allowed.stderr
+    assert r.aliases(uri)["champion"] == 2
