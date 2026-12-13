@@ -100,14 +100,18 @@ def registered_store(directory: Path, promoted: bool = True) -> str:
     """
     from siteforge.datasets.pairs import pairs_from_annotation
     from siteforge.entity_resolution import classifier, registry
-    from siteforge.entity_resolution.selection import baseline_out_of_fold
+    from siteforge.entity_resolution.selection import (
+        baseline_out_of_fold,
+        baseline_strict_threshold,
+    )
 
     names, site_ids, sides = synthetic_sites()
     annotations = write_annotations(directory / "annotations", site_ids, sides, names=names)
     result = classifier.train(pairs_from_annotation(annotations, set()), 42, {})
     uri = f"sqlite:///{directory / 'mlflow.db'}"
     baseline = baseline_out_of_fold(result.out_of_fold)["b3"]
-    registry.register_baseline(uri, baseline, result.classifier.training_fingerprint)
+    strict = baseline_strict_threshold(result.out_of_fold)
+    registry.register_baseline(uri, baseline, result.classifier.training_fingerprint, strict)
     registry.register_classifier(result, registry.RunContext(42, 5, "2026-12-09T10:00:05"), uri)
     if promoted:
         registry.promote(uri, apply=True)

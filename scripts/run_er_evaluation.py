@@ -80,6 +80,7 @@ def _champion(registry: dict[str, Any], classifier: PairClassifier) -> dict[str,
         "version": champion["version"],
         "role": champion["role"],
         "family": champion["family"],
+        "strict_threshold": champion["strict_threshold"],
         "model_version": mine[0],
     }
 
@@ -173,7 +174,8 @@ def main() -> None:
         }
         if champion["role"] == BASELINE:
             # The classifier was not promoted: the product uses B3, so its figures are due.
-            end_to_end["end_to_end_champion"] = resolve_sites(records, BaselineScorer(), aliases)
+            b3 = BaselineScorer(strict_threshold=champion["strict_threshold"])
+            end_to_end["end_to_end_champion"] = resolve_sites(records, b3, aliases)
         blocking = blocking_kept(held_out_pairs(name_pairs), records, candidate_pairs(records))
     entry = canonical(
         evaluation_record(

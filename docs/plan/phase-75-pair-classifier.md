@@ -92,10 +92,10 @@ while a missed merge only splits one.
 
 ### T75.4 — The artifact
 
-`PairClassifier` is a frozen dataclass with the fields `model`, `threshold`,
-`feature_names`, `training_fingerprint`, `out_of_fold` and `frozen_inputs`, and the method
-`predict_proba(pairs, left, right) -> pd.Series`, the probability that each pair of names
-is one site. `save` and `load` use `joblib`, on `models/pair_classifier.joblib` (ignored).
+`PairClassifier` is a frozen dataclass with the fields `model`, `threshold`, `family`,
+`strict_threshold` (ADR-013), `feature_names`, `training_fingerprint`, `out_of_fold` and
+`frozen_inputs`, and `predict_proba(pairs, left, right)`, the score that a pair is one site.
+`save` and `load` use `joblib`, on `models/pair_classifier.joblib` (ignored).
 
 `training_fingerprint` is `table_fingerprint` of the training pairs; `frozen_inputs` holds
 the SHA-256 of the annotation, the split and the campus dictionary at training time

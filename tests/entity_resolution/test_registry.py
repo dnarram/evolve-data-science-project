@@ -14,7 +14,7 @@ from siteforge.entity_resolution import classifier as c
 from siteforge.entity_resolution import registry as r
 from siteforge.entity_resolution.normalize import normalize_name
 from siteforge.entity_resolution.records import canonical, read_record, write_record
-from siteforge.entity_resolution.selection import baseline_out_of_fold
+from siteforge.entity_resolution.selection import baseline_out_of_fold, baseline_strict_threshold
 from siteforge.entity_resolution.similarity import BASELINE_THRESHOLD, score_pair
 from tests.entity_resolution.workspace import synthetic_sites, write_annotations
 
@@ -44,7 +44,8 @@ def result(name_pairs: pd.DataFrame) -> c.TrainingResult:
 def _register(result: c.TrainingResult, directory: Path, *artifacts: Path) -> str:
     uri = f"sqlite:///{directory / 'mlflow.db'}"
     baseline = baseline_out_of_fold(result.out_of_fold)["b3"]
-    r.register_baseline(uri, baseline, result.classifier.training_fingerprint)
+    strict = baseline_strict_threshold(result.out_of_fold)
+    r.register_baseline(uri, baseline, result.classifier.training_fingerprint, strict)
     r.register_classifier(result, r.RunContext(42, 5, SNAPSHOT_ID, artifacts), uri)
     return uri
 
@@ -66,6 +67,9 @@ def test_version_1_is_the_baseline_and_the_first_champion(store: str) -> None:
         baseline["version"] == 1 and baseline["role"] == "baseline" and baseline["family"] == "b3"
     )
     assert baseline["threshold"] == BASELINE_THRESHOLD
+    # each version carries the strict threshold the chain guard uses with it (ADR-013)
+    assert BASELINE_THRESHOLD <= baseline["strict_threshold"] <= 1.0
+    assert trained["threshold"] <= trained["strict_threshold"] <= 1.0
     assert trained["version"] == 2 and trained["role"] == "trained"
     assert trained["family"] == c.LOGISTIC and trained["threshold"] in c.THRESHOLD_GRID
     assert r.aliases(store) == {"challenger": 2, "champion": 1}
@@ -226,15 +230,18 @@ def test_two_stores_built_alike_give_the_same_snapshot(
 
 def test_the_training_record_and_its_rendering(result: c.TrainingResult) -> None:
     baseline = baseline_out_of_fold(result.out_of_fold)["b3"]
-    record = canonical(r.training_record(result, r.RunContext(42, 5, SNAPSHOT_ID), baseline))
+    context = r.RunContext(42, 5, SNAPSHOT_ID)
+    record = canonical(r.training_record(result, context, baseline, 0.9))
     assert record["family"] == c.LOGISTIC and record["threshold"] == result.classifier.threshold
+    assert record["strict_threshold"] == result.classifier.strict_threshold
+    assert record["baseline_b3_strict_threshold"] == 0.9
     assert record["counts"] == result.counts and record["snapshot_id"] == SNAPSHOT_ID
     assert set(record["coefficients"]) == {"intercept", *c.FEATURE_NAMES}
     assert record["baseline_b3_out_of_fold"]["f1"] == pytest.approx(baseline["f1"])
     report = r.render_training(record)
     assert "| b3 |" in report and f"| {c.LOGISTIC} |" in report and "Threshold | 0." in report
     boosted = c.train(_named_pairs(result), 42, {}, family=c.BOOSTED_TREES)
-    other = r.training_record(boosted, r.RunContext(42, 5, SNAPSHOT_ID), baseline)
+    other = r.training_record(boosted, context, baseline, 0.9)
     assert "coefficients" not in other and "Coefficients" not in r.render_training(canonical(other))
 
 

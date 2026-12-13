@@ -601,6 +601,7 @@ def evaluation_record(
             "version": champion.get("model_version"),
             "family": classifier.family,
             "threshold": classifier.threshold,
+            "strict_threshold": classifier.strict_threshold,
             "training_fingerprint": classifier.training_fingerprint,
             "frozen_inputs": dict(classifier.frozen_inputs),
             "out_of_fold": dict(classifier.out_of_fold),

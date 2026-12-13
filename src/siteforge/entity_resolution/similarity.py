@@ -150,9 +150,12 @@ class BaselineScorer:
 
     Attributes:
         threshold: The score at or above which two names are linked: 0.85 (ADR-006).
+        strict_threshold: The score below which a link never joins two large components
+            (ADR-013); 1.0 forbids those merges.
     """
 
     threshold: float = BASELINE_THRESHOLD
+    strict_threshold: float = 1.0
 
     def predict_proba(self, pairs: pd.DataFrame, left: str, right: str) -> pd.Series:
         """Return the B3 score of each pair of normalized names.

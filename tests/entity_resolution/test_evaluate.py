@@ -471,9 +471,10 @@ def _cohort(tmp_path: Path, champion: int = 2) -> Path:
     fingerprint = classifier.training_fingerprint
     versions = [
         {"version": 1, "role": "baseline", "family": "b3", "threshold": 0.85,
-         "training_fingerprint": fingerprint},
+         "strict_threshold": 0.9, "training_fingerprint": fingerprint},
         {"version": 2, "role": "trained", "family": "logistic",
-         "threshold": classifier.threshold, "training_fingerprint": fingerprint},
+         "threshold": classifier.threshold, "training_fingerprint": fingerprint,
+         "strict_threshold": classifier.strict_threshold},
     ]  # fmt: skip
     registry = {"versions": versions, "aliases": {"champion": champion, "challenger": 2}}
     write_record(registry, tmp_path / "registry.json")

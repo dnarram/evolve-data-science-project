@@ -71,7 +71,7 @@ def evaluation_record(...) -> dict[str, Any]:
 ```
 
 It takes what `build_report` took, and which version is champion. An entry holds: the model's version, family,
-threshold, training fingerprint and frozen-input hashes; which version is champion; the
+thresholds, training fingerprint and frozen-input hashes; which version is champion; the
 counts of phase 90's first section; per system and pair stratum, precision, recall, F1 and
 the number of pairs and positive pairs; the bootstrap intervals and the intervals of the F1
 differences; blocking recall; the end-to-end variants; masked detection; coverage; the

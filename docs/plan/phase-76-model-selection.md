@@ -80,7 +80,7 @@ def strict_threshold_reading(out_of_fold: pd.DataFrame, strict: float) -> dict[s
 ```
 
 All three use the pooled out-of-fold scores with the weights of phase 75. The third is
-called with `cluster.STRICT_THRESHOLD`.
+called with `cluster.GUARD_LEVEL`, read as a raw score.
 
 ### T76.4 — The comparison and the rule
 

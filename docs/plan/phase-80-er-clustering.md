@@ -22,9 +22,10 @@ tests/entity_resolution/test_campus_aliases.py
   site's experience.
 - The score of a pair is the probability from the pair classifier of phase 75, and the
   linking threshold is the one stored in its artifact. This phase chooses neither (ADR-013).
-- **The chain guard is fixed in ADR-013**: links are added in descending probability, and a
-  link below 0.95 never joins two components that each already hold 10 names or more. Both
-  constants are module constants here and are never tuned.
+- **The chain guard is fixed in ADR-013**: links are added in descending score, and a link
+  below the scorer's strict threshold never joins two components that each already hold 10
+  names or more. The size and the level of 0.95 are module constants; the strict threshold
+  comes with the scorer, read through calibration (amended 2026-12-13), and is never tuned.
 - The campus dictionary is the author's file `data/annotations/campus_dictionary.csv`
   (HUMAN-01). This phase reads it and never edits it. It is frozen before phase 75 trains on
   real pairs, and is not changed afterwards in response to anything the model shows
@@ -62,10 +63,10 @@ campus name dominate the graph and pull in unrelated names.
 
 ```python
 GUARD_SIZE: Final[int] = 10
-STRICT_THRESHOLD: Final[float] = 0.95
+GUARD_LEVEL: Final[float] = 0.95
 
 def cluster_sites(scored_pairs: pd.DataFrame, records: pd.DataFrame, threshold: float,
-                  guard: bool = True) -> dict[str, str]:
+                  strict_threshold: float, guard: bool = True) -> dict[str, str]:
     """Map every normalized name to a canonical site identifier.
 
     scored_pairs has left_index, right_index and score, the classifier's probability for
@@ -75,7 +76,7 @@ def cluster_sites(scored_pairs: pd.DataFrame, records: pd.DataFrame, threshold: 
 
 Take the pairs scoring at or above `threshold`, in descending score, ties by `left_index`
 then `right_index`, and merge the components of each pair in that order. With `guard` on,
-skip a pair whose score is below `STRICT_THRESHOLD` when both components already hold
+skip a pair whose score is below `strict_threshold` when both components already hold
 `GUARD_SIZE` names or more, and log it. A comment above the constants cites ADR-013.
 
 A site's identifier is a slug of its member name with the most `occurrences`, ties broken
@@ -106,8 +107,8 @@ dictionary.
 - **Linking.** Names joined by a score at or above the threshold share a `site_id`; a name
   with no such link keeps its own. Identifiers are identical across two runs.
 - **The chain guard fires.** Two components of `GUARD_SIZE` names joined by one pair
-  scoring between the threshold and `STRICT_THRESHOLD` stay apart with `guard=True` and
-  merge with `guard=False`; the same pair at `STRICT_THRESHOLD` merges them either way.
+  scoring between the threshold and `strict_threshold` stay apart with `guard=True` and
+  merge with `guard=False`; the same pair at `strict_threshold` merges them either way.
 - **Order.** Shuffling the rows of `scored_pairs` does not change the result.
 - **The campus is one entity.** With the fixture's `clean` row and its `campus institute`
   rows left unlinked by the scores, the entry `vhio → hebron` gives them one `site_id`.
@@ -129,7 +130,7 @@ uv run mypy src               → Success: no issues found
 uv run pytest -q              → 0 failed
 uv run pytest tests/entity_resolution/test_cluster.py tests/entity_resolution/test_campus_aliases.py -v → every test passes
 grep -nEi "gold|annotation|site_split" src/siteforge/entity_resolution/cluster.py → no match
-grep -cE "^(GUARD_SIZE|STRICT_THRESHOLD)" src/siteforge/entity_resolution/cluster.py → 2
+grep -cE "^(GUARD_SIZE|GUARD_LEVEL)" src/siteforge/entity_resolution/cluster.py → 2
 ```
 
 The grep enforces that clustering never reads the annotation. Report the two figures of the
