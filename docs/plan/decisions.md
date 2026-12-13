@@ -986,6 +986,8 @@ fixed in version 2 (phase 116):
   - `records.canonical` turns numpy integers and booleans into floats.
   - The exact-comparison keys omit `baseline_b3_strict_threshold`.
   - Fold metrics sort lexically, which misorders folds from eleven on.
+  - Renderings follow a dictionary's order, while records are written with sorted keys,
+    so rendering run 1 again from its record would permute its columns.
 - **Cleanup.**
   - Two unused constants.
   - The blocking recall that the evaluation computes inline duplicates a tested function.

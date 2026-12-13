@@ -41,8 +41,8 @@ tests/entity_resolution/*, tests/datasets/test_experience.py   (modify)
   3. `score_bins` places a score by comparing it with the bin edges (`>=`), as the guard
      does, not by `int(score * 10)`.
   4. `render_selection` states that the selection record reads 0.95 as a raw score, the
-     level of ADR-013 before its amendment. It points to the training record for the strict
-     thresholds in use.
+     level of ADR-013 before its amendment, and points to the training record for the strict
+     thresholds in use. It no longer says the coefficients should all be positive.
   5. `error_summary` counts a false merge as put right only if blocking proposed it.
   6. Once the evaluation record exists, `promote_model.py --promote` refuses to move the
      champion to any version other than the champion of the evaluation's last run. It
