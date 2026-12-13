@@ -194,6 +194,14 @@ def test_the_script_rejects_an_invalid_input_and_writes_nothing(
     assert "nothing written" in result.stderr and not out.exists()
 
 
+def test_a_file_that_is_not_utf8_is_an_invalid_input(store: str, tmp_path: Path) -> None:
+    source, out = tmp_path / "in.csv", tmp_path / "out.csv"
+    source.write_bytes("name_a,name_b\nClínica del Mar,Hospital del Mar\n".encode("latin-1"))
+    result = _run(store, source, out)
+    assert result.returncode == 2 and "not UTF-8" in result.stderr
+    assert "nothing written" in result.stderr and not out.exists()
+
+
 def test_the_script_says_how_to_get_a_model(tmp_path: Path) -> None:
     out = tmp_path / "out.csv"
     result = _run(f"sqlite:///{tmp_path / 'none.db'}", EXAMPLE, out)

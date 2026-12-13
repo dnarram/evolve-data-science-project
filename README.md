@@ -35,7 +35,7 @@ them.
 |---|---|---|---|---|
 | 1 | Initial product ideas | Submitted | [`docs/entregas/01_ideas_producto.md`](docs/entregas/01_ideas_producto.md) | [`docs/en/01_product_ideas.md`](docs/en/01_product_ideas.md) |
 | 2 | Data and preparation | Ready for submission | [`docs/entregas/02_datos_y_preparacion.md`](docs/entregas/02_datos_y_preparacion.md) | [`docs/en/02_data_and_preparation.md`](docs/en/02_data_and_preparation.md) |
-| 3 | Machine learning | In preparation | [`docs/entregas/03_machine_learning.md`](docs/entregas/03_machine_learning.md) | [`docs/en/03_machine_learning.md`](docs/en/03_machine_learning.md) |
+| 3 | Machine learning | Ready for submission | [`docs/entregas/03_machine_learning.md`](docs/entregas/03_machine_learning.md) | [`docs/en/03_machine_learning.md`](docs/en/03_machine_learning.md) |
 
 Everything outside `docs/entregas/` is written in English.
 
@@ -83,7 +83,7 @@ On the full cohort, data of 2026-12-09 ([manifest](data/manifests/pipeline_bronz
 | Distinct facility names, as registered | 5,735 |
 | Distinct names after deterministic normalization | 3,607 |
 | Coverage: facility rows whose name can be given an identity | 70.6 % |
-| Site–trial participations in the experience table | 15,103 |
+| Site–trial participations by normalized name (Gold `site_trials`) | 15,103 |
 | Sampled names annotated | 476 of 476: the frequent, middle and tail strata |
 | Annotated names by kind | 398 name a site (108 distinct sites), 61 are sponsor placeholders, 17 are ambiguous |
 | Split by site, in two rounds | 44 sites in training, 64 in test |
@@ -94,10 +94,10 @@ The model, from the committed records:
 | Measure | Value |
 |---|---|
 | Selected model | Logistic regression on three name similarities; out-of-fold F1 0.839 against 0.823 for boosted trees and 0.761 for the untrained baseline B3 ([selection](reports/model_selection.md)) |
-| Test-side F1, middle stratum | 0.653 against B3's 0.564; difference 0.089 (95 % interval 0.007 to 0.189) |
-| Test-side F1, tail stratum | 0.693 against B3's 0.592; difference 0.101 (95 % interval 0.043 to 0.186) |
+| Test-side F1, middle pair stratum | 0.653 against B3's 0.564; difference 0.089 (95 % interval 0.007 to 0.189) |
+| Test-side F1, tail pair stratum | 0.693 against B3's 0.592; difference 0.101 (95 % interval 0.043 to 0.186) |
 | Success criterion of ADR-013 | Met: the classifier beats all three baselines in both strata, every interval excluding zero ([evaluation](reports/er_evaluation.md)) |
-| End to end: blocking, clustering and campus dictionary | Precision 0.050 at recall 0.974: clustering chains distinct hospitals. The largest resolved site gathers 3,255 of the 5,735 names ([profile example](reports/experience_profile.md)) |
+| End to end: blocking, clustering and campus dictionary | Precision 0.050 at recall 0.974: clustering chains distinct hospitals. The largest resolved site gathers 3,255 of the 5,735 distinct spellings, sponsor placeholders included ([profile example](reports/experience_profile.md), [manifest](data/manifests/pipeline_bronze.json)) |
 
 ### Known limitations, stated up front
 
@@ -195,7 +195,7 @@ The demo writes its tables and a manifest to `data/sample_run/`. The
 
 The labelled pairs are built from the committed annotation, so the sample run above is
 enough to train. Each command compares what it computes with the committed record and
-writes nothing under `reports/` or `models/`:
+writes no versioned file:
 
 ```bash
 uv run python scripts/select_model.py --pairs data/sample_run/gold/name_pairs.parquet --annotation-final
@@ -213,14 +213,21 @@ it with exit code 2 and nothing written.
 A run leaves:
 
 - the trained model in `models/pair_classifier.joblib`;
-- an MLflow store in `mlflow.db` with the runs, their artifacts and the registered versions.
-  The registered model has a signature, and the aliases are `champion` and `challenger`.
-  Inspect it with `uv run mlflow ui --backend-store-uri sqlite:///mlflow.db`.
+- an MLflow store. The runs and the registered versions are in `mlflow.db`, and their
+  artifacts and models in `mlartifacts/`. The registered model has a signature, and the
+  aliases are `champion` and `challenger`. Inspect it with
+  `uv run mlflow ui --backend-store-uri sqlite:///mlflow.db`.
 
-Neither is versioned. What is versioned is the evidence: `reports/model_selection.json`,
+None of them is versioned. What is versioned is the evidence: `reports/model_selection.json`,
 `reports/training.json` and `models/registry.json`. They hold the data snapshot, the
 training fingerprint, the digests of the frozen annotation, the threshold and the metrics.
 The [model card](docs/model_card.md) summarizes them.
+
+**How it runs.** Everything runs locally, as command-line steps. There is no service, no
+container and no database server: the data are Parquet files, MLflow uses a SQLite file,
+and batch inference reads one CSV and writes another. GitHub Actions runs the quality gate
+on every pull request: tests, both notebooks and a training-to-prediction smoke test on
+synthetic pairs.
 
 To rebuild the data from the registry (about ten requests):
 
