@@ -43,7 +43,7 @@ uv run ruff check .
 uv run ruff format --check .
 uv run mypy src
 uv run pytest --cov=siteforge --cov-fail-under=90
-uv run pytest --nbmake notebooks/01_bronze_to_gold.ipynb
+uv run pytest --nbmake notebooks/
 ```
 
 CI also audits the locked dependencies with `pip-audit` and scans every tracked file with

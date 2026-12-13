@@ -10,7 +10,7 @@ Every figure here is copied from a committed record: `reports/model_selection.js
 | Task | Binary classification of a pair of facility names: are they the same site? |
 | Family | Logistic regression (scikit-learn), default settings, no hyperparameter search |
 | Features | Three similarities between the two normalized names: `token_set`, `jaro_winkler`, `char_trigram` |
-| Output | `probability`, a score from 0 to 1, and `same_site`, true at 0.35 or more |
+| Output | `probability`, a score from 0 to 1 (out of fold, none reached 0.9), and `same_site`, true at 0.35 or more |
 | Chain guard | Strict threshold 0.60: a link below it never joins two sites of 10 names or more (ADR-013) |
 | Version 1 | Baseline B3, the mean of the three similarities at 0.85, with no training |
 | Inference | Batch: `scripts/predict_pairs.py` reads a CSV of `name_a`, `name_b` and loads the champion from the registry |
@@ -50,11 +50,11 @@ The success criterion of ADR-013 is met: in the middle and tail strata, the clas
 
 ## Limitations
 
-- **End to end, the system chains hospitals.** With blocking, clustering over the whole cohort and the campus dictionary, test-side precision falls to 0.050 at a recall of 0.974. The largest resolved site of the cohort gathers 3,255 of its 5,735 distinct names. The classifier is ready; the clustering is not.
+- **End to end, the system chains hospitals.** With blocking, clustering over the whole cohort and the campus dictionary, test-side precision falls to 0.050 at a recall of 0.974. The largest resolved site of the cohort gathers 3,255 of its 5,735 distinct spellings, sponsor placeholders included. The classifier is ready; the clustering is not.
 - **Small test side.** It has 64 sites, and the largest supplies 19.7 % of the positive pairs. The interval against B3 in the middle stratum starts at 0.007.
 - **One annotator**, and 17 names that even the annotation could not assign.
 - **Collinear features.** The coefficient of `jaro_winkler` is negative in every fit (−7.942). The feature is kept and the fact reported.
-- **Coverage.** Only 70.6 % of facility rows carry a name that can identify a site. Blank names and sponsor placeholders get no prediction. Placeholder detection has precision 1.000 and recall 0.934.
+- **Coverage.** Only 70.6 % of facility rows carry a name that can identify a site. Blank names and sponsor placeholders get no prediction. Out of sample, placeholder detection has recall 0.833 in the middle stratum and 0.941 in the tail; the placeholders it misses pass for sites.
 
 ## What the score is not
 
