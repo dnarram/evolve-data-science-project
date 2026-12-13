@@ -1095,3 +1095,16 @@ fixed in version 2 (phase 116):
   - The blocking recall that the evaluation computes inline duplicates a tested function.
   - Three tests print a report but assert nothing.
   - `entity_resolution/__init__` still describes the package as unbuilt.
+
+**Amended 2026-12-14 — a post-evaluation analysis, not a second run.** ADR-013, as amended
+on 2026-12-14, replaces "run 2" above.
+
+- **The evaluation record.** It holds one run and no run is appended to it for version 2.
+  `--rerun` remains for a corrected label, as ADR-006 allows.
+- **The post-evaluation analysis.** The test-side figures of the product's chosen site key
+  are computed once and written to `reports/er_post_evaluation.{json,md}`, labelled as
+  made on a test side already seen. Their pairwise part must equal the evaluation's,
+  because the classifier is the same.
+- **The freeze.** The code under `src/siteforge/entity_resolution/` is frozen from the
+  train-side choice of the key to that analysis, and from then on.
+- **The champion.** It is unchanged: registry version 2.
