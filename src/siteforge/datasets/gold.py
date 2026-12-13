@@ -1,9 +1,10 @@
 """Gold: the tables the modelling phases consume (phase 104).
 
-`site_names` is every distinct name the model will resolve; `site_trials` is each site's
-participation in a trial, the raw material of the experience profile; `trial_conditions`
-lets that experience be filtered by indication. Until the classifier resolves identities
-(phase 80), a site is keyed by its normalized name — baseline B2 (ADR-006).
+`site_names` is every distinct facility name of the cohort, sponsor placeholders included;
+`site_trials` is each site's participation in a trial, the raw material of the experience
+profile; `trial_conditions` lets that experience be filtered by indication. A site is keyed
+by its normalized name, baseline B2 (ADR-006), and stays so: Gold depends on no model. The
+resolved identity lives outside Gold, in `site_resolution` (ADR-009, amended 2026-12-12).
 """
 
 from typing import Final

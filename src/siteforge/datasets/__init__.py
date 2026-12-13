@@ -1,1 +1,1 @@
-"""Typed tables built from the Bronze extract: Silver now, Gold from phase 104."""
+"""Tables built from the Bronze extract: Silver, Gold, the resolved sites and the figures."""
