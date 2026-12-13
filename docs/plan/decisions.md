@@ -621,6 +621,28 @@ fixed here, before any model is fitted on real pairs.
   success criterion is met only if the verdict is *met* for the three baselines in both
   strata. ADR-017 fixes what follows from each outcome.
 
+**Amended 2026-12-13 — the chain guard's threshold is read through calibration.** The first
+fit on real pairs (`reports/model_selection.md`) showed that the guard cannot work as
+written. Logistic regression's score is not a calibrated probability: a pair whose three
+similarities are all 1 scores about 0.80, and out of fold no same-site pair reaches 0.95. The
+guard would have forbidden every merge of two components of 10 names or more, and split the
+hospitals with most spellings. Yet the same record shows that the pairs scoring 0.6 or more
+were the same site every time.
+
+So 0.95 stays, as a level and no longer as a raw score. The **strict threshold** of a scorer
+is the lowest edge of the ten equal-width bins of its score such that, out of fold on the
+train side, every bin at or above it that holds a pair has a weighted same-site share of at
+least 0.95. It is never below the scorer's decision threshold. If no bin qualifies it is 1,
+which forbids those merges as the raw constant did. It is computed in the cross-validation
+that chooses the decision threshold, stored with the model, and computed the same way for
+baseline B3, which needs it when it is the champion (ADR-017). The size of 10 does not
+change.
+
+This amendment was made after the train-side scores were seen, and before any model was
+trained on every train pair or evaluated; nothing on the test side was read. It is a rule,
+not a chosen number: for logistic regression it gives 0.6. The evaluation still reports the
+end-to-end result without the guard, so its effect can be read.
+
 **Resuming recruitment prediction** requires solving three problems first:
 
 1. *A constant target.* ADR-001's rate is identical for every site of a trial, so a ranking
