@@ -434,6 +434,16 @@ ADR-016 quotes: the fixture holds no placeholder, because a placeholder identifi
 identifier, so a rerun on the same inputs differs at most by floating-point rounding
 (ADR-017).
 
+**Amended 2026-12-13 — records after a deliverable's tag.** A later version may change
+what a run record holds. The records a deliverable quotes are then copied byte for byte, as
+they stood at its tag, under `reports/entrega-NN/`, `models/entrega-NN/` and
+`data/manifests/entrega-NN/`. A test pins each copy's SHA-256, and the deliverable's tests
+read the copies.
+
+On `main`, a write-once record is recorded again only by a later version, from the same
+inputs and an empty store, in its own commit that says why. `reports/er_evaluation.json` is
+never recorded again: a later evaluation is appended to its runs (ADR-006).
+
 ---
 
 ## ADR-008 — Temporal split, never random
@@ -642,6 +652,41 @@ This amendment was made after the train-side scores were seen, and before any mo
 trained on every train pair or evaluated; nothing on the test side was read. It is a rule,
 not a chosen number: for logistic regression it gives 0.6. The evaluation still reports the
 end-to-end result without the guard, so its effect can be read.
+
+**Amended 2026-12-13 — version 2: a clustering that does not chain.** The single
+evaluation (`reports/er_evaluation.md`) met the criterion pairwise, but end to end its
+precision fell to 0.050. Single-link clustering, with a guard that stops only merges of two
+components that each hold 10 names or more, chained distinct hospitals into one site of
+3,255 spellings (`data/manifests/resolution_bronze.json`). Version 2 changes the clustering
+step only. The classifier, its thresholds, blocking, the features, the annotation, the
+split and the campus dictionary stay as they are.
+
+Three candidates are fixed before any of them is measured:
+
+- **C0**: the clustering of version 1, kept as the reference.
+- **C1**: a link below the scorer's strict threshold never joins a component that already
+  holds 10 names or more to any other, whatever the other's size.
+- **C2**: average linkage. Components merge in descending order of the mean score of the
+  scored candidate pairs between them, while that mean reaches the decision threshold. A
+  pair that blocking never proposed has no score and does not count. Ties merge first the
+  components whose smallest member name sorts first. C2 has no chain guard.
+
+In all three, the campus dictionary is applied after clustering, as in version 1. B2, the
+normalized key of Deliverable 2, is reported beside them as a reference, not a candidate.
+
+**The choice uses the train side only.** The cohort's names are clustered whole; test-side
+names enter without their labels. Each candidate is then scored end to end on the
+train-side pairs of `name_pairs`: pairwise precision, recall and F1, with the number of
+sites and the spellings of the largest. The candidate with the highest F1, rounded to three
+decimals, is chosen; a tie goes to the simpler, in the order C0, C1, C2. If C0 is chosen,
+version 2 changes nothing and says so.
+
+**Then the test side, already seen.** The chosen clustering is evaluated as run 2 of
+`reports/er_evaluation.json` (`--rerun`, ADR-006), beside run 1, which stays. The pairwise
+figures repeat run 1's, because the classifier is the same; the end-to-end figures are new.
+They are reported with their intervals as measured on a test side already seen. No success
+criterion is set for them: any threshold chosen after run 1 would be a number read off the
+test side.
 
 **Resuming recruitment prediction** requires solving three problems first:
 
@@ -896,3 +941,11 @@ not fixed within Deliverable 3. None of them changes a committed record or figur
   comparing it with the evaluation's. Both say version 2.
 
 The next version fixes them, and it is evaluated on a test side already seen (rule 5).
+
+**Amended 2026-12-13 — version 2.** Version 2 (ADR-013, amended 2026-12-13) changes the
+clustering, not the registered model: version 2 of the registry stays the champion. The
+evaluation's run 2 and the resolution manifest name the clustering they used. The gaps
+above are fixed in version 2 (phase 116), before it is measured. Rule 5 freezes code from
+an evaluation to the deliverable that reports it; for version 2, the code under
+`src/siteforge/entity_resolution/` is frozen from the train-side choice of the clustering
+to run 2, and from run 2 onwards.

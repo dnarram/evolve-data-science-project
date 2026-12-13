@@ -79,9 +79,18 @@ Widening the scope means amending ADR-013 first.
 | 21 | `phase-92-evaluation-record.md` | The evaluation's record, verdict, reproduction and error review | Done: the author's reading is `data/annotations/error_review.csv` |
 | 22 | `phase-110-experience-profile.md` | Resolved sites of the cohort and the experience profile | Done: `reports/experience_profile.md`; its limitation goes into the deliverable |
 | 23 | `phase-115-deliverable-3.md` | Deliverable 3 document and its English version, notebook, figures, model card | Done, and audited before the tag |
+| 24 | `phase-116-version-2-groundwork.md` | Deliverable 3's records frozen; the audit's seven gaps fixed | Pending |
+| 25 | `phase-117-clustering-selection.md` | Clustering candidates C1 and C2 beside C0, chosen on the train side | Pending |
+| 26 | `phase-119-second-evaluation.md` | The chosen clustering on the test side already seen; resolution and profile | Pending |
 
 Orders 1 to 11 are the data and the labels, and close Deliverable 2. Orders 12 to 23 are
-the model, its evaluation and the product's output, and close Deliverable 3.
+the model, its evaluation and the product's output, and close Deliverable 3. Orders 24 to 26
+are version 2 (ADR-013, amended 2026-12-13): a clustering that does not chain.
+
+**Version 2's real run** keeps the same discipline. The code of phases 116, 117 and 119 is
+merged first. Then come the train-side choice of the clustering (R1), run 2 on the test
+side already seen (R2), and the resolution and profile (R3). Each waits for the author's
+order. Nothing under `src/siteforge/entity_resolution/` changes from R1 onwards.
 
 **The order of the real run** is stricter than the order of the code, because of what each
 step is allowed to have seen (ADR-006, ADR-017): the freeze; model selection (76);
