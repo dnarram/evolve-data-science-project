@@ -218,6 +218,22 @@ def test_the_report_withholds_titled_names_and_marks_placeholders(
     assert "## The 1 sites with most trials" in breast and "none is listed above" in breast
 
 
+def test_a_titled_identifier_is_withheld_under_an_untitled_name(
+    built: dict[str, pd.DataFrame], silver: SilverTables
+) -> None:
+    # The identifier is the slug of the member with most occurrences; the name shown is the one
+    # most spellings reduce to. They can differ, and a title may sit in the identifier alone.
+    profile = _profile(built, silver, "Breast Neoplasms")
+    profile.loc[profile.index[0], ["site_id", "canonical_name"]] = [
+        "clinica-dr-ficticio",
+        "clinica ficticio",
+    ]
+    text = ex.render_profile(
+        profile, built["sites"], _manifest(built, silver, "Breast Neoplasms"), top=10
+    )
+    assert "clinica-dr-ficticio" not in text and "[withheld]" in text
+
+
 def test_a_long_list_of_trials_is_cut_in_the_report_only() -> None:
     ids = [f"NCT{i:08d}" for i in range(8)]
     assert ex._identifiers(ids) == ", ".join(ids[:5]) + " and 3 more"

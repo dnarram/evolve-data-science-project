@@ -242,9 +242,10 @@ def render_profile(
 ) -> str:
     """Render the example profile as Markdown, with its attribution and its cautions.
 
-    A name with a physician's title is withheld, and so is its site identifier, which is
-    derived from the name (ADR-015). A listed site whose every variant has the shape of an
-    unflagged placeholder is marked.
+    A name with a physician's title is withheld, and so is its site identifier (ADR-015). The
+    identifier is the slug of the member with most occurrences, not always of the name shown,
+    so both are checked: a titled identifier withholds the row too. A listed site whose every
+    variant has the shape of an unflagged placeholder is marked.
 
     Args:
         profile: Output of :func:`experience_profile`.
@@ -260,7 +261,9 @@ def render_profile(
     rows = ["| Rank | Site | Site identifier | Trials | NCT identifiers |", "|---|---|---|---|---|"]
     marked = False
     for rank, row in enumerate(profile.head(top).to_dict(orient="records"), start=1):
-        titled = has_person_title(str(row["canonical_name"]))
+        titled = has_person_title(str(row["canonical_name"])) or has_person_title(
+            str(row["site_id"]).replace("-", " ")
+        )
         name = PERSON_NAME_PLACEHOLDER if titled else str(row["canonical_name"])
         site_id = WITHHELD_SITE if titled else f"`{row['site_id']}`"
         if row["site_id"] in placeholders:
