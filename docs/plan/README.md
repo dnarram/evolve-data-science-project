@@ -70,13 +70,13 @@ Widening the scope means amending ADR-013 first.
 | 12 | `phase-60-er-blocking.md` | Candidate generation | Done |
 | 13 | `phase-70-er-similarity.md` | Name-similarity features and the unsupervised baseline | Done |
 | 14 | `phase-74-training-readiness.md` | Guards before any real fit, the ADR-006 amendment on development names, Deliverable 2's frozen manifests | Done, except T74.6: the sample extension is built only if the author decides to extend |
-| 15 | `phase-76-model-selection.md` | Baselines and two model families compared in the train-side cross-validation, with calibration | Code done; the real run needs HUMAN-01, HUMAN-02 and the author's order |
-| 16 | `phase-75-pair-classifier.md` | The pair classifier, trained on the train side | Code done; training needs phase 76's choice |
-| 17 | `phase-78-tracking-registry.md` | Run records, the model registry with signature and aliases, promotion (ADR-017) | Code done; the real run needs the author's order |
-| 18 | `phase-85-batch-inference.md` | Batch prediction with typed contracts; the lifecycle smoke test in CI | Done; a prediction on real names needs the trained model |
+| 15 | `phase-76-model-selection.md` | Baselines and two model families compared in the train-side cross-validation, with calibration | Done: `reports/model_selection.md` (logistic regression selected) |
+| 16 | `phase-75-pair-classifier.md` | The pair classifier, trained on the train side | Done: `reports/training.md` |
+| 17 | `phase-78-tracking-registry.md` | Run records, the model registry with signature and aliases, promotion (ADR-017) | Done: `models/registry.json` (the trained model is the champion) |
+| 18 | `phase-85-batch-inference.md` | Batch prediction with typed contracts; the lifecycle smoke test in CI | Done |
 | 19 | `phase-80-er-clustering.md` | Canonical site identifiers | Code done; its real run is phase 110's |
-| 20 | `phase-90-er-evaluation.md` | Evaluation on the test side against three baselines | Code done; the run needs the trained model |
-| 21 | `phase-92-evaluation-record.md` | The evaluation's record, verdict, reproduction and error review | Code done; the run needs the trained model and the author's order |
+| 20 | `phase-90-er-evaluation.md` | Evaluation on the test side against three baselines | Code done; the run needs the author's order |
+| 21 | `phase-92-evaluation-record.md` | The evaluation's record, verdict, reproduction and error review | Code done; the run needs the author's order |
 | 22 | `phase-110-experience-profile.md` | Resolved sites of the cohort and the experience profile | Code done; the run comes after the evaluation, on the author's order |
 | 23 | `phase-115-deliverable-3.md` | Deliverable 3 document and its English version, notebook, figures, model card | Pending |
 
