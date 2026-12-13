@@ -77,3 +77,6 @@ data/*
 
 # The dependency list CI exports to audit the lock
 requirements-audit.txt
+
+# The frozen extract downloaded from a release, before it is unpacked into data/bronze/
+studies.jsonl.gz

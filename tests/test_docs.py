@@ -182,8 +182,8 @@ def test_notebook_02_never_scores_the_test_side() -> None:
     code = "\n".join("".join(c["source"]) for c in cells if c["cell_type"] == "code")
     assert "entity_resolution.evaluate" not in code
     assert not re.search(r"[\"']test[\"']", code)
-    # It reads the test side's figures from the record instead.
-    assert "reports/er_evaluation.json" in text
+    # It reads the test side's figures from the record instead, as it stood at the tag.
+    assert "reports/entrega-03/er_evaluation.json" in text
 
 
 def _words(document: Path) -> int:
@@ -198,22 +198,58 @@ def test_deliverable_3_keeps_to_2000_words() -> None:
     assert _words(SPANISH) == 2000  # the count that Deliverable 2 was held to
 
 
-# The committed records Deliverable 3 and the model card may quote (phase 115).
-RECORDS_3 = (
-    ROOT / "reports" / "model_selection.json",
-    ROOT / "reports" / "training.json",
-    ROOT / "reports" / "er_evaluation.json",
-    ROOT / "models" / "registry.json",
-    ROOT / "data" / "manifests" / "resolution_bronze.json",
-    ROOT / "data" / "manifests" / "pipeline_bronze.json",
+# Deliverable 3 is submitted and immutable, so its figures are read from the records as they
+# stood at its tag: byte-identical copies under entrega-03/, each pinned by its SHA-256. A
+# later version may record the live ones again (ADR-007, amended 2026-12-13; phase 116).
+# These are content digests, not credentials: the comments tell the secret scan so.
+FROZEN_3 = {
+    "reports/entrega-03": {
+        # pragma: allowlist nextline secret
+        "model_selection.json": "72186dd29e4f1b1a4764774ce29972d26747429bd548d3f689da3fb5bb76a585",  # noqa: E501
+        # pragma: allowlist nextline secret
+        "model_selection.md": "f4305a20e6b6879ae48abcda35f1172aa71d02a6bb3336fdd221314635a971d6",  # noqa: E501
+        # pragma: allowlist nextline secret
+        "training.json": "7a366f2f6b74df6fde5652a347a9527c442299a34b45363332db504976157ec3",  # noqa: E501
+        # pragma: allowlist nextline secret
+        "training.md": "d698faa6ba7f4fe6cf985f201c19b5688767f848d3a1b520aeea4610fdc4d063",  # noqa: E501
+        # pragma: allowlist nextline secret
+        "er_evaluation.json": "8337a0f61f7944ff4cd45c131cc89e9d3a3ae701fe0873f43b1677a871020950",  # noqa: E501
+        # pragma: allowlist nextline secret
+        "er_evaluation.md": "80acf9f6ba41dbe8a9227f500087ebe6f4713ee435ddb5e9576dbc8dceb66551",  # noqa: E501
+        # pragma: allowlist nextline secret
+        "experience_profile.md": "cea3fa370d6c3fa1febcdb152fc7b82e91ce0cc21608568256edb41b440eb881",  # noqa: E501
+    },
+    "models/entrega-03": {
+        # pragma: allowlist nextline secret
+        "registry.json": "d995f5d2992a2cb51000cdeea9d2a21cf5f550fd378381d08c00780980c6cef2",  # noqa: E501
+    },
+    "data/manifests/entrega-03": {
+        # pragma: allowlist nextline secret
+        "bronze.json": "e2c57d5294f3ab43120561b245c3745916faff7943a92e3fbc55db1599d3ef68",  # noqa: E501
+        # pragma: allowlist nextline secret
+        "pipeline_bronze.json": "e254be9eb094bff4d667ba861cc3669d2ed6d5c83a8239ffce2e61ca390c849a",  # noqa: E501
+        # pragma: allowlist nextline secret
+        "resolution_bronze.json": "cc558bd6abf7c898471d4ccda3a39286fa99a2ac3dc728e4de9e0276b4059323",  # noqa: E501
+    },
+}
+FROZEN_FILES = {
+    f"{folder}/{name}": digest
+    for folder, files in FROZEN_3.items()
+    for name, digest in files.items()
+}
+# The records Deliverable 3 and the model card may quote (phase 115), and their Markdown
+# renderings, which hold a few counts the JSON keeps as lists.
+RECORDS_3 = tuple(
+    ROOT / path
+    for path in FROZEN_FILES
+    if path.endswith(".json") and Path(path).name != "bronze.json"
 )
-# Their Markdown renderings, which hold a few counts the JSON keeps as lists.
-RENDERED_3 = (
-    ROOT / "reports" / "model_selection.md",
-    ROOT / "reports" / "training.md",
-    ROOT / "reports" / "er_evaluation.md",
-    ROOT / "reports" / "experience_profile.md",
-)
+RENDERED_3 = tuple(ROOT / path for path in FROZEN_FILES if path.endswith(".md"))
+
+
+@pytest.mark.parametrize(("path", "digest"), sorted(FROZEN_FILES.items()))
+def test_the_records_of_deliverable_3_are_those_of_its_tag(path: str, digest: str) -> None:
+    assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == digest
 
 
 def _record_figures() -> set[str]:

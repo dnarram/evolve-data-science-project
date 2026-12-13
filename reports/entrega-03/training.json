@@ -1,0 +1,43 @@
+{
+  "W": 5.5,
+  "baseline_b3_out_of_fold": {
+    "f1": 0.761181,
+    "precision": 0.931818,
+    "recall": 0.643367
+  },
+  "baseline_b3_strict_threshold": 0.9,
+  "coefficients": {
+    "char_trigram": 8.877496,
+    "intercept": -7.286028,
+    "jaro_winkler": -7.94161,
+    "token_set": 7.734341
+  },
+  "counts": {
+    "names": 166,
+    "negative_pairs": 12994,
+    "positive_pairs": 701,
+    "sites": 44
+  },
+  "family": "logistic",
+  "frozen_inputs": {
+    "campus_dictionary.csv": "f2ef434bdbdc9e9d15011bf387436cda0495dcfcdc495b80ac1fc93d3eba3d21",
+    "site_gold_standard.csv": "97888e8adf33cdfe12d2e9a6cb00fe7195c94d905283a030106ca16a4096b8e3",
+    "site_split.csv": "3bcf60d8d2b888d988ce96f137e81b5035bf7fc7992902ef45f997df64d74358"
+  },
+  "k": 5,
+  "out_of_fold": {
+    "f1": 0.838581,
+    "f1_fold_0": 0.939203,
+    "f1_fold_1": 0.699187,
+    "f1_fold_2": 0.774194,
+    "f1_fold_3": 0.823529,
+    "f1_fold_4": 0.932039,
+    "precision": 0.950316,
+    "recall": 0.750357
+  },
+  "seed": 42,
+  "snapshot_id": "2026-12-09T10:00:05",
+  "strict_threshold": 0.6,
+  "threshold": 0.35,
+  "training_fingerprint": "bf17c7a4679be299645e8bd8f9833230b51cea672587a897fd1c82a2bb9cf88c"
+}
