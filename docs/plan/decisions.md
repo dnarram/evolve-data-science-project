@@ -941,3 +941,11 @@ not fixed within Deliverable 3. None of them changes a committed record or figur
   comparing it with the evaluation's. Both say version 2.
 
 The next version fixes them, and it is evaluated on a test side already seen (rule 5).
+
+**Amended 2026-12-13 — version 2.** Version 2 (ADR-013, amended 2026-12-13) changes the
+clustering, not the registered model: version 2 of the registry stays the champion. The
+evaluation's run 2 and the resolution manifest name the clustering they used. The gaps
+above are fixed in version 2 (phase 116), before it is measured. Rule 5 freezes code from
+an evaluation to the deliverable that reports it; for version 2, the code under
+`src/siteforge/entity_resolution/` is frozen from the train-side choice of the clustering
+to run 2, and from run 2 onwards.
