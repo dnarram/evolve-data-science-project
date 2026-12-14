@@ -69,16 +69,19 @@ def silver() -> SilverTables:
 def built(silver: SilverTables) -> dict[str, pd.DataFrame]:
     site_names = build_site_names(silver.facility_rows)
     site_trials = build_site_trials(silver.facility_rows, silver.trials)
-    resolution, sites = ex.build_resolution(site_names, silver.facility_rows, _LastWord(), {})
+    resolution, sites, links = ex.build_resolution(
+        site_names, silver.facility_rows, _LastWord(), {}
+    )
     return {
         "site_trials": site_trials,
         "site_resolution": resolution,
         "sites": sites,
+        "site_links": links,
         "site_experience": ex.build_site_experience(site_trials, resolution),
     }
 
 
-# --- the three tables -------------------------------------------------------------------------
+# --- the four tables -------------------------------------------------------------------------
 
 
 def test_every_site_key_of_gold_resolves_to_exactly_one_site(

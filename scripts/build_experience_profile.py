@@ -9,7 +9,7 @@ of resolved sites is model output on those names (ADR-006). The sites are resolv
 champion as it stood before the evaluation (ADR-017): the trained classifier, or baseline B3
 if the classifier was not promoted.
 
-It writes three tables of model output to ``<data>/resolved/``, outside Gold (ADR-009). With
+It writes four tables of model output to ``<data>/resolved/``, outside Gold (ADR-009). With
 ``--record`` it also writes their manifest, ``data/manifests/resolution_bronze.json``, and
 the example ``reports/experience_profile.md``, once. Without it, it compares what it built
 with the committed manifest and writes neither. All logic lives in
@@ -20,7 +20,6 @@ import argparse
 import json
 import sys
 from pathlib import Path
-from typing import Any
 
 from siteforge.config import get_settings
 from siteforge.datasets.contracts import read_valid_table, validate
@@ -35,34 +34,12 @@ from siteforge.datasets.experience import (
 from siteforge.datasets.io import table_fingerprint, write_table
 from siteforge.entity_resolution.annotation import frozen_inputs
 from siteforge.entity_resolution.campus_aliases import load_campus_dictionary
-from siteforge.entity_resolution.classifier import PairClassifier
-from siteforge.entity_resolution.cluster import Scorer
+from siteforge.entity_resolution.clustering_selection import champion_scorer
 from siteforge.entity_resolution.records import canonical, differences, read_record, write_record
-from siteforge.entity_resolution.similarity import BaselineScorer
 from siteforge.pipeline import TABLE_KEYS
 
 # The evaluation's record: nothing is resolved on the cohort before it exists.
 RECORD = Path("reports/er_evaluation.json")
-BASELINE = "baseline"
-
-
-def _champion(registry: dict[str, Any], model: Path) -> tuple[dict[str, Any], Scorer]:
-    """Return the champion's entry in the registry snapshot and the scorer that is it."""
-    held = {entry["version"]: entry for entry in registry["versions"]}
-    champion = held[registry["aliases"]["champion"]]
-    if champion["role"] == BASELINE:
-        return champion, BaselineScorer(strict_threshold=champion["strict_threshold"])
-    if not model.exists():
-        raise ValueError(f"{model} not found; the champion is the trained classifier")
-    classifier = PairClassifier.load(model)
-    same = (
-        champion["training_fingerprint"] == classifier.training_fingerprint
-        and champion["family"] == classifier.family
-        and champion["threshold"] == classifier.threshold
-    )
-    if not same:
-        raise ValueError(f"{model} is not version {champion['version']}, the champion")
-    return champion, classifier
 
 
 def main() -> None:
@@ -116,7 +93,7 @@ def main() -> None:
             )
     evaluation = next(p for p in (args.reports / RECORD.name, RECORD) if p.exists())
     try:
-        champion, scorer = _champion(read_record(args.registry), args.model)
+        champion, scorer = champion_scorer(read_record(args.registry), args.model)
         # The system is the champion the evaluation measured, on the inputs frozen with it.
         evaluated = read_record(evaluation)["runs"][-1].get("champion", {}).get("version")
         if evaluated != champion["version"]:
@@ -132,11 +109,16 @@ def main() -> None:
     except ValueError as error:
         sys.exit(f"Refused: {error}")
 
-    resolution, sites = build_resolution(
+    resolution, sites, links = build_resolution(
         frames["gold/site_names"], frames["silver/facility_rows"], scorer, aliases
     )
     experience = build_site_experience(frames["gold/site_trials"], resolution)
-    built = {"site_resolution": resolution, "sites": sites, "site_experience": experience}
+    built = {
+        "site_resolution": resolution,
+        "sites": sites,
+        "site_links": links,
+        "site_experience": experience,
+    }
     for name, frame in built.items():
         validate(name, frame)
     conditions = frames["gold/trial_conditions"]
