@@ -45,6 +45,8 @@ _MAX_QUALIFIER_WORDS: Final[int] = 3
 # Spellings of one legal or institutional form, applied to accent-folded text.
 # Each replacement ends with a space, so that "Hosp.Univ" cannot glue two words together.
 _LEGAL_FORMS: Final[tuple[tuple[str, str], ...]] = (
+    # C.H.U. goes first: the H.U. rule would otherwise take its last two letters.
+    (r"\bc\s*\.\s*h\s*\.\s*u\b\.?", "complejo hospitalario universitario "),
     (r"\bh\s*\.\s*u\b\.?", "hospital universitario "),  # H.U., H. U.
     (r"\bc\s*\.\s*h\b\.?", "complejo hospitalario "),  # C.H.
     (r"\bhosp\b\.?", "hospital "),
