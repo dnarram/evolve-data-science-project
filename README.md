@@ -82,7 +82,7 @@ On the full cohort, data of 2026-12-09 ([manifest](data/manifests/pipeline_bronz
 |---|---|
 | Trials · facility rows | 3,185 · 21,511 |
 | Distinct facility names, as registered | 5,735 |
-| Distinct names after deterministic normalization | 3,607 |
+| Distinct names after deterministic normalization | 3,605. Deliverables 2 and 3 give 3,607, measured before "C.H.U." was read as one abbreviation |
 | Coverage: facility rows whose name can be given an identity | 70.6 % |
 | Site–trial participations by normalized name (Gold `site_trials`) | 15,103 |
 | Sampled names annotated | 476 of 476: the frequent, middle and tail strata |
@@ -247,8 +247,12 @@ uv run siteforge pipeline --source bronze # the cohort's Silver and Gold, as the
 ```
 
 With the cohort's tables in place, `run_er_evaluation.py --verify` also checks blocking and
-the end-to-end figures, and `build_experience_profile.py` reproduces the resolution
+the end-to-end figures, and `build_experience_profile.py` compares the resolution with its
 manifest. Neither writes a versioned file.
+
+That manifest was recorded before "C.H.U." was read as one abbreviation. Until version 2
+records the resolution again, the script reports 2,810 site keys against the 2,812
+recorded, and says "Not reproduced". The evaluation is not affected and still reproduces.
 
 To extract today's data from the registry instead (about ten requests):
 

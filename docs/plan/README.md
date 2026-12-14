@@ -86,7 +86,7 @@ demo of `future/phase-170-ui.md` is superseded and is not executed.
 | 21 | `phase-92-evaluation-record.md` | The evaluation's record, verdict, reproduction and error review | Done: the author's reading is `data/annotations/error_review.csv` |
 | 22 | `phase-110-experience-profile.md` | Resolved sites of the cohort and the experience profile | Done: `reports/experience_profile.md`; its limitation goes into the deliverable |
 | 23 | `phase-115-deliverable-3.md` | Deliverable 3 document and its English version, notebook, figures, model card | Done, and audited before the tag |
-| 24 | `phase-116-version-2-groundwork.md` | Deliverable 3's records frozen; the audits' gaps fixed | In progress: the records are frozen and the gaps fixed; the C.H.U. normalization fix remains, because it changes Gold's fingerprints |
+| 24 | `phase-116-version-2-groundwork.md` | Deliverable 3's records frozen; the audits' gaps fixed | Done. The C.H.U. fix changed Gold's fingerprints, so the pipeline manifest was recorded again; the resolution manifest predates it and is recorded again in phase 119 |
 | 25 | `phase-117-clustering-selection.md` | The product's site key (B2, C0, C1 or C2) and its two signals of uncertainty, chosen and measured on the train side | Pending |
 | 26 | `phase-119-second-evaluation.md` | The chosen key's post-evaluation analysis, in its own record; resolution and profile | Pending |
 | 27 | `phase-124-mockup.md` | The front end's views and templates; the static mockup rendered from real output | Pending |

@@ -60,7 +60,7 @@
     "trials": 3185
   },
   "site_names": {
-    "distinct_normalized": 3607,
+    "distinct_normalized": 3605,
     "distinct_raw": 5735
   },
   "source": {
@@ -74,11 +74,11 @@
       "rows": 40030
     },
     "gold/site_names": {
-      "fingerprint": "907c56175fc2ac5ebe598f4267bef4df47640f4adb15aba52a68cfb1a51a387b",
+      "fingerprint": "7dda438e6d39b58eb3aee96f7082c26fd423f69881c7a97b8a03c69c396897e4",
       "rows": 5735
     },
     "gold/site_trials": {
-      "fingerprint": "dd98eee20c97c7a778615af3540925c38e7883aa417279661947cff49d9cd260",
+      "fingerprint": "eae0720f3d082c523de10064f9417a5724fb00d379fecbcec1561e2fe8373713",
       "rows": 15103
     },
     "gold/trial_conditions": {

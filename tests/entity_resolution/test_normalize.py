@@ -107,6 +107,9 @@ def test_fold_unicode_keeps_letters() -> None:
         ("H.U.Vall", "hospital universitario vall"),
         ("Hosp.Univ. X", "hospital universitario x"),
         ("C.H. Regional", "complejo hospitalario regional"),
+        ("C.H.U. de Santiago", "complejo hospitalario universitario de santiago"),
+        ("C. H. U. Regional", "complejo hospitalario universitario regional"),
+        ("C.H.U.Vigo", "complejo hospitalario universitario vigo"),
         ("H Vall", "hospital vall"),
         ("Hosp. Gral. Univ.", "hospital general universitario"),
         ("Complexo Fundacio Institut Politecnic", "complejo fundacion instituto politecnico"),
@@ -133,6 +136,13 @@ def test_collapse_whitespace(raw: str, expected: str) -> None:
 
 
 # --- the pipeline -----------------------------------------------------------------------
+
+
+def test_chu_is_one_abbreviation_not_a_c_and_an_hu() -> None:
+    """The H.U. rule once took the last two letters of C.H.U. and left a stray "c."."""
+    short = n.normalize_name("C.H.U. de Santiago")
+    assert short == n.normalize_name("Complejo Hospitalario Universitario de Santiago")
+    assert not short.startswith("c.")
 
 
 def test_empty_input_gives_an_empty_string() -> None:
