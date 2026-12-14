@@ -129,7 +129,8 @@ def test_the_table_has_no_rank_and_every_row_has_its_evidence() -> None:
     assert len(rows) == 5
     for row in rows:
         assert re.search(r'href="https://clinicaltrials\.gov/study/NCT\d{8}"', row)
-    # The first row has four trials: the three most recent are linked, and one more is said.
+    # The first row has four trials: the three of most recent start are linked, and the
+    # oldest is counted as one more.
     assert rows[0].count("clinicaltrials.gov/study/") == pages.SHOWN_EVIDENCE == 3
     assert "NCT00000001" not in rows[0] and "y 1 más" in rows[0]
     assert "2012–2021" in rows[0] and 'style="width: 100.0%"' in rows[0]
@@ -192,7 +193,7 @@ def test_the_search_keeps_what_was_typed_and_says_what_to_do() -> None:
     assert "Sin el filtro de fase hay 2 centros." in empty.text
     assert "buscar-Lung Neoplasms-todas.html" in empty.hrefs
     start = _Page(_search(None))
-    assert "Indicaciones con más ensayos" in start.text and "<table" not in _search(None)
+    assert "Indicaciones frecuentes en la cohorte" in start.text and "<table" not in _search(None)
     assert "buscar-Breast Neoplasms-todas.html" in start.hrefs
 
 
@@ -220,7 +221,7 @@ def test_the_detail_lists_spellings_variants_and_trials() -> None:
     html = _site(NORTE)
     page = _Page(html)
     assert "<h1>Hospital Universitario Norte</h1>" in html
-    assert "Al menos 5 ensayos de la cohorte, 2012–2021." in page.text
+    assert "Al menos 5 ensayos de la cohorte en todas las indicaciones, 2012–2021." in page.text
     assert "3 grafías en el registro" in page.text and "H.U. Norte 4 veces" in page.text
     assert "≈ 2 posibles variantes no unidas" in page.text
     assert "Sus ensayos no están sumados a los de esta página." in page.text
@@ -230,7 +231,8 @@ def test_the_detail_lists_spellings_variants_and_trials() -> None:
     assert "Fase 1 / Fase 2" in page.text and "Interrumpido" in page.text
     mixed = _Page(_site("clinica-del-mar-ficticia", "c1")).text
     assert "△ Posible mezcla de centros: sus nombres forman 2 grupos" in mixed
-    assert "3 ensayos de la cohorte, 2012–2019." in mixed and "Al menos" not in mixed
+    assert "3 ensayos de la cohorte en todas las indicaciones, 2012–2019." in mixed
+    assert "Al menos" not in mixed
     assert "Sin título en el registro" in mixed and "Sin fecha" in mixed and "Retirado" in mixed
     assert "posibles variantes no unidas" not in mixed.split("Cómo leer")[0]
 
@@ -243,8 +245,8 @@ def test_the_shortlist_is_csv_with_every_trial_behind_each_count() -> None:
     rows = list(csv.DictReader(io.StringIO(text)))
     assert len(rows) == 5 and "ensayos_al_menos" in rows[0]
     assert rows[0]["centro"] == "Hospital Universitario Norte"
-    assert rows[0]["ensayos_nct"].split() == ["NCT00000001", "NCT00000002", "NCT00000003",
-                                              "NCT00000004"]  # fmt: skip
+    assert rows[0]["ensayos_nct"].split() == ["NCT00000004", "NCT00000003", "NCT00000002",
+                                              "NCT00000001"]  # fmt: skip
     assert rows[0]["posibles_variantes_no_unidas"] == "2" and rows[1]["posible_mezcla"] == "sí"
     # The withheld row keeps its evidence and gives neither its name nor its identifier.
     assert rows[2]["centro"] == "Nombre con un título personal, no mostrado"

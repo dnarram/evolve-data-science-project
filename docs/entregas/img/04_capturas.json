@@ -1,0 +1,45 @@
+{
+  "browser": "Google Chrome 158.0.8127.108",
+  "captures": {
+    "04_detalle_de_centro.png": {
+      "page": "centro.html",
+      "page_sha256": "69d6bba9a92d9e002fe5582dcc0b6f284a94123859c7fec3ce91906dfa3b7947",
+      "window": [
+        1280,
+        1800
+      ]
+    },
+    "04_indicacion_desconocida.png": {
+      "page": "indicacion-desconocida.html",
+      "page_sha256": "75b52a7ecb2dbbb9b2992030a33f15204d8f1fd8baba5922f2fc3991ec224e6e",
+      "window": [
+        1280,
+        760
+      ]
+    },
+    "04_inicio.png": {
+      "page": "index.html",
+      "page_sha256": "9f1caef0bbf76b20e5ec4f738d7a362c5b353489f2e1b56d889ad82fd07fcf3e",
+      "window": [
+        1280,
+        900
+      ]
+    },
+    "04_pantalla_principal.png": {
+      "page": "resultados.html",
+      "page_sha256": "e7282223ded6f9518d82adb7894d57c34ebaeb8d186c72edd4d81e032c7e16ba",
+      "window": [
+        1280,
+        1500
+      ]
+    },
+    "04_sin_resultados.png": {
+      "page": "sin-resultados.html",
+      "page_sha256": "f92891e8c328ae740cf07bf574286019e7bb53a4dea7febe7f958feda6cb326d",
+      "window": [
+        1280,
+        760
+      ]
+    }
+  }
+}

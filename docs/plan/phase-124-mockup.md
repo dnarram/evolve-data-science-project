@@ -9,7 +9,7 @@ application: the final project serves these same views and templates.
 ## Files
 
 ```
-src/siteforge/api/__init__.py, views.py, pages.py     (new)
+src/siteforge/api/__init__.py, views.py, pages.py, mockup.py   (new)
 src/siteforge/api/templates/base.html.j2, search.html.j2, site.html.j2   (new)
 src/siteforge/api/templates/_macros.html.j2, shortlist.csv.j2            (new)
 src/siteforge/api/static/siteforge.css                (new)
@@ -48,6 +48,19 @@ pyproject.toml, uv.lock                               (modify: jinja2 pinned)
   - The uncertain example is the first flagged row in the table's order, or none.
   - The "no result" page is that indication with the first phase that leaves no site, or
     none.
+  - The "unknown term" page is that indication without its last word, if no term of the
+    cohort is spelt so, or none. *Fixed when the record was built, before any page was
+    rendered.*
+- **Fixed while the pages were read by eye, before the first commit.** Each was a defect of
+  the design, not of the data, and each has its test.
+  - A row's evidence is ordered by the most recent start. The NCT number orders by
+    registration, not by when a trial ran.
+  - The first screen offers the indications most trials carry as their own, without the one
+    every trial carries. Ordered by all trials, it offered the broad ancestors of the MeSH
+    tree, such as "Neoplasms".
+  - A site's detail says its trials are counted over every indication. The row counts them
+    in the one searched.
+  - A link to a page the mockup does not hold is plain text.
 - **The record is bounded** (ADR-007): the first ten rows with three NCT identifiers
   each, and one site's detail with at most 25 trials and 20 spellings. The pages say they
   show an extract.
@@ -99,11 +112,14 @@ Spanish text is the templates'.
 
 It builds the record from the local tables, with the examples the rules choose, and renders
 `docs/mockup/`. Without `--record` it compares the record and the pages and writes nothing.
+`--render` renders the pages again from the committed record after a change to the
+templates; the record is never written twice. The logic is `siteforge.api.mockup`.
 
 ### T124.4 — `scripts/capture_mockup.py`
 
-It captures each page and writes the sidecar. It is run by hand, after the pages are read
-by eye.
+It captures each page and writes the sidecar, `docs/entregas/img/04_capturas.json`, with the
+browser's version. The window sizes are `siteforge.api.mockup.CAPTURES`, at one pixel per CSS
+pixel. It is run by hand, after the pages are read by eye.
 
 ### T124.5 — Tests
 

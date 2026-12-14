@@ -62,6 +62,8 @@ data/*
 !data/annotations/*.csv
 !data/sample/*.csv
 !tests/fixtures/pair_requests.csv
+# The mockup's shortlist download, rendered from its committed record (ADR-007).
+!docs/mockup/preseleccion.csv
 *.parquet
 *.sql.gz
 *.dump
