@@ -1238,3 +1238,78 @@ shows starts here.
 - **The mockup of Deliverable 4 does not change.** `docs/mockup/` is pinned by digest. The
   templates move on, so the test that rendered those pages from the live templates is
   retired, and the application's pages are tested on their own.
+
+---
+
+## ADR-019 — Serving, packaging and publication
+
+**Context.** ADR-013 brings one application into the final project. The course's MLOps
+rubric scores how it is served, packaged and published, and scores only what the
+repository proves. The author took three decisions on 2026-12-14: the image is
+self-sufficient with the sample and takes the cohort from a volume; the package goes to
+PyPI and the image to Docker Hub; nothing is published without the author's order.
+
+**Decision.**
+
+*One service.* `siteforge.api.app` is a FastAPI application. It serves the pages of ADR-018
+and a JSON interface from the same views.
+
+| Route | Method | What it returns |
+|---|---|---|
+| `/health` | GET | The service's state and what data it serves |
+| `/` | GET | The search page; `indicacion` and `fase` in the address |
+| `/centro/{site_id}` | GET | A site's detail, opened from a search or alone |
+| `/preseleccion.csv` | GET | The download of a search |
+| `/api/indications` | GET | The catalogue of indications |
+| `/api/sites` | GET | The sites of an indication and a phase, with their evidence |
+| `/api/sites/{site_id}` | GET | One site |
+| `/api/pairs` | POST | The champion's score and decision for two names |
+
+- Inputs and outputs are typed. An invalid input gets a controlled error, never a
+  traceback; an unknown or withheld site gets "not found".
+- `fastapi` and `uvicorn` enter `pyproject.toml` in the phase that first uses them.
+
+*It says what it serves, and checks it.*
+
+- At start, the application reads one data directory and verifies every table against
+  the manifests it was given. It refuses to start on a table that does not match.
+- The model is loaded from its file and checked against the registry snapshot, as the
+  scripts do. It is never loaded from a notebook.
+- `/health` and every page give the data set ("sample" or "cohort"), the date of the
+  data, the fingerprint of the manifest, the model's version and the site key.
+
+*The image is self-sufficient with the sample.*
+
+- The build runs the pipeline on the committed sample, trains from the committed
+  annotation and resolves the sample's sites.
+- **The build checks the model against the committed registry**: the training fingerprint
+  and the threshold exactly, the metrics within the tolerance of ADR-007. If they differ,
+  the build fails.
+- The image has a health check, runs as an unprivileged user, and carries the licence and
+  the attribution of ADR-014.
+- A Compose file runs the one service, with the cohort's directory as an optional volume.
+
+*The path to the cohort is short and checked.* Download the frozen extract from the
+release and check its fingerprint; run one command that builds the tables, trains and
+resolves, verifying each step against the committed manifests and records; mount the
+result. The README gives the commands.
+
+*Latency is a guard, not a claim.* A test bounds the time of a scored pair and of a search
+on the sample. The bounds are loose and stated in the test, so that a loaded CI runner
+does not fail them: they catch a regression of an order of magnitude, and say nothing of
+performance.
+
+*Publication.*
+
+- The distribution's name on PyPI is the author's to choose: `siteforge` is taken. The
+  import name stays `siteforge`.
+- Both publications run from a workflow, on the final tag only, and only on the author's
+  order. PyPI uses trusted publishing, so no token is stored; Docker Hub needs a token
+  kept as a repository secret, never in code.
+- Before the final tag: a rehearsal on TestPyPI, and the test that the wheel holds no data
+  and no annotation (ADR-007).
+- The version becomes 1.0.0 at the final tag.
+
+**Consequences.** The image anyone pulls shows a demonstration on 25 trials and says so.
+Showing the cohort takes a download and one command, and the application proves which of
+the two it is serving.
