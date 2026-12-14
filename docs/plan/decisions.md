@@ -469,6 +469,20 @@ identifiers. The detail keeps every spelling of its site and the trials of the s
 opened from, because the audit before the tag found that a row's evidence could not be read
 in full: the detail listed 25 trials of any indication and 20 of 170 spellings.
 
+**Amended 2026-12-14 — what the application, the package and the image may hold.**
+
+- **One more small record.** `data/manifests/resolution_sample.json` pins the tables
+  resolved from the committed sample, so that an image built from the repository alone can
+  check what it serves.
+- **The published package holds no data.** The wheel carries the code, the templates and
+  the style sheet. It carries no extract, no table and no annotation, and a test lists its
+  contents to prove it.
+- **The published image holds the sample only.** It is built from the 25 trials of
+  `data/sample/` and the tables derived from them, with the attribution of ADR-014 and the
+  licence. The cohort is never inside an image: it is mounted.
+- **The cohort stays a download and a rebuild.** The frozen Bronze extract is attached to
+  the final tag's release, as it was to `entrega-03`. Derived tables are not published.
+
 ---
 
 ## ADR-008 — Temporal split, never random
