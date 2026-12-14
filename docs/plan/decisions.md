@@ -816,6 +816,45 @@ If a signal does not separate, the deliverable says so.
   is not executed.
 - **Rules.** The rules that bind the front end's code are ADR-018.
 
+**Amended 2026-12-14 — the final MVP: withdrawn trials, and the application that serves
+the flow.** Deliverable 4 designed the front end and left one decision open. This amendment
+takes it, and fixes what the final project builds.
+
+*A withdrawn trial is not experience.*
+
+- **The rule.** A trial whose registry status is `WITHDRAWN` is left out when a site's
+  experience is built.
+- **By status, not by enrollment.** The rule reads the status the registry publishes. It
+  does not read an enrollment of zero.
+- **What is still counted.** A trial terminated early did enrol, and counts. So does every
+  other status.
+- **Where.** In `siteforge.datasets.experience`, when `site_experience` is built. Nothing
+  under `src/siteforge/entity_resolution/` changes, so the freeze of ADR-017 holds.
+- **Declared, not hidden.**
+  - A fixed caution on every page gives the number of withdrawn trials left out in the
+    cohort. The number is read from the resolution manifest.
+  - The profile report carries the same sentence.
+  - No site gets a section of its own for them.
+- **The records.** The live resolution manifest and profile are recorded again. Those of
+  Deliverable 4 stay frozen under `entrega-04/`, and that deliverable counted withdrawn
+  trials and said so.
+- **Said in the final document**: that the count changed since Deliverable 4, why, and how
+  many sites of the example change their figure.
+
+*What the final project builds.*
+
+- **The flow of Deliverable 4, served.** One application serves the same views and
+  templates: the search, the table of sites, a site's detail, the download, and the states
+  of error.
+- **Online inference.** The application also scores a pair of names on request, with the
+  champion. Batch inference stays.
+- **Rules.** How it is served, packaged and published is ADR-019. What it logs and how drift
+  is watched is ADR-020.
+- **What stays out**, as before: a map, recruitment prediction, a portfolio, accounts,
+  Streamlit, a second language.
+- **Not applicable.** The project deploys nothing beyond a container run locally: no
+  orchestrator, no scheduled job. It calls no language model.
+
 **Resuming recruitment prediction** requires solving three problems first:
 
 1. *A constant target.* ADR-001's rate is identical for every site of a trial, so a ranking
