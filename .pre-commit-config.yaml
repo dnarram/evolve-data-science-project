@@ -40,10 +40,11 @@ repos:
     hooks:
       - id: gitleaks
 
-  # Manifests hold SHA-256 fingerprints, which look like high-entropy secrets.
+  # Manifests, and the sidecar of the mockup's captures, hold SHA-256 fingerprints, which
+  # look like high-entropy secrets.
   - repo: https://github.com/Yelp/detect-secrets
     rev: v1.5.0
     hooks:
       - id: detect-secrets
         args: ["--baseline", ".secrets.baseline"]
-        exclude: ^(data/manifests/|reports/.*\.json$|models/(entrega-\d+/)?registry\.json$|uv\.lock$)
+        exclude: ^(data/manifests/|reports/.*\.json$|models/(entrega-\d+/)?registry\.json$|docs/entregas/img/04_capturas\.json$|uv\.lock$)
