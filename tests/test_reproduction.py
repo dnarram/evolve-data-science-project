@@ -105,6 +105,33 @@ def test_the_evaluation_record_holds_one_run_of_the_trained_model() -> None:
     assert resolution["champion"]["version"] == champion  # the profile used that champion
 
 
+def test_version_2s_records_follow_one_another_and_leave_the_evaluation_alone() -> None:
+    # ADR-013 and ADR-017, amended 2026-12-14. The key is chosen on the train side first; its
+    # test-side figures are a post-evaluation analysis in their own record; the evaluation
+    # keeps its single run. This holds before, between and after the real runs.
+    from siteforge.entity_resolution.cluster import LINKAGES
+    from siteforge.entity_resolution.evaluate import ANALYSIS_LABEL, pairwise_changes
+
+    selection, analysis = REPORTS / "clustering_selection.json", REPORTS / "er_post_evaluation.json"
+    manifest = json.loads((ROOT / "data/manifests/resolution_bronze.json").read_text("utf-8"))
+    evaluated = read_record(REPORTS / "er_evaluation.json")["runs"]
+    assert len(evaluated) == 1
+    assert selection.exists() or not analysis.exists()  # no analysis of a key not yet chosen
+    assert selection.exists() or "key" not in manifest  # nor a resolution under one
+    if selection.exists():
+        chosen = read_record(selection)
+        assert chosen["chosen"] in LINKAGES
+        assert chosen["training_fingerprint"] == evaluated[0]["model"]["training_fingerprint"]
+        assert chosen["scorer"]["version"] == evaluated[0]["champion"]["version"]
+        assert manifest.get("key", chosen["chosen"]) == chosen["chosen"]
+    if analysis.exists():
+        analysed = read_record(analysis)
+        assert analysed["label"] == ANALYSIS_LABEL
+        assert analysed["key"] == read_record(selection)["chosen"]
+        assert pairwise_changes(evaluated[0], analysed) == []
+        assert "verdict" not in analysed
+
+
 def test_every_record_names_the_annotation_as_it_is(frozen: dict[str, str]) -> None:
     # The annotation, the split and the dictionary have not moved since the first fit.
     for name in ("model_selection.json", "training.json"):

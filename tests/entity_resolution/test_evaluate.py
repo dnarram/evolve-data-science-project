@@ -633,3 +633,169 @@ def test_evaluated_once_does_not_depend_on_the_working_directory(tmp_path: Path)
     )  # fmt: skip
     assert result.returncode != 0 and "evaluated once" in result.stderr
     assert not (tmp_path / "fresh").exists()
+
+
+# --- the post-evaluation analysis of the product's site key (phase 119) -----------------------
+
+
+def _selection(model: PairClassifier, key: str = "b2", version: int = 2) -> dict[str, object]:
+    return {
+        "chosen": key,
+        "scorer": {"version": version},
+        "training_fingerprint": model.training_fingerprint,
+    }
+
+
+def _analysis(
+    name_pairs: pd.DataFrame, model: PairClassifier, clusters: dict[str, str], key: str = "b2"
+) -> dict[str, object]:
+    record = ev.post_evaluation_record(
+        name_pairs, model, clusters, _selection(model, key), CHAMPION, 50, 42
+    )
+    return canonical(record)  # type: ignore[no-any-return]
+
+
+def test_the_analysis_is_labelled_and_is_not_an_evaluation(
+    name_pairs: pd.DataFrame, model: PairClassifier
+) -> None:
+    every_name = {name: name for name in _named()["name"]}  # B2: each name its own site
+    analysis = _analysis(name_pairs, model, every_name)
+    assert analysis["label"] == "post-evaluation analysis, on a test side already seen"
+    assert analysis["key"] == "b2"
+    # No verdict, no criterion, no counts of its own: it measures a key, not the system.
+    assert set(analysis) == {"label", "key", "model", "champion", "seed", "n_resamples",
+                             "systems", "intervals"}  # fmt: skip
+    systems = {row["system"] for row in analysis["systems"]}  # type: ignore[attr-defined]
+    assert systems == {*ev.SYSTEMS, ev.END_TO_END}
+    # Under B2 the key, end to end, is the system B2 of the evaluation, row for row.
+    rows = {(r["system"], r["stratum"]): r for r in analysis["systems"]}  # type: ignore[attr-defined]
+    for stratum in ev.STRATA_AND_ALL:
+        key_row, b2_row = rows[(ev.END_TO_END, stratum)], rows[("b2", stratum)]
+        assert {k: v for k, v in key_row.items() if k != "system"} == {
+            k: v for k, v in b2_row.items() if k != "system"
+        }
+
+
+def test_the_analysis_repeats_the_evaluations_pairwise_figures(
+    name_pairs: pd.DataFrame, model: PairClassifier
+) -> None:
+    evaluated = _entry(name_pairs, model)
+    one_site_per_word = {name: name.split()[0].rstrip("e") for name in _named()["name"]}
+    analysis = _analysis(name_pairs, model, one_site_per_word, "c1")
+    # Same classifier, same pairs, same seed: the four pairwise systems are the evaluation's.
+    assert ev.pairwise_changes(evaluated, analysis) == []
+    assert ev.pairwise_figures(analysis) == ev.pairwise_figures(evaluated)
+    # The key's own rows are those the evaluation gave the same clusters.
+    for kind in ("systems", "intervals"):
+        mine = [row for row in analysis[kind] if row not in ev.pairwise_figures(analysis)[kind]]  # type: ignore[attr-defined]
+        theirs = [row for row in evaluated[kind] if row not in ev.pairwise_figures(evaluated)[kind]]  # type: ignore[attr-defined]
+        assert mine == theirs and mine
+    # A different seed, or another model, is seen.
+    other = canonical(
+        ev.post_evaluation_record(
+            name_pairs, model, one_site_per_word, _selection(model, "c1"), CHAMPION, 50, 7
+        )
+    )
+    assert any(line.startswith("/seed") for line in ev.pairwise_changes(evaluated, other))
+    moved = {**analysis, "model": {**analysis["model"], "threshold": 0.99}}  # type: ignore[dict-item]
+    assert any("/model/threshold" in line for line in ev.pairwise_changes(evaluated, moved))
+
+
+def test_the_analysis_refuses_a_key_chosen_with_something_else(
+    name_pairs: pd.DataFrame, model: PairClassifier
+) -> None:
+    with pytest.raises(ValueError, match="chosen with registry version 9"):
+        ev.post_evaluation_record(
+            name_pairs, model, {}, _selection(model, version=9), CHAMPION, 50, 42
+        )
+    other_pairs = {**_selection(model), "training_fingerprint": "another"}
+    with pytest.raises(ValueError, match="other train-side pairs"):
+        ev.post_evaluation_record(name_pairs, model, {}, other_pairs, CHAMPION, 50, 42)
+
+
+def test_every_table_of_the_analysis_carries_its_label(
+    name_pairs: pd.DataFrame, model: PairClassifier, tmp_path: Path
+) -> None:
+    analysis = _analysis(name_pairs, model, {name: name for name in _named()["name"]})
+    report = ev.render_post_evaluation(analysis)
+    assert report == ev.render_post_evaluation(
+        read_record(write_record(analysis, tmp_path / "a.json"))
+    )
+    assert report.startswith("# The product's site key on the test side — post-evaluation analysis")
+    assert "**This is not the evaluation.**" in report and "No success criterion" in report
+    assert "verdict" not in report.lower()
+    # One label line above each of the four tables.
+    tables = [i for i, line in enumerate(report.splitlines()) if line.startswith("|---")]
+    assert len(tables) == 4
+    lines = report.splitlines()
+    for start in tables:
+        assert lines[start - 3].startswith(
+            "*Post-evaluation analysis, on a test side already seen.*"
+        )
+
+
+def _choose_key(tmp_path: Path, key: str, version: int = 2) -> None:
+    model = PairClassifier.load(tmp_path / "model.joblib")
+    chosen = {"chosen": key, "scorer": {"version": version},
+              "training_fingerprint": model.training_fingerprint}  # fmt: skip
+    write_record(chosen, tmp_path / "reports" / "clustering_selection.json")
+
+
+def test_the_analysis_is_written_once_and_leaves_the_evaluation_alone(tmp_path: Path) -> None:
+    _cohort(tmp_path)
+    reports = tmp_path / "reports"
+    early = _run(tmp_path, "--analysis")
+    assert early.returncode != 0 and "the analysis comes after the evaluation" in early.stderr
+    assert _run(tmp_path).returncode == 0
+    evaluation = (reports / "er_evaluation.json").read_bytes()
+    no_key = _run(tmp_path, "--analysis")
+    assert no_key.returncode != 0 and "choose the site key first" in no_key.stderr
+    for flags in (("--analysis", "--verify"), ("--analysis", "--rerun", "again")):
+        assert "neither an evaluation nor its verification" in _run(tmp_path, *flags).stderr
+
+    _choose_key(tmp_path, "c1")
+    first = _run(tmp_path, "--analysis")
+    assert first.returncode == 0, first.stderr
+    assert "post-evaluation analysis, on a test side already seen" in first.stdout
+    analysis = read_record(reports / "er_post_evaluation.json")
+    assert analysis["key"] == "c1" and analysis["label"] == ev.ANALYSIS_LABEL
+    report = (reports / "er_post_evaluation.md").read_text(encoding="utf-8")
+    assert report == ev.render_post_evaluation(analysis)
+    # The evaluation keeps its single run, byte for byte.
+    assert (reports / "er_evaluation.json").read_bytes() == evaluation
+    assert len(read_record(reports / "er_evaluation.json")["runs"]) == 1
+    assert (
+        ev.pairwise_changes(read_record(reports / "er_evaluation.json")["runs"][0], analysis) == []
+    )
+
+    again = _run(tmp_path, "--analysis")
+    assert again.returncode == 0 and "Reproduced" in again.stdout
+    # Another key does not reproduce it, and nothing is written.
+    _choose_key(tmp_path, "b2")
+    other = _run(tmp_path, "--analysis")
+    assert other.returncode != 0 and "Not reproduced" in other.stderr and "/key" in other.stderr
+    assert read_record(reports / "er_post_evaluation.json") == analysis
+    assert _run(tmp_path, "--verify").returncode == 0  # the evaluation still reproduces
+
+
+def test_the_analysis_stops_when_its_pairwise_figures_are_not_the_evaluations(
+    tmp_path: Path,
+) -> None:
+    _cohort(tmp_path)
+    assert _run(tmp_path).returncode == 0
+    record_path = tmp_path / "reports" / "er_evaluation.json"
+    tampered = read_record(record_path)
+    row = next(r for r in tampered["runs"][0]["systems"] if r["system"] == "model")
+    row["n_pairs"] += 1
+    write_record(tampered, record_path)
+    _choose_key(tmp_path, "c1")
+    stopped = _run(tmp_path, "--analysis")
+    assert (
+        stopped.returncode != 0
+        and "the pairwise figures are not the evaluation's" in stopped.stderr
+    )
+    assert not (tmp_path / "reports" / "er_post_evaluation.json").exists()
+    # A key chosen with another scorer than the champion is refused too.
+    write_record(read_record(record_path), record_path)
+    _choose_key(tmp_path, "c1", version=1)
+    assert "chosen with registry version 1" in _run(tmp_path, "--analysis").stderr

@@ -294,7 +294,7 @@ The scripts under `scripts/` are thin entry points; all logic is in the package:
 | `train_pair_classifier.py` | Trains the selected family and registers it. It refuses to run without `--annotation-final`, because training freezes the annotation |
 | `promote_model.py` | Decides whether the challenger becomes the champion. A dry run unless `--promote` is given |
 | `predict_pairs.py` | Scores a CSV of name pairs with the registry's champion, in batch |
-| `run_er_evaluation.py` | Evaluates once on the test side. It refuses a second run without `--rerun "reason"`; `--verify` reproduces it and writes nothing |
+| `run_er_evaluation.py` | Evaluates once on the test side. It refuses a second run without `--rerun "reason"`; `--verify` reproduces it and writes nothing. `--analysis` computes, once, the test-side figures of the chosen site key as a post-evaluation analysis in its own record; not run yet |
 | `build_experience_profile.py` | Resolves the cohort's names into sites with the champion, in `data/resolved/`, and compares the result with the resolution manifest; `--record` wrote that manifest and the profile example, once |
 | `select_clustering.py` | Resolves the cohort under four site keys and applies the rule of ADR-013 on the train-side pairs; `--record` writes `reports/clustering_selection.json`, once. Not run yet |
 | `build_fixtures.py` | Built the frozen test fixture; it refuses to rebuild it without `--refreeze` |

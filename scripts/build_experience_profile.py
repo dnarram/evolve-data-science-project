@@ -7,7 +7,9 @@ Usage:
 It runs after the single evaluation: the cohort holds the names of the test side, so a table
 of resolved sites is model output on those names (ADR-006). The sites are resolved with the
 champion as it stood before the evaluation (ADR-017): the trained classifier, or baseline B3
-if the classifier was not promoted.
+if the classifier was not promoted. The site key is the one
+``scripts/select_clustering.py`` chose on the train side (ADR-013); ``--record`` refuses to
+run before that choice is recorded.
 
 It writes four tables of model output to ``<data>/resolved/``, outside Gold (ADR-009). With
 ``--record`` it also writes their manifest, ``data/manifests/resolution_bronze.json``, and
@@ -34,12 +36,15 @@ from siteforge.datasets.experience import (
 from siteforge.datasets.io import table_fingerprint, write_table
 from siteforge.entity_resolution.annotation import frozen_inputs
 from siteforge.entity_resolution.campus_aliases import load_campus_dictionary
+from siteforge.entity_resolution.cluster import C0
 from siteforge.entity_resolution.clustering_selection import champion_scorer
 from siteforge.entity_resolution.records import canonical, differences, read_record, write_record
 from siteforge.pipeline import TABLE_KEYS
 
 # The evaluation's record: nothing is resolved on the cohort before it exists.
 RECORD = Path("reports/er_evaluation.json")
+# The record of the choice of the product's site key (phase 117).
+SELECTION = "clustering_selection.json"
 
 
 def main() -> None:
@@ -66,6 +71,12 @@ def main() -> None:
         )
     if args.record and args.manifest.exists():
         sys.exit(f"Refused: {args.manifest} exists; a record is written once (ADR-017)")
+    selection = args.reports / SELECTION
+    if args.record and not selection.exists():
+        sys.exit(
+            f"Refused: {selection} not found. The product's site key is chosen first: "
+            "`scripts/select_clustering.py --record` (ADR-013)."
+        )
     tables = {
         "gold/site_names": args.data / "gold" / "site_names.parquet",
         "silver/facility_rows": args.data / "silver" / "facility_rows.parquet",
@@ -106,11 +117,20 @@ def main() -> None:
         if changed:
             raise ValueError(f"{', '.join(sorted(changed))} changed since the freeze (ADR-006)")
         aliases = load_campus_dictionary(args.data / "annotations" / "campus_dictionary.csv")
+        key = C0  # version 1's, for a comparison made before any key is chosen
+        if selection.exists():
+            chosen = read_record(selection)
+            if chosen["scorer"]["version"] != champion["version"]:
+                raise ValueError(
+                    f"the site key was chosen with registry version "
+                    f"{chosen['scorer']['version']}, not with the champion"
+                )
+            key = chosen["chosen"]
     except ValueError as error:
         sys.exit(f"Refused: {error}")
 
     resolution, sites, links = build_resolution(
-        frames["gold/site_names"], frames["silver/facility_rows"], scorer, aliases
+        frames["gold/site_names"], frames["silver/facility_rows"], scorer, aliases, key
     )
     experience = build_site_experience(frames["gold/site_trials"], resolution)
     built = {
@@ -125,11 +145,14 @@ def main() -> None:
     mesh_term = example_indication(conditions, get_settings().mesh_term)
     profile = experience_profile(experience, conditions, sites, mesh_term)
     manifest = canonical(
-        resolution_manifest(built, champion, pinned["source"]["snapshot_id"], mesh_term, profile)
+        resolution_manifest(
+            built, champion, pinned["source"]["snapshot_id"], mesh_term, profile, key
+        )
     )
     for name, frame in built.items():
         print(f"Wrote {write_table(frame, args.data / 'resolved' / f'{name}.parquet')}")
     print(
+        f"Site key {key.upper()}: "
         f"{manifest['site_keys']:,} names resolve to {manifest['sites']:,} sites; the largest "
         f"gathers {manifest['largest_site_variants']:,} spellings; "
         f"{manifest['placeholder_shaped_sites']:,} sites are placeholder-shaped."
@@ -140,7 +163,9 @@ def main() -> None:
         print(f"Wrote {write_record(manifest, args.manifest)}")
         report = args.reports / "experience_profile.md"
         report.parent.mkdir(parents=True, exist_ok=True)
-        report.write_text(render_profile(profile, sites, manifest, args.top), encoding="utf-8")
+        report.write_text(
+            render_profile(profile, sites, links, manifest, args.top), encoding="utf-8"
+        )
         print(f"Wrote {report}; read it by eye before committing it (ADR-015)")
         return
     if not args.manifest.exists():
