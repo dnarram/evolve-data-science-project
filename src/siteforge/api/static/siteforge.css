@@ -1,0 +1,357 @@
+/* SiteForge: one sheet for every page (ADR-018).
+
+   The colours are those of siteforge.datasets.figures, and a test reads them from here:
+   every colour is a token in :root, and text is set only in tokens that reach WCAG AA
+   on the paper. The blue does not, so it draws the bar and the focus ring and no text. */
+
+:root {
+  --paper: #FAFAFA;
+  --ink: #2C3E50;
+  --muted: #64748B;
+  --rule: #E2E8F0;
+  --accent: #B95319;
+  --measure: #257DE0;
+  --text: 1rem;
+  --small: 0.875rem;
+  --gap: 1.5rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 100%;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+body {
+  margin: 0 auto;
+  padding: 0 var(--gap) 4rem;
+  max-width: 78rem;
+}
+
+a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 0.09em;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+:focus-visible {
+  outline: 3px solid var(--measure);
+  outline-offset: 2px;
+}
+
+.skip {
+  position: absolute;
+  left: -100rem;
+}
+
+.skip:focus {
+  position: static;
+  display: inline-block;
+  margin-top: 0.5rem;
+}
+
+/* The masthead says what the product is, once, and steps back. */
+
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1.25rem;
+  padding: 1.25rem 0 1rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.masthead p {
+  margin: 0;
+  font-size: var(--small);
+  color: var(--muted);
+}
+
+.wordmark {
+  font-weight: 700;
+  font-size: 1.125rem;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+/* The question is the headline: it is what the user came to ask. */
+
+h1 {
+  margin: 2.5rem 0 1.5rem;
+  max-width: 24ch;
+  font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem);
+  line-height: 1.12;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  margin: 2.75rem 0 0.5rem;
+  font-size: 1.375rem;
+  line-height: 1.25;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  margin: 1.5rem 0 0.25rem;
+  font-size: var(--text);
+  font-weight: 650;
+}
+
+p {
+  margin: 0 0 0.75rem;
+  max-width: 72ch;
+}
+
+.quiet {
+  font-size: var(--small);
+  color: var(--muted);
+}
+
+.back {
+  margin: 1.5rem 0 -1.5rem;
+  font-size: var(--small);
+}
+
+/* The search: two fields and one action, in a row while there is room. */
+
+.search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.field:first-child {
+  flex: 1 1 22rem;
+  max-width: 34rem;
+}
+
+label {
+  font-size: var(--small);
+  font-weight: 600;
+}
+
+input,
+select,
+button {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+}
+
+/* The button has no label above it, so it comes down by a label's height to sit in line
+   with the fields, also when an error message makes the first field taller. */
+
+button {
+  align-self: flex-start;
+  margin-top: 1.6875rem;
+  padding-inline: 1.25rem;
+  font-weight: 600;
+  color: var(--paper);
+  background: var(--ink);
+  cursor: pointer;
+}
+
+.error {
+  margin: 0;
+  padding-left: 0.75rem;
+  max-width: 34rem;
+  font-size: var(--small);
+  font-weight: 500;
+  border-left: 3px solid var(--accent);
+}
+
+/* The cautions are always in sight, above any result, each one line long. */
+
+.cautions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 0.75rem var(--gap);
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--small);
+}
+
+.cautions li {
+  padding-top: 0.625rem;
+  border-top: 2px solid var(--accent);
+}
+
+.cautions a {
+  font-weight: 650;
+}
+
+.summary {
+  margin-bottom: 1.25rem;
+}
+
+/* The table is the product. Names on the left, the evidence given the most room. */
+
+.scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.875rem 1.25rem 0.875rem 0;
+  text-align: left;
+  vertical-align: top;
+  border-top: 1px solid var(--rule);
+}
+
+thead th {
+  padding-block: 0.5rem;
+  font-size: var(--small);
+  font-weight: 600;
+  color: var(--muted);
+  border-top: 0;
+  white-space: nowrap;
+}
+
+tbody th {
+  min-width: 16rem;
+  font-weight: 600;
+}
+
+.notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.125rem 1rem;
+  margin-top: 0.25rem;
+  font-size: var(--small);
+  font-weight: 400;
+  color: var(--muted);
+}
+
+/* A flag is a symbol and words in the text's own ink: never colour alone. */
+
+.flag {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.withheld {
+  font-weight: 400;
+  font-style: italic;
+}
+
+.count {
+  width: 9.5rem;
+}
+
+.number {
+  display: block;
+  font-weight: 650;
+}
+
+/* The one chart: each row's count as a bar against the largest. */
+
+.bar {
+  display: block;
+  margin-top: 0.375rem;
+  height: 6px;
+}
+
+.bar span {
+  display: block;
+  min-width: 2px;
+  height: 100%;
+  background: var(--measure);
+  border-radius: 0 3px 3px 0;
+}
+
+.period {
+  white-space: nowrap;
+}
+
+.evidence a {
+  margin-right: 0.875rem;
+  white-space: nowrap;
+}
+
+.trials th {
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.trials td:nth-child(2) {
+  min-width: 18rem;
+  max-width: 44ch;
+}
+
+.suggestions,
+.spellings,
+.variants {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  columns: 22rem auto;
+  column-gap: var(--gap);
+}
+
+.suggestions li,
+.spellings li,
+.variants li {
+  padding: 0.375rem 0;
+  break-inside: avoid;
+  border-top: 1px solid var(--rule);
+}
+
+/* The count beside a name keeps its distance whatever the markup's white space. */
+
+li .quiet {
+  margin-left: 0.5rem;
+}
+
+.reading {
+  margin-top: 4rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+.attribution {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  font-size: var(--small);
+  color: var(--muted);
+  border-top: 1px solid var(--rule);
+}
+
+@media (max-width: 40rem) {
+  body {
+    padding-inline: 1rem;
+  }
+}

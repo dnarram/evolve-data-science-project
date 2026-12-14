@@ -1,0 +1,206 @@
+import json
+
+import pytest
+
+from siteforge.api import views
+from tests.api.tables import PIPELINE_MANIFEST, RESOLUTION_MANIFEST, tables
+
+NORTE = "hospital-universitario-norte"
+
+
+@pytest.fixture(scope="module")
+def data() -> views.Tables:
+    return tables()
+
+
+def _row(result: dict, name: str | None) -> dict:  # type: ignore[type-arg]
+    return next(row for row in result["rows"] if row["name"] == name)
+
+
+# --- the catalogue ----------------------------------------------------------------------------
+
+
+def test_the_catalogue_counts_trials_under_own_terms_and_ancestors(data: views.Tables) -> None:
+    assert views.indication_catalogue(data.trial_conditions) == [
+        {"mesh_term": "Neoplasms", "trials": 6},  # every trial carries it as an ancestor
+        {"mesh_term": "Breast Neoplasms", "trials": 5},
+        {"mesh_term": "Lung Neoplasms", "trials": 1},
+    ]
+
+
+# --- the main screen --------------------------------------------------------------------------
+
+
+def test_before_any_search_there_is_nothing_to_show(data: views.Tables) -> None:
+    for typed in (None, "", "   "):
+        result = views.site_rows(data, typed, None, "b2")
+        assert result["state"] == views.START and result["rows"] == []
+
+
+def test_an_unknown_term_is_kept_as_typed_and_answered_with_known_ones(data: views.Tables) -> None:
+    result = views.site_rows(data, " neoplasm ", "PHASE2", "b2")
+    assert result["state"] == views.UNKNOWN_TERM and result["rows"] == []
+    assert result["query"] == {"mesh_term": "neoplasm", "phase": "PHASE2"}
+    assert result["suggestions"] == ["Neoplasms", "Breast Neoplasms", "Lung Neoplasms"]
+    # Spanish matches no MeSH term: the page will say that the terms are in English.
+    assert views.site_rows(data, "cáncer de mama", None, "b2")["suggestions"] == []
+
+
+def test_a_known_term_is_matched_without_regard_to_case(data: views.Tables) -> None:
+    result = views.site_rows(data, "breast neoplasms", None, "b2")
+    assert result["state"] == views.RESULTS
+    assert result["query"] == {"mesh_term": "Breast Neoplasms", "phase": None}
+
+
+def test_the_rows_are_ordered_by_trials_and_carry_no_rank(data: views.Tables) -> None:
+    result = views.site_rows(data, "Breast Neoplasms", None, "c1")
+    assert [row["n_trials"] for row in result["rows"]] == [4, 3, 2, 1, 1]
+    assert result["sites"] == 5 and result["trials"] == 5 and result["largest"] == 4
+    assert not any("rank" in row for row in result["rows"])
+    # Ties go by identifier, which the withheld row keeps to itself.
+    assert [row["site_id"] for row in result["rows"]] == [
+        NORTE, "clinica-del-mar-ficticia", None, "facility-1", "instituto-oncologico-norte"
+    ]  # fmt: skip
+
+
+def test_a_row_carries_its_evidence_its_period_and_its_uncertainty(data: views.Tables) -> None:
+    result = views.site_rows(data, "Breast Neoplasms", None, "b2")
+    norte = _row(result, "Hospital Universitario Norte")  # its most frequent spelling
+    assert norte["nct_ids"] == ["NCT00000001", "NCT00000002", "NCT00000003", "NCT00000004"]
+    assert (norte["first_year"], norte["last_year"]) == (2012, 2021)  # the lung trial is not in it
+    assert norte["n_spellings"] == 3 and norte["unmerged_variants"] == 2
+    assert not norte["possible_mixture"] and not norte["placeholder"]
+    mar = _row(result, "Clínica del Mar Ficticia")
+    assert mar["possible_mixture"] and mar["unmerged_variants"] == 0
+    assert (mar["first_year"], mar["last_year"]) == (2012, 2019)  # one trial has no start date
+    assert _row(result, "Facility 1")["placeholder"]
+
+
+def test_a_titled_name_is_withheld_with_its_identifier(data: views.Tables) -> None:
+    result = views.site_rows(data, "Breast Neoplasms", None, "b2")
+    withheld = [row for row in result["rows"] if row["withheld"]]
+    assert len(withheld) == 1
+    assert withheld[0]["name"] is None and withheld[0]["site_id"] is None
+    assert withheld[0]["n_trials"] == 2 and withheld[0]["nct_ids"]  # the evidence stays
+    assert "ficticio" not in str(result).lower().replace("clinica-del-mar-ficticia", "")
+
+
+def test_the_phase_filters_and_an_empty_result_says_what_there_is_without_it(
+    data: views.Tables,
+) -> None:
+    both = views.site_rows(data, "Breast Neoplasms", "PHASE1", "b2")
+    assert [row["nct_ids"] for row in both["rows"]] == [["NCT00000002"], ["NCT00000002"]]
+    empty = views.site_rows(data, "Lung Neoplasms", "PHASE4", "b2")
+    assert empty["state"] == views.NO_RESULT and empty["rows"] == []
+    assert empty["sites_without_phase"] == 2
+    with pytest.raises(ValueError, match="unknown phase 'PHASE9'"):
+        views.site_rows(data, "Breast Neoplasms", "PHASE9", "b2")
+
+
+def test_the_key_decides_whether_counts_are_lower_bounds(data: views.Tables) -> None:
+    assert views.site_rows(data, "Breast Neoplasms", None, "b2")["lower_bounds"] is True
+    for key in ("c0", "c1", "c2"):
+        assert views.site_rows(data, "Breast Neoplasms", None, key)["lower_bounds"] is False
+    with pytest.raises(ValueError, match="unknown site key 'c9'"):
+        views.site_rows(data, "Breast Neoplasms", None, "c9")
+
+
+# --- the detail of a site ---------------------------------------------------------------------
+
+
+def test_the_detail_lists_every_spelling_and_every_trial(data: views.Tables) -> None:
+    detail = views.site_detail(data, NORTE, "b2")
+    assert detail["name"] == "Hospital Universitario Norte" and detail["lower_bounds"]
+    assert detail["spellings"] == [
+        {"name": "Hospital Universitario Norte", "occurrences": 9},
+        {"name": "H.U. Norte", "occurrences": 4},
+        {"name": "Hosp. Univ. Norte", "occurrences": 1},
+    ]
+    assert detail["n_trials"] == 5 and (detail["first_year"], detail["last_year"]) == (2012, 2021)
+    assert [trial["nct_id"] for trial in detail["trials"]][:2] == ["NCT00000004", "NCT00000003"]
+    assert detail["trials"][2] == {
+        "nct_id": "NCT00000002", "title": "Estudio B de mama", "phase": "PHASE1/PHASE2",
+        "start_year": 2015, "status": "TERMINATED",
+    }  # fmt: skip
+
+
+def test_the_detail_lists_the_variants_without_adding_their_trials(data: views.Tables) -> None:
+    detail = views.site_detail(data, NORTE, "b2")
+    assert detail["variants"] == [
+        {"site_id": "instituto-oncologico-norte", "name": "Instituto Oncológico Norte",
+         "withheld": False, "max_score": 0.912, "n_links": 1, "n_trials": 1},
+        {"site_id": None, "name": None, "withheld": True, "max_score": 0.655, "n_links": 1,
+         "n_trials": 2},
+    ]  # fmt: skip
+    assert detail["n_trials"] == 5  # its own, and no more
+
+
+def test_the_detail_states_a_mixture_and_missing_values(data: views.Tables) -> None:
+    detail = views.site_detail(data, "clinica-del-mar-ficticia", "c1")
+    assert detail["possible_mixture"] and detail["strict_groups"] == 2
+    assert not detail["lower_bounds"] and detail["variants"] == []
+    undated = detail["trials"][-1]  # the trial with no date comes last
+    assert undated == {"nct_id": "NCT00000006", "title": None, "phase": "NA",
+                       "start_year": None, "status": "WITHDRAWN"}  # fmt: skip
+    assert views.site_detail(data, "facility-1", "b2")["placeholder"]
+
+
+def test_a_titled_spelling_is_withheld_inside_a_site_that_is_shown(data: views.Tables) -> None:
+    detail = views.site_detail(data, "centro-sur", "b2")
+    assert detail["name"] == "Centro Sur"
+    assert detail["spellings"] == [
+        {"name": "Centro Sur", "occurrences": 6},
+        {"name": None, "occurrences": 1},
+    ]
+    assert "Inventada" not in str(detail)
+
+
+def test_a_withheld_or_unknown_site_has_no_detail(data: views.Tables) -> None:
+    for site_id in ("hospital-dr-ficticio", "no-such-site"):
+        with pytest.raises(KeyError):
+            views.site_detail(data, site_id, "b2")
+
+
+def test_a_site_is_withheld_when_only_its_identifier_carries_a_title(data: views.Tables) -> None:
+    # The identifier is the slug of the most frequent member; the name shown may differ.
+    sites = data.sites.copy()
+    sites.loc[sites["site_id"] == "centro-sur", "site_id"] = "centro-dr-inventado"
+    experience = data.site_experience.replace({"site_id": {"centro-sur": "centro-dr-inventado"}})
+    moved = views.Tables(sites, data.site_links, experience, data.trial_conditions, data.trials,
+                         data.site_names)  # fmt: skip
+    rows = views.site_rows(moved, "Lung Neoplasms", None, "b2")["rows"]
+    assert [row["withheld"] for row in rows] == [True, False]  # ties go by identifier
+    with pytest.raises(KeyError):
+        views.site_detail(moved, "centro-dr-inventado", "b2")
+
+
+# --- the cautions and the attribution ---------------------------------------------------------
+
+
+def test_the_three_cautions_come_as_data_in_their_order() -> None:
+    assert views.cautions(PIPELINE_MANIFEST, "c2") == [
+        {"code": "experience"},
+        {"code": "site_key", "key": "c2"},
+        {"code": "cohort", "coverage": 0.705732, "snapshot_id": "2026-12-09T10:00:05"},
+    ]
+    with pytest.raises(ValueError, match="unknown site key"):
+        views.cautions(PIPELINE_MANIFEST, "rank")
+
+
+def test_the_provenance_names_the_data_the_model_and_the_key() -> None:
+    assert views.provenance(PIPELINE_MANIFEST, RESOLUTION_MANIFEST) == {
+        "snapshot_id": "2026-12-09T10:00:05",
+        "champion_version": 2,
+        "champion_family": "logistic",
+        "key": "b2",
+    }
+
+
+def test_the_views_write_no_sentence(data: views.Tables) -> None:
+    # ADR-018: what a user reads is the templates'. A view returns names from the registry,
+    # identifiers, numbers and codes.
+    result = views.site_rows(data, "Breast Neoplasms", None, "b2")
+    registry = {name for spellings in data.sites["variants"] for name in json.loads(spellings)}
+    for row in result["rows"]:
+        texts = [value for value in row.values() if isinstance(value, str)]
+        assert all(text in registry or text == row["site_id"] for text in texts)

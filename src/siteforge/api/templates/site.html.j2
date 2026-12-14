@@ -1,0 +1,67 @@
+{# The detail of one site: every spelling it gathers, its possible unmerged variants and
+   its trials, so that a reader who knows the hospitals can judge the site. #}
+{% extends "base.html.j2" %}
+{% from "_macros.html.j2" import phase_name, period %}
+{% set statuses = {"COMPLETED": "Finalizado", "TERMINATED": "Interrumpido", "ACTIVE_NOT_RECRUITING": "Activo, sin reclutar",
+                   "WITHDRAWN": "Retirado", "SUSPENDED": "Suspendido", "UNKNOWN": "Estado desconocido",
+                   "RECRUITING": "Reclutando", "NOT_YET_RECRUITING": "Aún sin reclutar",
+                   "ENROLLING_BY_INVITATION": "Reclutando por invitación"} %}
+{% block title %}{{ detail.name }}{% endblock %}
+{% block lead %}
+<p class="back"><a href="{{ links.home }}">Volver a la búsqueda</a></p>
+<h1>{{ detail.name }}</h1>
+<p class="summary">{% if detail.lower_bounds %}Al menos {{ detail.n_trials | thousands }}{% else %}{{ detail.n_trials | thousands }}{% endif %} ensayos de la cohorte, {{ period(detail.first_year, detail.last_year) }}.
+{% if detail.placeholder %}<span class="flag">† Rótulo genérico, no un centro</span>{% endif %}
+{% if detail.possible_mixture %}<span class="flag">△ Posible mezcla de centros: sus nombres forman {{ detail.strict_groups | thousands }} grupos que solo unen enlaces débiles</span>{% endif %}</p>
+{% endblock %}
+{% block main %}
+<section aria-labelledby="grafias">
+<h2 id="grafias">{{ detail.spellings | length | thousands }} {% if detail.spellings | length == 1 %}grafía{% else %}grafías{% endif %} en el registro</h2>
+<p>Así escriben los promotores este centro. Si alguna no es de este hospital, las cifras de esta página la incluyen por error.</p>
+<ul class="spellings">
+{% for spelling in detail.spellings %}
+<li>{% if spelling.name is none %}<span class="withheld">Nombre con un título personal, no mostrado</span>{% else %}{{ spelling.name }}{% endif %} <span class="quiet">{{ spelling.occurrences | thousands }} {% if spelling.occurrences == 1 %}vez{% else %}veces{% endif %}</span></li>
+{% endfor %}
+</ul>
+</section>
+{% if detail.variants %}
+<section aria-labelledby="variantes">
+<h2 id="variantes">≈ {{ detail.variants | length | thousands }} {% if detail.variants | length == 1 %}posible variante no unida{% else %}posibles variantes no unidas{% endif %}</h2>
+<p>El modelo cree que estos nombres pueden ser el mismo hospital, pero no los ha unido. Sus ensayos no están sumados a los de esta página.</p>
+<ul class="variants">
+{% for variant in detail.variants %}
+<li>
+{% if variant.withheld %}
+<span class="withheld">Nombre con un título personal, no mostrado</span>
+{% else %}
+{% set other = links.site(variant.site_id) %}
+{% if other %}<a href="{{ other }}">{{ variant.name }}</a>{% else %}{{ variant.name }}{% endif %}
+{% endif %}
+<span class="quiet">{{ variant.n_trials | thousands }} {% if variant.n_trials == 1 %}ensayo{% else %}ensayos{% endif %}</span>
+</li>
+{% endfor %}
+</ul>
+</section>
+{% endif %}
+<section aria-labelledby="ensayos">
+<h2 id="ensayos">Ensayos</h2>
+<div class="scroll" role="region" aria-labelledby="ensayos" tabindex="0">
+<table class="trials">
+<thead>
+<tr><th scope="col">Identificador</th><th scope="col">Título</th><th scope="col">Fase</th><th scope="col">Inicio</th><th scope="col">Estado</th></tr>
+</thead>
+<tbody>
+{% for trial in detail.trials %}
+<tr>
+<th scope="row"><a href="{{ registry_study }}{{ trial.nct_id }}">{{ trial.nct_id }}</a></th>
+<td>{% if trial.title is none %}Sin título en el registro{% else %}{{ trial.title }}{% endif %}</td>
+<td>{{ phase_name(trial.phase) }}</td>
+<td>{% if trial.start_year is none %}Sin fecha{% else %}{{ trial.start_year }}{% endif %}</td>
+<td>{% if trial.status is none %}Sin estado{% else %}{{ statuses.get(trial.status, trial.status) }}{% endif %}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</section>
+{% endblock %}
