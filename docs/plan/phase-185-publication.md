@@ -19,9 +19,11 @@ README.md                              (modify: how to install and to pull)
 - **Nothing is published without the author's order.** Until then this phase adds files
   and rehearsals only. The workflow has no trigger but a tag the author creates.
 - **Names are the author's.**
-  - `siteforge` is taken on PyPI and on TestPyPI. The author chooses the distribution's
-    name; the import name stays `siteforge`.
-  - The author gives the Docker Hub namespace.
+  - The distribution is `siteforge-trials`: `siteforge` is taken on PyPI and on TestPyPI.
+    The import name stays `siteforge`.
+  - The image is `<namespace>/siteforge`, in the Docker Hub namespace the author gives.
+    The workflow reads the namespace and the token from two repository secrets,
+    `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN`.
 - **No secret in the repository.**
   - PyPI: trusted publishing from the workflow, with no stored token.
   - Docker Hub: an access token kept as a repository secret by the author.

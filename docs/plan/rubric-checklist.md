@@ -159,8 +159,9 @@ LLMOps, for the reasons above.
 
 **Planned as met, with a condition the plan does not control:**
 
-- **39 and 40, the publications.** They need the author's accounts, the names the author
-  chooses, and the author's order. Without them the count is 70 of 72.
+- **39 and 40, the publications.** They need the author's accounts and the author's order.
+  The package's name is chosen, `siteforge-trials`; the image's namespace is the author's
+  Docker Hub account. Without them the count is 70 of 72.
 - **69, 70 and 71.** The rubric asks for evidence in the repository, and the evidence here
   comes from simulated traffic: a replay of the sample, and a later extract of the registry
   (ADR-020). It is real code and a real record, declared as a simulation. Whether a

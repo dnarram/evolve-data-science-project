@@ -1301,8 +1301,8 @@ performance.
 
 *Publication.*
 
-- The distribution's name on PyPI is the author's to choose: `siteforge` is taken. The
-  import name stays `siteforge`.
+- The distribution's name on PyPI is `siteforge-trials`, chosen by the author on
+  2026-12-14: `siteforge` is taken there. The import name stays `siteforge`.
 - Both publications run from a workflow, on the final tag only, and only on the author's
   order. PyPI uses trusted publishing, so no token is stored; Docker Hub needs a token
   kept as a repository secret, never in code.
