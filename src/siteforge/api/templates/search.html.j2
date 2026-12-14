@@ -20,7 +20,8 @@
 {% if result.suggestions %}
 Términos que lo contienen:
 {% for term in result.suggestions %}
-<a href="{{ links.search(term, query.phase) }}">{{ term }}</a>{{ "," if not loop.last else "." }}
+{% set url = links.search(term, query.phase) %}
+{% if url %}<a href="{{ url }}">{{ term }}</a>{% else %}{{ term }}{% endif %}{{ "," if not loop.last else "." }}
 {% endfor %}
 {% endif %}
 </p>
@@ -41,23 +42,26 @@ Términos que lo contienen:
 {% block main %}
 {% if result.state == "start" %}
 <section class="start" aria-labelledby="empezar">
-<h2 id="empezar">Indicaciones con más ensayos</h2>
-<p>Escriba una indicación arriba o empiece por una de estas.</p>
+<h2 id="empezar">Indicaciones frecuentes en la cohorte</h2>
+<p>Escriba una indicación arriba o empiece por una de estas, las que más ensayos llevan como diagnóstico propio.</p>
 <ul class="suggestions">
-{% for entry in catalogue[:8] %}
-<li><a href="{{ links.search(entry.mesh_term, none) }}">{{ entry.mesh_term }}</a> <span class="quiet">{{ entry.trials | thousands }} ensayos</span></li>
+{% for entry in result.popular %}
+{% set url = links.search(entry.mesh_term, none) %}
+<li>{% if url %}<a href="{{ url }}">{{ entry.mesh_term }}</a>{% else %}{{ entry.mesh_term }}{% endif %} <span class="quiet">{{ entry.trials | thousands }} ensayos</span></li>
 {% endfor %}
 </ul>
 </section>
 {% elif result.state == "no_result" %}
 <section class="empty" aria-labelledby="sin-resultados">
 <h2 id="sin-resultados">Ningún centro con ensayos de {{ phase_name(query.phase) | lower }} en {{ query.mesh_term }}</h2>
-<p>Sin el filtro de fase hay {{ result.sites_without_phase | thousands }} centros. <a href="{{ links.search(query.mesh_term, none) }}">Ver todas las fases</a></p>
+{% set url = links.search(query.mesh_term, none) %}
+<p>Sin el filtro de fase hay {{ result.sites_without_phase | thousands }} centros.{% if url %} <a href="{{ url }}">Ver todas las fases</a>{% endif %}</p>
 </section>
 {% elif result.state == "results" %}
 <section aria-labelledby="resultados">
 <h2 id="resultados">{{ result.sites | thousands }} centros con experiencia en {{ query.mesh_term }}{% if query.phase %}, {{ phase_name(query.phase) | lower }}{% endif %}</h2>
 <p class="summary">Participaron en {{ result.trials | thousands }} ensayos. Ordenados por ensayos demostrados; no es una clasificación de centros.
+{% if result.rows | length < result.sites %}Se muestran los {{ result.rows | length }} primeros. {% endif %}
 {% set download = links.shortlist(query.mesh_term, query.phase) %}
 {% if download %}<a href="{{ download }}">Descargar esta lista en CSV</a>{% endif %}</p>
 <div class="scroll" role="region" aria-labelledby="resultados" tabindex="0">
@@ -93,11 +97,11 @@ Términos que lo contienen:
 </td>
 <td class="period">{{ period(row.first_year, row.last_year) }}</td>
 <td class="evidence">
-{% for nct_id in row.nct_ids[-shown_evidence:] | reverse %}
+{% for nct_id in row.nct_ids[:shown_evidence] %}
 <a href="{{ registry_study }}{{ nct_id }}">{{ nct_id }}</a>
 {% endfor %}
 {% set rest = row.nct_ids | length - shown_evidence %}
-{% if rest > 0 %}<span class="quiet">y {{ rest | thousands }} más</span>{% endif %}
+{% if rest > 0 %}<span class="quiet more">y {{ rest | thousands }} más</span>{% endif %}
 </td>
 </tr>
 {% endfor %}

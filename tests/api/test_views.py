@@ -35,6 +35,31 @@ def test_before_any_search_there_is_nothing_to_show(data: views.Tables) -> None:
     for typed in (None, "", "   "):
         result = views.site_rows(data, typed, None, "b2")
         assert result["state"] == views.START and result["rows"] == []
+        # The cohort's own term, which every trial carries, is never offered.
+        assert result["popular"] == [
+            {"mesh_term": "Breast Neoplasms", "trials": 5},
+            {"mesh_term": "Lung Neoplasms", "trials": 1},
+        ]
+    assert views.site_rows(data, "Breast Neoplasms", None, "b2")["popular"] == []
+
+
+def test_the_first_screen_offers_the_terms_trials_carry_as_their_own() -> None:
+    import pandas as pd
+
+    rows = [("NCT1", "Neoplasms", "ancestor"), ("NCT2", "Neoplasms", "ancestor"),
+            ("NCT3", "Neoplasms", "ancestor"),
+            ("NCT1", "Neoplasms by Site", "ancestor"), ("NCT2", "Neoplasms by Site", "ancestor"),
+            ("NCT1", "Lung Neoplasms", "mesh"), ("NCT2", "Lung Neoplasms", "mesh"),
+            ("NCT1", "Breast Neoplasms", "ancestor"), ("NCT3", "Melanoma", "mesh")]  # fmt: skip
+    conditions = pd.DataFrame(rows, columns=["nct_id", "mesh_term", "source"])
+    # "Neoplasms" is every trial's; "Neoplasms by Site" and "Breast Neoplasms" no trial's own.
+    assert views.popular_indications(conditions) == [
+        {"mesh_term": "Lung Neoplasms", "trials": 2},
+        {"mesh_term": "Melanoma", "trials": 1},
+    ]
+    assert views.popular_indications(conditions, n=1) == [
+        {"mesh_term": "Lung Neoplasms", "trials": 2}
+    ]
 
 
 def test_an_unknown_term_is_kept_as_typed_and_answered_with_known_ones(data: views.Tables) -> None:
@@ -66,7 +91,10 @@ def test_the_rows_are_ordered_by_trials_and_carry_no_rank(data: views.Tables) ->
 def test_a_row_carries_its_evidence_its_period_and_its_uncertainty(data: views.Tables) -> None:
     result = views.site_rows(data, "Breast Neoplasms", None, "b2")
     norte = _row(result, "Hospital Universitario Norte")  # its most frequent spelling
-    assert norte["nct_ids"] == ["NCT00000001", "NCT00000002", "NCT00000003", "NCT00000004"]
+    # The most recent start first: the order a reader checks the evidence in.
+    assert norte["nct_ids"] == ["NCT00000004", "NCT00000003", "NCT00000002", "NCT00000001"]
+    mar = _row(result, "Clínica del Mar Ficticia")
+    assert mar["nct_ids"] == ["NCT00000003", "NCT00000001", "NCT00000006"]  # the undated last
     assert (norte["first_year"], norte["last_year"]) == (2012, 2021)  # the lung trial is not in it
     assert norte["n_spellings"] == 3 and norte["unmerged_variants"] == 2
     assert not norte["possible_mixture"] and not norte["placeholder"]
@@ -111,6 +139,7 @@ def test_the_key_decides_whether_counts_are_lower_bounds(data: views.Tables) -> 
 def test_the_detail_lists_every_spelling_and_every_trial(data: views.Tables) -> None:
     detail = views.site_detail(data, NORTE, "b2")
     assert detail["name"] == "Hospital Universitario Norte" and detail["lower_bounds"]
+    assert detail["n_spellings"] == len(detail["spellings"]) == 3
     assert detail["spellings"] == [
         {"name": "Hospital Universitario Norte", "occurrences": 9},
         {"name": "H.U. Norte", "occurrences": 4},

@@ -28,14 +28,15 @@ class Links:
     Attributes:
         home: The main screen, with no search.
         stylesheet: The style sheet.
-        search: From an indication and a phase, or ``None`` for every phase, to its results.
+        search: From an indication and a phase, or ``None`` for every phase, to its results,
+            or ``None`` when there is no such page.
         site: From a site identifier to its detail, or ``None`` when there is no such page.
         shortlist: From an indication and a phase to the download of its rows, or ``None``.
     """
 
     home: str
     stylesheet: str
-    search: Callable[[str, str | None], str]
+    search: Callable[[str, str | None], str | None]
     site: Callable[[str], str | None]
     shortlist: Callable[[str, str | None], str | None]
 

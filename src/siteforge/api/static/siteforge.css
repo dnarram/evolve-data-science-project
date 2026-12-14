@@ -26,7 +26,6 @@ html {
   font-family: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-size: 100%;
   line-height: 1.5;
-  font-variant-numeric: tabular-nums;
   color: var(--ink);
   background: var(--paper);
 }
@@ -268,6 +267,17 @@ tbody th {
   font-style: italic;
 }
 
+/* Figures that are read down a column line up; tabular figures are kept to them, because
+   the face spaces hyphens apart under the same feature. */
+
+.count,
+.period,
+.evidence,
+.trials th,
+.trials td:nth-child(4) {
+  font-variant-numeric: tabular-nums;
+}
+
 .count {
   width: 9.5rem;
 }
@@ -299,6 +309,10 @@ tbody th {
 
 .evidence a {
   margin-right: 0.875rem;
+  white-space: nowrap;
+}
+
+.evidence .more {
   white-space: nowrap;
 }
 

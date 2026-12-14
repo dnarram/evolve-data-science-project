@@ -10,14 +10,14 @@
 {% block lead %}
 <p class="back"><a href="{{ links.home }}">Volver a la búsqueda</a></p>
 <h1>{{ detail.name }}</h1>
-<p class="summary">{% if detail.lower_bounds %}Al menos {{ detail.n_trials | thousands }}{% else %}{{ detail.n_trials | thousands }}{% endif %} ensayos de la cohorte, {{ period(detail.first_year, detail.last_year) }}.
+<p class="summary">{% if detail.lower_bounds %}Al menos {{ detail.n_trials | thousands }}{% else %}{{ detail.n_trials | thousands }}{% endif %} ensayos de la cohorte en todas las indicaciones, {{ period(detail.first_year, detail.last_year) }}.
 {% if detail.placeholder %}<span class="flag">† Rótulo genérico, no un centro</span>{% endif %}
 {% if detail.possible_mixture %}<span class="flag">△ Posible mezcla de centros: sus nombres forman {{ detail.strict_groups | thousands }} grupos que solo unen enlaces débiles</span>{% endif %}</p>
 {% endblock %}
 {% block main %}
 <section aria-labelledby="grafias">
-<h2 id="grafias">{{ detail.spellings | length | thousands }} {% if detail.spellings | length == 1 %}grafía{% else %}grafías{% endif %} en el registro</h2>
-<p>Así escriben los promotores este centro. Si alguna no es de este hospital, las cifras de esta página la incluyen por error.</p>
+<h2 id="grafias">{{ detail.n_spellings | thousands }} {% if detail.n_spellings == 1 %}grafía{% else %}grafías{% endif %} en el registro</h2>
+<p>Así escriben los promotores este centro. Si alguna no es de este hospital, las cifras de esta página la incluyen por error.{% if detail.spellings | length < detail.n_spellings %} Se muestran las {{ detail.spellings | length }} más frecuentes.{% endif %}</p>
 <ul class="spellings">
 {% for spelling in detail.spellings %}
 <li>{% if spelling.name is none %}<span class="withheld">Nombre con un título personal, no mostrado</span>{% else %}{{ spelling.name }}{% endif %} <span class="quiet">{{ spelling.occurrences | thousands }} {% if spelling.occurrences == 1 %}vez{% else %}veces{% endif %}</span></li>
@@ -44,7 +44,10 @@
 </section>
 {% endif %}
 <section aria-labelledby="ensayos">
-<h2 id="ensayos">Ensayos</h2>
+<h2 id="ensayos">Ensayos, en todas las indicaciones</h2>
+{% if detail.trials | length < detail.n_trials %}
+<p>Se muestran los {{ detail.trials | length }} de inicio más reciente, de {{ detail.n_trials | thousands }}.</p>
+{% endif %}
 <div class="scroll" role="region" aria-labelledby="ensayos" tabindex="0">
 <table class="trials">
 <thead>

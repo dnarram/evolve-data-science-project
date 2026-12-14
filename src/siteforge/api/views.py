@@ -26,8 +26,9 @@ UNKNOWN_TERM: Final[str] = "unknown_term"
 NO_RESULT: Final[str] = "no_result"
 RESULTS: Final[str] = "results"
 
-# How many known terms an unknown one is answered with.
+# How many known terms an unknown one is answered with, and how many the first screen offers.
 SUGGESTIONS: Final[int] = 5
+POPULAR: Final[int] = 8
 
 # The three cautions of ADR-018, in the order a page states them.
 EXPERIENCE: Final[str] = "experience"
@@ -77,6 +78,37 @@ def indication_catalogue(trial_conditions: pd.DataFrame) -> list[dict[str, Any]]
     return [{"mesh_term": str(term), "trials": int(trials[term])} for term in ordered]
 
 
+def popular_indications(trial_conditions: pd.DataFrame, n: int = POPULAR) -> list[dict[str, Any]]:
+    """Return the indications a first screen offers: those most trials carry as their own.
+
+    The terms with most trials are the broad ancestors of the MeSH tree, such as the
+    cohort's own term, which every trial carries; nobody looks for sites in them. So the
+    offer is ordered by the trials that carry a term as their own, and leaves out a term
+    that every trial of the cohort carries.
+
+    Args:
+        trial_conditions: The Gold table of the same name.
+        n: How many to offer.
+
+    Returns:
+        Up to ``n`` entries, ``mesh_term`` and ``trials``, the latter counted as the
+        catalogue counts it; ties in alphabetical order.
+    """
+    cohort = trial_conditions["nct_id"].nunique()
+    own = (
+        trial_conditions.loc[trial_conditions["source"] == "mesh"]
+        .groupby("mesh_term")["nct_id"]
+        .nunique()
+    )
+    offered = [
+        entry
+        for entry in indication_catalogue(trial_conditions)
+        if entry["trials"] < cohort and int(own.get(entry["mesh_term"], 0)) > 0
+    ]
+    offered.sort(key=lambda entry: (-int(own[entry["mesh_term"]]), entry["mesh_term"]))
+    return offered[:n]
+
+
 def _spellings(tables: Tables, site_id: str) -> list[tuple[str, int]]:
     """Return a site's raw spellings with their occurrences, the most frequent first."""
     row = tables.sites.loc[tables.sites["site_id"] == site_id].iloc[0]
@@ -123,13 +155,15 @@ def site_rows(tables: Tables, mesh_term: str | None, phase: str | None, key: str
         ``state``, one of ``start``, ``unknown_term``, ``no_result`` and ``results``; the
         ``query`` as typed, with the term as the catalogue spells it once known; for an
         unknown term, ``suggestions``, the known terms that contain what was typed, those
-        with most trials first; ``key`` and ``lower_bounds``; ``sites``, ``trials`` and
+        with most trials first; before any search, ``popular``, from
+        :func:`popular_indications`; ``key`` and ``lower_bounds``; ``sites``, ``trials`` and
         ``largest``, the number of rows, of distinct trials behind them and the highest
         count; ``sites_without_phase``, what
         the same indication gives with no phase filter; and ``rows``. A row has ``site_id``
         and ``name``, both ``None`` when ``withheld``; ``n_trials``, ``first_year`` and
-        ``last_year``; ``nct_ids``, every trial behind the count; ``n_spellings``;
-        ``placeholder``; ``possible_mixture`` and ``unmerged_variants``.
+        ``last_year``; ``nct_ids``, every trial behind the count, the most recent start
+        first and the undated last; ``n_spellings``; ``placeholder``; ``possible_mixture``
+        and ``unmerged_variants``.
 
     Raises:
         ValueError: if the phase or the key is not a known one.
@@ -148,10 +182,11 @@ def site_rows(tables: Tables, mesh_term: str | None, phase: str | None, key: str
         "largest": 0,
         "sites_without_phase": 0,
         "suggestions": [],
+        "popular": [],
         "rows": [],
     }
     if not typed:
-        return result
+        return result | {"popular": popular_indications(tables.trial_conditions)}
     known = {str(term).casefold(): str(term) for term in tables.trial_conditions["mesh_term"]}
     if typed.casefold() not in known:
         containing = [
@@ -180,6 +215,9 @@ def site_rows(tables: Tables, mesh_term: str | None, phase: str | None, key: str
         site_id = str(row["site_id"])
         withheld = _withheld(tables, site_id)
         mine = in_term[(in_term["site_id"] == site_id) & in_term["nct_id"].isin(row["nct_ids"])]
+        recent = mine.sort_values(
+            ["start_date", "nct_id"], ascending=[False, True], na_position="last"
+        )
         first_year, last_year = _years(mine["start_date"])
         rows.append(
             {
@@ -189,7 +227,7 @@ def site_rows(tables: Tables, mesh_term: str | None, phase: str | None, key: str
                 "n_trials": int(row["n_trials"]),
                 "first_year": first_year,
                 "last_year": last_year,
-                "nct_ids": list(row["nct_ids"]),
+                "nct_ids": [str(nct_id) for nct_id in recent["nct_id"]],
                 "n_spellings": int(spellings[site_id]),
                 "placeholder": site_id in placeholders,
                 "possible_mixture": int(groups[site_id]) > 1,
@@ -220,12 +258,12 @@ def site_detail(tables: Tables, site_id: str, key: str) -> dict[str, Any]:
 
     Returns:
         ``site_id``, ``name``, ``key`` and ``lower_bounds``; ``placeholder``,
-        ``possible_mixture`` and ``strict_groups``; ``spellings``, each with ``name`` and
-        ``occurrences``, the most frequent first; ``variants``, each with ``site_id`` and
-        ``name`` (``None`` when withheld), ``max_score``, ``n_links`` and ``n_trials``, the
-        strongest first; ``n_trials``, ``first_year`` and ``last_year``; and ``trials``, each
-        with ``nct_id``, ``title``, ``phase``, ``start_year`` and ``status``, the most
-        recent first.
+        ``possible_mixture`` and ``strict_groups``; ``n_spellings`` and ``spellings``, each
+        with ``name`` and ``occurrences``, the most frequent first; ``variants``, each with
+        ``site_id`` and ``name`` (``None`` when withheld), ``max_score``, ``n_links`` and
+        ``n_trials``, the strongest first; ``n_trials``, ``first_year`` and ``last_year``; and
+        ``trials``, each with ``nct_id``, ``title``, ``phase``, ``start_year`` and ``status``,
+        the most recent first.
 
     Raises:
         KeyError: if there is no such site, or it is withheld: a withheld site has no
@@ -286,6 +324,7 @@ def site_detail(tables: Tables, site_id: str, key: str) -> dict[str, Any]:
         "placeholder": site_id in set(placeholder_shaped_sites(tables.sites)),
         "possible_mixture": int(row["strict_groups"]) > 1,
         "strict_groups": int(row["strict_groups"]),
+        "n_spellings": len(spellings),
         "spellings": [
             {"name": None if has_person_title(name) else name, "occurrences": occurrences}
             for name, occurrences in spellings

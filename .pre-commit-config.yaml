@@ -2,12 +2,13 @@ repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v4.6.0
     hooks:
-      # Two kinds of file are committed exactly as they are and never rewritten by a hook:
-      # the author's annotated file (ADR-006) and the submitted deliverables.
+      # Three kinds of file are committed exactly as they are and never rewritten by a hook:
+      # the author's annotated file (ADR-006), the submitted deliverables, and the mockup's
+      # pages, which a test compares byte for byte with their rendering (phase 124).
       - id: trailing-whitespace
-        exclude: ^(data/annotations/(site_gold_standard|error_review)\.csv|docs/(entregas|en)/0[123]_.*)$
+        exclude: ^(data/annotations/(site_gold_standard|error_review)\.csv|docs/(entregas|en)/0[123]_.*|docs/mockup/.*)$
       - id: end-of-file-fixer
-        exclude: ^(data/annotations/(site_gold_standard|error_review)\.csv|docs/(entregas|en)/0[123]_.*)$
+        exclude: ^(data/annotations/(site_gold_standard|error_review)\.csv|docs/(entregas|en)/0[123]_.*|docs/mockup/.*)$
       - id: check-yaml
       - id: check-merge-conflict
       - id: check-added-large-files
