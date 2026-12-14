@@ -5,15 +5,16 @@ and templates, fed with the resolved tables. Its examples are chosen by rules fi
 any page was rendered (phase 124), so none is picked by hand:
 
 - the indication is the one ``example_indication`` picks, with every phase;
-- the detail is the site of the table's first row;
+- the detail is the site of the table's first row, opened from that search;
 - the "no result" page is that indication with the first phase, in the order of
   :data:`~siteforge.api.views.PHASES`, that leaves no site;
 - the "unknown term" page is that indication without its last word, if no term of the
   cohort is spelt so.
 
 The record is small and written once (ADR-007): the first rows of the table, each with the
-trials behind its count, and the detail shown in part. The pages are rendered from the
-record alone, so anyone can render them again without the tables, and a test does.
+trials behind its count, and one site's detail, with every name it gathers and the trials
+of the search. The pages are rendered from the record alone, so anyone can render them
+again without the tables, and a test does.
 """
 
 from collections.abc import Mapping
@@ -22,10 +23,9 @@ from typing import Any, Final
 from siteforge.api import pages, views
 from siteforge.datasets.experience import example_indication
 
-# How much of the real output the record keeps (ADR-007, amended 2026-12-14).
+# How much of the real output the record keeps (ADR-007, amended 2026-12-14): the rows of
+# the table, and the terms the search suggests while typing.
 ROWS: Final[int] = 10
-SPELLINGS: Final[int] = 20
-TRIALS: Final[int] = 25
 CATALOGUE: Final[int] = 25
 
 # The mockup's files: the pages, the download and the style sheet, side by side.
@@ -71,16 +71,16 @@ def mockup_record(
         cohort_term: The term that defines the cohort, which ``example_indication`` skips.
 
     Returns:
-        ``rules``, what each rule picked; ``provenance`` and ``cautions``; the first
-        :data:`CATALOGUE` entries of the catalogue; and the view's output for each page:
-        ``start``, ``results`` with its first :data:`ROWS` rows, ``detail`` with its
-        :data:`SPELLINGS` most frequent spellings and :data:`TRIALS` most recent trials,
-        and ``no_result`` and ``unknown``, each ``None`` when its rule picks nothing.
+        ``rules``, what each rule picked; ``provenance`` and ``cautions``; ``catalogue``,
+        the :data:`CATALOGUE` indications most trials carry as their own, which the search
+        suggests; and the view's output for each page: ``start``, ``results`` with its first
+        :data:`ROWS` rows, ``detail`` as opened from that search, and ``no_result`` and
+        ``unknown``, each ``None`` when its rule picks nothing.
     """
     key = str(resolution_manifest["key"])
     term = example_indication(tables.trial_conditions, cohort_term)
     results = views.site_rows(tables, term, None, key)
-    detail = views.site_detail(tables, results["rows"][0]["site_id"], key)
+    detail = views.site_detail(tables, results["rows"][0]["site_id"], key, term)
     phase = _first_phase_with_no_site(tables, term, key)
     typed = term.rsplit(" ", 1)[0]
     unknown = views.site_rows(tables, typed, None, key)
@@ -93,11 +93,10 @@ def mockup_record(
         },
         "provenance": views.provenance(pipeline_manifest, resolution_manifest),
         "cautions": views.cautions(pipeline_manifest, key),
-        "catalogue": views.indication_catalogue(tables.trial_conditions)[:CATALOGUE],
+        "catalogue": views.popular_indications(tables.trial_conditions, CATALOGUE),
         "start": views.site_rows(tables, None, None, key),
         "results": results | {"rows": results["rows"][:ROWS]},
-        "detail": detail
-        | {"spellings": detail["spellings"][:SPELLINGS], "trials": detail["trials"][:TRIALS]},
+        "detail": detail,
         "no_result": None if phase is None else views.site_rows(tables, term, phase, key),
         "unknown": unknown if unknown["state"] == views.UNKNOWN_TERM else None,
     }
@@ -121,7 +120,11 @@ def mockup_links(record: Mapping[str, Any]) -> pages.Links:
         home=START_PAGE,
         stylesheet=STYLESHEET,
         search=lambda term, phase: searches.get((term, phase)),
-        site=lambda site_id: SITE_PAGE if site_id == rules["site_id"] else None,
+        site=lambda site_id, term, phase: (
+            SITE_PAGE
+            if (site_id, term, phase) == (rules["site_id"], rules["mesh_term"], None)
+            else None
+        ),
         shortlist=lambda term, phase: (
             SHORTLIST if (term, phase) == (rules["mesh_term"], None) else None
         ),
@@ -144,7 +147,7 @@ def render_mockup(record: Mapping[str, Any]) -> dict[str, str]:
         START_PAGE: pages.render_search(record["start"], catalogue, *frame),
         RESULTS_PAGE: pages.render_search(record["results"], catalogue, *frame),
         SITE_PAGE: pages.render_site(record["detail"], *frame),
-        SHORTLIST: pages.render_shortlist(record["results"]),
+        SHORTLIST: pages.render_shortlist(record["results"], record["provenance"]),
         STYLESHEET: pages.STYLESHEET.read_text(encoding="utf-8"),
     }
     if record["no_result"] is not None:

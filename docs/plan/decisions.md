@@ -465,8 +465,9 @@ before they are committed. The examples are chosen by rule, never by hand.
 *Corrected 2026-12-14, before the record was written.* The text said "a few NCT identifiers
 each". The shortlist file promises every trial behind each count, so each of the ten rows
 keeps all its identifiers: 671 for the example chosen by rule, all public registry
-identifiers. The detail keeps its 20 most frequent spellings and its 25 most recent trials,
-and the page says it shows an extract.
+identifiers. The detail keeps every spelling of its site and the trials of the search it is
+opened from, because the audit before the tag found that a row's evidence could not be read
+in full: the detail listed 25 trials of any indication and 20 of 170 spellings.
 
 ---
 

@@ -70,9 +70,16 @@ def test_the_record_follows_its_rules_and_its_bounds() -> None:
     rows = record["results"]["rows"]
     assert len(rows) == mockup.ROWS < record["results"]["sites"]
     assert all(len(row["nct_ids"]) == row["n_trials"] for row in rows)
+    # The detail is opened from the search: it holds the trials behind the row's count, all
+    # of them, and every name the site gathers, so that the evidence can be read in full.
     detail = record["detail"]
-    assert len(detail["spellings"]) <= mockup.SPELLINGS and len(detail["trials"]) <= mockup.TRIALS
+    assert detail["search"] == {"mesh_term": rules["mesh_term"], "phase": None,
+                                "n_trials": rows[0]["n_trials"]}  # fmt: skip
+    assert [trial["nct_id"] for trial in detail["trials"]] == rows[0]["nct_ids"]
+    assert len(detail["spellings"]) == detail["n_spellings"]
+    # What the search suggests includes the example itself.
     assert len(record["catalogue"]) <= mockup.CATALOGUE
+    assert rules["mesh_term"] in [entry["mesh_term"] for entry in record["catalogue"]]
     assert (
         record["provenance"]["key"]
         == json.loads((ROOT / "data/manifests/resolution_bronze.json").read_text(encoding="utf-8"))[
@@ -95,7 +102,10 @@ def test_every_link_resolves_and_none_leaves_the_registry() -> None:
             if "//" in target:
                 assert re.fullmatch(r"https://clinicaltrials\.gov/study/NCT\d{8}", target), target
             elif not target.startswith("#"):
-                assert (PAGES / target).exists(), f"{page.name} links to {target}"
+                name, _, anchor = target.partition("#")
+                assert (PAGES / name).exists(), f"{page.name} links to {target}"
+                if anchor:  # a link into a page lands on something
+                    assert f'id="{anchor}"' in (PAGES / name).read_text(encoding="utf-8"), target
 
 
 def test_each_image_shows_the_committed_page() -> None:
@@ -164,8 +174,12 @@ def test_the_links_lead_only_to_the_mockups_own_files(synthetic: dict) -> None: 
     assert links.search("Breast Neoplasms", None) == mockup.RESULTS_PAGE
     assert links.search("Breast Neoplasms", "EARLY_PHASE1") == mockup.NO_RESULT_PAGE
     assert links.search("Lung Neoplasms", None) is None
-    assert links.site("hospital-universitario-norte") == mockup.SITE_PAGE
-    assert links.site("centro-sur") is None
+    assert links.site("hospital-universitario-norte", "Breast Neoplasms", None) == mockup.SITE_PAGE
+    # The one detail page is that of the example's search: no other site, search or phase.
+    assert links.site("centro-sur", "Breast Neoplasms", None) is None
+    assert links.site("hospital-universitario-norte", "Lung Neoplasms", None) is None
+    assert links.site("hospital-universitario-norte", "Breast Neoplasms", "PHASE2") is None
+    assert links.site("hospital-universitario-norte", None, None) is None
     assert links.shortlist("Breast Neoplasms", None) == mockup.SHORTLIST
     assert links.shortlist("Breast Neoplasms", "PHASE2") is None
     files = mockup.render_mockup(synthetic)
@@ -175,4 +189,5 @@ def test_the_links_lead_only_to_the_mockups_own_files(synthetic: dict) -> None: 
     }  # fmt: skip
     for name, text in files.items():
         for target in _Links(text).targets if name.endswith(".html") else []:
-            assert "//" in target or target.startswith("#") or target in files, (name, target)
+            local = target.partition("#")[0]
+            assert "//" in target or target.startswith("#") or local in files, (name, target)

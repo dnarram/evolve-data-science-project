@@ -132,6 +132,8 @@ def links(detail_of: tuple[str, ...] = tuple(SITES)) -> Links:
         home="index.html",
         stylesheet="siteforge.css",
         search=lambda term, phase: f"buscar-{term}-{phase or 'todas'}.html",
-        site=lambda site_id: f"centro-{site_id}.html" if site_id in detail_of else None,
+        site=lambda site_id, term, phase: (
+            f"centro-{site_id}.html" if site_id in detail_of else None
+        ),
         shortlist=lambda term, phase: "lista.csv",
     )

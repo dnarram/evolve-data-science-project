@@ -52,8 +52,8 @@ demo of `future/phase-170-ui.md` is superseded and is not executed.
   recorded in `decisions.md` can only change by editing `decisions.md` first.
 - Never invent data. If a phase needs a hand-annotated file that does not exist yet, stop.
 - **The test side of the annotation never trains or tunes anything** (ADR-006). It is
-  evaluated once while unseen, in phase 90; version 2's run 2 (phase 119) is declared as
-  made on a test side already seen. The sample, the labels, the split and the campus
+  evaluated once while unseen, in phase 90; version 2's post-evaluation analysis (phase 119)
+  is declared as made on a test side already seen, in its own record. The sample, the labels, the split and the campus
   dictionary are frozen from the first fit on real pairs, phase 76 (ADR-006, amended
   2026-12-13).
 - **A split round is the author's decision.** No phase assigns sides to the real
@@ -90,7 +90,7 @@ demo of `future/phase-170-ui.md` is superseded and is not executed.
 | 25 | `phase-117-clustering-selection.md` | The product's site key (B2, C0, C1 or C2) and its two signals of uncertainty, chosen and measured on the train side | Done: `reports/clustering_selection.md`. C2, average linkage, is chosen; C0 and C1 are not eligible. `src/siteforge/entity_resolution/` is frozen from that record |
 | 26 | `phase-119-second-evaluation.md` | The chosen key's post-evaluation analysis, in its own record; resolution and profile | Done: `reports/er_post_evaluation.md`, a post-evaluation analysis on a test side already seen (R2); the resolution and the profile under C2 (R3) |
 | 27 | `phase-124-mockup.md` | The front end's views and templates; the static mockup rendered from real output | Done: `docs/mockup/`, rendered from `reports/mockup_data.json`; captures in `docs/entregas/img/04_*.png` |
-| 28 | `phase-125-deliverable-4.md` | Deliverable 4 document and its English version; the audit before the tag | Drafted, with its English version and tests; the author's reading of section 1, the audit and the tag remain |
+| 28 | `phase-125-deliverable-4.md` | Deliverable 4 document and its English version; the audit before the tag | Written and audited: three independent reviews and a clean clone on macOS and Linux, with their fixes. The tag is the author's |
 
 Orders 1 to 11 are the data and the labels, and close Deliverable 2. Orders 12 to 23 are
 the model, its evaluation and the product's output, and close Deliverable 3. Orders 24 to 26

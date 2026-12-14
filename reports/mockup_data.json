@@ -1,104 +1,104 @@
 {
   "catalogue": [
     {
-      "mesh_term": "Neoplasms",
-      "trials": 3185
+      "mesh_term": "Carcinoma, Non-Small-Cell Lung",
+      "trials": 459
     },
     {
-      "mesh_term": "Neoplasms by Site",
-      "trials": 2112
+      "mesh_term": "Breast Neoplasms",
+      "trials": 477
     },
     {
-      "mesh_term": "Neoplasms by Histologic Type",
-      "trials": 1503
+      "mesh_term": "Neoplasm Metastasis",
+      "trials": 239
     },
     {
-      "mesh_term": "Hemic and Lymphatic Diseases",
-      "trials": 741
+      "mesh_term": "Colorectal Neoplasms",
+      "trials": 266
     },
     {
-      "mesh_term": "Skin and Connective Tissue Diseases",
-      "trials": 655
+      "mesh_term": "Melanoma",
+      "trials": 186
     },
     {
-      "mesh_term": "Skin Diseases",
-      "trials": 653
+      "mesh_term": "Multiple Myeloma",
+      "trials": 178
     },
     {
-      "mesh_term": "Immune System Diseases",
-      "trials": 600
+      "mesh_term": "Recurrence",
+      "trials": 152
     },
     {
-      "mesh_term": "Respiratory Tract Diseases",
-      "trials": 598
+      "mesh_term": "Ovarian Neoplasms",
+      "trials": 147
     },
     {
-      "mesh_term": "Lung Diseases",
-      "trials": 585
+      "mesh_term": "Leukemia, Myeloid, Acute",
+      "trials": 129
     },
     {
-      "mesh_term": "Pathological Conditions, Signs and Symptoms",
-      "trials": 583
+      "mesh_term": "Prostatic Neoplasms",
+      "trials": 123
     },
     {
-      "mesh_term": "Neoplasms, Glandular and Epithelial",
-      "trials": 578
+      "mesh_term": "Lymphoma, Non-Hodgkin",
+      "trials": 256
     },
     {
-      "mesh_term": "Thoracic Neoplasms",
-      "trials": 574
-    },
-    {
-      "mesh_term": "Respiratory Tract Neoplasms",
-      "trials": 573
+      "mesh_term": "Squamous Cell Carcinoma of Head and Neck",
+      "trials": 102
     },
     {
       "mesh_term": "Lung Neoplasms",
       "trials": 570
     },
     {
-      "mesh_term": "Digestive System Diseases",
-      "trials": 555
+      "mesh_term": "Triple Negative Breast Neoplasms",
+      "trials": 97
     },
     {
-      "mesh_term": "Immunoproliferative Disorders",
-      "trials": 552
+      "mesh_term": "Lymphoma, Large B-Cell, Diffuse",
+      "trials": 88
     },
     {
-      "mesh_term": "Lymphoproliferative Disorders",
-      "trials": 551
+      "mesh_term": "Stomach Neoplasms",
+      "trials": 87
     },
     {
-      "mesh_term": "Digestive System Neoplasms",
-      "trials": 541
+      "mesh_term": "Carcinoma, Hepatocellular",
+      "trials": 86
     },
     {
-      "mesh_term": "Pathologic Processes",
-      "trials": 530
+      "mesh_term": "Pancreatic Neoplasms",
+      "trials": 90
     },
     {
-      "mesh_term": "Bronchial Neoplasms",
-      "trials": 522
+      "mesh_term": "Carcinoma, Renal Cell",
+      "trials": 84
     },
     {
-      "mesh_term": "Carcinoma, Bronchogenic",
-      "trials": 521
+      "mesh_term": "Lymphoma",
+      "trials": 297
     },
     {
-      "mesh_term": "Hematologic Diseases",
-      "trials": 512
+      "mesh_term": "Head and Neck Neoplasms",
+      "trials": 199
     },
     {
-      "mesh_term": "Urogenital Diseases",
-      "trials": 481
+      "mesh_term": "Small Cell Lung Carcinoma",
+      "trials": 79
     },
     {
-      "mesh_term": "Breast Diseases",
-      "trials": 477
+      "mesh_term": "Leukemia, Lymphocytic, Chronic, B-Cell",
+      "trials": 76
     },
     {
-      "mesh_term": "Breast Neoplasms",
-      "trials": 477
+      "mesh_term": "Urinary Bladder Neoplasms",
+      "trials": 80
+    },
+    {
+      "mesh_term": "Parkinson Disease 4, Autosomal Dominant Lewy Body",
+      "trials": 71
     }
   ],
   "cautions": [
@@ -125,6 +125,11 @@
     "name": "Hospital Universitari Vall d'Hebron",
     "placeholder": false,
     "possible_mixture": true,
+    "search": {
+      "mesh_term": "Carcinoma, Non-Small-Cell Lung",
+      "n_trials": 127,
+      "phase": null
+    },
     "site_id": "hospital-universitario-vall-d-hebron-2",
     "spellings": [
       {
@@ -206,79 +211,616 @@
       {
         "name": "Hospital Universitario Vall d'Hebrón - PPDS",
         "occurrences": 6
+      },
+      {
+        "name": "Hospital Universitario Vall d´Hebron",
+        "occurrences": 6
+      },
+      {
+        "name": "Hospital Vall D'Hebron",
+        "occurrences": 6
+      },
+      {
+        "name": "Vall d'Hebron",
+        "occurrences": 6
+      },
+      {
+        "name": "Vall d'Hebron Institute of Oncology (VHIO), Barcelona",
+        "occurrences": 6
+      },
+      {
+        "name": "Hospital General Vall D'Hebron",
+        "occurrences": 5
+      },
+      {
+        "name": "Hospital Val d'Hebron",
+        "occurrences": 4
+      },
+      {
+        "name": "H.U.Vall D´Hebrón",
+        "occurrences": 3
+      },
+      {
+        "name": "Hospital General Vall d'Hebron",
+        "occurrences": 3
+      },
+      {
+        "name": "Hospital Vall d´Hebron",
+        "occurrences": 3
+      },
+      {
+        "name": "Hospital de la Vall d'Hebron",
+        "occurrences": 3
+      },
+      {
+        "name": "Vall d' Hebron Institute of Oncology (VHIO)",
+        "occurrences": 3
+      },
+      {
+        "name": "Vall d'Hebron Hospital",
+        "occurrences": 3
+      },
+      {
+        "name": "Vall d'Hebrón University Hospital",
+        "occurrences": 3
+      },
+      {
+        "name": "Vall d´Hebron University Hospital",
+        "occurrences": 3
+      },
+      {
+        "name": "Fundació Hospital Universitari Vall d'Hebron - Institut de Recerca",
+        "occurrences": 2
+      },
+      {
+        "name": "H Vall d'Hebron",
+        "occurrences": 2
+      },
+      {
+        "name": "H. Vall d'Hebron",
+        "occurrences": 2
+      },
+      {
+        "name": "H.U.Vall d'Hebrón",
+        "occurrences": 2
+      },
+      {
+        "name": "Hospital Universitari Vall d'Hebron - Vall d'Hebron Institut d'Oncologia (VHIO)",
+        "occurrences": 2
+      },
+      {
+        "name": "Hospital Universitari Vall d'Hebron-Departamento de Oncologia- VHIO ( Site 1101)",
+        "occurrences": 2
+      },
+      {
+        "name": "Hospital Universitari Vall d´Hebron",
+        "occurrences": 2
+      },
+      {
+        "name": "Hospital Universitari de la Vall d'Hebron",
+        "occurrences": 2
+      },
+      {
+        "name": "Hospital Universitario Vall D'Hebron",
+        "occurrences": 2
+      },
+      {
+        "name": "Hospital Universitario Vall D'Hebrón",
+        "occurrences": 2
+      },
+      {
+        "name": "Hospital Vall D'Hebrón",
+        "occurrences": 2
+      },
+      {
+        "name": "Hospital de Vall D'Hebron",
+        "occurrences": 2
+      },
+      {
+        "name": "Instituto de Investigacion Oncologica Vall d'Hebron (VHIO) - EPON",
+        "occurrences": 2
+      },
+      {
+        "name": "Instituto de Investigacion Oncologica Vall dHebron (VHIO) - EPON",
+        "occurrences": 2
+      },
+      {
+        "name": "University Hospital Vall d´Hebron",
+        "occurrences": 2
+      },
+      {
+        "name": "VHIO Valle de Hebron Instituto de Oncologia",
+        "occurrences": 2
+      },
+      {
+        "name": "Vall d'Hebron (VHIO)",
+        "occurrences": 2
+      },
+      {
+        "name": "Vall d'Hebron Institut d'Oncologia (VHIO)",
+        "occurrences": 2
+      },
+      {
+        "name": "Vall d'hebron university hospital",
+        "occurrences": 2
+      },
+      {
+        "name": "\"Hospital Universitario Vall d'Hebron",
+        "occurrences": 1
+      },
+      {
+        "name": "724-01 - Vall d'Hebron Institute of Oncology",
+        "occurrences": 1
+      },
+      {
+        "name": "CEIC Hopsital Vall d'Hebron",
+        "occurrences": 1
+      },
+      {
+        "name": "Catalans Institute of Oncology Barcelona",
+        "occurrences": 1
+      },
+      {
+        "name": "Fundacio' Hospital Universitari Vall d'Hebron",
+        "occurrences": 1
+      },
+      {
+        "name": "Fundacion Privada Instituto de Investigacion Oncologica de Vall Hebron",
+        "occurrences": 1
+      },
+      {
+        "name": "Fundación Privada Instituto de Investigación Oncológica Vall d'Hebron (hereinafter \"VHIO\")",
+        "occurrences": 1
+      },
+      {
+        "name": "Fundación Privada Instituto de Investigación Oncológica de Vall Hebron",
+        "occurrences": 1
+      },
+      {
+        "name": "H Vall d'Hebrón",
+        "occurrences": 1
+      },
+      {
+        "name": "H. Universitari Vall d'Hebrón",
+        "occurrences": 1
+      },
+      {
+        "name": "H. Vall Hebrón (Vall Hebron Institut de Oncologia - VHIO)",
+        "occurrences": 1
+      },
+      {
+        "name": "H. Vall d'Hebrón",
+        "occurrences": 1
+      },
+      {
+        "name": "H. Vall d´Hebron",
+        "occurrences": 1
+      },
+      {
+        "name": "H.U. Vall d'Hebrón",
+        "occurrences": 1
+      },
+      {
+        "name": "HU Vall Hebron",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital General Universitari Vall D´Hebron",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital General Vall D'Hebron-Oncology Service",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Uniersitario Vall d'Hebron",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Univ Vall d'Hebron /ID# 137297",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Univeristari Vall d'Hebron",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Univeritario Vall d'Hebron",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Universitari VHIO - Vall d'Hebron Departamento de Oncologia",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Universitari Vall D'Hebron, Servicio de Oncología Médica",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Universitari Vall d'Hebron ( Site 1201)",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Universitari Vall d'Hebron ( Site 1803)",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Universitari Vall d'Hebron ( Site 2005)",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Universitari Vall d'Hebron ( Site 2501)",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Universitari Vall d'Hebron - Institut Oncologia",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Universitari Vall d'Hebron - VHIR",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Universitari Vall d'Hebron /ID# 265290",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Universitari Vall d'Hebron /ID# 269406",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Universitari Vall d'Hebron Vall d' Hebron Institute of Oncology (VHIO)",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Universitari Vall d'Hebron pediatrics",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Universitari Vall d'Hebron, Vall d'Hebron Institute of Oncology",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Universitari Vall d'Hebron-Departamento de Oncologia- VHIO ( Site 0201)",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Universitari Vall d'Hebron-Departamento de Oncologia- VHIO ( Site 0661)",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Universitari Vall d'Hebron-Departamento de Oncologia- VHIO ( Site 1507)",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Universitari Vall d'Hebron-Departamento de Oncologia- VHIO ( Site 2100)",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Universitari Vall d'Hebron-Departamento de Oncologia- VHIO ( Site 2702)",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Universitari Vall d'Hebron-Departamento de Oncologia- VHIO ( Site 2803)",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Universitari Vall d'Hebron/Vall Hebron Institute of Oncology (VHIO)",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Universitari Vall d'Hebron; Servicio de Hepatologia",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Universitari Vall d'Hebrón Servicio de Oncología, Sala coordinación UITM Site#243",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Universitari Vall d'hebron",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Universitario Val d'Hebròn",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Universitario Vall D´Hebron",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Universitario Vall d'",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Universitario Vall d'Hebron (VHIR)",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Universitario Vall d'Hebron /ID# 1116-0534",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Universitario Vall d'Hebron /ID# 1128-0534",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Universitario Vall d'Hebron /ID# 125159",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Universitario Vall d'Hebron /ID# 132871",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Universitario Vall d'Hebron /ID# 159708",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Universitario Vall d'Hebron /ID# 170809",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Universitario Vall d'Hebron /ID# 200186",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Universitario Vall d'Hebron /ID# 200967",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Universitario Vall d'Hebron /ID# 214690",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Universitario Vall d'Hebron /ID# 225976",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Universitario Vall d'Hebron /ID# 229690",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Universitario Vall d'Hebron /ID# 230226",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Universitario Vall d'Hebron /ID# 240715",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Universitario Vall d'Hebron /ID# 269889",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Universitario Vall d'Hebron /ID# 97415",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Universitario Vall d'Hebron; Servicio de Neumologia",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Universitario Vall d'hebron",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Universitario Vall d´Hebron Institute of Oncology (VHIO)",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Universitario Vall d´Hebrón",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Universitario Vall d´hebron",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Universitarsi Vall d'Hebron",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital University Vall d'Hebron",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Univesitari Vall d'Hebron",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Unversitario Vall D'hebron",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Vall D´Hebron",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Vall D´Hebrón",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Vall d'Hebron, VHIO",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital Vall d'hebron",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospital de Vall d'Hebron",
+        "occurrences": 1
+      },
+      {
+        "name": "Hospitals Vall D'Hebron",
+        "occurrences": 1
+      },
+      {
+        "name": "Medical Oncology Department, Vall d´Hebron University Hospital",
+        "occurrences": 1
+      },
+      {
+        "name": "Medical Oncology, Hospital Vall d'Hebron",
+        "occurrences": 1
+      },
+      {
+        "name": "Site 133: Hospital Universitari Vall d'Hebrón",
+        "occurrences": 1
+      },
+      {
+        "name": "Site 68 -Hospital Universitario Vall d'Hebron",
+        "occurrences": 1
+      },
+      {
+        "name": "University Hospital Vall D'Hebron Institute of Oncology (VHIO)",
+        "occurrences": 1
+      },
+      {
+        "name": "University Hospital Vall d'Hebron (HUVH)",
+        "occurrences": 1
+      },
+      {
+        "name": "University Hospital Vall d'Hebron (HUVH), Department of Hematology",
+        "occurrences": 1
+      },
+      {
+        "name": "University Hospital Vall d'Hebron, Department of Medical Oncology",
+        "occurrences": 1
+      },
+      {
+        "name": "University Hospital of Barcelona",
+        "occurrences": 1
+      },
+      {
+        "name": "University Hospital of Vall d'Hebron",
+        "occurrences": 1
+      },
+      {
+        "name": "University Medical Center Vall d'Hebron University Hospital - Autonoma Universitat Barcelona",
+        "occurrences": 1
+      },
+      {
+        "name": "VHIO",
+        "occurrences": 1
+      },
+      {
+        "name": "VHIO - Hospital Vall d'Hebron",
+        "occurrences": 1
+      },
+      {
+        "name": "VHIO - Vall d'Hebron Institut d'Oncologia",
+        "occurrences": 1
+      },
+      {
+        "name": "VHIO Vall d'Hebron Institute of Oncology",
+        "occurrences": 1
+      },
+      {
+        "name": "Val D'Hebron University Hospital",
+        "occurrences": 1
+      },
+      {
+        "name": "Vall D' Hebron Institute of Oncology (Vhio), University Hospital",
+        "occurrences": 1
+      },
+      {
+        "name": "Vall D'Hebron Institute of Oncology",
+        "occurrences": 1
+      },
+      {
+        "name": "Vall D'Hebron University Hospital",
+        "occurrences": 1
+      },
+      {
+        "name": "Vall Hebron Institute of Oncology",
+        "occurrences": 1
+      },
+      {
+        "name": "Vall d&#39;Hebron Institute of Oncology",
+        "occurrences": 1
+      },
+      {
+        "name": "Vall d' Hebron Institute of Oncology (VHIO) Hospital Vall d'Hebron",
+        "occurrences": 1
+      },
+      {
+        "name": "Vall d'Heborn University Hospital - VHIO",
+        "occurrences": 1
+      },
+      {
+        "name": "Vall d'Hebron Institut D' Oncologia",
+        "occurrences": 1
+      },
+      {
+        "name": "Vall d'Hebron Institut Oncologia",
+        "occurrences": 1
+      },
+      {
+        "name": "Vall d'Hebron Institute of Oncology (VHIO), Vall d'Hebron University Hospital",
+        "occurrences": 1
+      },
+      {
+        "name": "Vall d'Hebron Instituto de Oncología (VHIO)",
+        "occurrences": 1
+      },
+      {
+        "name": "Vall d'Hebron Instiute of Oncology",
+        "occurrences": 1
+      },
+      {
+        "name": "Vall d'Hebron Universitary Hospital",
+        "occurrences": 1
+      },
+      {
+        "name": "Vall d'Hebron University Hospital and Vall d'Hebron Institute of Oncology (VHIO)",
+        "occurrences": 1
+      },
+      {
+        "name": "Vall d'Hebron University Hospital, Oncology Department",
+        "occurrences": 1
+      },
+      {
+        "name": "Vall d'Hebron University Hospital, Vall d' Hebron Institute of Oncology (VHIO)",
+        "occurrences": 1
+      },
+      {
+        "name": "Vall d'Hebron University Hospital/VHIO",
+        "occurrences": 1
+      },
+      {
+        "name": "Vall d'Hebron Unversity Hospital",
+        "occurrences": 1
+      },
+      {
+        "name": "Vall d'Hebron institute of oncology (VHIO)",
+        "occurrences": 1
+      },
+      {
+        "name": "Vall dHebron Institute of Oncology (VHIO)",
+        "occurrences": 1
+      },
+      {
+        "name": "Vall d´Hebron Institute of Oncology (VHIO), Barcelona",
+        "occurrences": 1
+      },
+      {
+        "name": "Vall d´Hebrón University Hospital",
+        "occurrences": 1
+      },
+      {
+        "name": "Vall d´hebron University Hospital",
+        "occurrences": 1
       }
     ],
     "strict_groups": 4,
     "trials": [
-      {
-        "nct_id": "NCT07023627",
-        "phase": "PHASE2",
-        "start_year": 2025,
-        "status": "ACTIVE_NOT_RECRUITING",
-        "title": "A Study of INCB123667 in Participants With Platinum-Resistant Ovarian Cancer With Cyclin E1 Overexpression"
-      },
-      {
-        "nct_id": "NCT06966453",
-        "phase": "PHASE1/PHASE2",
-        "start_year": 2025,
-        "status": "ACTIVE_NOT_RECRUITING",
-        "title": "A Study of Disitamab Vedotin in Adults With HER2 Expressing Advanced Breast Cancer"
-      },
-      {
-        "nct_id": "NCT06604858",
-        "phase": "PHASE2",
-        "start_year": 2025,
-        "status": "COMPLETED",
-        "title": "Neoadjuvant Pembrolizumab and Carboplatin Plus Paclitaxel for Stage I Triple-negative Breast Cancer"
-      },
-      {
-        "nct_id": "NCT06806852",
-        "phase": "PHASE1",
-        "start_year": 2025,
-        "status": "ACTIVE_NOT_RECRUITING",
-        "title": "A Study to Test Whether Treatment With BI 770371 in Combination With Pembrolizumab With or Without Cetuximab Helps People With Head and Neck Cancer Compared With Pembrolizumab Alone"
-      },
-      {
-        "nct_id": "NCT06799533",
-        "phase": "PHASE1",
-        "start_year": 2025,
-        "status": "TERMINATED",
-        "title": "A Study to Learn About the Study Medicine Called PF-08046031 in Advanced Melanoma and Other Solid Tumors"
-      },
       {
         "nct_id": "NCT06710132",
         "phase": "PHASE1/PHASE2",
         "start_year": 2025,
         "status": "ACTIVE_NOT_RECRUITING",
         "title": "Study of Anti-CEACAM5 ADC M9140 in Participants With Advanced Solid Tumors (PROCEADE PanTumor)"
-      },
-      {
-        "nct_id": "NCT06760637",
-        "phase": "PHASE3",
-        "start_year": 2025,
-        "status": "ACTIVE_NOT_RECRUITING",
-        "title": "Study of PF-07220060 With Letrozole in Adults With HR-positive HER2-negative Breast Cancer Who Have Not Received Anticancer Treatment for Advanced/Metastatic Disease"
-      },
-      {
-        "nct_id": "NCT06679582",
-        "phase": "PHASE1/PHASE2",
-        "start_year": 2024,
-        "status": "TERMINATED",
-        "title": "Luveltamab Tazevibulin (STRO-002) in Infants and Children < 12 Years of Age With Relapsed/Refractory CBFA2T3::GLIS2 AML"
-      },
-      {
-        "nct_id": "NCT06635824",
-        "phase": "PHASE3",
-        "start_year": 2024,
-        "status": "ACTIVE_NOT_RECRUITING",
-        "title": "Trial to Evaluate Acasunlimab and Pembrolizumab Combination Superiority Over Standard of Care Docetaxel in Non-Small Cell Lung Cancer (ABBIL1TY NSCLC-06)"
-      },
-      {
-        "nct_id": "NCT06341712",
-        "phase": "PHASE2",
-        "start_year": 2024,
-        "status": "TERMINATED",
-        "title": "Effects of Maintenance Cabozantinib+BSC Versus BSC in Children and AYA With Osteosarcoma"
       },
       {
         "nct_id": "NCT06560645",
@@ -288,60 +830,11 @@
         "title": "A Study of PRT7732, an Oral SMARCA2 Degrader, in Patients With Advanced or Metastatic Solid Tumors With a SMARCA4 Mutation"
       },
       {
-        "nct_id": "NCT06433219",
-        "phase": "PHASE2",
-        "start_year": 2024,
-        "status": "COMPLETED",
-        "title": "Tuvusertib Combined With Niraparib or Lartesertib in Participants With Epithelial Ovarian Cancer (DDRiver EOC 302)"
-      },
-      {
-        "nct_id": "NCT06190951",
-        "phase": "PHASE2",
-        "start_year": 2024,
-        "status": "ACTIVE_NOT_RECRUITING",
-        "title": "A Trial to Learn if Fianlimab and Cemiplimab Are Safe and Work Better Than Anti-PD1 Alone in Adult Participants With Resectable Stage 3 or 4 Melanoma"
-      },
-      {
-        "nct_id": "NCT06558279",
-        "phase": "PHASE3",
-        "start_year": 2024,
-        "status": "ACTIVE_NOT_RECRUITING",
-        "title": "A Study to Assess Efficacy and Safety of Efgartigimod PH20 SC in Adults With Ocular Myasthenia Gravis"
-      },
-      {
-        "nct_id": "NCT06116136",
-        "phase": "PHASE1/PHASE2",
-        "start_year": 2024,
-        "status": "ACTIVE_NOT_RECRUITING",
-        "title": "A Study to Evaluate the Safety and the Activity of S095029 as Part of Combination Therapy in Advanced Gastroesophageal Junction/Gastric Cancers."
-      },
-      {
         "nct_id": "NCT06162572",
         "phase": "PHASE1/PHASE2",
         "start_year": 2024,
         "status": "ACTIVE_NOT_RECRUITING",
         "title": "Phase 1b/2 Platform Study of Select Immunotherapy Combinations in Participants With Advanced Non-small Cell Lung Cancer (NSCLC)"
-      },
-      {
-        "nct_id": "NCT06421935",
-        "phase": "PHASE1",
-        "start_year": 2024,
-        "status": "ACTIVE_NOT_RECRUITING",
-        "title": "M9466 Alone or in Combination in Advanced Solid Tumors (DDriver 501)"
-      },
-      {
-        "nct_id": "NCT06456580",
-        "phase": "PHASE3",
-        "start_year": 2024,
-        "status": "ACTIVE_NOT_RECRUITING",
-        "title": "A Study of Telitacicept for the Treatment of Generalized Myasthenia Gravis (UPSTREAM MG)"
-      },
-      {
-        "nct_id": "NCT06465368",
-        "phase": "PHASE2",
-        "start_year": 2024,
-        "status": "COMPLETED",
-        "title": "A Study to Learn About the Study Medicine PF-07220060 Together With Letrozole Compared to Letrozole Alone in Women Post Menopause"
       },
       {
         "nct_id": "NCT05718297",
@@ -351,39 +844,865 @@
         "title": "Brigatinib Post Definitive Chemo-radiotherapy in Patients with ALK-fusion Non-small Cell Lung Cancer"
       },
       {
-        "nct_id": "NCT06048718",
-        "phase": "PHASE2",
-        "start_year": 2024,
-        "status": "ACTIVE_NOT_RECRUITING",
-        "title": "T-DXd Therapy for HER2-low Breast Cancer Patients With Brain Metastases"
-      },
-      {
-        "nct_id": "NCT06254495",
-        "phase": "PHASE1",
-        "start_year": 2024,
-        "status": "TERMINATED",
-        "title": "A Safety Study of PF-08046044/SGN-35C in Adults With Advanced Cancers"
-      },
-      {
-        "nct_id": "NCT06395753",
-        "phase": "PHASE2",
-        "start_year": 2024,
-        "status": "COMPLETED",
-        "title": "A Dose Finding Study of Debio 4228 in Participants With Advanced Prostate Cancer"
-      },
-      {
-        "nct_id": "NCT06157892",
-        "phase": "PHASE2",
-        "start_year": 2024,
-        "status": "ACTIVE_NOT_RECRUITING",
-        "title": "A Study of Disitamab Vedotin With Other Anticancer Drugs in Solid Tumors"
-      },
-      {
-        "nct_id": "NCT06346067",
+        "nct_id": "NCT06012435",
         "phase": "PHASE3",
         "start_year": 2024,
         "status": "ACTIVE_NOT_RECRUITING",
-        "title": "A Study to Assess Naporafenib (ERAS-254) Administered With Trametinib in Patients With NRAS-mutant Melanoma (SEACRAFT-2)"
+        "title": "A Study of SGN-B6A Versus Docetaxel in Previously Treated Non-small Cell Lung Cancer"
+      },
+      {
+        "nct_id": "NCT05882734",
+        "phase": "PHASE1/PHASE2",
+        "start_year": 2023,
+        "status": "COMPLETED",
+        "title": "Tuvusertib (M1774) in Combination With Cemiplimab in Participants With Non-Squamous NSCLC (DDRiver NSCLC 322)"
+      },
+      {
+        "nct_id": "NCT05775289",
+        "phase": "PHASE2",
+        "start_year": 2023,
+        "status": "COMPLETED",
+        "title": "A Study of Tobemstomig Plus Platinum-Based Chemotherapy vs Pembrolizumab Plus Platinum-Based Chemotherapy in Participants With Previously Untreated Non-Small Cell Lung Cancer"
+      },
+      {
+        "nct_id": "NCT05469178",
+        "phase": "PHASE1/PHASE2",
+        "start_year": 2023,
+        "status": "TERMINATED",
+        "title": "A Clinical Study of Bemcentinib With Standard of Care Chemoimmunotherapy in Untreated Advanced/Metastatic Non-small Cell Lung Cancer Patients With a Mutation in the STK11 Gene"
+      },
+      {
+        "nct_id": "NCT05668988",
+        "phase": "PHASE3",
+        "start_year": 2022,
+        "status": "ACTIVE_NOT_RECRUITING",
+        "title": "A Study of DZD9008 Versus Platinum-Based Doublet Chemotherapy in Local Advanced or Metastatic Non-small Cell Lung Cancer (WU-KONG28)"
+      },
+      {
+        "nct_id": "NCT05502237",
+        "phase": "PHASE3",
+        "start_year": 2022,
+        "status": "ACTIVE_NOT_RECRUITING",
+        "title": "Zimberelimab and Domvanalimab in Combination With Chemotherapy Versus Pembrolizumab With Chemotherapy in Patients With Untreated Metastatic Non-Small Cell Lung Cancer"
+      },
+      {
+        "nct_id": "NCT05403385",
+        "phase": "PHASE2",
+        "start_year": 2022,
+        "status": "ACTIVE_NOT_RECRUITING",
+        "title": "Study of Inupadenant (EOS100850) With Chemotherapy as Second Line Treatment for Nonsquamous Non-small Cell Lung Cancer"
+      },
+      {
+        "nct_id": "NCT04908956",
+        "phase": "PHASE2",
+        "start_year": 2022,
+        "status": "TERMINATED",
+        "title": "Osimertinib and Locally Ablative Radiotherapy in Patients With Synchronous Oligo-metastatic EGFR Mutant NSCLC (STEREO)"
+      },
+      {
+        "nct_id": "NCT05480865",
+        "phase": "PHASE1",
+        "start_year": 2022,
+        "status": "TERMINATED",
+        "title": "SHP2 Inhibitor BBP-398 in Combination With Sotorasib in Patients With Advanced Solid Tumors and a KRAS-G12C Mutation"
+      },
+      {
+        "nct_id": "NCT05256381",
+        "phase": "PHASE2",
+        "start_year": 2022,
+        "status": "TERMINATED",
+        "title": "A Study of SOT101 in Combination With Pembrolizumab to Evaluate the Efficacy and Safety in Patients With Selected Advanced Solid Tumors"
+      },
+      {
+        "nct_id": "NCT05186974",
+        "phase": "PHASE2",
+        "start_year": 2022,
+        "status": "ACTIVE_NOT_RECRUITING",
+        "title": "Study of Sacituzumab Govitecan Combinations in First-line Treatment of Participants With Advanced or Metastatic Non-Small-Cell Lung Cancer (NSCLC)"
+      },
+      {
+        "nct_id": "NCT05298423",
+        "phase": "PHASE3",
+        "start_year": 2022,
+        "status": "COMPLETED",
+        "title": "Study of Pembrolizumab/Vibostolimab (MK-7684A) in Combination With Concurrent Chemoradiotherapy Followed by Pembrolizumab/Vibostolimab Versus Concurrent Chemoradiotherapy Followed by Durvalumab in Participants With Stage III Non-small Cell Lung Cancer (MK-7684A-006)"
+      },
+      {
+        "nct_id": "NCT05077709",
+        "phase": "PHASE2",
+        "start_year": 2022,
+        "status": "COMPLETED",
+        "title": "IO102-IO103 in Combination With Pembrolizumab as First-line Treatment for Patients With Metastatic NSCLC, SCCHN, or mUBC"
+      },
+      {
+        "nct_id": "NCT05171777",
+        "phase": "PHASE2",
+        "start_year": 2022,
+        "status": "COMPLETED",
+        "title": "A Study to Evaluate Participant and Healthcare Professional Reported Preference for Subcutaneous Atezolizumab Compared With Intravenous Atezolizumab Formulation in Participants With Non-Small Cell Lung Cancer"
+      },
+      {
+        "nct_id": "NCT05226598",
+        "phase": "PHASE3",
+        "start_year": 2022,
+        "status": "TERMINATED",
+        "title": "Study of Pembrolizumab/Vibostolimab Coformulation (MK-7684A) in Combination With Chemotherapy Versus Pembrolizumab Plus Chemotherapy in Participants With Metastatic Non-Small Cell Lung Cancer (MK-7684A-007/KEYVIBE-007)"
+      },
+      {
+        "nct_id": "NCT05238883",
+        "phase": "PHASE1",
+        "start_year": 2022,
+        "status": "ACTIVE_NOT_RECRUITING",
+        "title": "A Study of HFB200301 as a Single Agent and in Combination With Tislelizumab in Adult Patients With Advanced Solid Tumors"
+      },
+      {
+        "nct_id": "NCT05215340",
+        "phase": "PHASE3",
+        "start_year": 2022,
+        "status": "ACTIVE_NOT_RECRUITING",
+        "title": "Study of Dato-DXd Plus Pembrolizumab vs Pembrolizumab Alone in the First-line Treatment of Subjects With Advanced or Metastatic NSCLC Without Actionable Genomic Alterations"
+      },
+      {
+        "nct_id": "NCT05194072",
+        "phase": "PHASE1",
+        "start_year": 2022,
+        "status": "TERMINATED",
+        "title": "A Study of Felmetatug Vedotin/SGN-B7H4V in Advanced Solid Tumors"
+      },
+      {
+        "nct_id": "NCT05144997",
+        "phase": "PHASE4",
+        "start_year": 2021,
+        "status": "ACTIVE_NOT_RECRUITING",
+        "title": "Lorlatinib Continuation Study"
+      },
+      {
+        "nct_id": "NCT05089734",
+        "phase": "PHASE3",
+        "start_year": 2021,
+        "status": "ACTIVE_NOT_RECRUITING",
+        "title": "Study of Sacituzumab Govitecan (SG) Versus Docetaxel in Participants With Advanced or Metastatic Non-Small Cell Lung Cancer (NSCLC)"
+      },
+      {
+        "nct_id": "NCT05116891",
+        "phase": "PHASE1/PHASE2",
+        "start_year": 2021,
+        "status": "COMPLETED",
+        "title": "A Phase 1/2 Study of CAN04 in Combination With Different Chemotherapy Regimens in Subjects With Advanced Solid Tumors"
+      },
+      {
+        "nct_id": "NCT04919811",
+        "phase": "PHASE2",
+        "start_year": 2021,
+        "status": "ACTIVE_NOT_RECRUITING",
+        "title": "Taletrectinib Phase 2 Global Study in ROS1 Positive NSCLC"
+      },
+      {
+        "nct_id": "NCT04881045",
+        "phase": "PHASE1",
+        "start_year": 2021,
+        "status": "COMPLETED",
+        "title": "Study to Test the Safety and Tolerability of PF-07257876 in Participants With Selected Advanced Tumors."
+      },
+      {
+        "nct_id": "NCT04985604",
+        "phase": "PHASE2",
+        "start_year": 2021,
+        "status": "TERMINATED",
+        "title": "Tovorafenib (DAY101) Monotherapy for Patients With Melanoma and Other Solid Tumors"
+      },
+      {
+        "nct_id": "NCT04862780",
+        "phase": "PHASE1",
+        "start_year": 2021,
+        "status": "TERMINATED",
+        "title": "(SYMPHONY) Phase 1/2 Study Targeting EGFR Resistance Mechanisms in NSCLC"
+      },
+      {
+        "nct_id": "NCT04832854",
+        "phase": "PHASE2",
+        "start_year": 2021,
+        "status": "TERMINATED",
+        "title": "A Study Evaluating the Safety and Efficacy of Neoadjuvant and Adjuvant Tiragolumab Plus Atezolizumab, With or Without Platinum-Based Chemotherapy, in Participants With Previously Untreated Locally Advanced Resectable Stage II, IIIA, or Select IIIB Non-Small Cell Lung Cancer"
+      },
+      {
+        "nct_id": "NCT04644237",
+        "phase": "PHASE2",
+        "start_year": 2021,
+        "status": "COMPLETED",
+        "title": "Trastuzumab Deruxtecan in Participants With HER2-mutated Metastatic Non-small Cell Lung Cancer (NSCLC)"
+      },
+      {
+        "nct_id": "NCT04731467",
+        "phase": "PHASE1/PHASE2",
+        "start_year": 2021,
+        "status": "COMPLETED",
+        "title": "A Study of CM24 in Combination with Nivolumab in Adults with Advanced Solid Tumors"
+      },
+      {
+        "nct_id": "NCT04772989",
+        "phase": "PHASE1",
+        "start_year": 2021,
+        "status": "COMPLETED",
+        "title": "A Study to Evaluate AB308 in Combination With AB122 in Participants With Advanced Malignancies"
+      },
+      {
+        "nct_id": "NCT04721015",
+        "phase": "PHASE1",
+        "start_year": 2021,
+        "status": "ACTIVE_NOT_RECRUITING",
+        "title": "Study of Intravenous (IV) ABBV-637 Alone or in Combination With IV Docetaxel/Osimertinib to Assess Adverse Events and Change in Disease Activity in Adult Participants With Relapsed/Refractory (R/R) Solid Tumors"
+      },
+      {
+        "nct_id": "NCT04665921",
+        "phase": "PHASE1",
+        "start_year": 2021,
+        "status": "TERMINATED",
+        "title": "A Study of SGN-STNV in Advanced Solid Tumors"
+      },
+      {
+        "nct_id": "NCT04656652",
+        "phase": "PHASE3",
+        "start_year": 2020,
+        "status": "COMPLETED",
+        "title": "Study of DS-1062a Versus Docetaxel in Previously Treated Advanced or Metastatic Non-small Cell Lung Cancer With or Without Actionable Genomic Alterations (TROPION-LUNG01)"
+      },
+      {
+        "nct_id": "NCT04458259",
+        "phase": "PHASE1",
+        "start_year": 2020,
+        "status": "TERMINATED",
+        "title": "Study of PF-07265807 in Participants With Metastatic Solid Tumors."
+      },
+      {
+        "nct_id": "NCT04526691",
+        "phase": "PHASE1",
+        "start_year": 2020,
+        "status": "ACTIVE_NOT_RECRUITING",
+        "title": "Datopotamab Deruxtecan (Dato-DXd) in Combination With Pembrolizumab With or Without Platinum Chemotherapy in Subjects With Advanced or Metastatic Non-Small Cell Lung Cancer (TROPION-Lung02)"
+      },
+      {
+        "nct_id": "NCT04513925",
+        "phase": "PHASE3",
+        "start_year": 2020,
+        "status": "COMPLETED",
+        "title": "A Study of Atezolizumab and Tiragolumab Compared With Durvalumab in Participants With Locally Advanced, Unresectable Stage III Non-Small Cell Lung Cancer (NSCLC)"
+      },
+      {
+        "nct_id": "NCT04222972",
+        "phase": "PHASE3",
+        "start_year": 2020,
+        "status": "TERMINATED",
+        "title": "A Study of Pralsetinib Versus Standard of Care for First-Line Treatment of Advanced Non-Small Cell Lung Cancer (NSCLC)"
+      },
+      {
+        "nct_id": "NCT04424641",
+        "phase": "PHASE1/PHASE2",
+        "start_year": 2020,
+        "status": "TERMINATED",
+        "title": "A Study on the Safety of GEN1044 (DuoBody®-CD3x5T4) in Patients With Malignant Solid Tumors"
+      },
+      {
+        "nct_id": "NCT04423029",
+        "phase": "PHASE1",
+        "start_year": 2020,
+        "status": "COMPLETED",
+        "title": "A Study of DF6002 Alone and in Combination With Nivolumab"
+      },
+      {
+        "nct_id": "NCT04254107",
+        "phase": "PHASE1",
+        "start_year": 2020,
+        "status": "TERMINATED",
+        "title": "A Safety Study of SEA-TGT (SGN-TGT) in Advanced Cancer"
+      },
+      {
+        "nct_id": "NCT04278144",
+        "phase": "PHASE1/PHASE2",
+        "start_year": 2020,
+        "status": "TERMINATED",
+        "title": "A First-in-human Study Using BDC-1001 as a Single Agent and in Combination With Nivolumab in Advanced HER2-Expressing Solid Tumors"
+      },
+      {
+        "nct_id": "NCT04129502",
+        "phase": "PHASE3",
+        "start_year": 2020,
+        "status": "COMPLETED",
+        "title": "TAK-788 as First-Line Treatment Versus Platinum-Based Chemotherapy for Non-Small Cell Lung Cancer (NSCLC) With EGFR Exon 20 Insertion Mutations"
+      },
+      {
+        "nct_id": "NCT04140500",
+        "phase": "PHASE1/PHASE2",
+        "start_year": 2019,
+        "status": "ACTIVE_NOT_RECRUITING",
+        "title": "Dose Escalation Study of a PD1-LAG3 Bispecific Antibody in Patients With Advanced and/or Metastatic Solid Tumors"
+      },
+      {
+        "nct_id": "NCT03940703",
+        "phase": "PHASE2",
+        "start_year": 2019,
+        "status": "COMPLETED",
+        "title": "A Study of Tepotinib Plus Osimertinib in Osimertinib Relapsed MET Amplified NSCLC (INSIGHT 2)"
+      },
+      {
+        "nct_id": "NCT04083599",
+        "phase": "PHASE1/PHASE2",
+        "start_year": 2019,
+        "status": "ACTIVE_NOT_RECRUITING",
+        "title": "GEN1042 Safety Trial and Anti-tumor Activity in Participants With Malignant Solid Tumors"
+      },
+      {
+        "nct_id": "NCT04042480",
+        "phase": "PHASE1",
+        "start_year": 2019,
+        "status": "TERMINATED",
+        "title": "A Study of SGN-CD228A in Advanced Solid Tumors"
+      },
+      {
+        "nct_id": "NCT03974022",
+        "phase": "PHASE1/PHASE2",
+        "start_year": 2019,
+        "status": "ACTIVE_NOT_RECRUITING",
+        "title": "Assessing an Oral EGFR Inhibitor, Sunvozertinib in Patients Who Have Advanced Non-small Cell Lung Cancer With EGFR or HER2 Mutation (WU-KONG1)"
+      },
+      {
+        "nct_id": "NCT03899792",
+        "phase": "PHASE1/PHASE2",
+        "start_year": 2019,
+        "status": "ACTIVE_NOT_RECRUITING",
+        "title": "A Study of Oral LOXO-292 (Selpercatinib) in Pediatric Participants With Advanced Solid or Primary Central Nervous System (CNS) Tumors"
+      },
+      {
+        "nct_id": "NCT04234113",
+        "phase": "PHASE1",
+        "start_year": 2019,
+        "status": "TERMINATED",
+        "title": "Study of Nanrilkefusp Alfa Alone and With Pembrolizumab in Adult Patients With Advanced/Metastatic Solid Tumors"
+      },
+      {
+        "nct_id": "NCT03915951",
+        "phase": "PHASE2",
+        "start_year": 2019,
+        "status": "COMPLETED",
+        "title": "An Open-label Study of Encorafenib + Binimetinib in Patients With BRAFV600-mutant Non-small Cell Lung Cancer"
+      },
+      {
+        "nct_id": "NCT03840902",
+        "phase": "PHASE2",
+        "start_year": 2019,
+        "status": "TERMINATED",
+        "title": "M7824 With cCRT in Unresectable Stage III Non-small Cell Lung Cancer (NSCLC)"
+      },
+      {
+        "nct_id": "NCT03894618",
+        "phase": "PHASE1",
+        "start_year": 2019,
+        "status": "COMPLETED",
+        "title": "SL-279252 (PD1-Fc-OX40L) in Subjects With Advanced Solid Tumors or Lymphomas"
+      },
+      {
+        "nct_id": "NCT03815643",
+        "phase": "PHASE3",
+        "start_year": 2019,
+        "status": "ACTIVE_NOT_RECRUITING",
+        "title": "Avelumab Program Rollover Study"
+      },
+      {
+        "nct_id": "NCT03679767",
+        "phase": "PHASE2",
+        "start_year": 2019,
+        "status": "COMPLETED",
+        "title": "A Study of INCMGA00012 in Participants With Selected Solid Tumors (POD1UM-203)"
+      },
+      {
+        "nct_id": "NCT03735121",
+        "phase": "PHASE3",
+        "start_year": 2018,
+        "status": "COMPLETED",
+        "title": "A Study to Investigate Atezolizumab Subcutaneous in Patients With Previously Treated Locally Advanced or Metastatic Non-Small Cell Lung Cancer"
+      },
+      {
+        "nct_id": "NCT03729596",
+        "phase": "PHASE1/PHASE2",
+        "start_year": 2018,
+        "status": "TERMINATED",
+        "title": "MGC018 With or Without MGA012 in Advanced Solid Tumors"
+      },
+      {
+        "nct_id": "NCT03445000",
+        "phase": "PHASE2",
+        "start_year": 2018,
+        "status": "TERMINATED",
+        "title": "ALEctinib for the Treatment of Pretreated RET-rearranged Advanced Non-small Cell Lung Cancer"
+      },
+      {
+        "nct_id": "NCT03717155",
+        "phase": "PHASE2",
+        "start_year": 2018,
+        "status": "COMPLETED",
+        "title": "Study of Avelumab and Cetuximab Plus Gemcitabine and Cisplatin in Participants With NSCLC"
+      },
+      {
+        "nct_id": "NCT03708328",
+        "phase": "PHASE1",
+        "start_year": 2018,
+        "status": "COMPLETED",
+        "title": "A Dose Escalation and Expansion Study of Lomvastomig, a PD-1/TIM-3 Bispecific Antibody, in Participants With Advanced and/or Metastatic Solid Tumors"
+      },
+      {
+        "nct_id": "NCT03631706",
+        "phase": "PHASE3",
+        "start_year": 2018,
+        "status": "COMPLETED",
+        "title": "M7824 Versus Pembrolizumab as a First-line (1L) Treatment in Participants With Programmed Death-ligand 1 (PD-L1) Expressing Advanced Non-small Cell Lung Cancer (NSCLC)"
+      },
+      {
+        "nct_id": "NCT03456076",
+        "phase": "PHASE3",
+        "start_year": 2018,
+        "status": "ACTIVE_NOT_RECRUITING",
+        "title": "A Study Comparing Adjuvant Alectinib Versus Adjuvant Platinum-Based Chemotherapy in Patients With ALK Positive Non-Small Cell Lung Cancer"
+      },
+      {
+        "nct_id": "NCT03563716",
+        "phase": "PHASE2",
+        "start_year": 2018,
+        "status": "COMPLETED",
+        "title": "A Study of Tiragolumab in Combination With Atezolizumab in Chemotherapy-Naïve Patients With Locally Advanced or Metastatic Non-Small Cell Lung Cancer"
+      },
+      {
+        "nct_id": "NCT03568656",
+        "phase": "PHASE1/PHASE2",
+        "start_year": 2018,
+        "status": "COMPLETED",
+        "title": "Study to Evaluate CCS1477 in Advanced Tumours"
+      },
+      {
+        "nct_id": "NCT03526900",
+        "phase": "PHASE2",
+        "start_year": 2018,
+        "status": "COMPLETED",
+        "title": "Atezolizumab in Combination With Carboplatin Plus Pemetrexed in Chemotherapy-naïve Patients With Asymptomatic Brain Metastasis"
+      },
+      {
+        "nct_id": "NCT03485209",
+        "phase": "PHASE2",
+        "start_year": 2018,
+        "status": "ACTIVE_NOT_RECRUITING",
+        "title": "Efficacy and Safety Study of Tisotumab Vedotin for Patients With Solid Tumors"
+      },
+      {
+        "nct_id": "NCT03543813",
+        "phase": "PHASE1/PHASE2",
+        "start_year": 2018,
+        "status": "COMPLETED",
+        "title": "PROCLAIM-CX-2029: A Trial to Find Safe and Active Doses of an Investigational Drug CX-2029 for Patients With Solid Tumors or DLBCL"
+      },
+      {
+        "nct_id": "NCT03490669",
+        "phase": "PHASE1",
+        "start_year": 2018,
+        "status": "COMPLETED",
+        "title": "Study to Evaluate Safety, PK, PD, Immunogenicity & Antitumor Activity of MSC-1 in Patients With Adv Solid Tumors"
+      },
+      {
+        "nct_id": "NCT03505710",
+        "phase": "PHASE2",
+        "start_year": 2018,
+        "status": "TERMINATED",
+        "title": "DS-8201a in Human Epidermal Growth Factor Receptor 2 (HER2)-Expressing or -Mutated Non-Small Cell Lung Cancer"
+      },
+      {
+        "nct_id": "NCT03496766",
+        "phase": "PHASE2",
+        "start_year": 2018,
+        "status": "TERMINATED",
+        "title": "Tipifarnib in Advanced Squamous NSCLC With Oncogen HRAS MutAtionS"
+      },
+      {
+        "nct_id": "NCT03576131",
+        "phase": "PHASE1/PHASE2",
+        "start_year": 2018,
+        "status": "TERMINATED",
+        "title": "GEN1029 (HexaBody®-DR5/DR5) Safety Trial in Patients With Malignant Solid Tumors"
+      },
+      {
+        "nct_id": "NCT03337698",
+        "phase": "PHASE1/PHASE2",
+        "start_year": 2017,
+        "status": "TERMINATED",
+        "title": "A Study Of Multiple Immunotherapy-Based Treatment Combinations In Participants With Metastatic Non-Small Cell Lung Cancer (Morpheus- Non-Small Cell Lung Cancer)"
+      },
+      {
+        "nct_id": "NCT03289962",
+        "phase": "PHASE1",
+        "start_year": 2017,
+        "status": "COMPLETED",
+        "title": "A Study of Autogene Cevumeran (RO7198457) as a Single Agent and in Combination With Atezolizumab in Participants With Locally Advanced or Metastatic Tumors"
+      },
+      {
+        "nct_id": "NCT03317496",
+        "phase": "PHASE1/PHASE2",
+        "start_year": 2017,
+        "status": "TERMINATED",
+        "title": "Safety And Efficacy Study Of Avelumab Plus Chemotherapy With Or Without Other Anti-Cancer Immunotherapy Agents In Patients With Advanced Malignancies"
+      },
+      {
+        "nct_id": "NCT03386929",
+        "phase": "PHASE1/PHASE2",
+        "start_year": 2017,
+        "status": "TERMINATED",
+        "title": "Survival Prolongation by Rationale Innovative Genomics"
+      },
+      {
+        "nct_id": "NCT03343613",
+        "phase": "PHASE1",
+        "start_year": 2017,
+        "status": "TERMINATED",
+        "title": "A Study of LY3381916 Alone or in Combination With LY3300054 in Participants With Solid Tumors"
+      },
+      {
+        "nct_id": "NCT03157089",
+        "phase": "PHASE2",
+        "start_year": 2017,
+        "status": "COMPLETED",
+        "title": "Testing Afatinib in Combination With Pembrolizumab in Patients With Squamous Cell Carcinoma of the Lung"
+      },
+      {
+        "nct_id": "NCT03260491",
+        "phase": "PHASE1",
+        "start_year": 2017,
+        "status": "ACTIVE_NOT_RECRUITING",
+        "title": "U3-1402 in Metastatic or Unresectable Non-Small Cell Lung Cancer"
+      },
+      {
+        "nct_id": "NCT03184571",
+        "phase": "PHASE2",
+        "start_year": 2017,
+        "status": "COMPLETED",
+        "title": "Bemcentinib (BGB324) in Combination With Pembrolizumab in Patients With Advanced Non-small Cell Lung Cancer (NSCLC)"
+      },
+      {
+        "nct_id": "NCT03219268",
+        "phase": "PHASE1",
+        "start_year": 2017,
+        "status": "COMPLETED",
+        "title": "A Study of MGD013 in Patients With Unresectable or Metastatic Neoplasms"
+      },
+      {
+        "nct_id": "NCT03138889",
+        "phase": "PHASE1/PHASE2",
+        "start_year": 2017,
+        "status": "TERMINATED",
+        "title": "Bempegaldesleukin and Pembrolizumab With or Without Chemotherapy in Locally Advanced or Metastatic Solid Tumors"
+      },
+      {
+        "nct_id": "NCT03157128",
+        "phase": "PHASE1/PHASE2",
+        "start_year": 2017,
+        "status": "ACTIVE_NOT_RECRUITING",
+        "title": "A Study of Selpercatinib (LOXO-292) in Participants With Advanced Solid Tumors, RET Fusion-Positive Solid Tumors, and Medullary Thyroid Cancer (LIBRETTO-001)"
+      },
+      {
+        "nct_id": "NCT03052608",
+        "phase": "PHASE3",
+        "start_year": 2017,
+        "status": "ACTIVE_NOT_RECRUITING",
+        "title": "A Study Of Lorlatinib Versus Crizotinib In First Line Treatment Of Patients With ALK-Positive NSCLC"
+      },
+      {
+        "nct_id": "NCT03037385",
+        "phase": "PHASE1/PHASE2",
+        "start_year": 2017,
+        "status": "COMPLETED",
+        "title": "Phase 1/2 Study of the Highly-selective RET Inhibitor, Pralsetinib (BLU-667), in Participants With Thyroid Cancer, Non-Small Cell Lung Cancer, and Other Advanced Solid Tumors"
+      },
+      {
+        "nct_id": "NCT04633564",
+        "phase": "PHASE3",
+        "start_year": 2017,
+        "status": "COMPLETED",
+        "title": "MYL-1402O Compared With Avastin®, in Patients With Stage IV nsNSCLC"
+      },
+      {
+        "nct_id": "NCT02988817",
+        "phase": "PHASE1/PHASE2",
+        "start_year": 2016,
+        "status": "COMPLETED",
+        "title": "Enapotamab Vedotin (HuMax-AXL-ADC) Safety Study in Patients With Solid Tumors"
+      },
+      {
+        "nct_id": "NCT02923349",
+        "phase": "PHASE1/PHASE2",
+        "start_year": 2016,
+        "status": "COMPLETED",
+        "title": "A Phase 1/2, Open-Label, Dose-Escalation, Safety Study of INCAGN01949 in Subjects With Advanced or Metastatic Solid Tumors"
+      },
+      {
+        "nct_id": "NCT02864992",
+        "phase": "PHASE2",
+        "start_year": 2016,
+        "status": "ACTIVE_NOT_RECRUITING",
+        "title": "Tepotinib Phase II in NSCLC Harboring MET Alterations (VISION)"
+      },
+      {
+        "nct_id": "NCT02716116",
+        "phase": "PHASE1/PHASE2",
+        "start_year": 2016,
+        "status": "COMPLETED",
+        "title": "A Study of TAK-788 in Adults With Non-Small Cell Lung Cancer"
+      },
+      {
+        "nct_id": "NCT02767804",
+        "phase": "PHASE3",
+        "start_year": 2016,
+        "status": "ACTIVE_NOT_RECRUITING",
+        "title": "eXalt3: Study Comparing X-396 (Ensartinib) to Crizotinib in ALK Positive Non-Small Cell Lung Cancer (NSCLC) Patients"
+      },
+      {
+        "nct_id": "NCT02737501",
+        "phase": "PHASE3",
+        "start_year": 2016,
+        "status": "COMPLETED",
+        "title": "ALTA-1L Study: A Study of Brigatinib Versus Crizotinib in Anaplastic Lymphoma Kinase Positive (ALK+) Advanced Non-small Cell Lung Cancer (NSCLC) Participants"
+      },
+      {
+        "nct_id": "NCT02657434",
+        "phase": "PHASE3",
+        "start_year": 2016,
+        "status": "COMPLETED",
+        "title": "A Study of Atezolizumab in Combination With Carboplatin or Cisplatin + Pemetrexed Compared With Carboplatin or Cisplatin + Pemetrexed in Participants Who Are Chemotherapy-Naive and Have Stage IV Non-Squamous Non-Small Cell Lung Cancer (NSCLC) (IMpower 132)"
+      },
+      {
+        "nct_id": "NCT02648724",
+        "phase": "PHASE1/PHASE2",
+        "start_year": 2016,
+        "status": "COMPLETED",
+        "title": "Sym015 (Anti-MET) in Patients With Advanced Solid Tumor Malignancies"
+      },
+      {
+        "nct_id": "NCT02654587",
+        "phase": "PHASE3",
+        "start_year": 2016,
+        "status": "TERMINATED",
+        "title": "OSE2101 Versus Chemotherapy in HLA-A2 Positive Patients With Advanced NSCLC After Immune Checkpoint Inhibitor Failure"
+      },
+      {
+        "nct_id": "NCT02584634",
+        "phase": "PHASE1/PHASE2",
+        "start_year": 2015,
+        "status": "TERMINATED",
+        "title": "Study to Evaluate Safety, Efficacy, Pharmacokinetics And Pharmacodynamics Of Avelumab In Combination With Either Crizotinib Or PF-06463922 In Patients With NSCLC. (Javelin Lung 101)"
+      },
+      {
+        "nct_id": "NCT02434081",
+        "phase": "PHASE2",
+        "start_year": 2015,
+        "status": "COMPLETED",
+        "title": "NIvolumab COmbination With Standard First-line Chemotherapy and Radiotherapy in Locally Advanced Stage IIIA/B Non-Small Cell Lung Carcinoma"
+      },
+      {
+        "nct_id": "NCT02568267",
+        "phase": "PHASE2",
+        "start_year": 2015,
+        "status": "COMPLETED",
+        "title": "Basket Study of Entrectinib (RXDX-101) for the Treatment of Patients With Solid Tumors Harboring NTRK 1/2/3 (Trk A/B/C), ROS1, or ALK Gene Rearrangements (Fusions)"
+      },
+      {
+        "nct_id": "NCT02486718",
+        "phase": "PHASE3",
+        "start_year": 2015,
+        "status": "COMPLETED",
+        "title": "Study to Assess Safety and Efficacy of Atezolizumab (MPDL3280A) Compared to Best Supportive Care Following Chemotherapy in Patients With Lung Cancer [IMpower010]"
+      },
+      {
+        "nct_id": "NCT02576574",
+        "phase": "PHASE3",
+        "start_year": 2015,
+        "status": "COMPLETED",
+        "title": "Avelumab in First-line NSCLC (JAVELIN Lung 100)"
+      },
+      {
+        "nct_id": "NCT02411448",
+        "phase": "PHASE3",
+        "start_year": 2015,
+        "status": "ACTIVE_NOT_RECRUITING",
+        "title": "A Study of Ramucirumab (LY3009806) in Combination With Erlotinib in Previously Untreated Participants With EGFR Mutation-Positive Metastatic NSCLC (RELAY)"
+      },
+      {
+        "nct_id": "NCT02448251",
+        "phase": "PHASE1",
+        "start_year": 2015,
+        "status": "TERMINATED",
+        "title": "Safety, Pharmacokinetic and Preliminary Efficacy Study of AC0010MA in Advanced Non Small Cell Lung Cancer"
+      },
+      {
+        "nct_id": "NCT02366143",
+        "phase": "PHASE3",
+        "start_year": 2015,
+        "status": "COMPLETED",
+        "title": "A Study of Atezolizumab in Combination With Carboplatin Plus (+) Paclitaxel With or Without Bevacizumab Compared With Carboplatin+Paclitaxel+Bevacizumab in Participants With Stage IV Non-Squamous Non-Small Cell Lung Cancer (NSCLC)"
+      },
+      {
+        "nct_id": "NCT02395172",
+        "phase": "PHASE3",
+        "start_year": 2015,
+        "status": "COMPLETED",
+        "title": "Avelumab in Non-Small Cell Lung Cancer (JAVELIN Lung 200)"
+      },
+      {
+        "nct_id": "NCT02322281",
+        "phase": "PHASE3",
+        "start_year": 2015,
+        "status": "TERMINATED",
+        "title": "TIGER-3: Open Label, Multicenter Study of Rociletinib (CO-1686) Mono Therapy Versus Single-agent Cytotoxic Chemotherapy in Patients With Mutant EGFR NSCLC Who Have Failed at Least One Previous EGFR-Directed TKI and Platinum-doublet Chemotherapy"
+      },
+      {
+        "nct_id": "NCT02289833",
+        "phase": "PHASE2",
+        "start_year": 2014,
+        "status": "COMPLETED",
+        "title": "A Study of Trastuzumab Emtansine in Participants With Human Epidermal Growth Factor Receptor (HER)2 Immunohistochemistry (IHC)-Positive, Locally Advanced or Metastatic Non-Small Cell Lung Cancer (NSCLC)"
+      },
+      {
+        "nct_id": "NCT02186301",
+        "phase": "PHASE2/PHASE3",
+        "start_year": 2014,
+        "status": "TERMINATED",
+        "title": "TIGER-1: Safety and Efficacy Study of Rociletinib (CO-1686) or Erlotinib in Patients With EGFR-mutant/Metastatic NSCLC Who Have Not Had Any Previous EGFR Directed Therapy"
+      },
+      {
+        "nct_id": "NCT02264990",
+        "phase": "PHASE3",
+        "start_year": 2014,
+        "status": "COMPLETED",
+        "title": "Study Comparing Veliparib Plus Carboplatin and Paclitaxel Versus Investigator's Choice of Standard Chemotherapy in Adults Receiving First Cytotoxic Chemotherapy for Metastatic or Advanced Non-Squamous Non-Small Cell Lung Cancer (NSCLC) and Who Are Current or Former Smokers"
+      },
+      {
+        "nct_id": "NCT02075840",
+        "phase": "PHASE3",
+        "start_year": 2014,
+        "status": "COMPLETED",
+        "title": "A Study Comparing Alectinib With Crizotinib in Treatment-Naive Anaplastic Lymphoma Kinase-Positive Advanced Non-Small Cell Lung Cancer Participants"
+      },
+      {
+        "nct_id": "NCT02147990",
+        "phase": "PHASE2",
+        "start_year": 2014,
+        "status": "TERMINATED",
+        "title": "Multicenter Study of Rociletinib Administered to Patients With Previously Treated Mutant EGFR Non-small Cell Lung Cancer"
+      },
+      {
+        "nct_id": "NCT02106546",
+        "phase": "PHASE3",
+        "start_year": 2014,
+        "status": "COMPLETED",
+        "title": "Study Comparing Veliparib Plus Carboplatin and Paclitaxel Versus Placebo Plus Carboplatin and Paclitaxel in Previously Untreated Advanced or Metastatic Squamous Non-Small Cell Lung Cancer"
+      },
+      {
+        "nct_id": "NCT02109016",
+        "phase": "PHASE2",
+        "start_year": 2014,
+        "status": "TERMINATED",
+        "title": "A Study to Assess the Efficacy and Safety of the VEGFR-FGFR Inhibitor, Lucitanib, Given to Patients With Advanced/Metastatic Lung Cancer and FGF, VEGF, or PDGF Related Genetic Alterations"
+      },
+      {
+        "nct_id": "NCT02031458",
+        "phase": "PHASE2",
+        "start_year": 2014,
+        "status": "COMPLETED",
+        "title": "A Study of Atezolizumab in Participants With Programmed Death - Ligand 1 (PD-L1) Positive Locally Advanced or Metastatic Non-Small Cell Lung Cancer"
+      },
+      {
+        "nct_id": "NCT01982955",
+        "phase": "PHASE1/PHASE2",
+        "start_year": 2013,
+        "status": "COMPLETED",
+        "title": "Tepotinib With Gefitinib in Participants With Locally Advanced or Metastatic NSCLC (INSIGHT)"
+      },
+      {
+        "nct_id": "NCT01953926",
+        "phase": "PHASE2",
+        "start_year": 2013,
+        "status": "TERMINATED",
+        "title": "Basket Study of Neratinib in Participants With Solid Tumors Harboring Somatic HER2 or EGFR Exon 18 Mutations"
+      },
+      {
+        "nct_id": "NCT01853826",
+        "phase": "PHASE3",
+        "start_year": 2013,
+        "status": "COMPLETED",
+        "title": "An Open Label Trial of Afatinib (Giotrif) in Treatment-naive (1st Line) or Chemotherapy Pre-treated Patients With Locally Advanced or Metastatic Non-small Cell Lung Cancer (NSCLC) Harboring EGFR Mutation(s)"
+      },
+      {
+        "nct_id": "NCT01798485",
+        "phase": "PHASE3",
+        "start_year": 2013,
+        "status": "TERMINATED",
+        "title": "A Phase 3 Study of Ganetespib in Combination With Docetaxel Versus Docetaxel Alone in Patients With Advanced NSCLC"
+      },
+      {
+        "nct_id": "NCT01714037",
+        "phase": "PHASE1",
+        "start_year": 2012,
+        "status": "TERMINATED",
+        "title": "A Clinical Study on the Safety and Efficacy of Debio 0932 in Combination With Standard of Care in Patients With Non-small Cell Lung Cancer [NSCLC]"
+      },
+      {
+        "nct_id": "NCT01562028",
+        "phase": "PHASE2",
+        "start_year": 2012,
+        "status": "COMPLETED",
+        "title": "BELIEF (Bevacizumab and ErLotinib In EGFR Mut+ NSCLC)"
+      },
+      {
+        "nct_id": "NCT01545947",
+        "phase": "PHASE1",
+        "start_year": 2012,
+        "status": "COMPLETED",
+        "title": "Study Assessing Safety, Pharmacokinetics and Efficacy of CC-223 With Either Erlotinib or Oral Azacitidine in Advanced Non-Small Cell Lung Cancer"
+      },
+      {
+        "nct_id": "NCT01383148",
+        "phase": "PHASE2/PHASE3",
+        "start_year": 2012,
+        "status": "TERMINATED",
+        "title": "Phase IIB/III Of TG4010 Immunotherapy In Patients With Stage IV Non-Small Cell Lung Cancer"
+      },
+      {
+        "nct_id": "NCT01523587",
+        "phase": "PHASE3",
+        "start_year": 2012,
+        "status": "COMPLETED",
+        "title": "LUX-Lung 8: A Phase III Trial of Afatinib (BIBW 2992) Versus Erlotinib for the Treatment of Squamous Cell Lung Cancer After at Least One Prior Platinum Based Chemotherapy"
+      },
+      {
+        "nct_id": "NCT01493843",
+        "phase": "PHASE2",
+        "start_year": 2012,
+        "status": "COMPLETED",
+        "title": "Safety and Efficacy of Carboplatin/Paclitaxel and Carboplatin/Paclitaxel/Bevacizumab With and Without Pictilisib in Previously Untreated Advanced or Recurrent Non-small Cell Lung Cancer"
+      },
+      {
+        "nct_id": "NCT01513174",
+        "phase": "PHASE1/PHASE2",
+        "start_year": 2011,
+        "status": "COMPLETED",
+        "title": "Study With Gefitinib in Combination With Olaparib (AZD2281) Versus Gefitinib Alone"
+      },
+      {
+        "nct_id": "NCT01363947",
+        "phase": "PHASE1",
+        "start_year": 2011,
+        "status": "COMPLETED",
+        "title": "Safety and Pharmacokinetics of Escalating Doses of DNIB0600A in Participants With Non-Small Cell Lung Cancer (NSCLC) and Platinum Resistant Ovarian Cancer"
+      },
+      {
+        "nct_id": "NCT00932451",
+        "phase": "PHASE2",
+        "start_year": 2010,
+        "status": "COMPLETED",
+        "title": "An Investigational Drug, PF-02341066, Is Being Studied In Patients With Advanced Non-Small Cell Lung Cancer With A Specific Gene Profile Involving The Anaplastic Lymphoma Kinase (ALK) Gene"
       }
     ],
     "variants": [
@@ -391,6 +1710,7 @@
         "max_score": 0.89,
         "n_links": 20,
         "n_trials": 21,
+        "n_trials_in_search": 6,
         "name": "Hospital Vall Hebron",
         "site_id": "hospital-vall-hebron",
         "withheld": false
@@ -399,6 +1719,7 @@
         "max_score": 0.837,
         "n_links": 13,
         "n_trials": 28,
+        "n_trials_in_search": 6,
         "name": "Hospital Universitario Vall Dhebron",
         "site_id": "hospital-universitario-vall-dhebron",
         "withheld": false
@@ -407,6 +1728,7 @@
         "max_score": 0.817,
         "n_links": 2,
         "n_trials": 1,
+        "n_trials_in_search": 0,
         "name": "Hospital Materno Infantil Vall d'Hebron",
         "site_id": "hospital-materno-infantil-vall-d-hebron",
         "withheld": false
@@ -415,6 +1737,7 @@
         "max_score": 0.816,
         "n_links": 5,
         "n_trials": 11,
+        "n_trials_in_search": 1,
         "name": "Hospital Universitari Vall d'Hebron; Oncology",
         "site_id": "hospital-universitario-vall-d-hebron-oncology",
         "withheld": false
@@ -423,6 +1746,7 @@
         "max_score": 0.792,
         "n_links": 2,
         "n_trials": 4,
+        "n_trials_in_search": 1,
         "name": "Vall d'Hebron Barcelona Hospital",
         "site_id": "vall-d-hebron-barcelona-hospital",
         "withheld": false
@@ -431,6 +1755,7 @@
         "max_score": 0.791,
         "n_links": 25,
         "n_trials": 175,
+        "n_trials_in_search": 36,
         "name": "Hosp Univ Vall D Hebron",
         "site_id": "hospital-universitario-vall-d-hebron",
         "withheld": false
@@ -439,6 +1764,7 @@
         "max_score": 0.76,
         "n_links": 2,
         "n_trials": 2,
+        "n_trials_in_search": 0,
         "name": "Hospital General de la Vall d' Hebron",
         "site_id": "hospital-general-de-la-vall-d-hebron",
         "withheld": false
@@ -447,6 +1773,7 @@
         "max_score": 0.748,
         "n_links": 2,
         "n_trials": 10,
+        "n_trials_in_search": 3,
         "name": "Ciutat Sanitaria i Universitaria de la Vall d'Hebron",
         "site_id": "ciutat-sanitaria-i-universitario-de-la-vall-d-hebron",
         "withheld": false
@@ -455,6 +1782,7 @@
         "max_score": 0.671,
         "n_links": 1,
         "n_trials": 340,
+        "n_trials_in_search": 35,
         "name": "Hospital Clinic de Barcelona",
         "site_id": "hospital-clinic-de-barcelona",
         "withheld": false
@@ -463,6 +1791,7 @@
         "max_score": 0.663,
         "n_links": 2,
         "n_trials": 15,
+        "n_trials_in_search": 2,
         "name": "Hospital Clinic Universitari de Barcelona",
         "site_id": "hospital-clinic-universitario-de-barcelona",
         "withheld": false
@@ -471,6 +1800,7 @@
         "max_score": 0.623,
         "n_links": 1,
         "n_trials": 3,
+        "n_trials_in_search": 2,
         "name": "Hospital Universitari Vall D Hebron | Oncologia",
         "site_id": "hospital-universitario-vall-d-hebron-oncologia",
         "withheld": false
@@ -479,6 +1809,7 @@
         "max_score": 0.623,
         "n_links": 1,
         "n_trials": 1,
+        "n_trials_in_search": 0,
         "name": "Hospital Universitari Vall d'Hebrón Research Institute",
         "site_id": "hospital-universitario-vall-d-hebron-research-institute",
         "withheld": false
@@ -487,6 +1818,7 @@
         "max_score": 0.603,
         "n_links": 1,
         "n_trials": 240,
+        "n_trials_in_search": 37,
         "name": "Hospital General Universitario de Elche",
         "site_id": "hospital-general-universitario-de-valencia",
         "withheld": false
@@ -494,6 +1826,7 @@
     ]
   },
   "no_result": {
+    "indication_trials": 0,
     "key": "c2",
     "largest": 0,
     "lower_bounds": false,
@@ -516,6 +1849,7 @@
     "snapshot_id": "2026-12-09T10:00:05"
   },
   "results": {
+    "indication_trials": 459,
     "key": "c2",
     "largest": 127,
     "lower_bounds": false,
@@ -664,6 +1998,9 @@
         "possible_mixture": true,
         "site_id": "hospital-universitario-vall-d-hebron-2",
         "unmerged_variants": 13,
+        "withdrawn": [
+          "NCT05718297"
+        ],
         "withheld": false
       },
       {
@@ -775,6 +2112,7 @@
         "possible_mixture": true,
         "site_id": "hospital-universitario-12-de-octubre",
         "unmerged_variants": 13,
+        "withdrawn": [],
         "withheld": false
       },
       {
@@ -866,6 +2204,9 @@
         "possible_mixture": true,
         "site_id": "hospital-universitario-hm-sanchinarro",
         "unmerged_variants": 6,
+        "withdrawn": [
+          "NCT04158700"
+        ],
         "withheld": false
       },
       {
@@ -939,6 +2280,7 @@
         "possible_mixture": false,
         "site_id": "hospital-universitario-fundacion-jimenez-diaz",
         "unmerged_variants": 6,
+        "withdrawn": [],
         "withheld": false
       },
       {
@@ -1008,6 +2350,7 @@
         "possible_mixture": true,
         "site_id": "hospital-universitario-la-paz",
         "unmerged_variants": 9,
+        "withdrawn": [],
         "withheld": false
       },
       {
@@ -1077,6 +2420,9 @@
         "possible_mixture": false,
         "site_id": "hospital-universitario-virgen-del-rocio",
         "unmerged_variants": 8,
+        "withdrawn": [
+          "NCT06068153"
+        ],
         "withheld": false
       },
       {
@@ -1145,6 +2491,7 @@
         "possible_mixture": false,
         "site_id": "hospital-general-universitario-gregorio-maranon",
         "unmerged_variants": 6,
+        "withdrawn": [],
         "withheld": false
       },
       {
@@ -1210,6 +2557,9 @@
         "possible_mixture": true,
         "site_id": "hospital-de-la-santa-creu-i-sant-pau",
         "unmerged_variants": 6,
+        "withdrawn": [
+          "NCT05718297"
+        ],
         "withheld": false
       },
       {
@@ -1274,6 +2624,7 @@
         "possible_mixture": true,
         "site_id": "hospital-regional-universitario-de-malaga",
         "unmerged_variants": 33,
+        "withdrawn": [],
         "withheld": false
       },
       {
@@ -1334,6 +2685,7 @@
         "possible_mixture": false,
         "site_id": "hospital-clinico-universitario-de-valencia",
         "unmerged_variants": 15,
+        "withdrawn": [],
         "withheld": false
       }
     ],
@@ -1350,6 +2702,7 @@
     "unknown_term": "Carcinoma, Non-Small-Cell"
   },
   "start": {
+    "indication_trials": 0,
     "key": "c2",
     "largest": 0,
     "lower_bounds": false,
@@ -1399,6 +2752,7 @@
     "trials": 0
   },
   "unknown": {
+    "indication_trials": 0,
     "key": "c2",
     "largest": 0,
     "lower_bounds": false,

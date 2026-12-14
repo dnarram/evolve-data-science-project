@@ -19,6 +19,12 @@ STYLESHEET: Final[Path] = Path(__file__).resolve().parent / "static" / "siteforg
 REGISTRY_STUDY: Final[str] = "https://clinicaltrials.gov/study/"
 # How many trials a row shows before "and N more"; the detail and the download hold all.
 SHOWN_EVIDENCE: Final[int] = 3
+# How many spellings a detail shows before the rest, which a native control opens.
+SHOWN_SPELLINGS: Final[int] = 20
+# What a spreadsheet set to Spanish expects of a CSV: a semicolon between fields, and a mark
+# that says the file is UTF-8.
+CSV_SEPARATOR: Final[str] = ";"
+BYTE_ORDER_MARK: Final[str] = "\ufeff"
 
 
 @dataclass(frozen=True)
@@ -30,14 +36,16 @@ class Links:
         stylesheet: The style sheet.
         search: From an indication and a phase, or ``None`` for every phase, to its results,
             or ``None`` when there is no such page.
-        site: From a site identifier to its detail, or ``None`` when there is no such page.
+        site: From a site identifier and the indication and phase of the search it is opened
+            from (each ``None`` when there is none) to its detail, or ``None`` when there is
+            no such page.
         shortlist: From an indication and a phase to the download of its rows, or ``None``.
     """
 
     home: str
     stylesheet: str
     search: Callable[[str, str | None], str | None]
-    site: Callable[[str], str | None]
+    site: Callable[[str, str | None, str | None], str | None]
     shortlist: Callable[[str, str | None], str | None]
 
 
@@ -58,9 +66,10 @@ def day(snapshot_id: str) -> str:
 
 
 def csv_cell(value: Any) -> str:
-    """Return a value as one CSV field, quoted when it holds a comma, a quote or a line break."""
+    """Return a value as one CSV field, quoted if it holds a separator, a quote or a line break."""
     text = "" if value is None else str(value)
-    return '"' + text.replace('"', '""') + '"' if any(c in text for c in ',"\n\r') else text
+    special = any(c in text for c in (CSV_SEPARATOR, '"', "\n", "\r"))
+    return '"' + text.replace('"', '""') + '"' if special else text
 
 
 @functools.cache
@@ -75,7 +84,11 @@ def environment() -> Environment:
         keep_trailing_newline=True,
     )
     env.filters.update(thousands=thousands, percent=percent, day=day, csv_cell=csv_cell)
-    env.globals.update(registry_study=REGISTRY_STUDY, shown_evidence=SHOWN_EVIDENCE)
+    env.globals.update(
+        registry_study=REGISTRY_STUDY,
+        shown_evidence=SHOWN_EVIDENCE,
+        shown_spellings=SHOWN_SPELLINGS,
+    )
     return env
 
 
@@ -136,13 +149,19 @@ def render_site(
     )
 
 
-def render_shortlist(result: Mapping[str, Any]) -> str:
+def render_shortlist(result: Mapping[str, Any], provenance: Mapping[str, Any]) -> str:
     """Render the rows of a search as CSV, with every trial behind each count.
+
+    The file stands on its own: each line repeats the indication, the phase and the date of
+    the data, so a shortlist can be defended without the page it came from. It opens as
+    columns in a spreadsheet set to Spanish.
 
     Args:
         result: Output of :func:`siteforge.api.views.site_rows`.
+        provenance: Output of :func:`siteforge.api.views.provenance`.
 
     Returns:
-        The file's text: a header and one line per row.
+        The file's text: a byte-order mark, a header and one line per row.
     """
-    return environment().get_template("shortlist.csv.j2").render(result=result)
+    template = environment().get_template("shortlist.csv.j2")
+    return BYTE_ORDER_MARK + template.render(result=result, provenance=provenance)

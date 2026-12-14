@@ -12,7 +12,7 @@
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="masthead">
 <a class="wordmark" href="{{ links.home }}">SiteForge</a>
-<p>Experiencia demostrable de centros españoles en ensayos clínicos de oncología, con los ensayos que la prueban.</p>
+<p>Experiencia demostrable de centros españoles en ensayos clínicos de oncología, con los ensayos que la acreditan.</p>
 </header>
 <main id="contenido">
 {% block lead %}{% endblock %}
@@ -23,37 +23,39 @@
 {% elif caution.code == "site_key" and caution.key == "b2" %}
 <li><a href="#lectura-centro">Un hospital escrito de varias formas aparece en varias filas.</a> Cada cifra es un mínimo.</li>
 {% elif caution.code == "site_key" %}
-<li><a href="#lectura-centro">Cada cifra depende de qué nombres ha unido el modelo.</a> Compruebe las grafías de cada centro.</li>
+<li><a href="#lectura-centro">Cada cifra depende de qué nombres ha unido el modelo.</a> Puede quedarse corta, o incluir otro hospital.</li>
 {% elif caution.code == "cohort" %}
-<li><a href="#lectura-cohorte">Los datos son parciales.</a> El {{ caution.coverage | percent }} de las filas de centros del registro lleva un nombre identificable.</li>
+<li><a href="#lectura-cohorte">Los datos son parciales.</a> Faltan los ensayos que aún reclutan, y solo el {{ caution.coverage | percent }} de las filas de centros del registro lleva un nombre identificable.</li>
 {% endif %}
 {% endfor %}
 </ul>
 {% block main %}{% endblock %}
 <section class="reading" aria-labelledby="lectura">
-<h2 id="lectura">Cómo leer estos resultados</h2>
+<h2 id="lectura">Cómo leer los resultados</h2>
 {% for caution in cautions %}
 {% if caution.code == "experience" %}
 <h3 id="lectura-experiencia">Experiencia no es rendimiento</h3>
-<p>Cada fila dice en qué ensayos ha participado un centro, y enlaza cada uno al registro para que pueda comprobarlo. No dice cuántos pacientes reclutó el centro ni cuántos reclutará: el registro no publica esa cifra por centro.</p>
+<p>Cada fila dice en qué ensayos figura un centro, y enlaza cada uno al registro para que pueda comprobarlo. No dice cuántos pacientes reclutó el centro ni cuántos reclutará: el registro no publica esa cifra por centro. La cifra cuenta todos los ensayos de la cohorte en que figura el centro, también los terminados antes de tiempo y los retirados antes de reclutar, que se indican.</p>
 {% elif caution.code == "site_key" and caution.key == "b2" %}
 <h3 id="lectura-centro">Qué es un centro en esta tabla</h3>
-<p>Un centro es un nombre tal como figura en el registro, una vez normalizado. Nombres distintos no se fusionan, así que un hospital escrito de varias formas ocupa varias filas y cada cifra es un mínimo. Para cada centro, el modelo propone sus posibles variantes no unidas; sus ensayos nunca se suman a los del centro.</p>
+<p>Un centro es un nombre tal como figura en el registro, una vez normalizado. Nombres distintos no se unen, así que un hospital escrito de varias formas ocupa varias filas y cada cifra es un mínimo. La marca «≈ nombres parecidos sin sumar» dice cuántos nombres encuentra el modelo parecidos al del centro; sus ensayos nunca se suman a los del centro.</p>
 {% elif caution.code == "site_key" %}
 <h3 id="lectura-centro">Qué es un centro en esta tabla</h3>
-<p>Un centro es un grupo de nombres del registro que el modelo considera el mismo hospital, y el modelo puede equivocarse. Un centro marcado como «posible mezcla» reúne nombres que solo unen enlaces débiles. El detalle de cada centro lista todas sus grafías para que pueda juzgarlo quien conoce los hospitales.</p>
+<p>Un centro es un grupo de nombres del registro que el modelo considera el mismo hospital, y el modelo se equivoca de dos maneras. Puede unir nombres de hospitales distintos: la marca «△ Puede incluir otro hospital» señala los centros con nombres unidos con poca seguridad. Y puede dejar sin unir nombres del mismo hospital: la marca «≈ nombres parecidos sin sumar» dice cuántos ha encontrado. Sus ensayos no se suman, así que la cifra del centro puede quedarse corta. El detalle de cada centro lista sus nombres para que lo juzgue quien conoce los hospitales.</p>
 {% elif caution.code == "cohort" %}
 <h3 id="lectura-cohorte">Qué datos hay y cuáles faltan</h3>
-<p>Los datos son los ensayos de intervención de oncología con centros en España, iniciados desde 2010 y con reclutamiento real y fecha de finalización informados, tal como ClinicalTrials.gov los procesó el {{ caution.snapshot_id | day }}. Los ensayos que aún no informan esas cifras no están. El {{ caution.coverage | percent }} de las filas de centros lleva un nombre identificable; el resto lleva el nombre en blanco o un rótulo del promotor y no cuenta para ningún centro.</p>
+<p>Los datos son los ensayos de intervención de oncología con centros en España, iniciados desde 2010 y con reclutamiento real y fecha de finalización informados, tal como ClinicalTrials.gov los procesó el {{ caution.snapshot_id | day }}. Los ensayos que aún reclutan no informan esas cifras y no están. El {{ caution.coverage | percent }} de las filas de centros lleva un nombre identificable; el resto lleva el nombre en blanco o un rótulo del promotor y no cuenta para ningún centro.</p>
 {% endif %}
 {% endfor %}
+<h3 id="lectura-generico">Nombres que no son un hospital</h3>
+<p>La marca «† Nombre genérico» señala un nombre que no identifica ningún hospital, como «Facility 1». Un nombre que contiene el título de una persona no se muestra.</p>
 <h3 id="lectura-indicacion">Las indicaciones están en inglés</h3>
-<p>La indicación se elige entre los términos MeSH que el registro asigna a cada ensayo, y el registro los publica en inglés. Un ensayo cuenta para un término si lo lleva como propio o si lleva uno más específico.</p>
+<p>La indicación se elige entre los términos MeSH, el vocabulario médico que el registro asigna a cada ensayo y publica en inglés. Un ensayo cuenta para un término si lo lleva como propio o si lleva uno más específico. Los nombres de los centros se muestran como los escribe el registro.</p>
 </section>
 </main>
 <footer class="attribution">
 <p>Fuente: ClinicalTrials.gov, base de datos del Gobierno de los Estados Unidos (U.S. National Library of Medicine), tal como ClinicalTrials.gov procesó los datos el {{ provenance.snapshot_id | day }}. Modificaciones: registros limitados a los ensayos de la cohorte y a los campos solicitados; ningún valor cambiado. Uso sujeto a los términos y condiciones de ClinicalTrials.gov.</p>
-<p>Centros identificados con la versión {{ provenance.champion_version }} del modelo ({{ provenance.champion_family }}) y la clave de centro {{ provenance.key | upper }}. Diseño no probado con usuarios.</p>
+<p>Centros agrupados automáticamente con la versión {{ provenance.champion_version }} del modelo de SiteForge. Prototipo: diseño aún no probado con usuarios.</p>
 </footer>
 </body>
 </html>

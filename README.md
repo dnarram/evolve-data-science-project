@@ -36,7 +36,7 @@ them.
 | 1 | Initial product ideas | Submitted | [`docs/entregas/01_ideas_producto.md`](docs/entregas/01_ideas_producto.md) | [`docs/en/01_product_ideas.md`](docs/en/01_product_ideas.md) |
 | 2 | Data and preparation | Submitted | [`docs/entregas/02_datos_y_preparacion.md`](docs/entregas/02_datos_y_preparacion.md) | [`docs/en/02_data_and_preparation.md`](docs/en/02_data_and_preparation.md) |
 | 3 | Machine learning | Ready for submission | [`docs/entregas/03_machine_learning.md`](docs/entregas/03_machine_learning.md) | [`docs/en/03_machine_learning.md`](docs/en/03_machine_learning.md) |
-| 4 | Front-end design and user experience | Draft, before its audit | [`docs/entregas/04_diseno_frontal_ux.md`](docs/entregas/04_diseno_frontal_ux.md) | [`docs/en/04_frontend_design_ux.md`](docs/en/04_frontend_design_ux.md) |
+| 4 | Front-end design and user experience | Audited; the tag is the author's | [`docs/entregas/04_diseno_frontal_ux.md`](docs/entregas/04_diseno_frontal_ux.md) | [`docs/en/04_frontend_design_ux.md`](docs/en/04_frontend_design_ux.md) |
 
 Everything outside `docs/entregas/` is written in English, apart from the author's notes in
 the annotation files.
@@ -74,7 +74,7 @@ Every decision is recorded as a short ADR in
 | The single evaluation on the test side | Done — [`reports/er_evaluation.md`](reports/er_evaluation.md) |
 | Batch inference with the registered model | Built — `scripts/predict_pairs.py` |
 | Resolved sites of the cohort and the experience profile | Run under the key C2 — [example](reports/experience_profile.md): 921 sites, the largest of 183 spellings; 138 flagged as a possible mixture ([resolution manifest](data/manifests/resolution_bronze.json)) |
-| Version 2: the site key the product shows, chosen on the train side | Chosen — [record](reports/clustering_selection.md): average linkage (C2), with a train-side precision of 0.991 and recall of 0.626 end to end. On the test side already seen, as a [post-evaluation analysis](reports/er_post_evaluation.md) and not an evaluation: precision 0.857, recall 0.495, F1 0.627 end to end. The new resolution is not run yet ([ADR-013](docs/plan/decisions.md)) |
+| Version 2: the site key the product shows, chosen on the train side | Chosen — [record](reports/clustering_selection.md): average linkage (C2), with a train-side precision of 0.991 and recall of 0.626 end to end. On the test side already seen, as a [post-evaluation analysis](reports/er_post_evaluation.md) and not an evaluation: precision 0.857, recall 0.495, F1 0.627 end to end ([ADR-013](docs/plan/decisions.md)) |
 | Front end: views and page templates, in Spanish | Built (`src/siteforge/api/`), with a static [mockup](docs/mockup/resultados.html) rendered from real output; no page is served yet ([ADR-018](docs/plan/decisions.md)) |
 
 ### Measured so far
