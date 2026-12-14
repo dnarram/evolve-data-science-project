@@ -1,28 +1,36 @@
 {# The main screen: an indication and a phase, then the sites with the trials that prove
    their experience. The table has no rank column (ADR-013). #}
 {% extends "base.html.j2" %}
-{% from "_macros.html.j2" import phase_name, period %}
+{% from "_macros.html.j2" import phase_name, period, term, mark %}
 {% set query = result.query %}
-{% block title %}{% if query.mesh_term %}{{ query.mesh_term }}{% else %}Buscar centros{% endif %}{% endblock %}
+{% block title %}
+{%- if result.state == "unknown_term" %}Término no encontrado: {{ query.mesh_term }}
+{%- elif result.state == "no_result" %}Sin centros: {{ query.mesh_term }}, {{ phase_name(query.phase) | lower }}
+{%- elif query.mesh_term %}{{ query.mesh_term }}{% if query.phase %}, {{ phase_name(query.phase) | lower }}{% endif %}
+{%- else %}Buscar centros{% endif %}
+{%- endblock %}
 {% block lead %}
 <h1>¿Qué centros tienen experiencia demostrable en una indicación?</h1>
 <form class="search" action="{{ links.home }}" method="get">
 <div class="field">
-<label for="indicacion">Indicación (término MeSH, en inglés)</label>
-<input id="indicacion" name="indicacion" type="text" list="indicaciones" value="{{ query.mesh_term }}" autocomplete="off" required{% if result.state == "unknown_term" %} aria-invalid="true" aria-describedby="indicacion-error"{% endif %}>
+<label for="indicacion">Indicación, en inglés</label>
+<input id="indicacion" name="indicacion" type="text" list="indicaciones" value="{{ query.mesh_term }}" autocomplete="off" required aria-describedby="indicacion-ayuda{% if result.state == "unknown_term" %} indicacion-error{% endif %}"{% if result.state == "unknown_term" %} aria-invalid="true"{% endif %}>
 <datalist id="indicaciones">
 {% for entry in catalogue %}
-<option value="{{ entry.mesh_term }}">{{ entry.trials | thousands }} ensayos</option>
+<option value="{{ entry.mesh_term }}" lang="en">{{ entry.trials | thousands }} ensayos</option>
 {% endfor %}
 </datalist>
+<p class="hint" id="indicacion-ayuda">Empiece a escribir y elija un término de la lista. Son los términos MeSH del registro.</p>
 {% if result.state == "unknown_term" %}
-<p class="error" id="indicacion-error">«{{ query.mesh_term }}» no es un término MeSH de la cohorte. Los términos están en inglés: elija uno de la lista que aparece al escribir.
+<p class="error" id="indicacion-error" role="alert">No hay ningún término «{{ query.mesh_term }}». Los términos están en inglés.
 {% if result.suggestions %}
-Términos que lo contienen:
-{% for term in result.suggestions %}
-{% set url = links.search(term, query.phase) %}
-{% if url %}<a href="{{ url }}">{{ term }}</a>{% else %}{{ term }}{% endif %}{{ "," if not loop.last else "." }}
+Quizá busca:
+{% for suggestion in result.suggestions %}
+{% set url = links.search(suggestion, query.phase) %}
+{% if url %}<a href="{{ url }}" lang="en">{{ suggestion }}</a>{% else %}{{ term(suggestion) }}{% endif %}{{ "," if not loop.last else "." }}
 {% endfor %}
+{% else %}
+Pruebe con una sola palabra en inglés, como «lung» o «breast».
 {% endif %}
 </p>
 {% endif %}
@@ -42,66 +50,76 @@ Términos que lo contienen:
 {% block main %}
 {% if result.state == "start" %}
 <section class="start" aria-labelledby="empezar">
-<h2 id="empezar">Indicaciones frecuentes en la cohorte</h2>
-<p>Escriba una indicación arriba o empiece por una de estas, las que más ensayos llevan como diagnóstico propio.</p>
+<h2 id="empezar">Indicaciones frecuentes</h2>
+<p>Escriba una indicación arriba o empiece por una de estas, las que más ensayos llevan como diagnóstico.</p>
 <ul class="suggestions">
 {% for entry in result.popular %}
 {% set url = links.search(entry.mesh_term, none) %}
-<li>{% if url %}<a href="{{ url }}">{{ entry.mesh_term }}</a>{% else %}{{ entry.mesh_term }}{% endif %} <span class="quiet">{{ entry.trials | thousands }} ensayos</span></li>
+<li>{% if url %}<a href="{{ url }}" lang="en">{{ entry.mesh_term }}</a>{% else %}{{ term(entry.mesh_term) }}{% endif %}</li>
 {% endfor %}
 </ul>
 </section>
 {% elif result.state == "no_result" %}
 <section class="empty" aria-labelledby="sin-resultados">
-<h2 id="sin-resultados">Ningún centro con ensayos de {{ phase_name(query.phase) | lower }} en {{ query.mesh_term }}</h2>
+<h2 id="sin-resultados">Ningún centro con ensayos de {{ phase_name(query.phase) | lower }} en {{ term(query.mesh_term) }}</h2>
 {% set url = links.search(query.mesh_term, none) %}
 <p>Sin el filtro de fase hay {{ result.sites_without_phase | thousands }} centros.{% if url %} <a href="{{ url }}">Ver todas las fases</a>{% endif %}</p>
 </section>
 {% elif result.state == "results" %}
 <section aria-labelledby="resultados">
-<h2 id="resultados">{{ result.sites | thousands }} centros con experiencia en {{ query.mesh_term }}{% if query.phase %}, {{ phase_name(query.phase) | lower }}{% endif %}</h2>
-<p class="summary">Participaron en {{ result.trials | thousands }} ensayos. Ordenados por ensayos demostrados; no es una clasificación de centros.
+<h2 id="resultados">{{ result.sites | thousands }} centros con experiencia en {{ term(query.mesh_term) }}{% if query.phase %}, {{ phase_name(query.phase) | lower }}{% endif %}</h2>
+<p class="summary">
+{% if result.trials < result.indication_trials %}
+Figuran en {{ result.trials | thousands }} de los {{ result.indication_trials | thousands }} ensayos de la cohorte en esta indicación{% if query.phase %} y fase{% endif %}; los demás no tienen ningún centro con nombre identificable.
+{% else %}
+Figuran en los {{ result.trials | thousands }} ensayos de la cohorte en esta indicación{% if query.phase %} y fase{% endif %}.
+{% endif %}
+Ordenados por número de ensayos. No es una clasificación de centros: el orden no mide calidad ni capacidad de reclutamiento.
 {% if result.rows | length < result.sites %}Se muestran los {{ result.rows | length }} primeros. {% endif %}
 {% set download = links.shortlist(query.mesh_term, query.phase) %}
-{% if download %}<a href="{{ download }}">Descargar esta lista en CSV</a>{% endif %}</p>
+{% if download %}<a href="{{ download }}">{% if result.rows | length < result.sites %}Descargar estos {{ result.rows | length }} centros{% else %}Descargar la lista{% endif %} (CSV, con todos sus ensayos)</a>{% endif %}
+</p>
 <div class="scroll" role="region" aria-labelledby="resultados" tabindex="0">
-<table class="sites">
+<table class="sites" aria-labelledby="resultados">
 <thead>
 <tr>
 <th scope="col">Centro</th>
 <th scope="col" class="count">{% if result.lower_bounds %}Ensayos (al menos){% else %}Ensayos{% endif %}</th>
-<th scope="col">Periodo</th>
-<th scope="col">Ensayos que lo prueban</th>
+<th scope="col">Años de inicio</th>
+<th scope="col">Ensayos que lo acreditan, los más recientes</th>
 </tr>
 </thead>
 <tbody>
 {% for row in result.rows %}
+{% set detail = links.site(row.site_id, query.mesh_term, query.phase) if not row.withheld else none %}
 <tr>
 <th scope="row">
 {% if row.withheld %}
 <span class="withheld">Nombre con un título personal, no mostrado</span>
+{% elif detail %}
+<a href="{{ detail }}">{{ row.name }}</a>
 {% else %}
-{% set detail = links.site(row.site_id) %}
-{% if detail %}<a href="{{ detail }}">{{ row.name }}</a>{% else %}{{ row.name }}{% endif %}
+{{ row.name }}
 {% endif %}
 <span class="notes">
-{% if row.n_spellings > 1 %}<span>{{ row.n_spellings | thousands }} grafías</span>{% endif %}
-{% if row.placeholder %}<span class="flag">† Rótulo genérico, no un centro</span>{% endif %}
-{% if row.possible_mixture %}<span class="flag">△ Posible mezcla de centros</span>{% endif %}
-{% if row.unmerged_variants == 1 %}<span class="flag">≈ 1 posible variante no unida</span>{% elif row.unmerged_variants > 1 %}<span class="flag">≈ {{ row.unmerged_variants | thousands }} posibles variantes no unidas</span>{% endif %}
+{% if row.n_spellings > 1 %}<span>{{ row.n_spellings | thousands }} formas de escribirlo</span>{% endif %}
+{% if row.placeholder %}<span class="flag">{{ mark("†") }} Nombre genérico: no identifica un hospital</span>{% endif %}
+{% if row.possible_mixture %}<span class="flag">{{ mark("△") }} Puede incluir otro hospital</span>{% endif %}
+{% if row.unmerged_variants == 1 %}<span class="flag">{{ mark("≈") }} 1 nombre parecido sin sumar</span>{% elif row.unmerged_variants > 1 %}<span class="flag">{{ mark("≈") }} {{ row.unmerged_variants | thousands }} nombres parecidos sin sumar</span>{% endif %}
 </span>
 </th>
 <td class="count">
 <span class="number">{{ row.n_trials | thousands }}</span>
 <span class="bar" aria-hidden="true"><span style="width: {{ (100 * row.n_trials / result.largest) | round(1) }}%"></span></span>
+{% if row.withdrawn | length == 1 %}<span class="quiet">1 retirado antes de reclutar</span>{% elif row.withdrawn %}<span class="quiet">{{ row.withdrawn | length }} retirados antes de reclutar</span>{% endif %}
 </td>
 <td class="period">{{ period(row.first_year, row.last_year) }}</td>
 <td class="evidence">
 {% for nct_id in row.nct_ids[:shown_evidence] %}
-<a href="{{ registry_study }}{{ nct_id }}">{{ nct_id }}</a>
+<span class="trial"><a href="{{ registry_study }}{{ nct_id }}">{{ nct_id }}</a>{% if nct_id in row.withdrawn %} <span class="quiet">(retirado)</span>{% endif %}</span>
 {% endfor %}
 {% set rest = row.nct_ids | length - shown_evidence %}
-{% if rest > 0 %}<span class="quiet more">y {{ rest | thousands }} más</span>{% endif %}
+{% if rest > 0 and detail %}<a class="more" href="{{ detail }}#ensayos">y {{ rest | thousands }} más</a>{% elif rest > 0 %}<span class="quiet more">y {{ rest | thousands }} más</span>{% endif %}
 </td>
 </tr>
 {% endfor %}

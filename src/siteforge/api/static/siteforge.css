@@ -178,6 +178,13 @@ button {
   cursor: pointer;
 }
 
+.hint {
+  margin: 0;
+  max-width: 34rem;
+  font-size: var(--small);
+  color: var(--muted);
+}
+
 .error {
   margin: 0;
   padding-left: 0.75rem;
@@ -307,13 +314,19 @@ tbody th {
   white-space: nowrap;
 }
 
-.evidence a {
+.evidence .trial {
   margin-right: 0.875rem;
   white-space: nowrap;
 }
 
 .evidence .more {
+  font-size: var(--small);
   white-space: nowrap;
+}
+
+.count .quiet {
+  display: block;
+  margin-top: 0.25rem;
 }
 
 .trials th {
@@ -342,6 +355,18 @@ tbody th {
   padding: 0.375rem 0;
   break-inside: avoid;
   border-top: 1px solid var(--rule);
+}
+
+/* The rest of a long list opens with the browser's own control. */
+
+details {
+  margin-top: 0.75rem;
+}
+
+summary {
+  font-size: var(--small);
+  font-weight: 600;
+  cursor: pointer;
 }
 
 /* The count beside a name keeps its distance whatever the markup's white space. */

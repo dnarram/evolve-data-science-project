@@ -29,6 +29,10 @@ RESULTS: Final[str] = "results"
 # How many known terms an unknown one is answered with, and how many the first screen offers.
 SUGGESTIONS: Final[int] = 5
 POPULAR: Final[int] = 8
+# The shortest word of a search that is worth matching on its own.
+MIN_WORD: Final[int] = 3
+# The status of a trial that was registered with its sites and never enrolled anyone.
+WITHDRAWN: Final[str] = "WITHDRAWN"
 
 # The three cautions of ADR-018, in the order a page states them.
 EXPERIENCE: Final[str] = "experience"
@@ -137,6 +141,57 @@ def _years(dates: pd.Series) -> tuple[int | None, int | None]:
     return int(years.min()), int(years.max())
 
 
+def _check_phase(phase: str | None) -> None:
+    if phase is not None and phase not in PHASES:
+        raise ValueError(f"unknown phase {phase!r}; expected one of {', '.join(PHASES)}")
+
+
+def _known_term(tables: Tables, typed: str) -> str | None:
+    """Return a term as the catalogue spells it, matched without regard to case, or ``None``."""
+    known = {str(term).casefold(): str(term) for term in tables.trial_conditions["mesh_term"]}
+    return known.get(typed.strip().casefold())
+
+
+def _trials_in(tables: Tables, term: str, phase: str | None) -> set[str]:
+    """Return the trials of the cohort that carry a term and, if one is given, a phase."""
+    conditions = tables.trial_conditions
+    carrying = {str(nct) for nct in conditions.loc[conditions["mesh_term"] == term, "nct_id"]}
+    if phase is None:
+        return carrying
+    phases = tables.trials.set_index("nct_id")["phase"]
+    return {nct for nct in carrying if phase in str(phases.get(nct, "")).split("/")}
+
+
+def _withdrawn(tables: Tables) -> set[str]:
+    """Return the trials that were withdrawn: registered with sites, and never enrolling."""
+    trials = tables.trials
+    return {str(nct) for nct in trials.loc[trials["overall_status"] == WITHDRAWN, "nct_id"]}
+
+
+def suggest_terms(trial_conditions: pd.DataFrame, typed: str) -> list[str]:
+    """Return the known terms closest to one that is not known, those with most trials first.
+
+    A term is offered when it contains every word typed. If none does, the terms that
+    contain any typed word of three letters or more are offered instead, so that "lung
+    cancer" still leads to the lung terms.
+
+    Args:
+        trial_conditions: The Gold table of the same name.
+        typed: What was typed.
+
+    Returns:
+        Up to :data:`SUGGESTIONS` terms.
+    """
+    words = typed.casefold().split()
+    terms = [entry["mesh_term"] for entry in indication_catalogue(trial_conditions)]
+    every = [term for term in terms if words and all(word in term.casefold() for word in words)]
+    if every:
+        return every[:SUGGESTIONS]
+    long_words = [word for word in words if len(word) >= MIN_WORD]
+    some = [term for term in terms if any(word in term.casefold() for word in long_words)]
+    return some[:SUGGESTIONS]
+
+
 def site_rows(tables: Tables, mesh_term: str | None, phase: str | None, key: str) -> dict[str, Any]:
     """Return what the main screen shows for a search: its state and its rows of sites.
 
@@ -154,23 +209,23 @@ def site_rows(tables: Tables, mesh_term: str | None, phase: str | None, key: str
     Returns:
         ``state``, one of ``start``, ``unknown_term``, ``no_result`` and ``results``; the
         ``query`` as typed, with the term as the catalogue spells it once known; for an
-        unknown term, ``suggestions``, the known terms that contain what was typed, those
-        with most trials first; before any search, ``popular``, from
-        :func:`popular_indications`; ``key`` and ``lower_bounds``; ``sites``, ``trials`` and
-        ``largest``, the number of rows, of distinct trials behind them and the highest
-        count; ``sites_without_phase``, what
-        the same indication gives with no phase filter; and ``rows``. A row has ``site_id``
-        and ``name``, both ``None`` when ``withheld``; ``n_trials``, ``first_year`` and
-        ``last_year``; ``nct_ids``, every trial behind the count, the most recent start
-        first and the undated last; ``n_spellings``; ``placeholder``; ``possible_mixture``
-        and ``unmerged_variants``.
+        unknown term, ``suggestions``, from :func:`suggest_terms`; before any search,
+        ``popular``, from :func:`popular_indications`; ``key`` and ``lower_bounds``;
+        ``sites``, ``trials`` and ``largest``, the number of rows, of distinct trials behind
+        them and the highest count; ``indication_trials``, every trial of the cohort in the
+        indication and the phase, of which ``trials`` are those with a site that can be
+        identified; ``sites_without_phase``, what the same indication gives with no phase
+        filter; and ``rows``. A row has ``site_id`` and ``name``, both ``None`` when
+        ``withheld``; ``n_trials``, ``first_year`` and ``last_year``; ``nct_ids``, every
+        trial behind the count, the most recent start first and the undated last;
+        ``withdrawn``, those of them that were withdrawn before enrolling; ``n_spellings``;
+        ``placeholder``; ``possible_mixture`` and ``unmerged_variants``.
 
     Raises:
         ValueError: if the phase or the key is not a known one.
     """
     _check_key(key)
-    if phase is not None and phase not in PHASES:
-        raise ValueError(f"unknown phase {phase!r}; expected one of {', '.join(PHASES)}")
+    _check_phase(phase)
     typed = (mesh_term or "").strip()
     result: dict[str, Any] = {
         "state": START,
@@ -180,6 +235,7 @@ def site_rows(tables: Tables, mesh_term: str | None, phase: str | None, key: str
         "sites": 0,
         "trials": 0,
         "largest": 0,
+        "indication_trials": 0,
         "sites_without_phase": 0,
         "suggestions": [],
         "popular": [],
@@ -187,16 +243,12 @@ def site_rows(tables: Tables, mesh_term: str | None, phase: str | None, key: str
     }
     if not typed:
         return result | {"popular": popular_indications(tables.trial_conditions)}
-    known = {str(term).casefold(): str(term) for term in tables.trial_conditions["mesh_term"]}
-    if typed.casefold() not in known:
-        containing = [
-            entry["mesh_term"]
-            for entry in indication_catalogue(tables.trial_conditions)
-            if typed.casefold() in entry["mesh_term"].casefold()
-        ]
-        return result | {"state": UNKNOWN_TERM, "suggestions": containing[:SUGGESTIONS]}
-    term = known[typed.casefold()]
+    term = _known_term(tables, typed)
+    if term is None:
+        suggestions = suggest_terms(tables.trial_conditions, typed)
+        return result | {"state": UNKNOWN_TERM, "suggestions": suggestions}
     result["query"] = {"mesh_term": term, "phase": phase}
+    result["indication_trials"] = len(_trials_in(tables, term, phase))
     everything = (tables.site_experience, tables.trial_conditions, tables.sites)
     profile = experience_profile(*everything, term, phase)
     result["sites_without_phase"] = len(experience_profile(*everything, term))
@@ -210,6 +262,7 @@ def site_rows(tables: Tables, mesh_term: str | None, phase: str | None, key: str
     spellings = tables.sites.set_index("site_id")["n_variants"]
     variants = _variant_counts(tables.site_links)
     placeholders = set(placeholder_shaped_sites(tables.sites))
+    withdrawn = _withdrawn(tables)
     rows: list[dict[str, Any]] = []
     for row in profile.to_dict(orient="records"):
         site_id = str(row["site_id"])
@@ -219,6 +272,7 @@ def site_rows(tables: Tables, mesh_term: str | None, phase: str | None, key: str
             ["start_date", "nct_id"], ascending=[False, True], na_position="last"
         )
         first_year, last_year = _years(mine["start_date"])
+        nct_ids = [str(nct_id) for nct_id in recent["nct_id"]]
         rows.append(
             {
                 "site_id": None if withheld else site_id,
@@ -227,7 +281,8 @@ def site_rows(tables: Tables, mesh_term: str | None, phase: str | None, key: str
                 "n_trials": int(row["n_trials"]),
                 "first_year": first_year,
                 "last_year": last_year,
-                "nct_ids": [str(nct_id) for nct_id in recent["nct_id"]],
+                "nct_ids": nct_ids,
+                "withdrawn": [nct_id for nct_id in nct_ids if nct_id in withdrawn],
                 "n_spellings": int(spellings[site_id]),
                 "placeholder": site_id in placeholders,
                 "possible_mixture": int(groups[site_id]) > 1,
@@ -243,7 +298,13 @@ def site_rows(tables: Tables, mesh_term: str | None, phase: str | None, key: str
     }
 
 
-def site_detail(tables: Tables, site_id: str, key: str) -> dict[str, Any]:
+def site_detail(
+    tables: Tables,
+    site_id: str,
+    key: str,
+    mesh_term: str | None = None,
+    phase: str | None = None,
+) -> dict[str, Any]:
     """Return what the detail screen shows of one site: its spellings and its trials.
 
     A reader who knows the hospitals judges the site from its spellings, so they are all
@@ -251,26 +312,39 @@ def site_detail(tables: Tables, site_id: str, key: str) -> dict[str, Any]:
     listed with ``name`` set to ``None``. The possible unmerged variants are listed with
     their own trials, which are never added to the site's.
 
+    Opened from a search, the detail lists the trials behind that row's count: those of
+    the indication and the phase searched, all of them, so that the evidence a row
+    announces can be read in full. Opened on its own, it lists every trial of the site.
+
     Args:
         tables: The tables.
         site_id: The site.
         key: The site key the tables were built with.
+        mesh_term: The indication of the search the detail was opened from, if any.
+        phase: Its phase, if any.
 
     Returns:
         ``site_id``, ``name``, ``key`` and ``lower_bounds``; ``placeholder``,
         ``possible_mixture`` and ``strict_groups``; ``n_spellings`` and ``spellings``, each
-        with ``name`` and ``occurrences``, the most frequent first; ``variants``, each with
-        ``site_id`` and ``name`` (``None`` when withheld), ``max_score``, ``n_links`` and
-        ``n_trials``, the strongest first; ``n_trials``, ``first_year`` and ``last_year``; and
-        ``trials``, each with ``nct_id``, ``title``, ``phase``, ``start_year`` and ``status``,
-        the most recent first.
+        with ``name`` and ``occurrences``, the most frequent first; ``n_trials``,
+        ``first_year`` and ``last_year``, over every indication; ``search``, ``None`` or
+        the ``mesh_term``, the ``phase`` and the ``n_trials`` of the search the detail was
+        opened from; ``variants``, each with ``site_id`` and ``name`` (``None`` when
+        withheld), ``max_score``, ``n_links``, ``n_trials`` and ``n_trials_in_search``
+        (``None`` with no search), the strongest first; and ``trials``, each with
+        ``nct_id``, ``title``, ``phase``, ``start_year`` and ``status``, the most recent
+        first: those of the search, or all of the site's when there is none.
 
     Raises:
         KeyError: if there is no such site, or it is withheld: a withheld site has no
             detail page (ADR-018).
-        ValueError: if the key is not a known one.
+        ValueError: if the key, the phase or the indication is not a known one.
     """
     _check_key(key)
+    _check_phase(phase)
+    term = None if mesh_term is None else _known_term(tables, mesh_term)
+    if mesh_term is not None and term is None:
+        raise ValueError(f"unknown indication {mesh_term!r}")
     if site_id not in set(tables.sites["site_id"]) or _withheld(tables, site_id):
         raise KeyError(site_id)
     row = tables.sites.loc[tables.sites["site_id"] == site_id].iloc[0]
@@ -280,12 +354,20 @@ def site_detail(tables: Tables, site_id: str, key: str) -> dict[str, Any]:
         tables.trials[["nct_id", "brief_title", "overall_status"]], on="nct_id", how="left"
     )
     mine = mine.sort_values(["start_date", "nct_id"], ascending=[False, True], na_position="last")
+    n_trials, (first_year, last_year) = len(mine), _years(mine["start_date"])
+    searched = None if term is None else _trials_in(tables, term, phase)
+    search = None
+    if searched is not None:
+        mine = mine[mine["nct_id"].isin(searched)]
+        search = {"mesh_term": term, "phase": phase, "n_trials": len(mine)}
+
     links = tables.site_links
     variants: list[dict[str, Any]] = []
     joined = links[(links["site_a"] == site_id) | (links["site_b"] == site_id)]
     for link in joined.to_dict(orient="records"):
         other = str(link["site_b"] if link["site_a"] == site_id else link["site_a"])
         withheld = _withheld(tables, other)
+        theirs = experience.loc[experience["site_id"] == other, "nct_id"]
         variants.append(
             {
                 "site_id": None if withheld else other,
@@ -293,21 +375,23 @@ def site_detail(tables: Tables, site_id: str, key: str) -> dict[str, Any]:
                 "withheld": withheld,
                 "max_score": float(link["max_score"]),
                 "n_links": int(link["n_links"]),
-                "n_trials": int((experience["site_id"] == other).sum()),
+                "n_trials": len(theirs),
+                "n_trials_in_search": None
+                if searched is None
+                else int(theirs.isin(searched).sum()),
             }
         )
     variants.sort(key=lambda item: (-item["max_score"], item["site_id"] or ""))
-    first_year, last_year = _years(mine["start_date"])
     start_years = mine["start_date"].dt.year
     trials = [
         {
             "nct_id": str(nct_id),
             "title": None if pd.isna(title) else str(title),
-            "phase": str(phase),
+            "phase": str(trial_phase),
             "start_year": None if pd.isna(year) else int(year),
             "status": None if pd.isna(status) else str(status),
         }
-        for nct_id, title, phase, year, status in zip(
+        for nct_id, title, trial_phase, year, status in zip(
             mine["nct_id"],
             mine["brief_title"],
             mine["phase"],
@@ -329,10 +413,11 @@ def site_detail(tables: Tables, site_id: str, key: str) -> dict[str, Any]:
             {"name": None if has_person_title(name) else name, "occurrences": occurrences}
             for name, occurrences in spellings
         ],
-        "variants": variants,
-        "n_trials": len(mine),
+        "n_trials": n_trials,
         "first_year": first_year,
         "last_year": last_year,
+        "search": search,
+        "variants": variants,
         "trials": trials,
     }
 

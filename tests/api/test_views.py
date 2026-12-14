@@ -71,6 +71,20 @@ def test_an_unknown_term_is_kept_as_typed_and_answered_with_known_ones(data: vie
     assert views.site_rows(data, "cáncer de mama", None, "b2")["suggestions"] == []
 
 
+def test_an_unknown_term_is_answered_word_by_word(data: views.Tables) -> None:
+    conditions = data.trial_conditions
+    # Every word typed, in any order and any case.
+    assert views.suggest_terms(conditions, "neoplasms LUNG") == ["Lung Neoplasms"]
+    # No term holds both words: those that hold either are offered, short words aside.
+    assert views.suggest_terms(conditions, "lung cancer") == ["Lung Neoplasms"]
+    assert views.suggest_terms(conditions, "breast or lung") == [
+        "Breast Neoplasms",
+        "Lung Neoplasms",
+    ]
+    assert views.suggest_terms(conditions, "of") == [] == views.suggest_terms(conditions, "  ")
+    assert len(views.suggest_terms(conditions, "neoplasms")) <= views.SUGGESTIONS
+
+
 def test_a_known_term_is_matched_without_regard_to_case(data: views.Tables) -> None:
     result = views.site_rows(data, "breast neoplasms", None, "b2")
     assert result["state"] == views.RESULTS
@@ -81,6 +95,10 @@ def test_the_rows_are_ordered_by_trials_and_carry_no_rank(data: views.Tables) ->
     result = views.site_rows(data, "Breast Neoplasms", None, "c1")
     assert [row["n_trials"] for row in result["rows"]] == [4, 3, 2, 1, 1]
     assert result["sites"] == 5 and result["trials"] == 5 and result["largest"] == 4
+    # Every trial of the indication has a site with a name here; the page says so when not.
+    assert result["indication_trials"] == 5
+    assert views.site_rows(data, "Breast Neoplasms", "PHASE3", "c1")["indication_trials"] == 2
+    assert views.site_rows(data, "Neoplasms", "PHASE1", "c1")["indication_trials"] == 1
     assert not any("rank" in row for row in result["rows"])
     # Ties go by identifier, which the withheld row keeps to itself.
     assert [row["site_id"] for row in result["rows"]] == [
@@ -101,6 +119,8 @@ def test_a_row_carries_its_evidence_its_period_and_its_uncertainty(data: views.T
     mar = _row(result, "Clínica del Mar Ficticia")
     assert mar["possible_mixture"] and mar["unmerged_variants"] == 0
     assert (mar["first_year"], mar["last_year"]) == (2012, 2019)  # one trial has no start date
+    # A trial withdrawn before enrolling is counted, and named so that the page can say it.
+    assert mar["withdrawn"] == ["NCT00000006"] and norte["withdrawn"] == []
     assert _row(result, "Facility 1")["placeholder"]
 
 
@@ -157,11 +177,37 @@ def test_the_detail_lists_the_variants_without_adding_their_trials(data: views.T
     detail = views.site_detail(data, NORTE, "b2")
     assert detail["variants"] == [
         {"site_id": "instituto-oncologico-norte", "name": "Instituto Oncológico Norte",
-         "withheld": False, "max_score": 0.912, "n_links": 1, "n_trials": 1},
+         "withheld": False, "max_score": 0.912, "n_links": 1, "n_trials": 1,
+         "n_trials_in_search": None},
         {"site_id": None, "name": None, "withheld": True, "max_score": 0.655, "n_links": 1,
-         "n_trials": 2},
+         "n_trials": 2, "n_trials_in_search": None},
     ]  # fmt: skip
-    assert detail["n_trials"] == 5  # its own, and no more
+    assert detail["n_trials"] == 5 and detail["search"] is None  # its own, and no more
+
+
+def test_the_detail_opened_from_a_search_lists_the_trials_of_that_search(
+    data: views.Tables,
+) -> None:
+    detail = views.site_detail(data, NORTE, "c1", "breast neoplasms")
+    assert detail["search"] == {"mesh_term": "Breast Neoplasms", "phase": None, "n_trials": 4}
+    # The four trials behind the row's count, the most recent first; the lung trial is not one.
+    assert [trial["nct_id"] for trial in detail["trials"]] == [
+        "NCT00000004", "NCT00000003", "NCT00000002", "NCT00000001"
+    ]  # fmt: skip
+    row = views.site_rows(data, "Breast Neoplasms", None, "c1")["rows"][0]
+    assert [trial["nct_id"] for trial in detail["trials"]] == row["nct_ids"]
+    # The site's own total stays that of every indication.
+    assert detail["n_trials"] == 5 and (detail["first_year"], detail["last_year"]) == (2012, 2021)
+    assert [v["n_trials_in_search"] for v in detail["variants"]] == [1, 2]
+    with_phase = views.site_detail(data, NORTE, "c1", "Breast Neoplasms", "PHASE1")
+    assert with_phase["search"] == {"mesh_term": "Breast Neoplasms", "phase": "PHASE1",
+                                    "n_trials": 1}  # fmt: skip
+    assert [trial["nct_id"] for trial in with_phase["trials"]] == ["NCT00000002"]
+    assert [v["n_trials_in_search"] for v in with_phase["variants"]] == [0, 1]
+    with pytest.raises(ValueError, match="unknown indication 'cáncer'"):
+        views.site_detail(data, NORTE, "c1", "cáncer")
+    with pytest.raises(ValueError, match="unknown phase 'PHASE9'"):
+        views.site_detail(data, NORTE, "c1", "Breast Neoplasms", "PHASE9")
 
 
 def test_the_detail_states_a_mixture_and_missing_values(data: views.Tables) -> None:

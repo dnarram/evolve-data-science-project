@@ -1,55 +1,72 @@
-{# The detail of one site: every spelling it gathers, its possible unmerged variants and
-   its trials, so that a reader who knows the hospitals can judge the site. #}
+{# The detail of one site: the trials behind the row it was opened from, every name the
+   site gathers, and the similar names left apart, so that a reader who knows the hospitals
+   can judge the site. #}
 {% extends "base.html.j2" %}
-{% from "_macros.html.j2" import phase_name, period %}
-{% set statuses = {"COMPLETED": "Finalizado", "TERMINATED": "Interrumpido", "ACTIVE_NOT_RECRUITING": "Activo, sin reclutar",
-                   "WITHDRAWN": "Retirado", "SUSPENDED": "Suspendido", "UNKNOWN": "Estado desconocido",
-                   "RECRUITING": "Reclutando", "NOT_YET_RECRUITING": "Aún sin reclutar",
-                   "ENROLLING_BY_INVITATION": "Reclutando por invitación"} %}
+{% from "_macros.html.j2" import phase_name, period, term, searched, mark %}
+{% set statuses = {"COMPLETED": "Completado", "TERMINATED": "Terminado antes de tiempo",
+                   "ACTIVE_NOT_RECRUITING": "Activo, ya no recluta", "WITHDRAWN": "Retirado antes de reclutar",
+                   "SUSPENDED": "Suspendido", "UNKNOWN": "Estado desconocido", "RECRUITING": "Reclutando",
+                   "NOT_YET_RECRUITING": "Aún sin reclutar", "ENROLLING_BY_INVITATION": "Reclutando por invitación"} %}
+{% set search = detail.search %}
 {% block title %}{{ detail.name }}{% endblock %}
 {% block lead %}
-<p class="back"><a href="{{ links.home }}">Volver a la búsqueda</a></p>
+{% set back = links.search(search.mesh_term, search.phase) if search else none %}
+<p class="back">{% if back %}<a href="{{ back }}">Volver a los resultados de {{ searched(search) }}</a>{% else %}<a href="{{ links.home }}">Ir a la búsqueda</a>{% endif %}</p>
 <h1>{{ detail.name }}</h1>
-<p class="summary">{% if detail.lower_bounds %}Al menos {{ detail.n_trials | thousands }}{% else %}{{ detail.n_trials | thousands }}{% endif %} ensayos de la cohorte en todas las indicaciones, {{ period(detail.first_year, detail.last_year) }}.
-{% if detail.placeholder %}<span class="flag">† Rótulo genérico, no un centro</span>{% endif %}
-{% if detail.possible_mixture %}<span class="flag">△ Posible mezcla de centros: sus nombres forman {{ detail.strict_groups | thousands }} grupos que solo unen enlaces débiles</span>{% endif %}</p>
+<p class="summary">
+{% if search %}
+{% if detail.lower_bounds %}Al menos {% endif %}{{ search.n_trials | thousands }} ensayos en {{ searched(search) }}. Sumando todas las indicaciones de la cohorte, {{ detail.n_trials | thousands }} ensayos, {{ period(detail.first_year, detail.last_year) }}.
+{% else %}
+{% if detail.lower_bounds %}Al menos {% endif %}{{ detail.n_trials | thousands }} ensayos en la cohorte, {{ period(detail.first_year, detail.last_year) }}.
+{% endif %}
+{% if detail.placeholder %}<span class="flag">{{ mark("†") }} Nombre genérico: no identifica un hospital</span>{% endif %}
+{% if detail.possible_mixture %}<span class="flag">{{ mark("△") }} Puede incluir otro hospital: sus nombres forman {{ detail.strict_groups | thousands }} grupos que el modelo unió con poca seguridad. Revise la lista de nombres.</span>{% endif %}
+</p>
 {% endblock %}
 {% block main %}
-<section aria-labelledby="grafias">
-<h2 id="grafias">{{ detail.n_spellings | thousands }} {% if detail.n_spellings == 1 %}grafía{% else %}grafías{% endif %} en el registro</h2>
-<p>Así escriben los promotores este centro. Si alguna no es de este hospital, las cifras de esta página la incluyen por error.{% if detail.spellings | length < detail.n_spellings %} Se muestran las {{ detail.spellings | length }} más frecuentes.{% endif %}</p>
+<section aria-labelledby="nombres">
+<h2 id="nombres">{{ detail.n_spellings | thousands }} {% if detail.n_spellings == 1 %}forma{% else %}formas{% endif %} de escribirlo en el registro</h2>
+<p>Así escriben los promotores este centro, de la forma más frecuente a la menos. Si alguna no es de este hospital, sus ensayos están contados aquí por error.</p>
 <ul class="spellings">
-{% for spelling in detail.spellings %}
+{% for spelling in detail.spellings[:shown_spellings] %}
 <li>{% if spelling.name is none %}<span class="withheld">Nombre con un título personal, no mostrado</span>{% else %}{{ spelling.name }}{% endif %} <span class="quiet">{{ spelling.occurrences | thousands }} {% if spelling.occurrences == 1 %}vez{% else %}veces{% endif %}</span></li>
 {% endfor %}
 </ul>
+{% if detail.spellings | length > shown_spellings %}
+<details>
+<summary>Ver las otras {{ (detail.spellings | length - shown_spellings) | thousands }}</summary>
+<ul class="spellings">
+{% for spelling in detail.spellings[shown_spellings:] %}
+<li>{% if spelling.name is none %}<span class="withheld">Nombre con un título personal, no mostrado</span>{% else %}{{ spelling.name }}{% endif %} <span class="quiet">{{ spelling.occurrences | thousands }} {% if spelling.occurrences == 1 %}vez{% else %}veces{% endif %}</span></li>
+{% endfor %}
+</ul>
+</details>
+{% endif %}
 </section>
 {% if detail.variants %}
-<section aria-labelledby="variantes">
-<h2 id="variantes">≈ {{ detail.variants | length | thousands }} {% if detail.variants | length == 1 %}posible variante no unida{% else %}posibles variantes no unidas{% endif %}</h2>
-<p>El modelo cree que estos nombres pueden ser el mismo hospital, pero no los ha unido. Sus ensayos no están sumados a los de esta página.</p>
+<section aria-labelledby="parecidos">
+<h2 id="parecidos">{{ mark("≈") }} {{ detail.variants | length | thousands }} {% if detail.variants | length == 1 %}nombre parecido sin sumar{% else %}nombres parecidos sin sumar{% endif %}</h2>
+<p>El modelo los encuentra parecidos a este centro, pero no los ha unido: sus ensayos no están sumados arriba. Van del más parecido al menos. Algunos serán otro hospital: compruébelo antes de sumar nada.</p>
 <ul class="variants">
 {% for variant in detail.variants %}
 <li>
 {% if variant.withheld %}
 <span class="withheld">Nombre con un título personal, no mostrado</span>
 {% else %}
-{% set other = links.site(variant.site_id) %}
+{% set other = links.site(variant.site_id, search.mesh_term if search else none, search.phase if search else none) %}
 {% if other %}<a href="{{ other }}">{{ variant.name }}</a>{% else %}{{ variant.name }}{% endif %}
 {% endif %}
-<span class="quiet">{{ variant.n_trials | thousands }} {% if variant.n_trials == 1 %}ensayo{% else %}ensayos{% endif %}</span>
+<span class="quiet">{% if search %}{{ variant.n_trials_in_search | thousands }} en esta indicación, {% endif %}{{ variant.n_trials | thousands }} {% if variant.n_trials == 1 %}ensayo{% else %}ensayos{% endif %}{% if search %} en total{% endif %}</span>
 </li>
 {% endfor %}
 </ul>
 </section>
 {% endif %}
 <section aria-labelledby="ensayos">
-<h2 id="ensayos">Ensayos, en todas las indicaciones</h2>
-{% if detail.trials | length < detail.n_trials %}
-<p>Se muestran los {{ detail.trials | length }} de inicio más reciente, de {{ detail.n_trials | thousands }}.</p>
-{% endif %}
+<h2 id="ensayos">{% if search %}{{ search.n_trials | thousands }} ensayos en {{ searched(search) }}{% else %}Ensayos{% endif %}</h2>
+{% if search %}<p>Son los que cuenta la fila de la tabla, del inicio más reciente al más antiguo.</p>{% endif %}
 <div class="scroll" role="region" aria-labelledby="ensayos" tabindex="0">
-<table class="trials">
+<table class="trials" aria-labelledby="ensayos">
 <thead>
 <tr><th scope="col">Identificador</th><th scope="col">Título</th><th scope="col">Fase</th><th scope="col">Inicio</th><th scope="col">Estado</th></tr>
 </thead>
@@ -57,7 +74,7 @@
 {% for trial in detail.trials %}
 <tr>
 <th scope="row"><a href="{{ registry_study }}{{ trial.nct_id }}">{{ trial.nct_id }}</a></th>
-<td>{% if trial.title is none %}Sin título en el registro{% else %}{{ trial.title }}{% endif %}</td>
+<td{% if trial.title is not none %} lang="en"{% endif %}>{% if trial.title is none %}Sin título en el registro{% else %}{{ trial.title }}{% endif %}</td>
 <td>{{ phase_name(trial.phase) }}</td>
 <td>{% if trial.start_year is none %}Sin fecha{% else %}{{ trial.start_year }}{% endif %}</td>
 <td>{% if trial.status is none %}Sin estado{% else %}{{ statuses.get(trial.status, trial.status) }}{% endif %}</td>
