@@ -184,10 +184,12 @@ def test_placeholder_shaped_sites_are_counted_and_stay_in_the_tables(
     assert set(shaped) <= set(built["site_experience"]["site_id"])
 
 
-def _manifest(built: dict[str, pd.DataFrame], silver: SilverTables, term: str) -> dict[str, Any]:
+def _manifest(
+    built: dict[str, pd.DataFrame], silver: SilverTables, term: str, key: str = "c0"
+) -> dict[str, Any]:
     tables = {name: built[name] for name in ex.RESOLUTION_KEYS}
     profile = _profile(built, silver, term)
-    return ex.resolution_manifest(tables, CHAMPION, "2026-12-09T10:00:05", term, profile)
+    return ex.resolution_manifest(tables, CHAMPION, "2026-12-09T10:00:05", term, profile, key)
 
 
 def test_the_manifest_pins_the_resolution(
@@ -197,6 +199,8 @@ def test_the_manifest_pins_the_resolution(
     assert set(manifest["tables"]) == set(ex.RESOLUTION_KEYS)
     assert manifest["sites"] == len(built["sites"]) and manifest["largest_site_variants"] == 2
     assert manifest["placeholder_shaped_sites"] == 2 and manifest["champion"] == CHAMPION
+    assert manifest["key"] == "c0" and manifest["possible_mixtures"] == 0
+    assert _manifest(built, silver, "Breast Neoplasms", "b2")["key"] == "b2"
     assert manifest["example"] == {"mesh_term": "Breast Neoplasms", "sites": 3, "trials": 2}
     assert manifest == _manifest(built, silver, "Breast Neoplasms")
     assert not ({"time", "timestamp", "path", "run_id"} & set(manifest))
@@ -206,7 +210,7 @@ def test_the_report_withholds_titled_names_and_marks_placeholders(
     built: dict[str, pd.DataFrame], silver: SilverTables
 ) -> None:
     lung = ex.render_profile(
-        _profile(built, silver, "Lung Neoplasms"), built["sites"],
+        _profile(built, silver, "Lung Neoplasms"), built["sites"], built["site_links"],
         _manifest(built, silver, "Lung Neoplasms"), top=10,
     )  # fmt: skip
     assert "Peset" not in lung and "peset" not in lung  # neither the name nor its identifier
@@ -215,10 +219,45 @@ def test_the_report_withholds_titled_names_and_marks_placeholders(
     assert "as processed by ClinicalTrials.gov on 2026-12-09T10:00:05" in lung
     assert "Experience is not performance" in lung and "NCT00000003" in lung
     breast = ex.render_profile(
-        _profile(built, silver, "Breast Neoplasms"), built["sites"],
+        _profile(built, silver, "Breast Neoplasms"), built["sites"], built["site_links"],
         _manifest(built, silver, "Breast Neoplasms"), top=1,
     )  # fmt: skip
     assert "## The 1 sites with most trials" in breast and "none is listed above" in breast
+
+
+def test_the_report_has_no_rank_and_states_each_rows_uncertainty(
+    built: dict[str, pd.DataFrame], silver: SilverTables
+) -> None:
+    profile = _profile(built, silver, "Breast Neoplasms")
+    first, second = profile["site_id"].iloc[0], profile["site_id"].iloc[1]
+    sites = built["sites"].copy()
+    sites.loc[sites["site_id"] == first, "strict_groups"] = 2
+    links = pd.DataFrame(
+        {"site_a": [min(first, second)], "site_b": [max(first, second)], "n_links": [1],
+         "max_score": [0.9]}
+    )  # fmt: skip
+    clustered = ex.render_profile(
+        profile, sites, links, _manifest(built, silver, "Breast Neoplasms", "c1"), top=10
+    )
+    # ADR-013: no rank column, an order that says what it is, and uncertainty in words.
+    assert "Rank" not in clustered
+    assert "| Site | Site identifier | Trials | Uncertainty | NCT identifiers |" in clustered
+    assert "Ordered by demonstrated trials; not a ranking of sites." in clustered
+    assert "depends on which names the model has joined" in clustered
+    assert "| possible mixture; 1 possible unmerged variant |" in clustered
+    assert "| 1 possible unmerged variant |" in clustered and "| — |" in clustered
+    assert "Site key: **C1**" in clustered and "A site is the model's answer" in clustered
+    assert "1 pairs of sites may be one hospital" in clustered
+
+    by_name = ex.render_profile(
+        profile, sites, links, _manifest(built, silver, "Breast Neoplasms", "b2"), top=10
+    )
+    # Under B2 a split hospital is several rows, so the count is a lower bound and says so.
+    assert (
+        "| Site | Site identifier | Trials (at least) | Uncertainty | NCT identifiers |" in by_name
+    )
+    assert "appears in several rows" in by_name and "A site is a normalized name" in by_name
+    assert "A site is the model's answer" not in by_name
 
 
 def test_a_titled_identifier_is_withheld_under_an_untitled_name(
@@ -231,8 +270,11 @@ def test_a_titled_identifier_is_withheld_under_an_untitled_name(
         "clinica-dr-ficticio",
         "clinica ficticio",
     ]
+    sites = pd.concat(
+        [built["sites"], built["sites"].head(1).assign(site_id="clinica-dr-ficticio")]
+    )
     text = ex.render_profile(
-        profile, built["sites"], _manifest(built, silver, "Breast Neoplasms"), top=10
+        profile, sites, built["site_links"], _manifest(built, silver, "Breast Neoplasms"), top=10
     )
     assert "clinica-dr-ficticio" not in text and "[withheld]" in text
 
@@ -261,6 +303,12 @@ def _workspace(tmp_path: Path, evaluated: bool = True) -> Path:
         runs = [{"champion": {"version": 1, "role": "baseline", "family": "b3"}}]
         write_record({"runs": runs}, tmp_path / "reports" / "er_evaluation.json")
     return data
+
+
+def _choose(tmp_path: Path, key: str, version: int = 1) -> None:
+    """Write what the profile script reads of the choice of the site key."""
+    chosen = {"chosen": key, "scorer": {"version": version}}
+    write_record(chosen, tmp_path / "reports" / "clustering_selection.json")
 
 
 def _run(tmp_path: Path, *extra: str) -> subprocess.CompletedProcess[str]:
@@ -292,12 +340,21 @@ def test_the_resolution_is_recorded_once_and_reproduced(tmp_path: Path) -> None:
     compared = _run(tmp_path)
     assert compared.returncode == 0, compared.stderr
     assert "neither it nor a report is written" in compared.stdout
+    assert "Site key C0" in compared.stdout  # version 1's, before any key is chosen
     assert not (tmp_path / "resolution.json").exists()
 
+    # The product's site key is chosen first (ADR-013): no record without that choice.
+    early = _run(tmp_path, "--record")
+    assert early.returncode != 0 and "site key is chosen first" in early.stderr
+    assert not (tmp_path / "resolution.json").exists()
+    _choose(tmp_path, "b2")
     recorded = _run(tmp_path, "--record")
     assert recorded.returncode == 0, recorded.stderr
     manifest = read_record(tmp_path / "resolution.json")
     assert manifest["champion"] == CHAMPION and manifest["sites"] >= 1
+    # B2: every normalized name is its own site, and the report reads its counts as "at least".
+    assert manifest["key"] == "b2" and manifest["sites"] == manifest["site_keys"]
+    assert manifest["possible_mixtures"] == 0
     for name in ex.RESOLUTION_KEYS:
         frame = read_valid_table(name, data / "resolved" / f"{name}.parquet")
         assert manifest["tables"][name]["rows"] == len(frame)
@@ -306,6 +363,7 @@ def test_the_resolution_is_recorded_once_and_reproduced(tmp_path: Path) -> None:
         )
     report = (tmp_path / "reports" / "experience_profile.md").read_text(encoding="utf-8")
     assert manifest["example"]["mesh_term"] in report and "NCT" in report
+    assert "Trials (at least)" in report and "Site key: **B2**" in report
     # Gold is untouched: it stays a function of the source alone (ADR-009)
     for name, keys in TABLE_KEYS.items():
         frame = read_valid_table(name.split("/")[1], data / f"{name}.parquet")
@@ -319,10 +377,23 @@ def test_the_resolution_is_recorded_once_and_reproduced(tmp_path: Path) -> None:
     write_record(manifest, tmp_path / "resolution.json")
     changed = _run(tmp_path)
     assert changed.returncode != 0 and "/sites" in changed.stderr
+    # Another key than the recorded one does not reproduce it.
+    _choose(tmp_path, "c0")
+    other = _run(tmp_path)
+    assert other.returncode != 0 and "/key" in other.stderr
+
+
+def test_the_script_refuses_a_key_chosen_with_another_scorer(tmp_path: Path) -> None:
+    _workspace(tmp_path)
+    _choose(tmp_path, "c1", version=7)
+    result = _run(tmp_path, "--record")
+    assert result.returncode != 0 and "chosen with registry version 7" in result.stderr
+    assert not (tmp_path / "resolution.json").exists()
 
 
 def test_the_script_refuses_tables_and_models_that_are_not_the_pinned_ones(tmp_path: Path) -> None:
     data = _workspace(tmp_path)
+    _choose(tmp_path, "c0")
     registry = read_record(tmp_path / "registry.json")
     registry["versions"].append({"version": 2, "role": "trained", "family": "logistic",
                                  "threshold": 0.5, "training_fingerprint": "p"})  # fmt: skip
@@ -342,6 +413,7 @@ def test_the_script_refuses_tables_and_models_that_are_not_the_pinned_ones(tmp_p
 def test_the_script_refuses_a_champion_the_evaluation_did_not_measure(tmp_path: Path) -> None:
     # ADR-017: the product is built with the champion that was evaluated, not another one.
     _workspace(tmp_path)
+    _choose(tmp_path, "c0")
     runs = [{"champion": {"version": 2, "role": "trained", "family": "logistic"}}]
     write_record({"runs": runs}, tmp_path / "reports" / "er_evaluation.json")
     result = _run(tmp_path, "--record")
@@ -351,6 +423,7 @@ def test_the_script_refuses_a_champion_the_evaluation_did_not_measure(tmp_path: 
 
 def test_the_script_refuses_an_input_changed_since_the_freeze(tmp_path: Path) -> None:
     _workspace(tmp_path)
+    _choose(tmp_path, "c0")
     registry = read_record(tmp_path / "registry.json")
     registry["versions"][0]["frozen_inputs"] = {"campus_dictionary.csv": "0" * 64}
     write_record(registry, tmp_path / "registry.json")

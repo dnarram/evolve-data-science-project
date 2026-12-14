@@ -20,6 +20,7 @@ import pandas as pd
 from siteforge.datasets.io import table_fingerprint
 from siteforge.entity_resolution.blocking import name_records
 from siteforge.entity_resolution.cluster import (
+    B2,
     C0,
     Scorer,
     build_site_table,
@@ -207,6 +208,7 @@ def resolution_manifest(
     snapshot_id: str,
     mesh_term: str,
     profile: pd.DataFrame,
+    key: str,
 ) -> dict[str, Any]:
     """Return the manifest that pins a resolution: what was built, with what, from what.
 
@@ -216,15 +218,18 @@ def resolution_manifest(
         snapshot_id: The data timestamp of the Bronze extract.
         mesh_term: The indication of the example.
         profile: Output of :func:`experience_profile` for it.
+        key: The site key the tables were built with, one of ADR-013's.
 
     Returns:
-        Rows and fingerprint of each table; the champion; the snapshot; the number of
-        resolved sites, the variants of the largest and the placeholder-shaped sites; and the
-        example's indication with its sites and trials. No clock time and no path.
+        Rows and fingerprint of each table; the site key and the champion; the snapshot;
+        the number of resolved sites, the variants of the largest, the sites flagged as a
+        possible mixture and the placeholder-shaped sites; and the example's indication with
+        its sites and trials. No clock time and no path.
     """
     sites = tables["sites"]
     return {
         "snapshot_id": snapshot_id,
+        "key": key,
         "champion": {key: champion[key] for key in ("version", "role", "family")},
         "tables": {
             name: {
@@ -236,6 +241,7 @@ def resolution_manifest(
         "sites": len(sites),
         "site_keys": len(tables["site_resolution"]),
         "largest_site_variants": int(sites["n_variants"].max()) if len(sites) else 0,
+        "possible_mixtures": int((sites["strict_groups"] > 1).sum()),
         "placeholder_shaped_sites": len(placeholder_shaped_sites(sites)),
         "example": {
             "mesh_term": mesh_term,
@@ -251,10 +257,25 @@ def _identifiers(nct_ids: Sequence[str]) -> str:
     return f"{shown} and {rest} more" if rest > 0 else shown
 
 
+def _uncertainty(groups: int, variants: int) -> str:
+    notes = ["possible mixture"] if groups > 1 else []
+    if variants:
+        notes.append(f"{variants:,} possible unmerged variant{'s' if variants > 1 else ''}")
+    return "; ".join(notes) or "—"
+
+
 def render_profile(
-    profile: pd.DataFrame, sites: pd.DataFrame, manifest: Mapping[str, Any], top: int
+    profile: pd.DataFrame,
+    sites: pd.DataFrame,
+    site_links: pd.DataFrame,
+    manifest: Mapping[str, Any],
+    top: int,
 ) -> str:
     """Render the example profile as Markdown, with its attribution and its cautions.
+
+    The table follows ADR-013: it has no rank, it is ordered by trials and says that this
+    is not a ranking, and each row states its uncertainty in words. Under B2 a hospital
+    written in several ways is several rows, so every count is a lower bound.
 
     A name with a physician's title is withheld, and so is its site identifier (ADR-015). The
     identifier is the slug of the member with most occurrences, not always of the name shown,
@@ -264,6 +285,7 @@ def render_profile(
     Args:
         profile: Output of :func:`experience_profile`.
         sites: The second output of :func:`build_resolution`.
+        site_links: Its third output.
         manifest: Output of :func:`resolution_manifest`.
         top: How many sites to list.
 
@@ -271,10 +293,16 @@ def render_profile(
         The report.
     """
     placeholders = set(placeholder_shaped_sites(sites))
-    champion, example = manifest["champion"], manifest["example"]
-    rows = ["| Rank | Site | Site identifier | Trials | NCT identifiers |", "|---|---|---|---|---|"]
+    champion, example, key = manifest["champion"], manifest["example"], manifest["key"]
+    groups = sites.set_index("site_id")["strict_groups"]
+    variants = pd.concat([site_links["site_a"], site_links["site_b"]]).value_counts()
+    trials = "Trials (at least)" if key == B2 else "Trials"
+    rows = [
+        f"| Site | Site identifier | {trials} | Uncertainty | NCT identifiers |",
+        "|---|---|---|---|---|",
+    ]
     marked = False
-    for rank, row in enumerate(profile.head(top).to_dict(orient="records"), start=1):
+    for row in profile.head(top).to_dict(orient="records"):
         titled = has_person_title(str(row["canonical_name"])) or has_person_title(
             str(row["site_id"]).replace("-", " ")
         )
@@ -282,9 +310,26 @@ def render_profile(
         site_id = WITHHELD_SITE if titled else f"`{row['site_id']}`"
         if row["site_id"] in placeholders:
             name, marked = f"{name} †", True
+        doubt = _uncertainty(int(groups[row["site_id"]]), int(variants.get(row["site_id"], 0)))
         rows.append(
-            f"| {rank} | {name} | {site_id} | {row['n_trials']:,} | "
+            f"| {name} | {site_id} | {row['n_trials']:,} | {doubt} | "
             f"{_identifiers(row['nct_ids'])} |"
+        )
+    if key == B2:
+        order = (
+            "A hospital written in several ways appears in several rows: see its possible "
+            "unmerged variants."
+        )
+        what_a_site_is = (
+            "- **A site is a normalized name.** Two spellings are one site only when they "
+            "reduce to the same normalized name. The model merges nothing: it proposes the "
+            "possible unmerged variants, which `site_links` holds."
+        )
+    else:
+        order = "Each count depends on which names the model has joined: see each site's spellings."
+        what_a_site_is = (
+            "- **A site is the model's answer.** Two names are one site because the classifier "
+            "and the clustering say so; the evaluation report gives how often they are right."
         )
     lines = [
         "# Experience profile: an example of the product's output",
@@ -297,6 +342,7 @@ def render_profile(
         "no value changed. Used under the ClinicalTrials.gov Terms and Conditions.",
         f"- Sites resolved with registry version {champion['version']} (`{champion['family']}`, "
         f"{champion['role']}), the champion when the evaluation ran (ADR-017).",
+        f"- Site key: **{key.upper()}**, of the four that ADR-013 names.",
         "",
         "## The question",
         "",
@@ -310,6 +356,8 @@ def render_profile(
         "",
         f"## The {min(top, len(profile))} sites with most trials",
         "",
+        f"Ordered by demonstrated trials; not a ranking of sites. {order}",
+        "",
         *rows,
         "",
         f"Each row lists the first {SHOWN_IDENTIFIERS} identifiers; the table `site_experience` "
@@ -318,7 +366,9 @@ def render_profile(
         "## The resolution behind it",
         "",
         f"{manifest['site_keys']:,} normalized names resolve to {manifest['sites']:,} sites; the "
-        f"largest site gathers {manifest['largest_site_variants']:,} spellings.",
+        f"largest site gathers {manifest['largest_site_variants']:,} spellings. "
+        f"{manifest['possible_mixtures']:,} sites are flagged as a possible mixture, and "
+        f"{len(site_links):,} pairs of sites may be one hospital.",
         "",
         "## How to read it",
         "",
@@ -332,8 +382,7 @@ def render_profile(
         'resolved sites are made only of names shaped like "Facility 1", which state no '
         "institution but are not in ADR-016's closed list. They are counted here, not "
         "filtered" + (", and marked † above." if marked else "; none is listed above."),
-        "- **A site is the model's answer.** Two names are one site because the classifier "
-        "and the clustering say so; the evaluation report gives how often they are right.",
+        what_a_site_is,
         "",
     ]
     return "\n".join(lines)
