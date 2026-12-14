@@ -1,0 +1,113 @@
+{
+  "candidates": [
+    {
+      "eligible": true,
+      "f1": 0.296476,
+      "key": "b2",
+      "largest_row_share": 0.036086,
+      "largest_rows": 545,
+      "largest_spelling_share": 0.012183,
+      "largest_spellings": 59,
+      "precision": 1.0,
+      "recall": 0.174037,
+      "sites": 2810
+    },
+    {
+      "eligible": false,
+      "f1": 0.138836,
+      "key": "c0",
+      "largest_row_share": 0.7378,
+      "largest_rows": 11143,
+      "largest_spelling_share": 0.672104,
+      "largest_spellings": 3255,
+      "precision": 0.07462,
+      "recall": 0.99572,
+      "sites": 384
+    },
+    {
+      "eligible": false,
+      "f1": 0.1859,
+      "key": "c1",
+      "largest_row_share": 0.671522,
+      "largest_rows": 10142,
+      "largest_spelling_share": 0.570721,
+      "largest_spellings": 2764,
+      "precision": 0.102816,
+      "recall": 0.968616,
+      "sites": 608
+    },
+    {
+      "eligible": true,
+      "f1": 0.767483,
+      "key": "c2",
+      "largest_row_share": 0.055287,
+      "largest_rows": 835,
+      "largest_spelling_share": 0.037786,
+      "largest_spellings": 183,
+      "precision": 0.990971,
+      "recall": 0.626248,
+      "sites": 921
+    }
+  ],
+  "chosen": "c2",
+  "counts": {
+    "candidate_pairs": 782683,
+    "names": 2810,
+    "site_trial_rows": 15103,
+    "spellings": 4843,
+    "train_pairs": 13695,
+    "train_positive": 701
+  },
+  "frozen_inputs": {
+    "campus_dictionary.csv": "f2ef434bdbdc9e9d15011bf387436cda0495dcfcdc495b80ac1fc93d3eba3d21",
+    "site_gold_standard.csv": "97888e8adf33cdfe12d2e9a6cb00fe7195c94d905283a030106ca16a4096b8e3",
+    "site_split.csv": "3bcf60d8d2b888d988ce96f137e81b5035bf7fc7992902ef45f997df64d74358"
+  },
+  "rule": {
+    "b2_precision": 1.0,
+    "decimals": 3,
+    "fixed_knowing_version_1": true,
+    "margin": 0.05,
+    "order": [
+      "b2",
+      "c0",
+      "c1",
+      "c2"
+    ],
+    "precision_floor": 0.95,
+    "scored_on_fitted_pairs": true,
+    "side": "train"
+  },
+  "scorer": {
+    "family": "logistic",
+    "role": "trained",
+    "strict_threshold": 0.6,
+    "threshold": 0.35,
+    "version": 2
+  },
+  "signals": {
+    "possible_mixture": {
+      "flagged": {
+        "pairs": 237,
+        "precision": 0.987342,
+        "same_site": 234,
+        "sites": 138
+      },
+      "unflagged": {
+        "pairs": 206,
+        "precision": 0.995146,
+        "same_site": 205,
+        "sites": 783
+      }
+    },
+    "unmerged_variants": {
+      "links": 478,
+      "pairs": 81,
+      "same_site": 79,
+      "share": 0.975309,
+      "sites": 337
+    }
+  },
+  "snapshot_id": "2026-12-09T10:00:05",
+  "training_fingerprint": "bf17c7a4679be299645e8bd8f9833230b51cea672587a897fd1c82a2bb9cf88c"
+}
