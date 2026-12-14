@@ -454,13 +454,19 @@ never recorded again: a later evaluation is appended to its runs (ADR-006).
 **Amended 2026-12-14 — the mockup's data.** The mockup of Deliverable 4 shows real
 product output. Three more kinds of small file are committed, on the same reasoning:
 
-- `reports/mockup_data.json`, a bounded record: about ten sites with a few NCT identifiers
-  each, and one site's detail;
+- `reports/mockup_data.json`, a bounded record: about ten sites, each with the NCT
+  identifiers behind its count, and one site's detail shown in part;
 - the static pages and the shortlist file rendered from it, under `docs/mockup/`;
 - their captures, under `docs/entregas/img/`.
 
 They carry the attribution of ADR-014, withhold titled names (ADR-015) and are read by eye
 before they are committed. The examples are chosen by rule, never by hand.
+
+*Corrected 2026-12-14, before the record was written.* The text said "a few NCT identifiers
+each". The shortlist file promises every trial behind each count, so each of the ten rows
+keeps all its identifiers: 671 for the example chosen by rule, all public registry
+identifiers. The detail keeps its 20 most frequent spellings and its 25 most recent trials,
+and the page says it shows an extract.
 
 ---
 
