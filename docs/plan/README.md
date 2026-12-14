@@ -88,7 +88,7 @@ demo of `future/phase-170-ui.md` is superseded and is not executed.
 | 23 | `phase-115-deliverable-3.md` | Deliverable 3 document and its English version, notebook, figures, model card | Done, and audited before the tag |
 | 24 | `phase-116-version-2-groundwork.md` | Deliverable 3's records frozen; the audits' gaps fixed | Done. The C.H.U. fix changed Gold's fingerprints, so the pipeline manifest was recorded again; the resolution manifest predates it and is recorded again in phase 119 |
 | 25 | `phase-117-clustering-selection.md` | The product's site key (B2, C0, C1 or C2) and its two signals of uncertainty, chosen and measured on the train side | Done: `reports/clustering_selection.md`. C2, average linkage, is chosen; C0 and C1 are not eligible. `src/siteforge/entity_resolution/` is frozen from that record |
-| 26 | `phase-119-second-evaluation.md` | The chosen key's post-evaluation analysis, in its own record; resolution and profile | R2 done: `reports/er_post_evaluation.md`, a post-evaluation analysis on a test side already seen. R3, the resolution and profile under C2, waits for the author's order |
+| 26 | `phase-119-second-evaluation.md` | The chosen key's post-evaluation analysis, in its own record; resolution and profile | Done: `reports/er_post_evaluation.md`, a post-evaluation analysis on a test side already seen (R2); the resolution and the profile under C2 (R3) |
 | 27 | `phase-124-mockup.md` | The front end's views and templates; the static mockup rendered from real output | Views and templates done; the data record, the pages and the captures come after R3 |
 | 28 | `phase-125-deliverable-4.md` | Deliverable 4 document and its English version; the audit before the tag | Pending |
 

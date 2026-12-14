@@ -72,7 +72,7 @@ Every decision is recorded as a short ADR in
 | Model selection, training, registry and promotion, on the train side | Done — [selection](reports/model_selection.md), [training](reports/training.md), [registry snapshot](models/registry.json), [model card](docs/model_card.md), [notebook](notebooks/02_pair_classifier.ipynb) |
 | The single evaluation on the test side | Done — [`reports/er_evaluation.md`](reports/er_evaluation.md) |
 | Batch inference with the registered model | Built — `scripts/predict_pairs.py` |
-| Resolved sites of the cohort and the experience profile | Run — [example](reports/experience_profile.md); end to end, the clustering still chains hospitals |
+| Resolved sites of the cohort and the experience profile | Run under the key C2 — [example](reports/experience_profile.md): 921 sites, the largest of 183 spellings; 138 flagged as a possible mixture ([resolution manifest](data/manifests/resolution_bronze.json)) |
 | Version 2: the site key the product shows, chosen on the train side | Chosen — [record](reports/clustering_selection.md): average linkage (C2), with a train-side precision of 0.991 and recall of 0.626 end to end. On the test side already seen, as a [post-evaluation analysis](reports/er_post_evaluation.md) and not an evaluation: precision 0.857, recall 0.495, F1 0.627 end to end. The new resolution is not run yet ([ADR-013](docs/plan/decisions.md)) |
 | Front end: views and page templates, in Spanish | Built and tested on invented hospitals (`src/siteforge/api/`); no page is served yet ([ADR-018](docs/plan/decisions.md)) |
 
@@ -100,7 +100,7 @@ The model, from the committed records:
 | Test-side F1, middle pair stratum | 0.653 against B3's 0.564; difference 0.089 (95 % interval 0.007 to 0.189) |
 | Test-side F1, tail pair stratum | 0.693 against B3's 0.592; difference 0.101 (95 % interval 0.043 to 0.186) |
 | Success criterion of ADR-013 | Met: the classifier beats all three baselines in both strata, every interval excluding zero ([evaluation](reports/er_evaluation.md)) |
-| End to end: blocking, clustering and campus dictionary | Precision 0.050 at recall 0.974: clustering chains distinct hospitals. The largest resolved site gathers 3,255 of the 5,735 distinct spellings, a total that includes the sponsor placeholders no site gathers ([evaluation](reports/er_evaluation.md), [resolution manifest](data/manifests/resolution_bronze.json)) |
+| End to end: blocking, clustering and campus dictionary | Precision 0.050 at recall 0.974: clustering chains distinct hospitals. The largest resolved site gathers 3,255 of the 5,735 distinct spellings, a total that includes the sponsor placeholders no site gathers ([evaluation](reports/er_evaluation.md), [version 1's resolution manifest](data/manifests/entrega-03/resolution_bronze.json)) |
 
 ### Known limitations, stated up front
 
@@ -114,11 +114,15 @@ The model, from the committed records:
   6,046): it leaves out non-interventional studies, trials before 2010 and, above all,
   trials whose enrollment figure is still an estimate. Ongoing experience is therefore
   missing.
-- **The resolved sites are not yet usable.** The classifier meets its criterion, but the
-  clustering that turns its links into sites is transitive and chains distinct hospitals:
-  the largest resolved site gathers 3,255 spellings, and others also join hospitals that the
-  annotation keeps apart. Under ADR-017 nothing changes after the evaluation; a clustering
-  that does not chain is the next version's work.
+- **A resolved site can still be wrong, now more often split than mixed.** Version 1's
+  clustering chained distinct hospitals: precision 0.050 end to end on the test side, and one
+  site of 3,255 spellings. Version 2 keeps the classifier and changes only the site key, to
+  average linkage (C2), chosen on the train side. On the test side already seen, as a
+  [post-evaluation analysis](reports/er_post_evaluation.md) and not an evaluation, its
+  precision is 0.857 and its recall 0.495 end to end. So a hospital is now more often split
+  across sites than mixed with another. Both doubts are shown, never corrected by hand: 138
+  of the 921 sites are flagged as a possible mixture, and 478 pairs of sites as possible
+  variants of one hospital.
 - **Coordinates are municipal centroids**, not site locations: the Madrid centroid alone
   carries 5,400 rows and 1,457 distinct names. They may suggest which names to compare,
   never that two names are the same site.
@@ -251,12 +255,6 @@ uv run siteforge pipeline --source bronze # the cohort's Silver and Gold, as the
 With the cohort's tables in place, `run_er_evaluation.py --verify` also checks blocking and
 the end-to-end figures, and `build_experience_profile.py` compares the resolution with its
 manifest. Neither writes a versioned file.
-
-That manifest was recorded before "C.H.U." was read as one abbreviation, and before the
-resolved tables carried the two signals of uncertainty of ADR-013. Until version 2 records
-the resolution again, the script says "Not reproduced": 2,810 site keys against the 2,812
-recorded, and a table and a column the manifest does not hold. The sites themselves are the
-same 384. The evaluation is not affected and still reproduces.
 
 To extract today's data from the registry instead (about ten requests):
 
