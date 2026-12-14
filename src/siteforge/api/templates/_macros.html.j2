@@ -1,0 +1,9 @@
+{# What several pages say the same way: a trial's phase and a span of years. #}
+{% macro phase_name(phase) -%}
+{%- set names = {"EARLY_PHASE1": "Fase 1 temprana", "PHASE1": "Fase 1", "PHASE2": "Fase 2",
+                 "PHASE3": "Fase 3", "PHASE4": "Fase 4", "NA": "Sin fase", "UNKNOWN": "Fase no registrada"} -%}
+{%- for part in phase.split("/") -%}{{ names.get(part, part) }}{{ " / " if not loop.last }}{%- endfor -%}
+{%- endmacro %}
+{% macro period(first, last) -%}
+{%- if first is none -%}Sin fecha{%- elif first == last -%}{{ first }}{%- else -%}{{ first }}–{{ last }}{%- endif -%}
+{%- endmacro %}

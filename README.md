@@ -73,6 +73,8 @@ Every decision is recorded as a short ADR in
 | The single evaluation on the test side | Done — [`reports/er_evaluation.md`](reports/er_evaluation.md) |
 | Batch inference with the registered model | Built — `scripts/predict_pairs.py` |
 | Resolved sites of the cohort and the experience profile | Run — [example](reports/experience_profile.md); end to end, the clustering still chains hospitals |
+| Version 2: the site key the product shows, chosen on the train side | Code built; not run yet ([ADR-013](docs/plan/decisions.md)) |
+| Front end: views and page templates, in Spanish | Built and tested on invented hospitals (`src/siteforge/api/`); no page is served yet ([ADR-018](docs/plan/decisions.md)) |
 
 ### Measured so far
 
