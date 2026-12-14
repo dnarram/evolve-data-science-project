@@ -1313,3 +1313,71 @@ performance.
 **Consequences.** The image anyone pulls shows a demonstration on 25 trials and says so.
 Showing the cohort takes a download and one command, and the application proves which of
 the two it is serving.
+
+---
+
+## ADR-020 — Observability, drift and retraining
+
+**Context.** The rubric asks for structured logs, a metric derived from them, drift
+measured against a baseline, an alert with a test, and a retraining strategy. Nobody has
+used the application, so there is no real traffic to observe. This ADR says what is logged
+and what is watched, and says plainly that the traffic is simulated.
+
+**Decision.**
+
+*Logs are structured, and hold no titled name.*
+
+- One JSON object per line, on standard output: time, level, event and its fields.
+- **A request** logs its route, method, status and duration, and the data set served.
+- **A scored pair** logs the status, the score, the decision and the model's version.
+- **ADR-015 applies to logs.** A name, or a text typed into the search, that carries a
+  physician's title is written as the placeholder, never in clear. A test checks it.
+
+*One metric is derived from the logs.* A script reads the log lines and gives the requests
+by route and status, the scored pairs by status, and the histogram of scores over the ten
+bins the calibration already uses.
+
+*The traffic is simulated, and every document that shows a figure says so.*
+
+- **For the metric: a replay.** A script sends to the running service the searches and
+  the candidate pairs of the committed sample. The logs it leaves feed the metric.
+- **For drift: a later extract of the registry against the cohort.**
+  - *Baseline.* The cohort of the committed snapshot: the scores of its candidate pairs,
+    in the ten bins.
+  - *Current window.* A later extract, taken with the same search. Its facility names
+    that the baseline does not hold are paired by blocking, and the pairs with a new name
+    are scored by the champion.
+  - *Why this window.* New spellings are what the model meets in use; names it has already
+    seen would hide a change.
+  - *No label is read.* Names are scored without their annotation, and nothing is
+    measured against it (ADR-006).
+- The later extract is not versioned (ADR-007). The record keeps its snapshot, its
+  fingerprint, the two histograms and their counts, and no name.
+
+*Drift is one number, and the alert one threshold.*
+
+- **The number** is the population stability index over the ten bins: the sum, over the
+  bins, of the difference of the two shares times the logarithm of their ratio. A share
+  is floored at 0.0001, so that an empty bin does not make it infinite.
+- **The alert** fires at 0.25 or more.
+- **Where 0.25 comes from.** It is the conventional mark for a change that calls for
+  action, attributed to Lewis (1994) and repeated by Siddiqi (2017). Yurdakul and Naranjo
+  (2020, *Journal of Risk Model Validation*) show that it carries no stated error rate,
+  and arXiv:2307.11878 calls such constants arbitrary. It is adopted as a convention, said
+  to be one, and not tuned after the measurement.
+- **The alert has a test**, on invented distributions below, at and above the threshold.
+- **What it does.** It writes a warning to the log and the check exits with an error.
+  Nothing is retrained or changed by itself.
+
+*Retraining is manual, and its triggers are written down.*
+
+- **When.** The drift alert fires; a new round of annotation is frozen; or a later
+  extract is adopted as the cohort.
+- **How.** The existing scripts, in the order of ADR-017: selection, training,
+  registration, and promotion only if the challenger beats the champion on the same
+  pairs. The test side keeps the rules of ADR-006.
+- **Who.** The author. No job retrains on a schedule.
+
+**Consequences.** The rubric's items are met with real code and real records, and with
+simulated traffic that is declared as such. A drift figure from this project says how far
+the registry's new names are from the old ones, not how the service behaved under use.
