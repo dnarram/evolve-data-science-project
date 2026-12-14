@@ -61,9 +61,20 @@ pyproject.toml, uv.lock                               (modify: jinja2 pinned)
   - A site's detail says its trials are counted over every indication. The row counts them
     in the one searched.
   - A link to a page the mockup does not hold is plain text.
-- **The record is bounded** (ADR-007): the first ten rows with three NCT identifiers
-  each, and one site's detail with at most 25 trials and 20 spellings. The pages say they
-  show an extract.
+- **The record is bounded** (ADR-007): the first ten rows, each with the trials behind its
+  count, and one site's detail as opened from that search, with every spelling. The page
+  says it shows the first ten.
+- **Changed by the audit before the tag** (phase 125), each with its test:
+  - The detail is opened from a search and lists the trials behind that row's count; "and N
+    more" links to them, and the way back keeps the search. Before, it listed 25 trials of
+    any indication, and a row's evidence could not be read in full.
+  - The summary gives the trials of the indication with and without an identifiable site.
+  - A trial withdrawn before enrolling is counted and said, in the row and in the detail.
+  - The marks read "may include another hospital" and "similar names not added", and every
+    mark is explained on every page. The foot no longer names the model's internals.
+  - An unknown term is answered word by word. English inside the page is marked as English.
+  - The download opens as columns in a spreadsheet set to Spanish, and each line carries
+    the indication, the phase and the date of the data.
 - **The download is real.** The shortlist link points to a CSV of the same rows, rendered
   from the record beside the pages. No control in the mockup leads nowhere.
 - **Reproducible without a browser.** `make_mockup.py --record` writes the record once

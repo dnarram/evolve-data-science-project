@@ -118,7 +118,7 @@ One row is one site key of Gold and the site it resolves to.
 | Column | Type | Meaning |
 |---|---|---|
 | `site_key` | text | A normalized name, as in `site_trials` |
-| `site_id` | text | The resolved site: a slug of its most frequent name |
+| `site_id` | text | The resolved site: a slug of the normalized name with most occurrences among its members. It can differ from the name a page shows, which is the site's most frequent raw spelling |
 
 ### sites
 
