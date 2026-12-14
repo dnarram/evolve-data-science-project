@@ -51,6 +51,7 @@ The success criterion of ADR-013 is met: in the middle and tail strata, the clas
 ## Limitations
 
 - **End to end, the system chains hospitals.** With blocking, clustering over the whole cohort and the campus dictionary, test-side precision falls to 0.050 at a recall of 0.974. The largest resolved site of the cohort gathers 3,255 of its 5,735 distinct spellings, a total that includes the sponsor placeholders no site gathers, and other sites also join hospitals that the annotation keeps apart. The classifier is ready; the clustering is not.
+- **Version 2 changes the site key, not the model.** Average linkage (C2) was chosen on the train side by a rule written after the evaluation had been read ([choice](../reports/clustering_selection.md)). On the test side already seen, as a [post-evaluation analysis](../reports/er_post_evaluation.md) that carries no verdict, its precision is 0.857 and its recall 0.495 end to end (F1 0.627). The cohort's names resolve to 921 sites, the largest of 183 spellings; 138 sites are flagged as a possible mixture and 478 pairs of sites as possible variants of one hospital ([resolution manifest](../data/manifests/resolution_bronze.json)).
 - **Small test side.** It has 64 sites, and the largest supplies 19.7 % of the positive pairs. The interval against B3 in the middle stratum starts at 0.007.
 - **One annotator**, and 17 names that even the annotation could not assign.
 - **Collinear features.** The coefficient of `jaro_winkler` is negative in every fit (−7.942). The feature is kept and the fact reported.

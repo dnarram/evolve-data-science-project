@@ -280,7 +280,38 @@ def test_every_figure_of_deliverable_3_is_in_a_committed_record(
 ) -> None:
     quoted = _numbers(document, thousands=thousands, decimal=decimal)
     figures = {n for n in quoted if "." in n or int(n) > 100}
-    assert figures - _record_figures() - RECORDED_ELSEWHERE == set()
+    # The model card is a live document: it may also quote version 2's records (phase 119).
+    live = _live_figures() if document == MODEL_CARD else set()
+    assert figures - _record_figures() - live - RECORDED_ELSEWHERE == set()
+
+
+# Version 2's records: the choice of the site key, its post-evaluation analysis, and the
+# resolution under it. They are live, not frozen, until a deliverable quotes them.
+RECORDS_LIVE = tuple(
+    ROOT / path
+    for path in (
+        "reports/clustering_selection.json",
+        "reports/er_post_evaluation.json",
+        "data/manifests/resolution_bronze.json",
+    )
+)
+
+
+def _live_figures() -> set[str]:
+    """Return every figure of version 2's records, in each form a document may quote it."""
+    figures: set[str] = set()
+    for path in RECORDS_LIVE:
+        if path.with_suffix(".md").exists():  # the manifest has no rendering
+            figures |= set(_numbers(path.with_suffix(".md"), thousands=",", decimal="."))
+        for leaf in _leaves(json.loads(path.read_text(encoding="utf-8"))):
+            if isinstance(leaf, bool) or leaf is None:
+                continue
+            if isinstance(leaf, int):
+                figures.add(str(leaf))
+            elif isinstance(leaf, float):
+                figures |= {str(abs(leaf)), f"{abs(leaf):.3f}", f"{abs(leaf):.2f}"}
+                figures.add(f"{leaf * 100:.1f}")
+    return figures
 
 
 # --- the author's error review (phase 92) ------------------------------------------------------
