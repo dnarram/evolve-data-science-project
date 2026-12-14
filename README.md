@@ -250,9 +250,11 @@ With the cohort's tables in place, `run_er_evaluation.py --verify` also checks b
 the end-to-end figures, and `build_experience_profile.py` compares the resolution with its
 manifest. Neither writes a versioned file.
 
-That manifest was recorded before "C.H.U." was read as one abbreviation. Until version 2
-records the resolution again, the script reports 2,810 site keys against the 2,812
-recorded, and says "Not reproduced". The evaluation is not affected and still reproduces.
+That manifest was recorded before "C.H.U." was read as one abbreviation, and before the
+resolved tables carried the two signals of uncertainty of ADR-013. Until version 2 records
+the resolution again, the script says "Not reproduced": 2,810 site keys against the 2,812
+recorded, and a table and a column the manifest does not hold. The sites themselves are the
+same 384. The evaluation is not affected and still reproduces.
 
 To extract today's data from the registry instead (about ten requests):
 
@@ -294,6 +296,7 @@ The scripts under `scripts/` are thin entry points; all logic is in the package:
 | `predict_pairs.py` | Scores a CSV of name pairs with the registry's champion, in batch |
 | `run_er_evaluation.py` | Evaluates once on the test side. It refuses a second run without `--rerun "reason"`; `--verify` reproduces it and writes nothing |
 | `build_experience_profile.py` | Resolves the cohort's names into sites with the champion, in `data/resolved/`, and compares the result with the resolution manifest; `--record` wrote that manifest and the profile example, once |
+| `select_clustering.py` | Resolves the cohort under four site keys and applies the rule of ADR-013 on the train-side pairs; `--record` writes `reports/clustering_selection.json`, once. Not run yet |
 | `build_fixtures.py` | Built the frozen test fixture; it refuses to rebuild it without `--refreeze` |
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the project's rules and the pull-request

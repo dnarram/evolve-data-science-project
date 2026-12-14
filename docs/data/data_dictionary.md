@@ -105,7 +105,7 @@ profile. Only rows whose name is `named` enter.
 
 ## Resolved sites: model output, outside Gold
 
-`scripts/build_experience_profile.py` writes three more tables to `data/resolved/`, after
+`scripts/build_experience_profile.py` writes four more tables to `data/resolved/`, after
 the evaluation (phase 110). They are what the model says, not what the registry says, so
 they are kept apart from Gold and pinned by their own manifest,
 `data/manifests/resolution_bronze.json`. Names with a blank name or a sponsor placeholder
@@ -130,6 +130,20 @@ One row is one resolved site.
 | `canonical_name` | text | The normalized name most of its raw names reduce to |
 | `n_variants` | integer | How many raw names it gathers |
 | `variants` | text | Those raw names, as a JSON array |
+| `strict_groups` | integer | The groups its names fall into when only links at or above the scorer's strict threshold are followed. More than 1 marks a possible mixture of hospitals (ADR-013) |
+
+### site_links
+
+One row is a pair of distinct sites that at least one strong link joins, and that the site
+key left apart: possible unmerged variants of one hospital (ADR-013). Their trials are
+never added together.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `site_a` | text | One site; always the smaller identifier of the two |
+| `site_b` | text | The other site |
+| `n_links` | integer | Pairs of names, one from each site, that score at or above the strict threshold |
+| `max_score` | number | The strongest of those scores, at three decimals |
 
 ### site_experience
 

@@ -19,13 +19,20 @@ import pandas as pd
 
 from siteforge.datasets.io import table_fingerprint
 from siteforge.entity_resolution.blocking import name_records
-from siteforge.entity_resolution.cluster import Scorer, build_site_table, resolve_sites
+from siteforge.entity_resolution.cluster import (
+    C0,
+    Scorer,
+    build_site_table,
+    resolve,
+    score_candidates,
+)
 from siteforge.ingestion.quality import PERSON_NAME_PLACEHOLDER, has_person_title
 
 # Primary key of each table of the resolution, which also orders its rows for fingerprinting.
 RESOLUTION_KEYS: Final[dict[str, tuple[str, ...]]] = {
     "site_resolution": ("site_key",),
     "sites": ("site_id",),
+    "site_links": ("site_a", "site_b"),
     "site_experience": ("site_id", "nct_id"),
 }
 EXPERIENCE_COLUMNS: Final[tuple[str, ...]] = ("site_id", "nct_id", "start_date", "phase")
@@ -45,22 +52,28 @@ def build_resolution(
     facility_rows: pd.DataFrame,
     scorer: Scorer,
     aliases: Mapping[str, str],
-) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Return ``site_resolution`` and ``sites`` for every name that is neither blank nor masked.
+    linkage: str = C0,
+) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """Return the resolved tables for every name that is neither blank nor masked.
 
     Args:
         site_names: The Gold table of the same name.
         facility_rows: The Silver table of the same name; it supplies each name's cities.
         scorer: The champion: the trained classifier, or baseline B3 behind its interface.
         aliases: The campus dictionary: institute token to hospital token.
+        linkage: The site key, one of
+            :data:`siteforge.entity_resolution.cluster.LINKAGES` (ADR-013).
 
     Returns:
-        ``site_resolution``, one row per site key of Gold with its ``site_id``; and
-        ``sites``, one row per resolved site with ``canonical_name``, ``n_variants`` and
-        ``variants``, the raw names as a JSON array.
+        ``site_resolution``, one row per site key of Gold with its ``site_id``; ``sites``,
+        one row per resolved site with ``canonical_name``, ``n_variants``, ``variants`` (the
+        raw names as a JSON array) and ``strict_groups``; and ``site_links``, the pairs of
+        sites that may be one hospital. A site with more than one strict group is a
+        possible mixture.
     """
     records = name_records(site_names, facility_rows)
-    clusters = resolve_sites(records, scorer, aliases)
+    resolved = resolve(records, score_candidates(records, scorer), scorer, aliases, linkage=linkage)
+    clusters = resolved.clusters
     resolution = pd.DataFrame(
         {"site_key": list(clusters), "site_id": list(clusters.values())}, dtype="string"
     ).sort_values("site_key", ignore_index=True)
@@ -75,9 +88,10 @@ def build_resolution(
             "variants": table["variants"]
             .map(lambda raws: json.dumps(raws, ensure_ascii=False))
             .astype("string"),
+            "strict_groups": table["site_id"].map(resolved.strict_groups).astype("int64"),
         }
     )
-    return resolution, sites
+    return resolution, sites, resolved.site_links
 
 
 def build_site_experience(site_trials: pd.DataFrame, site_resolution: pd.DataFrame) -> pd.DataFrame:
@@ -197,7 +211,7 @@ def resolution_manifest(
     """Return the manifest that pins a resolution: what was built, with what, from what.
 
     Args:
-        tables: ``site_resolution``, ``sites`` and ``site_experience``.
+        tables: ``site_resolution``, ``sites``, ``site_links`` and ``site_experience``.
         champion: The champion's ``version``, ``role`` and ``family``.
         snapshot_id: The data timestamp of the Bronze extract.
         mesh_term: The indication of the example.

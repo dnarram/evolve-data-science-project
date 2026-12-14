@@ -148,6 +148,7 @@ CONTRACTS: Final[dict[str, pa.DataFrameSchema]] = {
             "canonical_name": pa.Column(pd.StringDtype(), pa.Check.str_length(min_value=1)),
             "n_variants": pa.Column("int64", pa.Check.ge(1)),
             "variants": _text(nullable=False),
+            "strict_groups": pa.Column("int64", pa.Check.ge(1)),
         },
         checks=[
             pa.Check(
@@ -160,6 +161,18 @@ CONTRACTS: Final[dict[str, pa.DataFrameSchema]] = {
         strict=True,
         ordered=True,
         unique=["site_id"],
+    ),
+    "site_links": pa.DataFrameSchema(
+        {
+            "site_a": pa.Column(pd.StringDtype(), pa.Check.str_length(min_value=1)),
+            "site_b": pa.Column(pd.StringDtype(), pa.Check.str_length(min_value=1)),
+            "n_links": pa.Column("int64", pa.Check.ge(1)),
+            "max_score": pa.Column("float64", pa.Check.in_range(0.0, 1.0)),
+        },
+        checks=[pa.Check(lambda df: df["site_a"] < df["site_b"], error="site_a < site_b")],
+        strict=True,
+        ordered=True,
+        unique=["site_a", "site_b"],
     ),
     "site_experience": pa.DataFrameSchema(
         {
