@@ -15,6 +15,8 @@ SPANISH = ROOT / "docs" / "entregas" / "02_datos_y_preparacion.md"
 ENGLISH = ROOT / "docs" / "en" / "02_data_and_preparation.md"
 SPANISH_3 = ROOT / "docs" / "entregas" / "03_machine_learning.md"
 ENGLISH_3 = ROOT / "docs" / "en" / "03_machine_learning.md"
+SPANISH_4 = ROOT / "docs" / "entregas" / "04_diseno_frontal_ux.md"
+ENGLISH_4 = ROOT / "docs" / "en" / "04_frontend_design_ux.md"
 MODEL_CARD = ROOT / "docs" / "model_card.md"
 LINKED_DOCUMENTS = (
     ROOT / "README.md",
@@ -24,6 +26,8 @@ LINKED_DOCUMENTS = (
     ENGLISH,
     SPANISH_3,
     ENGLISH_3,
+    SPANISH_4,
+    ENGLISH_4,
     MODEL_CARD,
 )
 SECTIONS = (
@@ -41,10 +45,19 @@ SECTIONS_3 = (
     "## 4. Validación y evaluación",
     "## 5. Decisión y uso en el producto",
 )
+# The brief of Deliverable 4 fixes its five headings word for word (phase 125).
+SECTIONS_4 = (
+    "## 1. Utilidad y valor del producto",
+    "## 2. Flujo de usuario",
+    "## 3. Diseño del frontal",
+    "## 4. Experiencia de usuario",
+    "## 5. Continuidad hacia el MVP final",
+)
 # Each deliverable: its graded Spanish file, its English version and its five headings.
 DELIVERABLES = {
     "2": (SPANISH, ENGLISH, SECTIONS),
     "3": (SPANISH_3, ENGLISH_3, SECTIONS_3),
+    "4": (SPANISH_4, ENGLISH_4, SECTIONS_4),
 }
 _LINK = re.compile(r"\]\(([^)\s]+)\)")
 _NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
@@ -375,3 +388,62 @@ def test_deliverable_3_quotes_the_review_as_saved(document: Path) -> None:
         if counted[(category, "false_merge")] or counted[(category, "missed_merge")]
     }
     assert _category_counts(document) == expected
+
+
+# --- Deliverable 4 -----------------------------------------------------------------------------
+
+MOCKUP_RECORD = ROOT / "reports" / "mockup_data.json"
+MOCKUP_IMAGES = ROOT / "docs" / "entregas" / "img"
+
+
+def test_deliverable_4_keeps_to_2000_words() -> None:
+    assert _words(SPANISH_4) <= 2000
+
+
+@pytest.mark.parametrize(
+    ("document", "thousands", "decimal"),
+    [(SPANISH_4, ".", ","), (ENGLISH_4, ",", ".")],
+    ids=["spanish", "english"],
+)
+def test_every_figure_of_deliverable_4_is_in_a_committed_record(
+    document: Path, thousands: str, decimal: str
+) -> None:
+    # Its sources: the mockup's record, version 2's records and the pipeline manifest, and,
+    # for what it recalls of Deliverable 3, that deliverable's frozen records.
+    recorded = _record_figures() | _live_figures()
+    for path in (MOCKUP_RECORD, ROOT / "data" / "manifests" / "pipeline_bronze.json"):
+        for leaf in _leaves(json.loads(path.read_text(encoding="utf-8"))):
+            if isinstance(leaf, bool) or leaf is None:
+                continue
+            if isinstance(leaf, int):
+                recorded.add(str(leaf))
+            elif isinstance(leaf, float):
+                recorded |= {f"{leaf:.3f}", f"{leaf:.2f}", f"{leaf * 100:.1f}"}
+    quoted = _numbers(document, thousands=thousands, decimal=decimal)
+    figures = {n for n in quoted if "." in n or int(n) > 100}
+    assert figures - recorded - RECORDED_ELSEWHERE == set()
+
+
+@pytest.mark.parametrize("document", [SPANISH_4, ENGLISH_4], ids=["spanish", "english"])
+def test_deliverable_4_shows_every_capture_of_the_mockup(document: Path) -> None:
+    # The brief asks for at least one image of the main screen, saved and linked.
+    text = document.read_text(encoding="utf-8")
+    shown = set(re.findall(r"!\[[^\]]*\]\((?:\.\./entregas/)?img/(04_[a-z_]+\.png)\)", text))
+    assert shown == {path.name for path in MOCKUP_IMAGES.glob("04_*.png")}
+    assert "04_pantalla_principal.png" in shown
+    assert "(../mockup/index.html)" in text  # and the pages themselves
+
+
+def test_deliverable_4_declares_what_it_must() -> None:
+    # Phase 125: the user's task is stated as experience, not research; the rule that chose
+    # the clustering is not a pre-registration; its test-side figures are not an evaluation.
+    text = SPANISH_4.read_text(encoding="utf-8")
+    for statement in (
+        "procede de la experiencia del autor",
+        "no se han hecho entrevistas ni pruebas con usuarios",
+        "no es un prerregistro",
+        "un análisis posterior a la evaluación y no una segunda evaluación",
+        "Las indicaciones están en inglés",
+        "Alternativa descartada",
+    ):
+        assert statement in text, statement
