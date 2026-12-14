@@ -6,9 +6,9 @@ repos:
       # the author's annotated file (ADR-006), the submitted deliverables, and the mockup's
       # pages, which a test compares byte for byte with their rendering (phase 124).
       - id: trailing-whitespace
-        exclude: ^(data/annotations/(site_gold_standard|error_review)\.csv|docs/(entregas|en)/0[123]_.*|docs/mockup/.*)$
+        exclude: ^(data/annotations/(site_gold_standard|error_review)\.csv|docs/(entregas|en)/0[1234]_.*|docs/mockup/.*)$
       - id: end-of-file-fixer
-        exclude: ^(data/annotations/(site_gold_standard|error_review)\.csv|docs/(entregas|en)/0[123]_.*|docs/mockup/.*)$
+        exclude: ^(data/annotations/(site_gold_standard|error_review)\.csv|docs/(entregas|en)/0[1234]_.*|docs/mockup/.*)$
       - id: check-yaml
       - id: check-merge-conflict
       - id: check-added-large-files

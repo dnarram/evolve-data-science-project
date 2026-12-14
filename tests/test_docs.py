@@ -392,8 +392,94 @@ def test_deliverable_3_quotes_the_review_as_saved(document: Path) -> None:
 
 # --- Deliverable 4 -----------------------------------------------------------------------------
 
-MOCKUP_RECORD = ROOT / "reports" / "mockup_data.json"
 MOCKUP_IMAGES = ROOT / "docs" / "entregas" / "img"
+# Deliverable 4 is tagged, so what it quotes and shows is pinned as Deliverable 3's records
+# are: byte-identical copies of its records under entrega-04/, and the mockup's pages and
+# captures where they are, each with its SHA-256 at the tag (ADR-007). The live records may
+# be written again by a later version; these may not change.
+# These are content digests, not credentials: the comments tell the secret scan so.
+FROZEN_4 = {
+    "reports/entrega-04": {
+        # pragma: allowlist nextline secret
+        "clustering_selection.json": "c4e5505a71d9286c92d47e401596ffd64548d15b84b74c7d3d9310a902653eeb",  # noqa: E501
+        # pragma: allowlist nextline secret
+        "clustering_selection.md": "5ca0e163d7805578815f4f2b95b2b6b38d8fe6b1f3e1b227cae4f355d45f3c94",  # noqa: E501
+        # pragma: allowlist nextline secret
+        "er_post_evaluation.json": "7840842e2661cdc209b37d9d6618a3a12eda9a03d048ce3b745f2c82bca310b5",  # noqa: E501
+        # pragma: allowlist nextline secret
+        "er_post_evaluation.md": "ba12d77aee996b4187166465a2571855dfdbbaff362e425b3638e5a604d934df",  # noqa: E501
+        # pragma: allowlist nextline secret
+        "experience_profile.md": "6673172d2992caf0ac85e36edc572e3489a9a50fcc17e932f6db1fc3ba626b59",  # noqa: E501
+        # pragma: allowlist nextline secret
+        "mockup_data.json": "088fc4976b174ebf65655c54b5ff4324116a50cf10c65d367ae24d636684c4a3",  # noqa: E501
+    },
+    "data/manifests/entrega-04": {
+        # pragma: allowlist nextline secret
+        "pipeline_bronze.json": "d41a6d8f454f40cab7e4b9668bc9896abcce67da7a94b30c4dd76561562c00b1",  # noqa: E501
+        # pragma: allowlist nextline secret
+        "resolution_bronze.json": "fe67d09b0a34e27647445b141fbd4f6ce20eeaa2239230ebda184a2100a915f8",  # noqa: E501
+    },
+    "docs/mockup": {
+        # pragma: allowlist nextline secret
+        "centro.html": "164086e3f9ad8ac93fdb25739d7181dfb6603782535cf8a642b17f63a480e383",  # noqa: E501
+        # pragma: allowlist nextline secret
+        "index.html": "88e3bba3d2c2a447d2937bbf88e01e113966b631883b918115e626d2904b2d9f",  # noqa: E501
+        # pragma: allowlist nextline secret
+        "indicacion-desconocida.html": "84c2f5ac2cd65f410ed3450b589d946dabdd74194a6ac2770b4791296627229c",  # noqa: E501
+        # pragma: allowlist nextline secret
+        "preseleccion.csv": "25a5d291bd2c1a2e86a2be7560289ae4ad7472d0275ce8043096b9d2850c9a6c",  # noqa: E501
+        # pragma: allowlist nextline secret
+        "resultados.html": "2f4eeb6ae5e3f108e25c98f44b13c010eb92492f4ff87c30a00adf82abafde5a",  # noqa: E501
+        # pragma: allowlist nextline secret
+        "sin-resultados.html": "b33f06386e71337342555562257c5fca62451488e46c5ffd5ac1f20433cd579c",  # noqa: E501
+        # pragma: allowlist nextline secret
+        "siteforge.css": "96b3e2cb7892e5acc97a2e15244bff2b1bdc5ad44846c61d6f30af2caf03f8e2",  # noqa: E501
+    },
+    "docs/entregas/img": {
+        # pragma: allowlist nextline secret
+        "04_capturas.json": "7e2e82f3887d2c7243650b9044551cc2ea2afe3e9e65cb08f17e30d451625a6f",  # noqa: E501
+        # pragma: allowlist nextline secret
+        "04_detalle_de_centro.png": "4b5dc1e5ebbcb54b1916b8e85159c9809fae606585e4805709afc7e75a1492e6",  # noqa: E501
+        # pragma: allowlist nextline secret
+        "04_indicacion_desconocida.png": "ee494a7327092ba394402b205004e79d1dc4e57b823715d74740770bf3e196e2",  # noqa: E501
+        # pragma: allowlist nextline secret
+        "04_inicio.png": "7f1da81eb1fb5f6f251b68854c69b662ae0b1db3982ad59af7e8f6e06dd576fa",  # noqa: E501
+        # pragma: allowlist nextline secret
+        "04_pantalla_principal.png": "4c3006819574b21dbe0b1253c0a4a3114d12e675f4365ef61af4043fbe27106f",  # noqa: E501
+        # pragma: allowlist nextline secret
+        "04_sin_resultados.png": "06f62e1c2b3759c2c6ec60c9fa312249ef680b965c2dda8a185bff660781c764",  # noqa: E501
+    },
+}
+FROZEN_4_FILES = {
+    f"{folder}/{name}": digest
+    for folder, files in FROZEN_4.items()
+    for name, digest in files.items()
+}
+RECORDS_4 = tuple(
+    ROOT / path for path in FROZEN_4_FILES if "/entrega-04/" in path and path.endswith(".json")
+)
+
+
+@pytest.mark.parametrize(("path", "digest"), sorted(FROZEN_4_FILES.items()))
+def test_what_deliverable_4_quotes_and_shows_is_that_of_its_tag(path: str, digest: str) -> None:
+    assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == digest
+
+
+def _frozen_4_figures() -> set[str]:
+    """Return every figure of Deliverable 4's frozen records, in each form it may be quoted."""
+    figures: set[str] = set()
+    for path in RECORDS_4:
+        if path.with_suffix(".md").exists():
+            figures |= set(_numbers(path.with_suffix(".md"), thousands=",", decimal="."))
+        for leaf in _leaves(json.loads(path.read_text(encoding="utf-8"))):
+            if isinstance(leaf, bool) or leaf is None:
+                continue
+            if isinstance(leaf, int):
+                figures.add(str(leaf))
+            elif isinstance(leaf, float):
+                figures |= {str(abs(leaf)), f"{abs(leaf):.3f}", f"{abs(leaf):.2f}"}
+                figures.add(f"{leaf * 100:.1f}")
+    return figures
 
 
 def test_deliverable_4_keeps_to_2000_words() -> None:
@@ -408,20 +494,11 @@ def test_deliverable_4_keeps_to_2000_words() -> None:
 def test_every_figure_of_deliverable_4_is_in_a_committed_record(
     document: Path, thousands: str, decimal: str
 ) -> None:
-    # Its sources: the mockup's record, version 2's records and the pipeline manifest, and,
-    # for what it recalls of Deliverable 3, that deliverable's frozen records.
-    recorded = _record_figures() | _live_figures()
-    for path in (MOCKUP_RECORD, ROOT / "data" / "manifests" / "pipeline_bronze.json"):
-        for leaf in _leaves(json.loads(path.read_text(encoding="utf-8"))):
-            if isinstance(leaf, bool) or leaf is None:
-                continue
-            if isinstance(leaf, int):
-                recorded.add(str(leaf))
-            elif isinstance(leaf, float):
-                recorded |= {f"{leaf:.3f}", f"{leaf:.2f}", f"{leaf * 100:.1f}"}
+    # Its sources, as they stood at its tag: the mockup's record, version 2's records and
+    # the manifests; and, for what it recalls of Deliverable 3, that deliverable's own.
     quoted = _numbers(document, thousands=thousands, decimal=decimal)
     figures = {n for n in quoted if "." in n or int(n) > 100}
-    assert figures - recorded - RECORDED_ELSEWHERE == set()
+    assert figures - _frozen_4_figures() - _record_figures() - RECORDED_ELSEWHERE == set()
 
 
 @pytest.mark.parametrize("document", [SPANISH_4, ENGLISH_4], ids=["spanish", "english"])
