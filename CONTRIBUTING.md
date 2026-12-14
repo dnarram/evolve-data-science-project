@@ -77,10 +77,11 @@ These rules hold for every change. The plan in `docs/plan/` cites them by name.
   or method not prefixed with `_`. Docstrings describe purpose, parameters and return
   value, concisely.
 - **English everywhere**: source code, comments, docstrings, commit messages, names of
-  variables, functions, tables and columns, and general documentation. The only exception
-  is `docs/entregas/`, which holds the Spanish-language academic deliverables. A submitted
-  deliverable is immutable: it is not translated, edited or renamed. A new deliverable is
-  created there only when a phase file orders it.
+  variables, functions, tables and columns, and general documentation. There are two
+  exceptions. `docs/entregas/` holds the Spanish-language academic deliverables. The text
+  a user reads in the front end's templates is Spanish (ADR-018); their identifiers and
+  comments stay in English. A submitted deliverable is immutable: it is not translated,
+  edited or renamed. A new deliverable is created there only when a phase file orders it.
 - **Registry data is never versioned.** Extracts and derived data files (CSV, Parquet,
   JSONL, archives) are never committed; only the code that downloads and builds them is.
   The documented exceptions are small and listed in ADR-007: `data/annotations/`,
@@ -97,6 +98,9 @@ These rules hold for every change. The plan in `docs/plan/` cites them by name.
 - **Reproducibility is required.** Anyone must be able to clone the repository, follow the
   README and reproduce the results: pinned dependencies, deterministic seeds and documented
   steps, never an ad hoc local setup.
+- **The interface holds no business logic.** Pure functions in `siteforge.api.views` turn
+  tables into plain data and the templates only render them. The other rules of the front
+  end are ADR-018.
 - **Abstractions stay minimal**: no premature generalization, no unused feature flag, no
   speculative configuration for a hypothetical future requirement.
 

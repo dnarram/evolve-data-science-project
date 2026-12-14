@@ -3,8 +3,9 @@
 > **Status: reduced by ADR-013 — to be rewritten before it runs.** Three things stay in
 > scope: resolving a name to a site, listing the sites with experience in an indication
 > with their NCT identifiers, and returning one site. `/recommend`, predicted rates, the
-> portfolio and cost inputs described below are future work. Do not execute this file as
-> written.
+> portfolio and cost inputs described below are future work. Since ADR-013's amendment of
+> 2026-12-14 the service also serves the pages of the minimal front end, from the views and
+> templates of phase 124 (ADR-018). Do not execute this file as written.
 
 ## Goal
 

@@ -2,8 +2,8 @@
 
 > **Status: reduced by ADR-013 — to be rewritten before it runs.** Packaging covers the
 > reduced API only: a `Dockerfile`, a Compose file with the `api` service, and the README.
-> There is no database, no UI service and no AACT download. Do not execute this file as
-> written.
+> There is no database, no separate UI service and no AACT download: the API serves its
+> own pages (ADR-018). Do not execute this file as written.
 
 ## Goal
 

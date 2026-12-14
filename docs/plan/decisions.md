@@ -451,6 +451,17 @@ On `main`, a write-once record is recorded again only by a later version, from t
 inputs and an empty store, in its own commit that says why. `reports/er_evaluation.json` is
 never recorded again: a later evaluation is appended to its runs (ADR-006).
 
+**Amended 2026-12-14 — the mockup's data.** The mockup of Deliverable 4 shows real
+product output. Three more kinds of small file are committed, on the same reasoning:
+
+- `reports/mockup_data.json`, a bounded record: about ten sites with a few NCT identifiers
+  each, and one site's detail;
+- the static pages and the shortlist file rendered from it, under `docs/mockup/`;
+- their captures, under `docs/entregas/img/`.
+
+They carry the attribution of ADR-014, withhold titled names (ADR-015) and are read by eye
+before they are committed. The examples are chosen by rule, never by hand.
+
 ---
 
 ## ADR-008 — Temporal split, never random
@@ -681,14 +692,16 @@ Three candidates are fixed before any of them is measured:
 In all three, the campus dictionary is applied after clustering, as in version 1. B2, the
 normalized key of Deliverable 2, is reported beside them as a reference, not a candidate.
 
-**The choice uses the train side only.** The cohort's names are clustered whole; test-side
+**The choice uses the train side only** *(the rule is replaced by the amendment of
+2026-12-14 below)*. The cohort's names are clustered whole; test-side
 names enter without their labels. Each candidate is then scored end to end on the
 train-side pairs of `name_pairs`: pairwise precision, recall and F1, with the number of
 sites and the spellings of the largest. The candidate with the highest F1, rounded to three
 decimals, is chosen; a tie goes to the simpler, in the order C0, C1, C2. If C0 is chosen,
 version 2 changes nothing and says so.
 
-**Then the test side, already seen.** The chosen clustering is evaluated as run 2 of
+**Then the test side, already seen** *(replaced by the amendment of 2026-12-14 below: no
+run is appended)*. The chosen clustering is evaluated as run 2 of
 `reports/er_evaluation.json` (`--rerun`, ADR-006), beside run 1, which stays. The pairwise
 figures repeat run 1's, because the classifier is the same; the end-to-end figures are new.
 They are reported with their intervals as measured on a test side already seen. No success
@@ -706,6 +719,95 @@ test side.
 - **The phases added since the classification above.** Phases 74, 76, 78, 85, 92 and 115
   are core: the model and its evaluation, and Deliverable 3. Phases 116, 117 and 119 are
   core too: version 2.
+
+**Amended 2026-12-14 — the product's site key, its uncertainty, and a minimal front end.**
+Deliverable 4 asks for the design of the front end, and the final project for a working
+MVP. A front end cannot show the sites of version 1. This amendment fixes what the product
+will show, before any candidate is measured. It replaces the two paragraphs marked above
+in the amendment of 2026-12-13; the definitions of C0, C1 and C2 stand.
+
+It is written knowing version 1's results: end to end on the test side, C0 reached a
+precision of 0.050 and B2 an F1 of 0.332 (`reports/er_evaluation.md`), and one site
+gathered 3,255 spellings. So it is not a pre-registration in the strict sense. Every
+document that quotes its outcome says so.
+
+*The candidates*, from the simplest: B2, C0, C1 and C2. B2 is the normalized name of
+Deliverable 2 used as the key, with no clustering and no campus dictionary.
+
+*The choice, on the train side only.*
+
+- The cohort's names are resolved whole; test-side names enter without their labels.
+- Each candidate is scored end to end on the train-side pairs of `name_pairs`: pairwise
+  precision, recall and F1.
+- A candidate is **eligible** only if its precision is at least B2's minus 0.05.
+  - The margin is not a new number. It is 1 minus the guard level of 0.95 that this ADR
+    fixed before any name was annotated.
+  - It also equals the shortfall of the classifier's own out-of-fold precision (0.950,
+    `reports/training.json`).
+  - In words: a clustering may not add false merges to those the classifier already makes.
+- B2 is always eligible. Among the eligible, the highest F1 at three decimals is chosen; a
+  tie goes to the simpler. If no clustering is eligible, B2 is chosen.
+
+The clusterings are scored on pairs the classifier was fitted on, and B2 is not. That bias
+favours the clusterings, and the record says so.
+
+*Reported with the choice, deciding nothing:* for each candidate, the largest site's share
+of the named spellings and of the site–trial rows. After the choice, the author reads the
+chosen key's shares against B2's before anything else runs.
+
+*The test side.* No run is added to `reports/er_evaluation.json`, which keeps its single
+run. The test-side figures of the chosen key are a **post-evaluation analysis**. They go in
+their own record, `reports/er_post_evaluation.{json,md}`, labelled as computed on a test
+side already seen, and are never mixed with the evaluation's tables. No success criterion
+is set for them.
+
+*Two signals of uncertainty.* They use one constant that already exists, the champion's
+strict threshold (0.60). It is not tuned after the signals are measured.
+
+- **`strict_groups`**, per site: the number of groups its names fall into when only links
+  at or above the strict threshold are followed, before the campus dictionary. A site with
+  more than one is flagged as a possible mixture.
+- **`site_links`**, a table: the pairs of distinct sites joined by at least one pair of
+  names scoring at or above the strict threshold, and not merged. These are possible
+  unmerged variants. Their trials are never added together.
+
+What each signal means depends on the chosen key:
+
+- **Under a clustering**, the first signal is the relevant one. The second holds what the
+  clustering left apart.
+- **Under B2**, the first is always 1 and is not shown. The second is the real
+  uncertainty: a hospital split across keys. Every count is then a lower bound.
+- **Under B2 the trained model stays in the product**: it proposes the unmerged variants,
+  scores two names on request, and measures what merging would add.
+
+Both signals are measured when the key is chosen, on the train side only:
+
+- the precision of the pairs inside flagged sites against unflagged ones;
+- the share of `site_links` between train-side names that join one annotated site.
+
+If a signal does not separate, the deliverable says so.
+
+*What the table of sites says.* This is fixed here too, for both outcomes.
+
+- **Order.** By number of trials, descending; ties alphabetical.
+- **No rank column.** A rank would claim a precision that neither key has. The table is
+  labelled "ordered by demonstrated trials; not a ranking of sites".
+- **Under B2.** The count is headed "at least", with the caution "a hospital written in
+  several ways appears in several rows; see its possible unmerged variants".
+- **Under a clustering.** The caution is "each count depends on which names the model has
+  joined; see each site's spellings".
+
+*A minimal front end enters the MVP.*
+
+- **One flow.** An indication and, optionally, a phase; the sites with their evidence; one
+  site's detail.
+- **When.** It is designed in Deliverable 4 (phases 124 and 125) and implemented for the
+  final project. Phase 160, a front-end phase and phase 180 are rewritten before they run.
+- **What stays out.** A map, recruitment prediction, a portfolio, and Streamlit in the
+  stack.
+- **Phase 170.** `docs/plan/future/phase-170-ui.md` is superseded by this amendment and
+  is not executed.
+- **Rules.** The rules that bind the front end's code are ADR-018.
 
 **Resuming recruitment prediction** requires solving three problems first:
 
@@ -993,3 +1095,73 @@ fixed in version 2 (phase 116):
   - The blocking recall that the evaluation computes inline duplicates a tested function.
   - Three tests print a report but assert nothing.
   - `entity_resolution/__init__` still describes the package as unbuilt.
+
+**Amended 2026-12-14 — a post-evaluation analysis, not a second run.** ADR-013, as amended
+on 2026-12-14, replaces "run 2" above.
+
+- **The evaluation record.** It holds one run and no run is appended to it for version 2.
+  `--rerun` remains for a corrected label, as ADR-006 allows.
+- **The post-evaluation analysis.** The test-side figures of the product's chosen site key
+  are computed once and written to `reports/er_post_evaluation.{json,md}`, labelled as
+  made on a test side already seen. Their pairwise part must equal the evaluation's,
+  because the classifier is the same.
+- **The freeze.** The code under `src/siteforge/entity_resolution/` is frozen from the
+  train-side choice of the key to that analysis, and from then on.
+- **The champion.** It is unchanged: registry version 2.
+
+---
+
+## ADR-018 — The front end: the rules that bind its code
+
+**Context.** ADR-013, amended on 2026-12-14, brings a minimal front end into the MVP. The
+brief of Deliverable 4 asks for its design and its reasons; the reasons are the
+deliverable's. This ADR holds only the rules that the mockup and, later, the application
+must obey, so that a test or a review can check them.
+
+**Decision.**
+
+- **Evidence first.** Every row of sites carries NCT identifiers, each linked to
+  `https://clinicaltrials.gov/study/<nct_id>`. A count shown without its evidence is a
+  defect.
+- **Cautions are always visible.** Three one-line cautions sit above the results:
+  experience is not performance; what a site is under the chosen key (ADR-013); the cohort
+  is partial, with its coverage. Their full text is on the same page, never behind a
+  control that hides it.
+- **No rank, and an honest order.** The table of sites follows ADR-013: ordered by
+  trials, labelled as not a ranking, with the count read as "at least" under B2.
+- **Uncertainty is text.** A flag is a word and a symbol, never colour alone. A site's
+  detail lists its spellings and its possible unmerged variants, so that a reader who
+  knows the hospitals can judge.
+- **No business logic in the interface.** Pure functions in `siteforge.api.views` turn
+  tables into plain data, and the templates only render them. The application of the
+  final project serves the same functions and templates.
+- **Titled names are withheld everywhere** (ADR-015): the name, the identifier, the
+  spellings and any link. A withheld site has no detail page.
+- **Attribution on every page** (ADR-014): the source, the date ClinicalTrials.gov
+  processed the data, and the modifications.
+- **One language, Spanish.**
+  - The text a user reads in the templates is Spanish. This is the one exception to
+    English in code, and `CONTRIBUTING.md` states it.
+  - Identifiers, comments and tests stay in English.
+  - MeSH terms are shown in English, as the registry gives them, and the page says so.
+- **Plain pages.**
+  - No JavaScript: native controls, rendered on the server.
+  - The address carries the query, so a result is deterministic and can be shared.
+- **Readable.**
+  - Text meets WCAG AA contrast, and a test computes it from the style sheet's colours.
+  - Every control works from the keyboard.
+  - The palette is that of `siteforge.datasets.figures`. No logo.
+- **One chart.** The bar of the trial count in each row. There is no time series, because
+  the cohort keeps only trials whose actual enrollment is reported (ADR-002), so recent
+  years are under-represented and would read as a decline. There is no map, because
+  coordinates are municipal centroids (ADR-004).
+- **Errors say what to do.**
+  - An unknown term gets a message beside the field, and the text typed is kept.
+  - No result gets the number of sites without the phase filter.
+  - A failure gets a plain page.
+- **Not tested with users.** The design rests on the author's experience in
+  clinical-trial operations, and every document says so.
+
+**Consequences.** The mockup is the first rendering of the product, not a drawing of it:
+its views and templates are the ones the final project serves. A change to what the page
+shows starts here.
