@@ -73,7 +73,7 @@ Every decision is recorded as a short ADR in
 | The single evaluation on the test side | Done — [`reports/er_evaluation.md`](reports/er_evaluation.md) |
 | Batch inference with the registered model | Built — `scripts/predict_pairs.py` |
 | Resolved sites of the cohort and the experience profile | Run — [example](reports/experience_profile.md); end to end, the clustering still chains hospitals |
-| Version 2: the site key the product shows, chosen on the train side | Code built; not run yet ([ADR-013](docs/plan/decisions.md)) |
+| Version 2: the site key the product shows, chosen on the train side | Chosen — [record](reports/clustering_selection.md): average linkage (C2), with a train-side precision of 0.991 and recall of 0.626 end to end. Its test-side analysis and the new resolution are not run yet ([ADR-013](docs/plan/decisions.md)) |
 | Front end: views and page templates, in Spanish | Built and tested on invented hospitals (`src/siteforge/api/`); no page is served yet ([ADR-018](docs/plan/decisions.md)) |
 
 ### Measured so far
@@ -298,7 +298,7 @@ The scripts under `scripts/` are thin entry points; all logic is in the package:
 | `predict_pairs.py` | Scores a CSV of name pairs with the registry's champion, in batch |
 | `run_er_evaluation.py` | Evaluates once on the test side. It refuses a second run without `--rerun "reason"`; `--verify` reproduces it and writes nothing. `--analysis` computes, once, the test-side figures of the chosen site key as a post-evaluation analysis in its own record; not run yet |
 | `build_experience_profile.py` | Resolves the cohort's names into sites with the champion, in `data/resolved/`, and compares the result with the resolution manifest; `--record` wrote that manifest and the profile example, once |
-| `select_clustering.py` | Resolves the cohort under four site keys and applies the rule of ADR-013 on the train-side pairs; `--record` writes `reports/clustering_selection.json`, once. Not run yet |
+| `select_clustering.py` | Resolves the cohort under four site keys and applies the rule of ADR-013 on the train-side pairs; `--record` wrote `reports/clustering_selection.json`, once; without it, it reproduces that record |
 | `build_fixtures.py` | Built the frozen test fixture; it refuses to rebuild it without `--refreeze` |
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the project's rules and the pull-request
