@@ -22,6 +22,7 @@ from siteforge.entity_resolution.annotation import (
     names_with_side,
 )
 from siteforge.entity_resolution.classifier import PairClassifier, training_fingerprint
+from siteforge.entity_resolution.records import differences
 from siteforge.entity_resolution.similarity import baseline_same_site
 from siteforge.ingestion.quality import withhold_person_names
 from siteforge.ingestion.report import markdown_table
@@ -37,6 +38,9 @@ MET: Final[str] = "met"
 HIGHER_NOT_SHOWN: Final[str] = "higher, not shown"
 NOT_MET: Final[str] = "not met"
 NOT_MEASURABLE: Final[str] = "not measurable"
+# What every table of the post-evaluation analysis says of itself (ADR-017).
+ANALYSIS_LABEL: Final[str] = "post-evaluation analysis, on a test side already seen"
+END_TO_END: Final[str] = "end_to_end"
 
 
 def held_out_pairs(name_pairs: pd.DataFrame) -> pd.DataFrame:
@@ -690,18 +694,125 @@ def pairwise_part(entry: Mapping[str, Any]) -> dict[str, Any]:
         The model, the champion, the counts, the four pairwise systems with their intervals,
         masked detection, coverage and the verdict.
     """
-
-    def pairwise(quantity: str) -> bool:
-        return not quantity.startswith("end_to_end") and "_minus_end_to_end" not in quantity
-
     kept = {
         key: entry[key]
         for key in ("model", "champion", "seed", "n_resamples", "counts", "masked", "coverage")
     }
-    kept["systems"] = [row for row in entry["systems"] if row["system"] in SYSTEMS]
-    kept["intervals"] = [row for row in entry["intervals"] if pairwise(row["quantity"])]
+    kept.update(pairwise_figures(entry))
     kept["verdict"] = entry["verdict"]
     return kept
+
+
+def pairwise_figures(entry: Mapping[str, Any]) -> dict[str, Any]:
+    """Return the four pairwise systems of an entry, by stratum, with their intervals.
+
+    Args:
+        entry: An entry of the evaluation record, or a post-evaluation analysis.
+
+    Returns:
+        ``systems`` and ``intervals``, without any end-to-end row.
+    """
+
+    def pairwise(quantity: str) -> bool:
+        return not quantity.startswith(END_TO_END) and f"_minus_{END_TO_END}" not in quantity
+
+    return {
+        "systems": [row for row in entry["systems"] if row["system"] in SYSTEMS],
+        "intervals": [row for row in entry["intervals"] if pairwise(row["quantity"])],
+    }
+
+
+def post_evaluation_record(
+    name_pairs: pd.DataFrame,
+    classifier: PairClassifier,
+    clusters: Mapping[str, str],
+    selection: Mapping[str, Any],
+    champion: Mapping[str, Any],
+    n_resamples: int,
+    seed: int,
+) -> dict[str, Any]:
+    """Return the test-side figures of the product's site key: a post-evaluation analysis.
+
+    This is not an evaluation run. The key was chosen on the train side, by a rule written
+    after the single evaluation was read, so these figures are computed on a test side
+    already seen and carry no verdict (ADR-013 and ADR-017, amended 2026-12-14). The four
+    pairwise systems are computed again only so that they can be checked against the
+    evaluation's: the classifier is the same.
+
+    Args:
+        name_pairs: The Gold table of the same name.
+        classifier: The trained classifier; its fingerprint must match ``name_pairs``.
+        clusters: The cohort's names resolved under the chosen key.
+        selection: The record of the choice, from ``reports/clustering_selection.json``.
+        champion: The champion's ``version``, ``role`` and ``family``, and the classifier's
+            ``model_version``, from the registry snapshot.
+        n_resamples: Resamples of the site bootstrap; the evaluation's.
+        seed: Its seed; the evaluation's.
+
+    Returns:
+        The label, the key, the model and the champion, and each system by pair stratum
+        with its intervals; the chosen key end to end is the system ``end_to_end``.
+
+    Raises:
+        ValueError: if the model is stale, or the key was chosen with another scorer or on
+            other train-side pairs.
+    """
+    check_fingerprint(classifier, name_pairs)
+    chosen_with = selection["scorer"]["version"]
+    if chosen_with != champion.get("version"):
+        raise ValueError(
+            f"the site key was chosen with registry version {chosen_with}, but the champion "
+            f"is version {champion.get('version')}"
+        )
+    if selection["training_fingerprint"] != classifier.training_fingerprint:
+        raise ValueError("the site key was chosen on other train-side pairs than the model's")
+    pairs = predict_systems(held_out_pairs(name_pairs), classifier)
+    pairs[END_TO_END] = system_same_site(pairs, clusters).to_numpy()
+    systems = [*SYSTEMS, END_TO_END]
+    results = pd.concat(
+        [evaluate_by_stratum(pairs, s).assign(system=s) for s in systems], ignore_index=True
+    )
+    return {
+        "label": ANALYSIS_LABEL,
+        "key": selection["chosen"],
+        "model": {
+            "version": champion.get("model_version"),
+            "family": classifier.family,
+            "threshold": classifier.threshold,
+            "strict_threshold": classifier.strict_threshold,
+            "training_fingerprint": classifier.training_fingerprint,
+        },
+        "champion": {key: champion.get(key) for key in ("version", "role", "family")},
+        "seed": seed,
+        "n_resamples": n_resamples,
+        "systems": results[list(_SYSTEMS)].to_dict(orient="records"),
+        "intervals": site_bootstrap(pairs, systems, n_resamples, seed).to_dict(orient="records"),
+    }
+
+
+def pairwise_changes(evaluation: Mapping[str, Any], analysis: Mapping[str, Any]) -> list[str]:
+    """Return how the pairwise part of an analysis differs from the evaluation's.
+
+    Args:
+        evaluation: The entry of the single evaluation.
+        analysis: Output of :func:`post_evaluation_record`, made canonical.
+
+    Returns:
+        One line per difference in the model's identity, the seed, the resamples or the
+        four pairwise systems with their intervals; empty when the analysis measured the
+        same classifier on the same pairs.
+    """
+    identity = ("version", "family", "threshold", "strict_threshold", "training_fingerprint")
+
+    def part(entry: Mapping[str, Any]) -> dict[str, Any]:
+        return {
+            "model": {key: entry["model"][key] for key in identity},
+            "seed": entry["seed"],
+            "n_resamples": entry["n_resamples"],
+            **pairwise_figures(entry),
+        }
+
+    return differences(part(evaluation), part(analysis))
 
 
 def _figure(value: Any) -> str:
@@ -744,6 +855,64 @@ def _table(
                 cells[key] = _figure(value)
         shown.append(cells)
     return markdown_table(pd.DataFrame(shown))
+
+
+def render_post_evaluation(record: Mapping[str, Any]) -> str:
+    """Render the post-evaluation analysis as Markdown, its label above every table.
+
+    Args:
+        record: Output of :func:`post_evaluation_record`, as built or as read from its file.
+
+    Returns:
+        The report. Figures have three decimals; one that cannot be computed reads "n/a".
+    """
+    model, champion, key = record["model"], record["champion"], record["key"].upper()
+    label = ANALYSIS_LABEL[0].upper() + ANALYSIS_LABEL[1:]
+    end_to_end = [row for row in record["systems"] if row["system"] == END_TO_END]
+    its_intervals = [row for row in record["intervals"] if END_TO_END in row["quantity"]]
+    pairwise = pairwise_figures(record)
+    lines = [
+        f"# The product's site key on the test side — {ANALYSIS_LABEL}",
+        "",
+        "Generated by `scripts/run_er_evaluation.py --analysis`. Do not edit by hand.",
+        "",
+        "## What this is, and what it is not",
+        "",
+        "- **This is not the evaluation.** The test side was evaluated once, and that "
+        "evaluation is `reports/er_evaluation.md`. Nothing here replaces or extends it.",
+        f"- The site key, {key}, was chosen on the train side "
+        "(`reports/clustering_selection.md`) by a rule written after the evaluation had been "
+        "read. So every figure below is computed on a test side already seen.",
+        "- No success criterion is set for these figures, and none is claimed.",
+        f"- Classifier: family `{model['family']}`, registry version {model['version']}, "
+        f"threshold {model['threshold']:.2f}. Champion: version {champion['version']} "
+        f"(`{champion['family']}`, {champion['role']}).",
+        "",
+        f"## The key {key}, end to end",
+        "",
+        f"*{label}.* Blocking, the scorer, the key {key} and, for a clustering, the campus "
+        "dictionary together.",
+        "",
+        _table(end_to_end, _SYSTEMS),
+        "",
+        f"*{label}.* Intervals from {record['n_resamples']} site resamples (2.5–97.5 %); "
+        "`model_minus_end_to_end_f1` is the pairwise classifier's F1 minus the key's.",
+        "",
+        _table(its_intervals, _INTERVALS),
+        "",
+        "## The pairwise systems, to check against the evaluation",
+        "",
+        f"*{label}.* These rows are computed again only to be compared: the script refuses "
+        "to write this report unless they equal the evaluation's.",
+        "",
+        _table(pairwise["systems"], _SYSTEMS),
+        "",
+        f"*{label}.*",
+        "",
+        _table(pairwise["intervals"], _INTERVALS),
+        "",
+    ]
+    return "\n".join(lines)
 
 
 def render_report(runs: Sequence[Mapping[str, Any]]) -> str:

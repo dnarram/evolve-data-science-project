@@ -4,6 +4,7 @@ Usage:
     uv run python scripts/run_er_evaluation.py                     # the single evaluation
     uv run python scripts/run_er_evaluation.py --verify            # reproduce it; write nothing
     uv run python scripts/run_er_evaluation.py --rerun "<reason>"  # a second evaluation
+    uv run python scripts/run_er_evaluation.py --analysis          # the product's site key
 
 The first run writes ``reports/er_evaluation.json``, the record, and its Markdown rendering.
 It needs the trained classifier, the registry snapshot that says which version is champion
@@ -17,7 +18,14 @@ which the record keeps.
 ``--verify`` is a reproduction, not a second evaluation: it recomputes with the frozen
 inputs, compares with the last entry of the record — fingerprints, counts and threshold
 exactly, metrics within 0.01 — and writes nothing. Without the cohort's tables it checks the
-pairwise part only and says what it skipped. All logic lives in
+pairwise part only and says what it skipped.
+
+``--analysis`` is not an evaluation either (ADR-017, amended 2026-12-14). It computes the
+test-side figures of the product's site key, the one ``scripts/select_clustering.py`` chose
+on the train side, and writes them once to ``reports/er_post_evaluation.json`` and its
+rendering, labelled as a post-evaluation analysis on a test side already seen. The
+evaluation's record is not touched. It stops if its pairwise figures are not the
+evaluation's; with the analysis in place, it compares and writes nothing. All logic lives in
 ``siteforge.entity_resolution.evaluate``.
 """
 
@@ -42,8 +50,9 @@ from siteforge.entity_resolution.annotation import (
 from siteforge.entity_resolution.blocking import candidate_pairs, name_records
 from siteforge.entity_resolution.campus_aliases import load_campus_dictionary
 from siteforge.entity_resolution.classifier import PairClassifier
-from siteforge.entity_resolution.cluster import resolve_sites
+from siteforge.entity_resolution.cluster import Scorer, resolve_sites
 from siteforge.entity_resolution.evaluate import (
+    ANALYSIS_LABEL,
     RESAMPLES,
     blocking_kept,
     check_fingerprint,
@@ -51,6 +60,9 @@ from siteforge.entity_resolution.evaluate import (
     comparable,
     evaluation_record,
     held_out_pairs,
+    pairwise_changes,
+    post_evaluation_record,
+    render_post_evaluation,
     render_report,
 )
 from siteforge.entity_resolution.records import canonical, differences, read_record, write_record
@@ -60,6 +72,9 @@ from siteforge.entity_resolution.similarity import BaselineScorer
 # whichever directory the script runs from (phase 74).
 ROOT = Path(__file__).resolve().parents[1]
 RECORD = ROOT / "reports" / "er_evaluation.json"
+# The record of the site key's choice, and the analysis of that key on the test side.
+SELECTION = "clustering_selection.json"
+ANALYSIS = "er_post_evaluation.json"
 BASELINE = "baseline"
 
 
@@ -88,6 +103,30 @@ def _champion(registry: dict[str, Any], classifier: PairClassifier) -> dict[str,
     }
 
 
+def _write_or_compare(
+    analysis: dict[str, Any], evaluated: dict[str, Any], analysis_path: Path
+) -> None:
+    """Write the post-evaluation analysis once; with one in place, compare and write nothing."""
+    changed = pairwise_changes(evaluated, analysis)
+    if changed:
+        lines = "\n".join(f"  {line}" for line in changed)
+        sys.exit(
+            f"Stopped: the pairwise figures are not the evaluation's; nothing written:\n{lines}"
+        )
+    if analysis_path.exists():
+        found = differences(read_record(analysis_path), analysis)
+        if found:
+            lines = "\n".join(f"  {line}" for line in found)
+            sys.exit(f"Not reproduced; nothing written:\n{lines}")
+        print(f"Reproduced {analysis_path}; nothing written.")
+        return
+    print(f"Wrote {write_record(analysis, analysis_path)}")
+    report = analysis_path.with_suffix(".md")
+    report.write_text(render_post_evaluation(analysis), encoding="utf-8")
+    print(f"Wrote {report}")
+    print(f"Site key {analysis['key'].upper()}: {ANALYSIS_LABEL}; the evaluation is untouched.")
+
+
 def main() -> None:
     """Check the inputs, evaluate, and write the record or compare with it."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -101,10 +140,24 @@ def main() -> None:
     parser.add_argument("--fixture", type=Path, default=Path("tests/fixtures/er_cases.json"))
     parser.add_argument("--rerun", help="why the test side is evaluated again")
     parser.add_argument("--verify", action="store_true", help="compare with the record only")
+    parser.add_argument(
+        "--analysis", action="store_true", help="post-evaluation analysis of the chosen site key"
+    )
     args = parser.parse_args()
 
     record_path = args.reports / RECORD.name
-    if args.verify:
+    selection_path = record_path.with_name(SELECTION)
+    if args.analysis:
+        if args.rerun or args.verify:
+            sys.exit("Refused: --analysis is neither an evaluation nor its verification")
+        if not record_path.exists():
+            sys.exit(f"Blocked: {record_path} not found; the analysis comes after the evaluation")
+        if not selection_path.exists():
+            sys.exit(
+                f"Blocked: {selection_path} not found; choose the site key first: "
+                "`scripts/select_clustering.py --record`"
+            )
+    elif args.verify:
         if args.rerun:
             sys.exit("Refused: --verify compares and writes nothing; it takes no --rerun")
         if not record_path.exists():
@@ -162,6 +215,34 @@ def main() -> None:
         champion = _champion(read_record(args.registry), classifier)
     except ValueError as error:
         sys.exit(f"Refused: {error}")
+
+    if args.analysis:
+        records = name_records(
+            read_valid_table("site_names", cohort["site_names"]),
+            read_valid_table("facility_rows", cohort["facility_rows"]),
+        )
+        scorer: Scorer = classifier
+        if champion["role"] == BASELINE:
+            scorer = BaselineScorer(strict_threshold=champion["strict_threshold"])
+        selection = read_record(selection_path)
+        aliases = load_campus_dictionary(annotations / "campus_dictionary.csv")
+        evaluated = read_record(record_path)["runs"][-1]
+        try:
+            analysis = canonical(
+                post_evaluation_record(
+                    name_pairs,
+                    classifier,
+                    resolve_sites(records, scorer, aliases, linkage=selection["chosen"]),
+                    selection,
+                    champion,
+                    evaluated["n_resamples"],
+                    evaluated["seed"],
+                )
+            )
+        except ValueError as error:
+            sys.exit(f"Refused: {error}")
+        _write_or_compare(analysis, evaluated, record_path.with_name(ANALYSIS))
+        return
 
     blocking, end_to_end = None, None
     if with_cohort:
