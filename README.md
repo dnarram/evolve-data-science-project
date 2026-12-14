@@ -74,7 +74,7 @@ Every decision is recorded as a short ADR in
 | Batch inference with the registered model | Built — `scripts/predict_pairs.py` |
 | Resolved sites of the cohort and the experience profile | Run under the key C2 — [example](reports/experience_profile.md): 921 sites, the largest of 183 spellings; 138 flagged as a possible mixture ([resolution manifest](data/manifests/resolution_bronze.json)) |
 | Version 2: the site key the product shows, chosen on the train side | Chosen — [record](reports/clustering_selection.md): average linkage (C2), with a train-side precision of 0.991 and recall of 0.626 end to end. On the test side already seen, as a [post-evaluation analysis](reports/er_post_evaluation.md) and not an evaluation: precision 0.857, recall 0.495, F1 0.627 end to end. The new resolution is not run yet ([ADR-013](docs/plan/decisions.md)) |
-| Front end: views and page templates, in Spanish | Built and tested on invented hospitals (`src/siteforge/api/`); no page is served yet ([ADR-018](docs/plan/decisions.md)) |
+| Front end: views and page templates, in Spanish | Built (`src/siteforge/api/`), with a static [mockup](docs/mockup/resultados.html) rendered from real output; no page is served yet ([ADR-018](docs/plan/decisions.md)) |
 
 ### Measured so far
 
@@ -150,10 +150,11 @@ Deliberately left out of the MVP, so that one decision can be demonstrated prope
 - **A classifier of trials stopped for insufficient recruitment.**
 - **Choosing a set of sites under count, budget and geographic constraints.**
 
-A minimal front end is in scope, and does not exist yet: one flow, from an indication to
-the sites with their evidence and to one site's detail. It is designed in Deliverable 4
-and implemented for the final project ([ADR-018](docs/plan/decisions.md)). A map, a time
-series and a second language stay out of it.
+A minimal front end is in scope: one flow, from an indication to the sites with their
+evidence and to one site's detail. It is designed in Deliverable 4, with a static
+[mockup](docs/mockup/resultados.html) rendered from real output, and implemented for the
+final project ([ADR-018](docs/plan/decisions.md)). A map, a time series and a second
+language stay out of it.
 
 ---
 
@@ -172,6 +173,7 @@ series and a second language stay out of it.
     ├── entregas/          # Coursework deliverables (Spanish, as submitted)
     ├── en/                # English versions of deliverables
     ├── data/              # Data dictionary
+    ├── mockup/            # The front end's static mockup, rendered from a committed record
     └── plan/              # Phase-by-phase plan and architecture decision records
 ```
 
@@ -297,6 +299,8 @@ The scripts under `scripts/` are thin entry points; all logic is in the package:
 | `run_er_evaluation.py` | Evaluates once on the test side. It refuses a second run without `--rerun "reason"`; `--verify` reproduces it and writes nothing. `--analysis` computed, once, the test-side figures of the chosen site key as a post-evaluation analysis in its own record; it now reproduces that record |
 | `build_experience_profile.py` | Resolves the cohort's names into sites with the champion, in `data/resolved/`, and compares the result with the resolution manifest; `--record` wrote that manifest and the profile example, once |
 | `select_clustering.py` | Resolves the cohort under four site keys and applies the rule of ADR-013 on the train-side pairs; `--record` wrote `reports/clustering_selection.json`, once; without it, it reproduces that record |
+| `make_mockup.py` | Builds the front end's mockup: `--record` wrote `reports/mockup_data.json` and the pages of `docs/mockup/`, once; without it, it checks both and writes nothing |
+| `capture_mockup.py` | Captures the mockup's pages with headless Chrome as the images of Deliverable 4; run by hand |
 | `build_fixtures.py` | Built the frozen test fixture; it refuses to rebuild it without `--refreeze` |
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the project's rules and the pull-request
