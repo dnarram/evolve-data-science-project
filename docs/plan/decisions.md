@@ -1225,3 +1225,16 @@ must obey, so that a test or a review can check them.
 **Consequences.** The mockup is the first rendering of the product, not a drawing of it:
 its views and templates are the ones the final project serves. A change to what the page
 shows starts here.
+
+**Amended 2026-12-14 — for the application of the final project.**
+
+- **Every page says what data it serves.** "Sample of 25 trials" or "full cohort", with
+  the date of the data and the fingerprint of its manifest. The health endpoint says the
+  same.
+- **The sample is announced.** When the application serves the sample, a visible notice
+  says it is a demonstration.
+- **A fourth fixed caution** gives the number of withdrawn trials left out (ADR-013). It
+  is always visible, like the other three.
+- **The mockup of Deliverable 4 does not change.** `docs/mockup/` is pinned by digest. The
+  templates move on, so the test that rendered those pages from the live templates is
+  retired, and the application's pages are tested on their own.
