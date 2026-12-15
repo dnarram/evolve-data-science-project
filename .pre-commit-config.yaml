@@ -13,6 +13,9 @@ repos:
       - id: check-merge-conflict
       - id: check-added-large-files
         args: ["--maxkb=1024"]
+        # The limit keeps data files out by mistake. The thesis's two PDFs are deliverables,
+        # built from their Markdown and checked against it (phase 195).
+        exclude: ^docs/(entregas/06_trabajo_fin_de_master|en/06_masters_thesis)\.pdf$
 
   # Ruff and mypy run from the project environment, so they use exactly the versions
   # pinned in uv.lock and see the installed dependencies' type information.

@@ -1,0 +1,10 @@
+{
+  "docs/en/06_masters_thesis.md": {
+    "markdown_sha256": "0b120ec1c010293a1e18db70b015039195e0deb7edb1da5bae2802fc6d91b2cb",
+    "pdf_sha256": "524c750181205f34150c4e8523072bc6faaaac73d7b9d39bf908002ca0ed0b0a"
+  },
+  "docs/entregas/06_trabajo_fin_de_master.md": {
+    "markdown_sha256": "002ae6c8793169328ace33bfc22b874369e0076995b94df04db252eb9f2dcf05",
+    "pdf_sha256": "a470c0a4ed0df4a1b6f41a3870f1a6a028a2003028ba907763e8b572fd75e526"
+  }
+}
