@@ -6,7 +6,7 @@ and which trials prove it.
 SiteForge reads a cohort of oncology trials from the public
 [ClinicalTrials.gov](https://clinicaltrials.gov) registry. It works out which of the
 registry's inconsistent facility names refer to the same site, with a pair classifier
-trained on hand-annotated names, and reports each site's experience in an indication with
+trained on annotated names, and reports each site's experience in an indication with
 the trial identifiers behind every count. It is the code of a Master's thesis in Data
 Science and AI.
 

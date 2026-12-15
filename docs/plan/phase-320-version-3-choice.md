@@ -34,9 +34,12 @@ tests/...                                      (new tests beside each addition)
   label.
 - **The strict threshold of classifier v3** is read from its calibration, as version 2's
   was.
+- **The signals** (△ by province, ≈ within one province) are candidates like the rest:
+  measured on the chosen system's out-of-fold clusterings, as ADR-021 (point 4) reads them,
+  and chosen by the same rule. Nothing about them is fixed by the exploration.
 - **What the record holds.** For every candidate system: its switches, whether it is
   eligible, and its pooled out-of-fold precision, recall and F1 end to end, by pair
-  stratum. Then the system
+  stratum. The same for each signal. Then the system
   chosen and why; for each veto, the development pairs it keeps apart though labelled one
   site; and the labelled pairs the chosen system gets wrong that version 2 got right, and
   the reverse, for the author to read.

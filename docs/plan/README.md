@@ -22,7 +22,7 @@ The MVP answers one question (ADR-013): *given a protocol (indication and phase)
 Spanish sites have demonstrable experience in similar trials, and which trials prove it?*
 
 It is demonstrated with one metric: pairwise precision, recall and F1 of a supervised pair
-classifier ("are these two names the same site?") on the test side of a hand annotation, by
+classifier ("are these two names the same site?") on the test side of an annotation, by
 stratum, against three baselines — plus the share of facility rows that can be given an
 identity at all.
 
@@ -50,7 +50,7 @@ demo of `future/phase-170-ui.md` is superseded and is not executed.
 - When reality contradicts `decisions.md` — a field differs, a count does not match, a data
   source is unavailable — **stop and report**. Do not improvise a workaround. A decision
   recorded in `decisions.md` can only change by editing `decisions.md` first.
-- Never invent data. If a phase needs a hand-annotated file that does not exist yet, stop.
+- Never invent data. If a phase needs an annotated file that does not exist yet, stop.
 - **The test side of the annotation never trains or tunes anything** (ADR-006). It is
   evaluated once while unseen, in phase 90; version 2's post-evaluation analysis (phase 119)
   is declared as made on a test side already seen, in its own record. The sample, the labels, the split and the campus

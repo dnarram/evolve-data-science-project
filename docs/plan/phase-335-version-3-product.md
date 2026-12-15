@@ -37,7 +37,11 @@ docs/entregas/06_presentacion.pptx and the captures
   - every claim with its source;
   - every figure from a committed record (the tests enforce it);
   - versions 1 and 2 as history, version 3 as the product;
-  - the evaluation's sentence, word for word.
+  - version 3's results: its development figures, validated by site, and the single
+    evaluation with its sentence, word for word; the head of the lists only as an
+    illustration (ADR-021, point 7);
+  - where the labels come from: versions 1 and 2 from an assisted proposal the author
+    accepted, version 3's test from the author alone, without any proposal.
 - **The captures and the presentation** are taken again from the version served.
 
 ## Tasks

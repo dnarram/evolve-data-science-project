@@ -28,6 +28,8 @@ tests/test_version_3_evaluation.py      (new: synthetic annotations)
   with ADR-021's sentence and both systems' precision and recall. No one chooses the
   wording after the run.
 - **Uncertainty**: 1,000 site resamples, seed 42.
+- **A possible bias, declared beside the figures**: the names left out of the draw because
+  the reviews showed them, counted by stratum (phase 315).
 - **Before writing**, the script checks that the annotation is complete and valid, that the
   template's names are unchanged, and that phase 320's record and the registry name the
   same chosen system. On any mismatch it writes nothing.

@@ -20,7 +20,7 @@ Repository: <https://github.com/dnarram/evolve-data-science-project>
 
 Before a clinical trial starts, someone has to decide in which hospitals it will run. In a small sponsor or an academic group, that list usually starts from the sites already known and from questionnaires the sites fill in themselves. The public registry ClinicalTrials.gov says where each trial ran, but it does not identify hospitals: each sponsor writes the name its own way, and one site appears under dozens of spellings.
 
-This thesis builds SiteForge, a product that answers one question: given an oncology indication and, optionally, a phase, which Spanish sites have taken part in similar trials, and which trials prove it. On a cohort of 3,185 trials, a classifier of pairs of names, trained on names the author annotated by hand, decides which spellings refer to the same site, and an average-linkage clustering forms the sites.
+This thesis builds SiteForge, a product that answers one question: given an oncology indication and, optionally, a phase, which Spanish sites have taken part in similar trials, and which trials prove it. On a cohort of 3,185 trials, a classifier of pairs of names, trained on names labelled from an assisted proposal that the author reviewed and accepted, decides which spellings refer to the same site, and an average-linkage clustering forms the sites.
 
 The classifier was evaluated once, on sites it had not seen. Its F1 was 0.723, against 0.628 for the best untrained baseline, and it beat that baseline in the strata of infrequent names with intervals that exclude zero. The whole system, however, failed in its first version: the clustering chained different hospitals together, with an end-to-end precision of 0.050. A second clustering, chosen by a written rule and with the training labels alone, reaches a precision of 0.857 and a recall of 0.495 on test data already seen; these figures have wide intervals, and are presented as a post-evaluation analysis and not as an evaluation. The product resolves 2,810 names into 921 sites and flags its uncertainty on every row.
 
@@ -32,7 +32,7 @@ The result is a web application in a container, reproducible from the repository
 
 Antes de empezar un ensayo clínico hay que decidir en qué hospitales se hará. Quien prepara esa lista en un promotor pequeño o en un grupo académico suele partir de los centros que ya conoce y de cuestionarios que rellenan los propios centros. El registro público ClinicalTrials.gov dice dónde se hizo cada ensayo, pero no identifica los hospitales: cada promotor escribe el nombre a su manera, y un mismo centro aparece con decenas de grafías.
 
-Este trabajo construye SiteForge, un producto que responde a una pregunta: dada una indicación oncológica y, si se quiere, una fase, qué centros españoles han participado en ensayos parecidos y qué ensayos lo acreditan. Sobre una cohorte de 3.185 ensayos, un clasificador de pares de nombres, entrenado con nombres que el autor anotó a mano, decide qué grafías designan el mismo centro, y una agrupación por enlace promedio forma los centros.
+Este trabajo construye SiteForge, un producto que responde a una pregunta: dada una indicación oncológica y, si se quiere, una fase, qué centros españoles han participado en ensayos parecidos y qué ensayos lo acreditan. Sobre una cohorte de 3.185 ensayos, un clasificador de pares de nombres, entrenado con nombres etiquetados a partir de una propuesta asistida que el autor revisó y aceptó, decide qué grafías designan el mismo centro, y una agrupación por enlace promedio forma los centros.
 
 El clasificador se evaluó una sola vez sobre centros que no había visto. Su F1 fue de 0,723, frente a 0,628 de la mejor línea base sin entrenamiento, y la superó en los estratos de nombres poco frecuentes con intervalos que excluyen el cero. El sistema completo, en cambio, falló en su primera versión: la agrupación encadenaba hospitales distintos, con una precisión de extremo a extremo de 0,050. Una segunda agrupación, elegida con una regla escrita y solo con las etiquetas de entrenamiento, alcanza una precisión de 0,857 y una exhaustividad de 0,495 sobre los datos de prueba ya vistos; son cifras con intervalos anchos, que se presentan como análisis posterior y no como evaluación. El producto resuelve 2.810 nombres en 921 centros y señala su incertidumbre en cada fila.
 
@@ -91,7 +91,7 @@ Chapter 9 returns to the five and says how far each is met.
 ### 1.4 Contributions
 
 - A cohort of 3,185 trials with their 21,511 site rows, extracted from the official API and pinned by a fingerprint of its content.
-- A hand annotation of 476 site names, stratified by frequency, with its split by site between training and test.
+- An annotation of 476 site names, stratified by frequency, made from an assisted proposal, with a note for each name, that the author reviewed and accepted, with its split by site between training and test.
 - A pair classifier that beats the informative baselines in a single evaluation, with intervals computed by resampling sites.
 - The measurement of a failure and of its correction: a clustering that chained hospitals together, and a second one, chosen by a written rule, that does not.
 - A web application, with an API, that flags its uncertainty and builds itself from the repository.
@@ -177,7 +177,7 @@ No published and open work was found that resolves the names of the sites of one
 
 The source is the official ClinicalTrials.gov API, in its version 2. It is public, needs no account or key and is updated daily. The project began with AACT, its relational copy, and replaced it with the API in December 2026 because of an access problem with its hosted service; the API offers the same data with no account. The data of this work are those the registry had processed on 9 December 2026.
 
-There are two auxiliary sources. The National Catalogue of Hospitals, of the Spanish Ministry of Health, was consulted by hand during the annotation, and its file is not versioned. The hand annotation, which section 4.3 describes, is the project's own data.
+There are two auxiliary sources. The National Catalogue of Hospitals, of the Spanish Ministry of Health, was consulted during the annotation, and its file is not versioned. The annotation, which section 4.3 describes, is the project's own data.
 
 ### 3.2 The cohort
 
@@ -302,13 +302,13 @@ The labels come from a sample of 476 names, drawn once and stratified by frequen
 
 *Table 7. The annotated sample, by frequency stratum.*
 
-The author assigned each name its site. The criterion of identity is the campus: a hospital, its research institutes and its foundation are one site, because they share investigators and patients, which is what determines experience. Two names of the same site form a positive pair; two of different sites, a negative one.
+Each name received its site from an assisted proposal, with a note for each name, that the author reviewed and accepted; the annotation was not timed. The criterion of identity is the campus: a hospital, its research institutes and its foundation are one site, because they share investigators and patients, which is what determines experience. Two names of the same site form a positive pair; two of different sites, a negative one.
 
 Of the 476 names, 61 turned out to be sponsor placeholders that name no site and 17 were ambiguous: they refer to more than one site. The remaining 398 name 108 sites.
 
-A campus dictionary, also made by hand, lists the institutes whose name shares no word with their hospital's. No name similarity can join those cases. The dictionary is applied after clustering, so that a campus name cannot drag unrelated names along during the clustering.
+A campus dictionary, whose rows the author approved one by one, lists the institutes whose name shares no word with their hospital's. No name similarity can join those cases. The dictionary is applied after clustering, so that a campus name cannot drag unrelated names along during the clustering.
 
-The annotation has a limit that should be declared from the start. One person made it, with no second person to measure agreement. It also has a guarantee: no program proposed labels. The program only drew the sample and presented it ordered by stratum, city and name.
+The annotation has two limits that should be declared from the start. One person reviewed it, with no second person to measure agreement. And it started from an assisted proposal: the labels are those the author accepted, and what the proposal took to be alike may have passed into them wherever the author did not correct it.
 
 ### 4.4 The split by site
 
@@ -702,7 +702,7 @@ Appendix E gathers the maturity diagnosis with which the programme assesses this
 
 - **Experience is not performance.** The product says where a site has worked, not how many patients it enrolled or with what quality.
 - **Coverage is partial, and it is a ceiling.** Only 70.6 % of the site rows have an identifiable name, some sponsor placeholders escape the list and pass for sites, and the cohort leaves out the trials that have not reported their enrollment yet.
-- **One annotator.** The labels are the author's, with no second person to measure agreement. Every measurement depends on them.
+- **One annotator, from a proposal.** The labels are those the author accepted from an assisted proposal, with no second person to measure agreement. Every measurement depends on them.
 - **Few sites.** The test set has 64 sites, and a single site contributes 19.7 % of its positive pairs. The intervals are wide and reflect that scarcity.
 - **The model's contribution to the system is not isolated.** The clustering of version 2 fed by the baseline B3 remains to be measured.
 - **One country and one area.** Nothing guarantees that the model serves other countries, with other languages and other naming conventions.
@@ -719,7 +719,7 @@ Appendix E gathers the maturity diagnosis with which the programme assesses this
 
 **To the sample against the cohort.** The annotated pairs come from a sample with every frequent name and only a small part of the tail ones. The share of positive pairs and the mix of cases are not the cohort's, so the measured precision and recall do not carry over directly to the 921 sites.
 
-**To the annotation.** A systematic error of the annotator, for example in the treatment of research institutes, would carry over to every measurement. Besides, whoever annotated is whoever designed the normalization and the similarities: their idea of which names resemble each other may have influenced the labels.
+**To the annotation.** A systematic error of the annotator, for example in the treatment of research institutes, would carry over to every measurement. Besides, whoever annotated is whoever designed the normalization and the similarities: their idea of which names resemble each other may have influenced the labels. And the labels started from an assisted proposal, whose criterion may have stayed in them.
 
 **To generalization.** The cohort is a dated snapshot of the registry. The registry changes daily, and the drift check is for now only a mechanism.
 
@@ -896,7 +896,7 @@ The repository's [README](../../README.md) details each step and each check.
 | Stage | What was done | Intermediate document |
 |---|---|---|
 | Data | Extraction, quality analysis, tables and the sample to annotate | Data and preparation |
-| Annotation | Hand labelling, in two rounds, and the split by site | — |
+| Annotation | An assisted proposal, reviewed and accepted by the author, in two rounds, and the split by site | — |
 | Model | Blocking, similarities, selection, training and the single evaluation | Machine learning |
 | Version 2 | Choice of the clustering and signals of uncertainty | Front-end design |
 | Product | Application, image, observability and preparation of the publication | Final summary |

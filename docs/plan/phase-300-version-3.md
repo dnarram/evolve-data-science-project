@@ -25,7 +25,7 @@ true. The decisions themselves are in `decisions.md`:
 | 310 | The province of each facility row, recorded | 305 | Merge; the INE's reuse conditions read |
 | 315 | The names seen during design, the size checked on development data, and the draw of the new test sample | 305 | The size (the annotation budget), then the order to draw |
 | HUMAN-01 | New rows of the campus dictionary, each with its source | 315's draw | The author's own work |
-| HUMAN-03 | The annotation of the new test sample, blind to every output of versions 2 and 3 | The list of candidates closed, HUMAN-01 done | The author's own work |
+| HUMAN-03 | The annotation of the new test sample, without proposals and blind to every output of versions 2 and 3; the first 30 names timed | The list of candidates closed, HUMAN-01 done | The author's own work; after the first 30, the hours recalculated and the author's decision to go on |
 | 320 | Version 3's candidates, and the choice on development data | 310, 315's draw | Merge; then the order to run the choice |
 | 325 | The head of the lists and the case of Vall d'Hebron, without labels | 320's record | Merge |
 | 330 | The evaluation on the new names, once | 320's record, HUMAN-03 done | The order to run |
@@ -47,6 +47,9 @@ only as a count.
 - **Records are written once and compared afterwards**, as in every earlier phase.
 - **Nothing is chosen on the test side.** The system chosen in phase 320 is the product's,
   whatever phase 330 shows (ADR-017).
+- **Version 3's results are two:** its development figures, out of fold and validated by
+  site, and its single evaluation on the new names. The head of the lists is an
+  illustration (ADR-021, point 7).
 - **Deliverables 1 to 4, their records and their tags are not touched.**
 
 ## Out of scope

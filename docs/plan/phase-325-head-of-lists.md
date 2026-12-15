@@ -28,7 +28,8 @@ tests/test_head_of_lists.py         (new: synthetic sites)
     whether, and in which position, ≈ links them.
 - **No label is read** except which development names belong to Vall d'Hebron. A canonical
   name that is a drawn test name is shown as a count.
-- **No figure here is a metric of version 3.** The record says so on its first line.
+- **No figure here is a metric of version 3.** The record says so on its first line, and
+  the documents show it only as an illustration (ADR-021, point 7).
 
 ## Tasks
 

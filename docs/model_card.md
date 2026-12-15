@@ -24,7 +24,7 @@ It is not meant for names outside the cohort's language and country, for decidin
 ## Training data
 
 - **Source.** The Gold table `name_pairs`, built as in Deliverable 2 from the completed annotation (40,030 pairs), from ClinicalTrials.gov as processed on 2026-12-09T10:00:05.
-- **Labels.** The author annotated a stratified sample of 476 names with their site. The annotation, the split and the campus dictionary were frozen before the first fit; their SHA-256 digests are recorded with the model in `models/registry.json`.
+- **Labels.** A stratified sample of 476 names was labelled with its sites from an assisted proposal, with a note for each name, that the author reviewed and accepted. The annotation, the split and the campus dictionary were frozen before the first fit; their SHA-256 digests are recorded with the model in `models/registry.json`.
 - **Split.** By site: 44 sites and 166 names for training, 64 sites and 230 names for test.
 - **Training pairs.** 701 same-site pairs and 12,994 others.
 - **Validation.** Five folds by site inside the training side. A validating pair of two different sites weighs 5.5. The threshold is chosen out of fold.
@@ -53,7 +53,7 @@ The success criterion of ADR-013 is met: in the middle and tail strata, the clas
 - **End to end, the system chains hospitals.** With blocking, clustering over the whole cohort and the campus dictionary, test-side precision falls to 0.050 at a recall of 0.974. The largest resolved site of the cohort gathers 3,255 of its 5,735 distinct spellings, a total that includes the sponsor placeholders no site gathers, and other sites also join hospitals that the annotation keeps apart. The classifier is ready; the clustering is not.
 - **Version 2 changes the site key, not the model.** Average linkage (C2) was chosen on the train side by a rule written after the evaluation had been read ([choice](../reports/clustering_selection.md)). On the test side already seen, as a [post-evaluation analysis](../reports/er_post_evaluation.md) that carries no verdict, its precision is 0.857 and its recall 0.495 end to end (F1 0.627). The cohort's names resolve to 921 sites, the largest of 183 spellings; 138 sites are flagged as a possible mixture and 478 pairs of sites as possible variants of one hospital ([resolution manifest](../data/manifests/resolution_bronze.json)).
 - **Small test side.** It has 64 sites, and the largest supplies 19.7 % of the positive pairs. The interval against B3 in the middle stratum starts at 0.007.
-- **One annotator**, and 17 names that even the annotation could not assign.
+- **One annotator, from a proposal**: the labels are those the author accepted from an assisted proposal, with no second person to measure agreement; and 17 names that even the annotation could not assign.
 - **Collinear features.** The coefficient of `jaro_winkler` is negative in every fit (−7.942). The feature is kept and the fact reported.
 - **Coverage.** Only 70.6 % of facility rows carry a name that can identify a site. Blank names and sponsor placeholders get no prediction. Out of sample, placeholder detection has recall 0.833 in the middle stratum and 0.941 in the tail; the placeholders it misses pass for sites.
 

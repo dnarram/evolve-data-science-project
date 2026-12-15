@@ -448,43 +448,64 @@ label counts alone, not to add tail names; the sample stayed at 476.
 **Amended 2026-12-15 — version 3: the annotation becomes development data, and new names are
 drawn for its test** (ADR-021).
 
+- **A correction of fact.** The 476 names were not labelled by hand from nothing. The author
+  reviewed and accepted, name by name, an assisted proposal that carried a note for each
+  name, and the work was not timed. Where this ADR, ADR-007 or ADR-013 calls that
+  annotation hand-made or human work, it is to be read so. Versions 1 and 2 were trained
+  and evaluated on those labels.
 - **Development data.** The 476 annotated names are development data for version 3, on
   both sides of the split. The split file stays as the record of versions 1 and 2. From now
   on the old test side may be read for development: its pairs, its errors and its labels.
   A label the author corrects is corrected with its reason, as above, and versions 1 and 2
   keep their records.
-- **The pool.** The raw facility names of the Bronze extract that are not among the 476,
-  are not placeholders (ADR-016), occur in a trial the product keeps (ADR-002, amended
-  2026-12-15), and were not seen during design.
+- **The frame of the draw is the product's**: the facility names of the trials the product
+  keeps, without the withdrawn trials (ADR-013) or those that reach Neoplasms only through
+  the paraneoplastic syndromes (ADR-002, amended 2026-12-15). Occurrences, and so strata,
+  are counted in that frame.
+- **The pool.** The frame's raw names that are not among the 476, are not placeholders
+  (ADR-016), and were not seen during design.
 - **Names seen during design.** Every name that the reports of the review of 2026-12-15 or
   the planning of version 3 quote, or show as a site's identifier, is listed in
   `data/annotations/test_v3_seen.csv` before the draw, read by eye (ADR-015), and is not
-  eligible. The list closes when the draw runs. From the draw on, every output of version
-  3's development shows a drawn name only as a count.
+  eligible. The list closes when the draw runs.
+  - *A possible bias, declared.* The draw records how many names this excludes in each
+    stratum, and the evaluation declares it beside its figures: those names come from the
+    head of the lists, where the review found the errors, so leaving them out may leave out
+    some of the hardest names.
+  - *From the draw on*, every output of version 3's development shows a drawn name only as
+    a count.
 - **Strata.** As above: 10 occurrences or more, 2 to 9, and 1. The head is exhausted, since
   its 276 names are development data. The draw records that, and draws from the middle and
   the tail.
-- **Size.** *Useful* means that each stratum's interval of end-to-end F1 is no wider than
-  ±0.10.
+- **Size: ±0.10, the author's choice.** *Useful* means that each stratum's interval of
+  end-to-end F1 is no wider than ±0.10.
   - *From the evaluation of 2026-12-13.* The test side held 41 middle and 45 tail names, as
     the pair counts of `reports/er_evaluation.md` give them. The key C2's intervals were
     0.378–0.700 and 0.413–0.816 (`reports/er_post_evaluation.md`). Scaled by the square root
     of the number of names, ±0.10 takes about 107 labelled middle names and 183 tail ones.
   - *With the reserved labels.* Of the sample of 2026-12-10, 22 % of the middle names and
     21 % of the tail names were `MASKED` or `AMBIGUOUS`. That makes 138 middle and 232 tail
-    names drawn, 370 in all. Leaving the detected placeholders out of the pool lowers the
-    share.
-  - *Checked before the draw.* A simulation on development data checks the estimate for the
-    new design of pairs below. The larger of the two sizes is drawn, unless the author sets
-    a smaller budget; the widths it can expect are then written down before the draw.
+    names drawn, 370 in all, which the author chose on 2026-12-15. Leaving the detected
+    placeholders out of the pool lowers the share.
+  - *Reported before the draw, changing nothing.* A simulation on development data writes
+    down the widths those sizes can expect under the new design of pairs below. Only the
+    author changes the size.
 - **The draw.** Without replacement, seed 42, once, by a script, into
-  `data/annotations/test_v3_template.csv`. No script redraws it or writes to the annotated
-  file.
-- **Annotation (HUMAN-03).** By the author, with this ADR's guide: slugs, `MASKED`,
-  `AMBIGUOUS` and the campus rule. A test name may carry a `site_id` already used in
-  development. The author sees no output of version 2 or version 3 on these names before
-  the evaluation. Version 3's candidates, its rule of choice and the campus dictionary are
-  fixed before the annotation starts.
+  `data/annotations/test_v3_template.csv`. The template's rows are shuffled with the same
+  seed, so that its first 30 names are a random part of both strata. No script redraws it
+  or writes to the annotated file.
+- **Annotation (HUMAN-03): by the author, without proposals, blind to the model.**
+  - *Nothing proposes a label.* For each name the template holds only what the registry
+    gives: the name as written, its occurrences, its stratum, and the cities and trials it
+    was registered with. It holds no `site_id`, no note, no score, no cluster and no similar
+    name. No program, assisted or automatic, proposes a label.
+  - *A guide* is written for it in phase 315: this ADR's rules (slugs, `MASKED`,
+    `AMBIGUOUS`, the campus rule), and how to reuse a `site_id` of the development data.
+  - *Blind.* The author sees no output of version 2 or version 3 on these names before the
+    evaluation. Version 3's candidates, its rule of choice and the campus dictionary are
+    fixed before the annotation starts.
+  - *Timed.* The author times the first 30 names. The hours of the rest are recalculated
+    from that time, and the annotation goes on once the author has read them.
 - **Pairs.** Every pair of a test name with another annotated name, from development or
   from the test; two development names never form a test pair. A pair is positive when both
   names carry the same `site_id`, and its stratum is its rarer name's. The figures are also
@@ -1669,7 +1690,8 @@ to correct them in a third version, evaluated on names that no version was built
     `Neoplasm Metastasis`). The catalogue holds the registry's mapping errors, and the
     oncology cohort holds trials of myasthenia gravis (ADR-002, amended 2026-12-15).
 - **What an exploration measured the same day**, outside the repository. The phases below
-  record each figure before any document quotes it.
+  record each figure before any document quotes it. These figures motivated the candidates;
+  they choose nothing (points 2 and 4).
   - *Provinces.* Of the 30 sites in the top 15 rows of five indications (the five that most
     trials carry as their own), five draw 5 % or more of their located occurrences from a
     province other than their main one, by postal code. They are the cross-city merges
@@ -1713,8 +1735,10 @@ to correct them in a third version, evaluated on names that no version was built
      cohort's normalized names (inverse document frequency). So `hospital universitario`
      weighs little, and `paz` or `princesa` weigh much. Logistic regression, with its
      threshold chosen out of fold, as version 2's was (ADR-013).
-   - *The signals.* △ also counts the provinces that a site's names come from. ≈ lists only
-     sites of the same province, ordered by their number of strict links.
+   - *The signals, as candidates.* △ that also counts the provinces a site's names come
+     from; and ≈ that lists only sites of the same province, ordered by their number of
+     strict links. They are measured on development data and chosen by the rule of point 4,
+     like the rest. Nothing is fixed by what the exploration saw in the 30 rows.
    - *Rows of the campus dictionary* (HUMAN-01, ADR-003). The author may add rows that join
      a hospital's former or co-official name to its site, each with a public source, before
      the annotation of the new test sample starts. No row is added after it starts.
@@ -1746,6 +1770,12 @@ to correct them in a third version, evaluated on names that no version was built
      3. an eligible system within 0.005 of it with fewer switches on is preferred. Among
         equals, the first in this order wins: normalization before classifier before veto,
         V1 before V2, and k = 20 before 15 before 10.
+   - *The signals* are chosen next, on the chosen system's out-of-fold clusterings, by the
+     same three steps, version 2's signals giving the precision floor. Each signal is read
+     as a detector, with one switch:
+     - a ≈ link is right when its two sites hold development names of one labelled site,
+       and wrong when they hold names of different ones;
+     - △ is right when its site holds development names of more than one labelled site.
    - *The registry.* The chosen system's classifier is trained once on all 476 development
      names, its threshold chosen out of fold by version 2's rule, and registered as
      version 3. It becomes the champion (ADR-017, amended 2026-12-15).
@@ -1771,8 +1801,8 @@ to correct them in a third version, evaluated on names that no version was built
    - The English documents say the same in English. The differences by stratum, and
      between known and new sites, are reported without a reading.
 
-6. **The head of the lists, measured without labels.** These are recorded and decide
-   nothing. For the five indications that most trials carry as their own under the
+6. **The head of the lists, measured without labels, as an illustration.** These are
+   recorded, decide nothing, and are never presented as a result. For the five indications that most trials carry as their own under the
    first-screen rule, the top 15 rows of version 2 and of version 3 are read for:
    - the rows whose located occurrences come from more than one province, with 5 % or more
      outside the main one;
@@ -1781,14 +1811,23 @@ to correct them in a third version, evaluated on names that no version was built
    - the case of Vall d'Hebron: whether ≈ links the rows that hold the names of that
      development site, and in which position.
 
+7. **What the documents present as version 3's results**: its figures on development data,
+   out of fold and validated by site (point 4), and its single evaluation on the new names,
+   read with its fixed sentence (point 5). The head of the lists (point 6) appears only as
+   an illustration.
+
 **Consequences.**
 
 - Every document's figures move to version 3's once it is evaluated. Versions 1 and 2 stay,
   as history, with their own.
+- The labels of versions 1 and 2 come from an assisted proposal that the author accepted
+  (ADR-006, amended 2026-12-15). Version 3's test labels are the author's own, made without
+  any proposal. The documents say so wherever they give either.
 - The freeze of the package ends for version 3's code; reproduction protects version 2
   (ADR-017, amended 2026-12-15).
 - The cost is the author's: the rows of the dictionary, and the annotation of the new
-  sample, about 370 names (ADR-006, amended 2026-12-15).
+  sample, 370 names without any proposal. Its hours are recalculated after the first 30
+  (ADR-006, amended 2026-12-15).
 - What version 3 cannot correct is declared:
   - a hospital renamed or translated without a row in the dictionary;
   - two hospitals of one province whose names share every distinctive word;
