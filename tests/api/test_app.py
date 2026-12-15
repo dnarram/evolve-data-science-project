@@ -342,17 +342,20 @@ def test_serve_starts_the_verified_store(
         monkeypatch.setenv(f"SITEFORGE_{name}", str(value))
     get_settings.cache_clear()
     started: dict[str, Any] = {}
-    monkeypatch.setattr(
-        uvicorn, "run", lambda app, host, port: started.update(host=host, port=port)
-    )
+    monkeypatch.setattr(uvicorn, "run", lambda app, **options: started.update(options))
+    # The process's logging is set once, before the server starts; here it is only noted.
+    monkeypatch.setattr("siteforge.api.logs.configure_logging", lambda: started.update(json=True))
     try:
         assert cli.main(["serve", "--port", "8123"]) == 0
-        assert started == {"host": "127.0.0.1", "port": 8123}
-        assert "Serving the cohort, data of 2026-12-09T10:00:05" in capsys.readouterr().out
+        # The server's own log configuration is off: every line is the application's JSON.
+        assert started == {"host": "127.0.0.1", "port": 8123, "log_config": None, "json": True}
+        # Said to whoever starts it, on standard error: standard output is the JSON log.
+        said = capsys.readouterr()
+        assert "Serving the cohort, data of 2026-12-09T10:00:05" in said.err and said.out == ""
         # What cannot be verified is not served.
         monkeypatch.setenv("SITEFORGE_DATASET", "sample")
         get_settings.cache_clear()
         assert cli.main(["serve"]) == 1
-        assert "Refused to start" in capsys.readouterr().out
+        assert "Refused to start" in capsys.readouterr().err
     finally:
         get_settings.cache_clear()
