@@ -96,7 +96,7 @@ demo of `future/phase-170-ui.md` is superseded and is not executed.
 | 31 | `phase-165-observability.md` | Structured logs, a metric from them, drift against a baseline with a tested alert, a retraining strategy | Done: `reports/drift.md`. On an extract five days after the cohort, 3 new names, an index of 0.025, no alert |
 | 32 | `phase-180-reproducibility.md` | The image, self-sufficient with the sample; the checked path to the cohort; the README | Done: the image builds and is healthy; from a clean clone and the release's extract, every step of the path to the cohort reproduced its record |
 | 33 | `phase-185-publication.md` | The package to PyPI and the image to Docker Hub, rehearsed first and published on the author's order | Prepared: the name, the tested archives and the workflow. The rehearsal on TestPyPI and both publications wait for the author's order |
-| 34 | `phase-190-final-project.md` | The final document, the audit against the rubric and from a clean clone, and the tag | In progress: the count of sites that change is recorded and the document is drafted. The audit, the tag and the publications are pending |
+| 34 | `phase-190-final-project.md` | The final document, the audit against the rubric and from a clean clone, and the tag | In progress: the count of sites that change is recorded, the document is drafted, and the audit is done and its findings fixed ([checklist](rubric-checklist.md)). Pending, each on the author's order: the rehearsal on TestPyPI, version 1.0.0, the tag and the publications |
 
 Orders 1 to 11 are the data and the labels, and close Deliverable 2. Orders 12 to 23 are
 the model, its evaluation and the product's output, and close Deliverable 3. Orders 24 to 26

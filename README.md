@@ -37,7 +37,7 @@ them.
 | 2 | Data and preparation | Submitted | [`docs/entregas/02_datos_y_preparacion.md`](docs/entregas/02_datos_y_preparacion.md) | [`docs/en/02_data_and_preparation.md`](docs/en/02_data_and_preparation.md) |
 | 3 | Machine learning | Ready for submission | [`docs/entregas/03_machine_learning.md`](docs/entregas/03_machine_learning.md) | [`docs/en/03_machine_learning.md`](docs/en/03_machine_learning.md) |
 | 4 | Front-end design and user experience | Ready for submission (tag `entrega-04`) | [`docs/entregas/04_diseno_frontal_ux.md`](docs/entregas/04_diseno_frontal_ux.md) | [`docs/en/04_frontend_design_ux.md`](docs/en/04_frontend_design_ux.md) |
-| 5 | Final project: a functional, integrated MVP | Draft: its format and date are to be confirmed, and its audit is pending | [`docs/entregas/05_proyecto_final.md`](docs/entregas/05_proyecto_final.md) | [`docs/en/05_final_project.md`](docs/en/05_final_project.md) |
+| 5 | Final project: a functional, integrated MVP | Draft: audited, with its format and date to be confirmed; the final tag and the publications are pending | [`docs/entregas/05_proyecto_final.md`](docs/entregas/05_proyecto_final.md) | [`docs/en/05_final_project.md`](docs/en/05_final_project.md) |
 
 Everything outside `docs/entregas/` is written in English, apart from the author's notes in
 the annotation files.
