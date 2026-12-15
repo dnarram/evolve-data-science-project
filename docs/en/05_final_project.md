@@ -117,7 +117,7 @@ The command checks that the file is the expected extract before it writes anythi
 | Metric | Requests by route and status, and the histogram of scores, derived from the logs |
 | Drift and alert | A comparison of the scores of new registry names with those of the cohort |
 | Retraining | Manual, with its triggers and its steps written down |
-| Publication | Prepared: the contents of the packages are tested; the rehearsal on TestPyPI and the two publications wait for the author's order |
+| Publication | Rehearsed: the package was published to TestPyPI and installed from there, and its contents are tested. The two real publications wait for the author's order |
 
 ## 5. The MLOps rubric, with its evidence
 
