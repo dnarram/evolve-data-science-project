@@ -140,7 +140,7 @@ The project is diagnosed with the course's MLOps maturity rubric: an item counts
 
 **The count.** 70 of the 72 items are met: 9.7 out of 10. With the two publications it would be all 72.
 
-**Who counted.** An independent reviewer audited the repository item by item, and a clean clone on Linux followed the README. The reviewer gave 69 as met and one as doubtful: the command to serve the demonstration without Docker was missing. It was fixed, with the rest of the findings. The reviewer also noted that the main branch was not protected; since then it requires both CI checks, of administrators too.
+**Who counted.** An independent review audited the repository item by item, and a clean clone on Linux followed the README. The review gave 69 as met and one as doubtful: the command to serve the demonstration without Docker was missing. It was fixed, with the rest of the findings. It also noted that the main branch was not protected; since then it requires both CI checks, of administrators too.
 
 **Two warnings about the evidence.**
 

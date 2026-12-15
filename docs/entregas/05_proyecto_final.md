@@ -140,7 +140,7 @@ El proyecto se diagnostica con la rúbrica de madurez MLOps del curso: un ítem 
 
 **Recuento.** Se cumplen 70 de los 72 ítems: 9,7 sobre 10. Con las dos publicaciones serían los 72.
 
-**Quién lo ha contado.** Un revisor independiente auditó el repositorio ítem a ítem y un clon limpio en Linux siguió el README. El revisor dio 69 por cumplidos y uno por dudoso: faltaba el comando para servir la demostración sin Docker. Se corrigió, junto con el resto de sus hallazgos. Señaló también que la rama principal no estaba protegida; desde entonces exige las dos comprobaciones de la CI, también a los administradores.
+**Quién lo ha contado.** Una revisión independiente auditó el repositorio ítem a ítem y un clon limpio en Linux siguió el README. La revisión dio 69 por cumplidos y uno por dudoso: faltaba el comando para servir la demostración sin Docker. Se corrigió, junto con el resto de sus hallazgos. Señaló también que la rama principal no estaba protegida; desde entonces exige las dos comprobaciones de la CI, también a los administradores.
 
 **Dos advertencias sobre la evidencia.**
 
