@@ -34,6 +34,7 @@ LINKED_DOCUMENTS = (
     ENGLISH_5,
     ROOT / "docs" / "entregas" / "06_trabajo_fin_de_master.md",
     ROOT / "docs" / "en" / "06_masters_thesis.md",
+    ROOT / "docs" / "entregas" / "06_guion_del_video.md",
     MODEL_CARD,
 )
 SECTIONS = (
@@ -852,3 +853,87 @@ def test_each_thesis_pdf_is_the_one_built_from_its_markdown() -> None:
     script = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(script)
     assert script.check() == []
+
+
+# --- The presentation and the video's script (phase 195) ---------------------------------------
+
+DECK = ROOT / "docs" / "entregas" / "06_presentacion.pptx"
+SCRIPT = ROOT / "docs" / "entregas" / "06_guion_del_video.md"
+# Durations and clock times of the script, which are not measurements of the project.
+_TIMING = re.compile(
+    r"<https?://[^>]+>|\d+:\d{2}|\(\d+ (?:segundos|minutos)[^)]*\)|de \d+ a \d+ minutos"
+)
+
+
+def _deck_text(part: str) -> list[str]:
+    """Return the text of every slide, or of every slide's notes, in order."""
+    import zipfile
+
+    with zipfile.ZipFile(DECK) as deck:
+        names = sorted(
+            (name for name in deck.namelist() if re.fullmatch(rf"ppt/{part}\d+\.xml", name)),
+            key=lambda name: int(re.findall(r"\d+", name)[-1]),
+        )
+        return [
+            " ".join(re.findall(r"<a:t>([^<]*)</a:t>", deck.read(name).decode("utf-8")))
+            for name in names
+        ]
+
+
+def test_the_presentation_has_its_slides_and_every_slide_its_notes() -> None:
+    slides, notes = _deck_text("slides/slide"), _deck_text("notesSlides/notesSlide")
+    assert len(slides) == len(notes) == 13
+    assert slides[0].startswith("SiteForge") and "Trabajo Fin de Máster" in slides[0]
+    assert all(len(note) > 150 for note in notes)
+    # What the thesis must state, the slides state too.
+    said = " ".join(slides)
+    for statement in (
+        "no es una segunda evaluación",
+        "No medí cuánto aporta el modelo al sistema completo",
+        "Un solo anotador",
+        "Nadie ha usado todavía el producto",
+        "tráfico simulado",
+    ):
+        assert statement in said, statement
+
+
+@pytest.mark.parametrize(
+    "part", ["slides/slide", "notesSlides/notesSlide"], ids=["slides", "notes"]
+)
+def test_every_figure_of_the_presentation_is_in_a_committed_record(
+    part: str, tmp_path: Path
+) -> None:
+    text = "\n".join(line for line in _deck_text(part) if "docker" not in line)
+    prose = tmp_path / "deck.md"
+    prose.write_text(_CITED_YEAR.sub("", text), encoding="utf-8")
+    quoted = _numbers(prose, thousands=".", decimal=",")
+    figures = {n for n in quoted if "." in n or int(n) > 100}
+    assert figures - _all_figures() == set()
+
+
+def test_every_figure_of_the_videos_script_is_in_a_committed_record(tmp_path: Path) -> None:
+    text = _TIMING.sub("", _CODE.sub("", SCRIPT.read_text(encoding="utf-8")))
+    prose = tmp_path / "script.md"
+    prose.write_text(text, encoding="utf-8")
+    quoted = _numbers(prose, thousands=".", decimal=",")
+    figures = {n for n in quoted if "." in n or int(n) > 100}
+    assert figures - _all_figures() == set()
+
+
+def test_the_videos_script_fits_its_time_and_names_what_it_shows() -> None:
+    text = SCRIPT.read_text(encoding="utf-8")
+    # The blocks run on from one another and end within ten minutes.
+    spans = re.findall(r"\| (\d+):(\d{2}) a (\d+):(\d{2}) \|", text)
+    seconds = [(int(a) * 60 + int(b), int(c) * 60 + int(d)) for a, b, c, d in spans]
+    assert len(seconds) == 7 and seconds[0][0] == 0
+    assert all(end == start for (_, end), (start, _) in zip(seconds, seconds[1:], strict=False))
+    assert 8 * 60 <= seconds[-1][1] <= 10 * 60
+    for needed in (
+        "uv run siteforge serve",
+        "/api/pairs",
+        "/health",
+        "análisis posterior",
+        "tráfico simulado",
+        "(06_presentacion.pptx)",
+    ):
+        assert needed in text, needed
