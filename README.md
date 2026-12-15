@@ -76,7 +76,7 @@ Every decision is recorded as a short ADR in
 | Resolved sites of the cohort and the experience profile | Run under the key C2 — [example](reports/experience_profile.md): 921 sites, the largest of 183 spellings; 138 flagged as a possible mixture ([resolution manifest](data/manifests/resolution_bronze.json)) |
 | Version 2: the site key the product shows, chosen on the train side | Chosen — [record](reports/clustering_selection.md): average linkage (C2), with a train-side precision of 0.991 and recall of 0.626 end to end. On the test side already seen, as a [post-evaluation analysis](reports/er_post_evaluation.md) and not an evaluation: precision 0.857, recall 0.495, F1 0.627 end to end ([ADR-013](docs/plan/decisions.md)) |
 | Front end: views and page templates, in Spanish | Built (`src/siteforge/api/`), with a static [mockup](docs/mockup/resultados.html) rendered from real output; no page is served yet ([ADR-018](docs/plan/decisions.md)) |
-| The application: the pages and a JSON interface, with online scoring of a pair | Built — `siteforge serve`; tested on invented hospitals. It serves the cohort once its resolution is recorded again ([ADR-019](docs/plan/decisions.md)) |
+| The application: the pages and a JSON interface, with online scoring of a pair | Built — `siteforge serve`. It verifies its tables and its model before serving, and says which data it serves ([ADR-019](docs/plan/decisions.md)) |
 
 ### Measured so far
 
