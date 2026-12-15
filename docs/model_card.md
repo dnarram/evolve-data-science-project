@@ -13,7 +13,7 @@ Every figure here is copied from a committed record: `reports/model_selection.js
 | Output | `probability`, a score from 0 to 1 (out of fold, none reached 0.9), and `same_site`, true at 0.35 or more |
 | Strict threshold | 0.60. In version 1's clustering, a link below it never joined two sites of 10 names or more. Version 2's site key has no such guard: the threshold feeds its two signals of uncertainty (ADR-013) |
 | Version 1 | Baseline B3, the mean of the three similarities at 0.85, with no training |
-| Inference | Batch: `scripts/predict_pairs.py` reads a CSV of `name_a`, `name_b` and loads the champion from the registry |
+| Inference | Batch: `scripts/predict_pairs.py` reads a CSV of `name_a`, `name_b` and loads the champion from the registry. Online: the application's `POST /api/pairs` scores one pair on request, with the same champion, checked against the registry snapshot at start |
 
 ## Intended use
 
