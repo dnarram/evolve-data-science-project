@@ -1242,6 +1242,16 @@ on 2026-12-14, replaces "run 2" above.
   train-side choice of the key to that analysis, and from then on.
 - **The champion.** It is unchanged: registry version 2.
 
+**Amended 2026-12-15 — a second post-evaluation analysis.** ADR-013, as amended on
+2026-12-15, adds one: key C2 fed by baseline B3, beside key C2 fed by the champion.
+
+- **Its record.** `reports/baseline_clustering.{json,md}`. Its test-side part carries the
+  same label as the first analysis and follows the same rules: written once, compared
+  afterwards, never mixed with the evaluation's tables.
+- **The evaluation record** still holds one run.
+- **The freeze holds.** The analysis composes the frozen code from outside it.
+- **The champion** is unchanged, whatever the analysis shows.
+
 ---
 
 ## ADR-018 — The front end: the rules that bind its code
