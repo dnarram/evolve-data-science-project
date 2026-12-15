@@ -1,0 +1,325 @@
+{
+  "decided_by": "ADR-013, amended 2026-12-15",
+  "key": "c2",
+  "reading": {
+    "difference": 0.048836,
+    "high": 0.134069,
+    "low": -0.036024,
+    "outcome": "not distinguished",
+    "sentence_en": "With 64 test sites, the whole system with the trained model cannot be told apart from the same system fed by baseline B3 (difference 0.049, interval from −0.036 to 0.134): what the model adds to the whole system is not shown. It is a post-evaluation analysis on test data already seen.",
+    "sentence_es": "Con 64 centros de prueba, el sistema completo con el modelo entrenado no se distingue del mismo sistema alimentado por la línea base B3 (diferencia 0,049, intervalo de −0,036 a 0,134): lo que el modelo aporta al sistema completo no está demostrado. Es un análisis posterior sobre datos de prueba ya vistos."
+  },
+  "scorers": {
+    "b3_c2": {
+      "family": "b3",
+      "threshold": 0.85,
+      "version": 1
+    },
+    "classifier_c2": {
+      "family": "logistic",
+      "threshold": 0.35,
+      "version": 2
+    }
+  },
+  "snapshot_id": "2026-12-09T10:00:05",
+  "test_side": {
+    "intervals": [
+      {
+        "high": 1.0,
+        "low": 0.593453,
+        "n_nan": 0,
+        "quantity": "classifier_c2_precision",
+        "stratum": "tail"
+      },
+      {
+        "high": 0.738819,
+        "low": 0.295094,
+        "n_nan": 0,
+        "quantity": "classifier_c2_recall",
+        "stratum": "tail"
+      },
+      {
+        "high": 0.816009,
+        "low": 0.413044,
+        "n_nan": 0,
+        "quantity": "classifier_c2_f1",
+        "stratum": "tail"
+      },
+      {
+        "high": 1.0,
+        "low": 0.7961,
+        "n_nan": 0,
+        "quantity": "b3_c2_precision",
+        "stratum": "tail"
+      },
+      {
+        "high": 0.683974,
+        "low": 0.255707,
+        "n_nan": 0,
+        "quantity": "b3_c2_recall",
+        "stratum": "tail"
+      },
+      {
+        "high": 0.798603,
+        "low": 0.39141,
+        "n_nan": 0,
+        "quantity": "b3_c2_f1",
+        "stratum": "tail"
+      },
+      {
+        "high": 0.139021,
+        "low": -0.111181,
+        "n_nan": 0,
+        "quantity": "classifier_c2_minus_b3_c2_f1",
+        "stratum": "tail"
+      },
+      {
+        "high": 1.0,
+        "low": 0.472553,
+        "n_nan": 0,
+        "quantity": "classifier_c2_precision",
+        "stratum": "mid"
+      },
+      {
+        "high": 0.585144,
+        "low": 0.277212,
+        "n_nan": 0,
+        "quantity": "classifier_c2_recall",
+        "stratum": "mid"
+      },
+      {
+        "high": 0.700011,
+        "low": 0.378353,
+        "n_nan": 0,
+        "quantity": "classifier_c2_f1",
+        "stratum": "mid"
+      },
+      {
+        "high": 1.0,
+        "low": 0.774743,
+        "n_nan": 0,
+        "quantity": "b3_c2_precision",
+        "stratum": "mid"
+      },
+      {
+        "high": 0.548453,
+        "low": 0.181009,
+        "n_nan": 0,
+        "quantity": "b3_c2_recall",
+        "stratum": "mid"
+      },
+      {
+        "high": 0.696779,
+        "low": 0.298072,
+        "n_nan": 0,
+        "quantity": "b3_c2_f1",
+        "stratum": "mid"
+      },
+      {
+        "high": 0.160859,
+        "low": -0.083598,
+        "n_nan": 0,
+        "quantity": "classifier_c2_minus_b3_c2_f1",
+        "stratum": "mid"
+      },
+      {
+        "high": 0.994257,
+        "low": 0.691154,
+        "n_nan": 0,
+        "quantity": "classifier_c2_precision",
+        "stratum": "head"
+      },
+      {
+        "high": 0.744816,
+        "low": 0.410483,
+        "n_nan": 0,
+        "quantity": "classifier_c2_recall",
+        "stratum": "head"
+      },
+      {
+        "high": 0.810703,
+        "low": 0.543905,
+        "n_nan": 0,
+        "quantity": "classifier_c2_f1",
+        "stratum": "head"
+      },
+      {
+        "high": 1.0,
+        "low": 0.714286,
+        "n_nan": 0,
+        "quantity": "b3_c2_precision",
+        "stratum": "head"
+      },
+      {
+        "high": 0.632455,
+        "low": 0.288622,
+        "n_nan": 0,
+        "quantity": "b3_c2_recall",
+        "stratum": "head"
+      },
+      {
+        "high": 0.762291,
+        "low": 0.427561,
+        "n_nan": 0,
+        "quantity": "b3_c2_f1",
+        "stratum": "head"
+      },
+      {
+        "high": 0.176729,
+        "low": -0.014373,
+        "n_nan": 0,
+        "quantity": "classifier_c2_minus_b3_c2_f1",
+        "stratum": "head"
+      },
+      {
+        "high": 0.987392,
+        "low": 0.630383,
+        "n_nan": 0,
+        "quantity": "classifier_c2_precision",
+        "stratum": "all"
+      },
+      {
+        "high": 0.685817,
+        "low": 0.352932,
+        "n_nan": 0,
+        "quantity": "classifier_c2_recall",
+        "stratum": "all"
+      },
+      {
+        "high": 0.77287,
+        "low": 0.480257,
+        "n_nan": 0,
+        "quantity": "classifier_c2_f1",
+        "stratum": "all"
+      },
+      {
+        "high": 0.995576,
+        "low": 0.786319,
+        "n_nan": 0,
+        "quantity": "b3_c2_precision",
+        "stratum": "all"
+      },
+      {
+        "high": 0.615301,
+        "low": 0.271381,
+        "n_nan": 0,
+        "quantity": "b3_c2_recall",
+        "stratum": "all"
+      },
+      {
+        "high": 0.747,
+        "low": 0.412485,
+        "n_nan": 0,
+        "quantity": "b3_c2_f1",
+        "stratum": "all"
+      },
+      {
+        "high": 0.134069,
+        "low": -0.036024,
+        "n_nan": 0,
+        "quantity": "classifier_c2_minus_b3_c2_f1",
+        "stratum": "all"
+      }
+    ],
+    "label": "post-evaluation analysis, on a test side already seen",
+    "n_resamples": 1000,
+    "seed": 42,
+    "systems": [
+      {
+        "f1": 0.631841,
+        "n_pairs": 9315,
+        "n_positive": 253,
+        "precision": 0.852349,
+        "recall": 0.501976,
+        "stratum": "tail",
+        "system": "classifier_c2"
+      },
+      {
+        "f1": 0.549356,
+        "n_pairs": 6724,
+        "n_positive": 152,
+        "precision": 0.790123,
+        "recall": 0.421053,
+        "stratum": "mid",
+        "system": "classifier_c2"
+      },
+      {
+        "f1": 0.663717,
+        "n_pairs": 10296,
+        "n_positive": 284,
+        "precision": 0.892857,
+        "recall": 0.528169,
+        "stratum": "head",
+        "system": "classifier_c2"
+      },
+      {
+        "f1": 0.627415,
+        "n_pairs": 26335,
+        "n_positive": 689,
+        "precision": 0.856784,
+        "recall": 0.49492,
+        "stratum": "all",
+        "system": "classifier_c2"
+      },
+      {
+        "f1": 0.624339,
+        "n_pairs": 9315,
+        "n_positive": 253,
+        "precision": 0.944,
+        "recall": 0.466403,
+        "stratum": "tail",
+        "system": "b3_c2"
+      },
+      {
+        "f1": 0.509615,
+        "n_pairs": 6724,
+        "n_positive": 152,
+        "precision": 0.946429,
+        "recall": 0.348684,
+        "stratum": "mid",
+        "system": "b3_c2"
+      },
+      {
+        "f1": 0.571429,
+        "n_pairs": 10296,
+        "n_positive": 284,
+        "precision": 0.914729,
+        "recall": 0.415493,
+        "stratum": "head",
+        "system": "b3_c2"
+      },
+      {
+        "f1": 0.578579,
+        "n_pairs": 26335,
+        "n_positive": 689,
+        "precision": 0.932258,
+        "recall": 0.419448,
+        "stratum": "all",
+        "system": "b3_c2"
+      }
+    ],
+    "test_sites": 64
+  },
+  "train_side": {
+    "note": "reported, deciding nothing: the classifier was fitted on these pairs",
+    "systems": [
+      {
+        "f1": 0.767483,
+        "largest_spellings": 183,
+        "precision": 0.990971,
+        "recall": 0.626248,
+        "sites": 921,
+        "system": "classifier_c2"
+      },
+      {
+        "f1": 0.750883,
+        "largest_spellings": 211,
+        "precision": 0.986079,
+        "recall": 0.606277,
+        "sites": 1161,
+        "system": "b3_c2"
+      }
+    ]
+  },
+  "training_fingerprint": "bf17c7a4679be299645e8bd8f9833230b51cea672587a897fd1c82a2bb9cf88c"
+}
