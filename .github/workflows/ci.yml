@@ -54,3 +54,32 @@ jobs:
       - name: Secret scan
         # The pinned tool name reads as a keyword to the scan itself, hence the pragma.
         run: git ls-files -z | xargs -0 uvx --from detect-secrets==1.5.0 detect-secrets-hook --baseline .secrets.baseline  # pragma: allowlist secret
+
+  # The image builds from the repository alone and serves the committed sample (ADR-019).
+  # Its build retrains the model and fails if it is not the registry's. Nothing is pushed.
+  image:
+    name: Image builds and is healthy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build the image
+        run: docker build -t siteforge:ci .
+
+      - name: Start it and wait for its health check
+        run: |
+          docker run -d --name siteforge --read-only -p 127.0.0.1:8000:8000 siteforge:ci
+          for attempt in $(seq 1 30); do
+            status=$(docker inspect --format '{{.State.Health.Status}}' siteforge)
+            [ "$status" = "healthy" ] && break
+            sleep 2
+          done
+          docker logs siteforge
+          [ "$status" = "healthy" ]
+
+      - name: It says what it serves, and runs unprivileged
+        run: |
+          curl --silent --fail http://127.0.0.1:8000/health | tee health.json
+          python3 -c "import json; health = json.load(open('health.json')); assert health['status'] == 'ok' and health['dataset'] == 'sample', health"
+          curl --silent --fail http://127.0.0.1:8000/ | grep --quiet "muestra de 25 ensayos"
+          [ "$(docker exec siteforge id -u)" != "0" ]

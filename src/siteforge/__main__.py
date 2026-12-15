@@ -1,5 +1,7 @@
-"""Allow running the command-line interface with ``python -m siteforge``."""
+"""Run the command-line interface as ``python -m siteforge``."""
+
+import sys
 
 from siteforge.cli import main
 
-raise SystemExit(main())
+sys.exit(main())

@@ -1,0 +1,22 @@
+SiteForge
+Copyright (c) 2026 David Naranjo Ramírez
+
+The code is released under the MIT licence (see LICENSE). The licence covers the code only.
+
+Data
+----
+Source: ClinicalTrials.gov, a database of the U.S. National Library of Medicine, a United
+States Government database. The data are used under the ClinicalTrials.gov Terms and
+Conditions: https://clinicaltrials.gov/about-site/terms-conditions
+
+- Date processed by ClinicalTrials.gov: the date the application shows on every page and
+  in /health (the registry's data timestamp of the extract).
+- Modifications: records are restricted to a cohort of trials and to a list of requested
+  fields that names no person. No value is changed.
+- Currency: the data are a dated snapshot kept for reproducibility. The registry is
+  updated daily and may differ.
+- No proprietary right is claimed over the data, and ClinicalTrials.gov does not endorse
+  this software.
+
+A container image of SiteForge holds a sample of 25 trials and the tables derived from
+them, as a demonstration. It holds no other registry data.
