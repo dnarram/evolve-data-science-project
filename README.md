@@ -25,6 +25,27 @@ each site's experience together with the NCT identifiers of the trials that supp
 
 ---
 
+## Final delivery
+
+Everything the final delivery of the MSc project consists of, in one place.
+
+| What | Where |
+|---|---|
+| **The thesis** (Spanish, the graded text) | [`docs/entregas/06_trabajo_fin_de_master.pdf`](docs/entregas/06_trabajo_fin_de_master.pdf) to read or print; [as Markdown](docs/entregas/06_trabajo_fin_de_master.md) to read here |
+| The thesis in English | [`docs/en/06_masters_thesis.pdf`](docs/en/06_masters_thesis.pdf); [as Markdown](docs/en/06_masters_thesis.md) |
+| **The presentation** (Spanish) | [`docs/entregas/06_presentacion.pptx`](docs/entregas/06_presentacion.pptx), with speaker notes on every slide |
+| **The video**, 8 to 10 minutes: explanation and demonstration | To be linked here once recorded; its [script](docs/entregas/06_guion_del_video.md) gives every step of the demonstration |
+| A short summary, with the MLOps rubric's diagnosis | [`docs/entregas/05_proyecto_final.md`](docs/entregas/05_proyecto_final.md) ([English](docs/en/05_final_project.md)) |
+| **The product**: try it | [Run it with Docker](#run-it-with-docker), a demonstration on 25 trials in two commands; or [the full cohort](#the-full-cohort), one download and one command |
+| How every result is reproduced | [Getting started](#getting-started) and the sections after it |
+| The rubric, item by item, with its evidence | [`docs/plan/rubric-checklist.md`](docs/plan/rubric-checklist.md) |
+
+The thesis adds no result of its own: it tells, in one document, what this repository
+holds. A test checks every figure it quotes against the versioned file the figure comes
+from, and another that each PDF is the one built from its text.
+
+---
+
 ## Coursework deliverables
 
 This repository is also the submission repository for the MSc project. Deliverables are
@@ -37,7 +58,8 @@ them.
 | 2 | Data and preparation | Submitted | [`docs/entregas/02_datos_y_preparacion.md`](docs/entregas/02_datos_y_preparacion.md) | [`docs/en/02_data_and_preparation.md`](docs/en/02_data_and_preparation.md) |
 | 3 | Machine learning | Ready for submission | [`docs/entregas/03_machine_learning.md`](docs/entregas/03_machine_learning.md) | [`docs/en/03_machine_learning.md`](docs/en/03_machine_learning.md) |
 | 4 | Front-end design and user experience | Ready for submission (tag `entrega-04`) | [`docs/entregas/04_diseno_frontal_ux.md`](docs/entregas/04_diseno_frontal_ux.md) | [`docs/en/04_frontend_design_ux.md`](docs/en/04_frontend_design_ux.md) |
-| 5 | Final project: a functional, integrated MVP | Draft: audited, with its format and date to be confirmed; the final tag and the publications are pending | [`docs/entregas/05_proyecto_final.md`](docs/entregas/05_proyecto_final.md) | [`docs/en/05_final_project.md`](docs/en/05_final_project.md) |
+| 5 | Final project: a short summary and the rubric's diagnosis | Draft notice to be removed at the close; the final tag and the publications are pending | [`docs/entregas/05_proyecto_final.md`](docs/entregas/05_proyecto_final.md) | [`docs/en/05_final_project.md`](docs/en/05_final_project.md) |
+| 6 | Master's thesis, presentation and the video's script | Written and audited; the video is the author's to record | [`docs/entregas/06_trabajo_fin_de_master.md`](docs/entregas/06_trabajo_fin_de_master.md) | [`docs/en/06_masters_thesis.md`](docs/en/06_masters_thesis.md) |
 
 Everything outside `docs/entregas/` is written in English, apart from the author's notes in
 the annotation files.
@@ -503,6 +525,7 @@ The scripts under `scripts/` are thin entry points; all logic is in the package:
 | `check_drift.py` | Measures the drift of the scores of a later extract's new names against the cohort's; `--baseline` and `--record` each wrote a record once: [`reports/drift.md`](reports/drift.md) |
 | `prepare_cohort.py` | From the frozen extract to a cohort ready to serve, in one command: it checks the extract, then runs and checks the pipeline, the training, the promotion and the resolution |
 | `withdrawn_effect.py` | Counts, for the example indication, how many sites change their figure now that withdrawn trials are left out, against Deliverable 4. `--record` wrote [`reports/withdrawn_effect.json`](reports/withdrawn_effect.json), once: 16 sites change, by 2 trials at most, and 2 of them are left with none |
+| `build_thesis.py` | Prints the thesis's Markdown to PDF with headless Chrome and records what each PDF was built from; `--check` compares them |
 | `build_fixtures.py` | Built the frozen test fixture; it refuses to rebuild it without `--refreeze` |
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the project's rules and the pull-request

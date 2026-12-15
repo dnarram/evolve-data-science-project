@@ -79,6 +79,12 @@ pyproject.toml                                       (modify: `markdown`, a deve
   draft notice at the close.
 - **Whether to declare the use of tools in the thesis is the author's decision.** This
   phase writes no such declaration either way.
+- **The presentation is built outside the repository**, with a slide library, and
+  committed as a file. It could not be rendered faithfully where it was built: its file
+  is validated and its text and figures are tested, and the author opens it before
+  presenting.
+- **The thesis's two PDFs are excepted by name** from the check that keeps large files
+  out: they are deliverables, a little over one megabyte each.
 
 ## Out of scope
 
