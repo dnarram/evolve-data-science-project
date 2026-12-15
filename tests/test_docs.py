@@ -17,6 +17,8 @@ SPANISH_3 = ROOT / "docs" / "entregas" / "03_machine_learning.md"
 ENGLISH_3 = ROOT / "docs" / "en" / "03_machine_learning.md"
 SPANISH_4 = ROOT / "docs" / "entregas" / "04_diseno_frontal_ux.md"
 ENGLISH_4 = ROOT / "docs" / "en" / "04_frontend_design_ux.md"
+SPANISH_5 = ROOT / "docs" / "entregas" / "05_proyecto_final.md"
+ENGLISH_5 = ROOT / "docs" / "en" / "05_final_project.md"
 MODEL_CARD = ROOT / "docs" / "model_card.md"
 LINKED_DOCUMENTS = (
     ROOT / "README.md",
@@ -28,6 +30,8 @@ LINKED_DOCUMENTS = (
     ENGLISH_3,
     SPANISH_4,
     ENGLISH_4,
+    SPANISH_5,
+    ENGLISH_5,
     MODEL_CARD,
 )
 SECTIONS = (
@@ -53,11 +57,21 @@ SECTIONS_4 = (
     "## 4. Experiencia de usuario",
     "## 5. Continuidad hacia el MVP final",
 )
+# No brief fixes the final document's headings: phase 190 proposes them and the author
+# decides. They are a draft's until then.
+SECTIONS_5 = (
+    "## 1. Qué hace el MVP y para quién",
+    "## 2. Cómo ejecutarlo",
+    "## 3. Qué cambió desde la Entrega 4",
+    "## 4. La rúbrica MLOps, con su evidencia",
+    "## 5. Límites",
+)
 # Each deliverable: its graded Spanish file, its English version and its five headings.
 DELIVERABLES = {
     "2": (SPANISH, ENGLISH, SECTIONS),
     "3": (SPANISH_3, ENGLISH_3, SECTIONS_3),
     "4": (SPANISH_4, ENGLISH_4, SECTIONS_4),
+    "5": (SPANISH_5, ENGLISH_5, SECTIONS_5),
 }
 _LINK = re.compile(r"\]\(([^)\s]+)\)")
 _NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
@@ -525,3 +539,102 @@ def test_deliverable_4_declares_what_it_must() -> None:
         "Alternativa descartada",
     ):
         assert statement in text, statement
+
+
+# --- The final project (phase 190) --------------------------------------------------------------
+
+# The final document quotes the live records: they are frozen when its tag is created.
+RECORDS_5 = (
+    *RECORDS_LIVE,
+    *(
+        ROOT / path
+        for path in (
+            "reports/withdrawn_effect.json",
+            "reports/drift_baseline.json",
+            "data/manifests/bronze.json",
+            "data/manifests/resolution_sample.json",
+        )
+    ),
+)
+_CODE = re.compile(r"```.*?```|`[^`\n]*`", flags=re.DOTALL)
+
+
+def _figures_5() -> set[str]:
+    figures: set[str] = set()
+    for path in RECORDS_5:
+        if path.with_suffix(".md").exists():
+            figures |= set(_numbers(path.with_suffix(".md"), thousands=",", decimal="."))
+        for leaf in _leaves(json.loads(path.read_text(encoding="utf-8"))):
+            if isinstance(leaf, bool) or leaf is None:
+                continue
+            if isinstance(leaf, int):
+                figures.add(str(leaf))
+            elif isinstance(leaf, float):
+                figures |= {str(abs(leaf)), f"{abs(leaf):.3f}", f"{abs(leaf):.2f}"}
+    return figures
+
+
+@pytest.mark.parametrize(
+    ("document", "thousands", "decimal"),
+    [(SPANISH_5, ".", ","), (ENGLISH_5, ",", ".")],
+    ids=["spanish", "english"],
+)
+def test_every_figure_of_the_final_document_is_in_a_committed_record(
+    document: Path, thousands: str, decimal: str, tmp_path: Path
+) -> None:
+    # Commands and file names are not figures: a port or a version is not a measurement.
+    prose = tmp_path / document.name
+    prose.write_text(_CODE.sub("", document.read_text(encoding="utf-8")), encoding="utf-8")
+    quoted = _numbers(prose, thousands=thousands, decimal=decimal)
+    figures = {n for n in quoted if "." in n or int(n) > 100}
+    assert figures - _figures_5() == set()
+
+
+def test_the_final_document_quotes_the_effect_of_withdrawn_trials_as_recorded() -> None:
+    effect = json.loads((ROOT / "reports" / "withdrawn_effect.json").read_text(encoding="utf-8"))
+    text = SPANISH_5.read_text(encoding="utf-8")
+    assert (
+        f"de {effect['sites_before']} centros en {effect['trials_before']} ensayos a "
+        f"{effect['sites_after']} centros en {effect['trials_after']} ensayos"
+    ) in text
+    assert (
+        f"Cambian de cifra {effect['sites_changed']} centros, ninguno en más de "
+        f"{effect['largest_change']} ensayos, y {effect['sites_left']} de ellos"
+    ) in text
+    assert f"quedan fuera {effect['withdrawn_trials_excluded_in_cohort']} ensayos retirados" in text
+
+
+def test_the_final_document_declares_what_it_must() -> None:
+    # Phase 190: withdrawn trials and why; simulated traffic; the rule that chose the site
+    # key is not a pre-registration; no tests with users. And it says it is a draft.
+    text = SPANISH_5.read_text(encoding="utf-8")
+    for statement in (
+        "> **Borrador.**",
+        "Los ensayos retirados ya no cuentan como experiencia",
+        "lee el estado que publica el registro, no el número de pacientes",
+        "El tráfico es simulado",
+        "Nadie ha usado la aplicación",
+        "no es un prerregistro",
+        "un análisis posterior a la evaluación y no una segunda evaluación",
+        "No se ha probado con usuarios",
+        "esperan la orden del autor",
+    ):
+        assert statement in text, statement
+    assert "> **Draft.**" in ENGLISH_5.read_text(encoding="utf-8")
+
+
+def test_the_final_document_counts_the_rubric_as_the_checklist_does() -> None:
+    checklist = (ROOT / "docs" / "plan" / "rubric-checklist.md").read_text(encoding="utf-8")
+    rows = re.findall(r"^\| (\d+) \| .*? \| (met|not met) \| ", checklist, flags=re.MULTILINE)
+    assert [int(number) for number, _ in rows] == list(range(1, len(rows) + 1))
+    met = sum(state == "met" for _, state in rows)
+    text = SPANISH_5.read_text(encoding="utf-8")
+    assert f"Se cumplen {met} de las {len(rows)} líneas" in text
+    # The blocks of the document's table add up to the same count.
+    blocks = re.findall(r"^\| [^|]+ \| (\d+) de (\d+) \| ", text, flags=re.MULTILINE)
+    assert sum(int(done) for done, _ in blocks) == met
+    assert sum(int(total) for _, total in blocks) == len(rows)
+
+
+def test_the_final_document_keeps_to_2000_words() -> None:
+    assert _words(SPANISH_5) <= 2000
