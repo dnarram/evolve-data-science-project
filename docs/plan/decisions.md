@@ -932,6 +932,20 @@ Each sentence is followed, wherever it appears, by: «Es un análisis posterior 
 prueba ya vistos.» The English documents say the same in English. The differences by
 stratum are reported without a reading.
 
+*Read with it, whatever the outcome.* These were added after an independent review of the
+design, before the run.
+
+- **Its composition.** Beside the sentence, the documents give both systems' precision and
+  recall on all test pairs: equal F1s can hide opposite errors, as 0.627 and 0.628 already
+  do.
+- **What it does not separate.** B3's threshold was fixed before annotation and the
+  classifier's was chosen out of fold. The comparison measures the trained scorer as it
+  was built, threshold included, not learning alone. No B3 with a chosen threshold is run.
+- **The campus dictionary** is the same in both systems, and it moves whole clusters, so
+  it may act differently in each. Both are measured with it, as the product runs; neither
+  is measured without it.
+- **The train side** is reported with the bias stated above, never as the reading.
+
 *What follows, whatever it shows.* Nothing changes: not the champion, not the site key,
 not a threshold, not the product. No success criterion is set. The result goes into its
 record and into every document that discusses what the model adds, in the words above,
