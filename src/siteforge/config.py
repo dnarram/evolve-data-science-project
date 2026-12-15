@@ -2,6 +2,8 @@
 
 from datetime import date
 from functools import lru_cache
+from pathlib import Path
+from typing import Literal
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -20,6 +22,15 @@ class Settings(BaseSettings):
     mesh_term: str = "Neoplasms"
     country: str = "Spain"
     random_seed: int = 42
+
+    # What the application serves (ADR-019): the tables under ``data_dir``, checked against
+    # the manifests of ``dataset`` under ``manifests_dir``, with the model under ``models_dir``.
+    dataset: Literal["cohort", "sample"] = "cohort"
+    data_dir: Path = Path("data")
+    manifests_dir: Path = Path("data/manifests")
+    models_dir: Path = Path("models")
+    host: str = "127.0.0.1"
+    port: int = 8000
 
     # extra="ignore": a .env written for an earlier configuration (for example an unused
     # SITEFORGE_DATABASE_URL) must not stop the package from loading.

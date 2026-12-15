@@ -76,6 +76,7 @@ Every decision is recorded as a short ADR in
 | Resolved sites of the cohort and the experience profile | Run under the key C2 — [example](reports/experience_profile.md): 921 sites, the largest of 183 spellings; 138 flagged as a possible mixture ([resolution manifest](data/manifests/resolution_bronze.json)) |
 | Version 2: the site key the product shows, chosen on the train side | Chosen — [record](reports/clustering_selection.md): average linkage (C2), with a train-side precision of 0.991 and recall of 0.626 end to end. On the test side already seen, as a [post-evaluation analysis](reports/er_post_evaluation.md) and not an evaluation: precision 0.857, recall 0.495, F1 0.627 end to end ([ADR-013](docs/plan/decisions.md)) |
 | Front end: views and page templates, in Spanish | Built (`src/siteforge/api/`), with a static [mockup](docs/mockup/resultados.html) rendered from real output; no page is served yet ([ADR-018](docs/plan/decisions.md)) |
+| The application: the pages and a JSON interface, with online scoring of a pair | Built — `siteforge serve`; tested on invented hospitals. It serves the cohort once its resolution is recorded again ([ADR-019](docs/plan/decisions.md)) |
 
 ### Measured so far
 
@@ -218,7 +219,8 @@ uv run python scripts/predict_pairs.py --input tests/fixtures/pair_requests.csv 
 uv run python scripts/run_er_evaluation.py --verify   # the evaluation's pairwise part, reproduced
 ```
 
-Inference is **batch**: `predict_pairs.py` reads a CSV of `name_a` and `name_b`, loads the
+Inference is **batch and online**. Online, the application scores one pair on request
+(`POST /api/pairs`, below). In batch, `predict_pairs.py` reads a CSV of `name_a` and `name_b`, loads the
 registry's `champion` and writes, for each pair, both normalized names, a `status`, the
 score (`probability`), the decision (`same_site`) and the model version. A pair with a
 sponsor placeholder gets the status `masked`, and one with a name that normalizes to
@@ -238,11 +240,40 @@ None of them is versioned. What is versioned is the evidence: `reports/model_sel
 training fingerprint, the digests of the frozen annotation, the threshold and the metrics.
 The [model card](docs/model_card.md) summarizes them.
 
-**How it runs.** Everything runs locally, as command-line steps. There is no service, no
-container and no database server: the data are Parquet files, MLflow uses a SQLite file,
+**How it runs.** Everything runs locally. The data steps are command-line steps, and one
+service, `siteforge serve`, serves the pages and the JSON interface. There is no database
+server and, for now, no container: the data are Parquet files, MLflow uses a SQLite file,
 and batch inference reads one CSV and writes another. GitHub Actions runs the quality gate
 on every pull request: tests, both notebooks and a training-to-prediction smoke test on
 synthetic pairs.
+
+### The application
+
+```bash
+uv run siteforge serve     # http://127.0.0.1:8000, from the tables under data/
+```
+
+Before it serves anything, the application checks every table against the committed
+manifests and the model against the registry snapshot. If one does not match, it does not
+start. Its pages and its health endpoint say which data it serves: the full cohort or the
+sample, with the date of the data and the manifest's fingerprint. It is configured by
+`SITEFORGE_DATASET`, `SITEFORGE_DATA_DIR`, `SITEFORGE_MANIFESTS_DIR`, `SITEFORGE_MODELS_DIR`,
+`SITEFORGE_HOST` and `SITEFORGE_PORT`.
+
+| Route | Method | Input | Output |
+|---|---|---|---|
+| `/health` | GET | — | JSON: `status`, `dataset`, `snapshot_id`, `manifest_sha256`, `model_version`, `site_key`, `version` |
+| `/` | GET | `indicacion`, `fase` (optional) | The search page: the sites of an indication with their evidence |
+| `/centro/{site_id}` | GET | `indicacion`, `fase` (optional) | A site's page: its trials, its names and the similar names left apart |
+| `/preseleccion.csv` | GET | `indicacion`, `fase` (optional) | The sites of a search as CSV, with every trial behind each count |
+| `/api/indications` | GET | — | JSON: every indication with its number of trials |
+| `/api/sites` | GET | `indication`, `phase` (optional) | JSON: the state of the search and its rows of sites |
+| `/api/sites/{site_id}` | GET | `indication`, `phase` (optional) | JSON: one site |
+| `/api/pairs` | POST | JSON: `name_a`, `name_b` | JSON: both normalized names, `status`, `probability`, `same_site`, `model_version` |
+
+An invalid input gets a 422 with a message, an unknown or withheld site a 404, and a failure
+a plain page; none shows a traceback. `/openapi.json` describes the JSON interface. The
+interactive documentation pages are off, because they would load scripts from another site.
 
 To reproduce every reported figure exactly, the end-to-end ones included, use the frozen
 extract they come from. It is attached to the

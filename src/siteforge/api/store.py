@@ -1,0 +1,158 @@
+"""The store: what the application serves, read once and verified first (ADR-019).
+
+The application never trusts a directory. Each table it reads is checked against the
+committed manifest that pins it, and the model against the registry snapshot, as the
+scripts do. If anything differs it does not start. What it then knows about its data, the
+identity, is what the health endpoint and every page say.
+"""
+
+import hashlib
+import json
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any, Final
+
+import pandas as pd
+
+from siteforge.api import views
+from siteforge.datasets.experience import RESOLUTION_KEYS
+from siteforge.datasets.io import read_table, table_fingerprint
+from siteforge.entity_resolution.classifier import PairClassifier
+from siteforge.entity_resolution.clustering_selection import champion_scorer
+from siteforge.entity_resolution.records import read_record
+from siteforge.entity_resolution.registry import PairModel
+from siteforge.pipeline import TABLE_KEYS
+
+COHORT: Final[str] = "cohort"
+SAMPLE: Final[str] = "sample"
+# The name each data set's manifests carry under the manifests directory.
+SOURCES: Final[dict[str, str]] = {COHORT: "bronze", SAMPLE: "sample"}
+# The tables a view reads, by the field of ``views.Tables`` they fill.
+PIPELINE_TABLES: Final[dict[str, str]] = {
+    "trials": "silver/trials",
+    "site_names": "gold/site_names",
+    "trial_conditions": "gold/trial_conditions",
+}
+RESOLVED_TABLES: Final[tuple[str, ...]] = ("sites", "site_links", "site_experience")
+
+
+class StoreError(RuntimeError):
+    """What the application was given is not what the manifests pin; it must not start."""
+
+
+class Champion:
+    """The registry's champion behind the one call batch inference makes: ``predict``."""
+
+    def __init__(self, model: PairModel, version: int) -> None:
+        """Wrap a registered model.
+
+        Args:
+            model: The champion, a trained classifier or baseline B3.
+            version: Its version in the registry.
+        """
+        self.model = model
+        self.version = version
+
+    def predict(self, pairs: pd.DataFrame) -> pd.DataFrame:
+        """Return ``probability`` and ``same_site`` for each pair of names.
+
+        Args:
+            pairs: A frame with the columns ``name_a`` and ``name_b``.
+
+        Returns:
+            One row per pair.
+        """
+        answer: pd.DataFrame = self.model.predict(None, pairs)
+        return answer
+
+
+@dataclass(frozen=True)
+class Store:
+    """Everything the application serves.
+
+    Attributes:
+        tables: The tables the views read.
+        pipeline_manifest: The manifest the Silver and Gold tables were checked against.
+        resolution_manifest: The manifest the resolved tables were checked against.
+        champion: The model that scores a pair on request.
+        identity: What the data are: ``dataset``, ``snapshot_id``, ``manifest_sha256``,
+            ``model_version`` and ``site_key``.
+    """
+
+    tables: views.Tables
+    pipeline_manifest: dict[str, Any]
+    resolution_manifest: dict[str, Any]
+    champion: Champion
+    identity: dict[str, Any]
+
+
+def _checked(path: Path, keys: tuple[str, ...], pinned: dict[str, Any]) -> pd.DataFrame:
+    if not path.exists():
+        raise StoreError(f"{path} not found")
+    frame = read_table(path)
+    if table_fingerprint(frame, keys) != pinned["fingerprint"]:
+        raise StoreError(f"{path} is not the table its manifest pins")
+    return frame
+
+
+def load_store(data_dir: Path, manifests_dir: Path, models_dir: Path, dataset: str) -> Store:
+    """Read and verify what the application serves.
+
+    Args:
+        data_dir: The directory holding ``silver/``, ``gold/`` and ``resolved/``.
+        manifests_dir: The directory of the committed manifests.
+        models_dir: The directory of the registry snapshot and the trained model.
+        dataset: ``"cohort"`` or ``"sample"``: which manifests the tables must match.
+
+    Returns:
+        The store, with every table checked against its manifest and the model against
+        the registry.
+
+    Raises:
+        StoreError: if the data set is unknown, a file is missing, a table is not the one
+            its manifest pins, or the model is not the one that resolved the sites.
+    """
+    if dataset not in SOURCES:
+        raise StoreError(f"unknown data set {dataset!r}; expected one of {', '.join(SOURCES)}")
+    source = SOURCES[dataset]
+    pipeline_path = manifests_dir / f"pipeline_{source}.json"
+    resolution_path = manifests_dir / f"resolution_{source}.json"
+    for path in (pipeline_path, resolution_path, models_dir / "registry.json"):
+        if not path.exists():
+            raise StoreError(f"{path} not found")
+    pipeline = json.loads(pipeline_path.read_text(encoding="utf-8"))
+    resolution = json.loads(resolution_path.read_text(encoding="utf-8"))
+
+    frames = {
+        field: _checked(data_dir / f"{name}.parquet", TABLE_KEYS[name], pipeline["tables"][name])
+        for field, name in PIPELINE_TABLES.items()
+    }
+    for name in RESOLVED_TABLES:
+        path = data_dir / "resolved" / f"{name}.parquet"
+        frames[name] = _checked(path, RESOLUTION_KEYS[name], resolution["tables"][name])
+
+    try:
+        entry, scorer = champion_scorer(
+            read_record(models_dir / "registry.json"), models_dir / "pair_classifier.joblib"
+        )
+    except ValueError as error:
+        raise StoreError(str(error)) from error
+    if entry["version"] != resolution["champion"]["version"]:
+        raise StoreError(
+            f"the sites were resolved with model version {resolution['champion']['version']}, "
+            f"and the registry's champion is version {entry['version']}"
+        )
+    model = PairModel(scorer if isinstance(scorer, PairClassifier) else None)
+    return Store(
+        tables=views.Tables(**frames),
+        pipeline_manifest=pipeline,
+        resolution_manifest=resolution,
+        champion=Champion(model, int(entry["version"])),
+        identity={
+            "dataset": dataset,
+            "snapshot_id": str(pipeline["source"]["snapshot_id"]),
+            "manifest_sha256": hashlib.sha256(resolution_path.read_bytes()).hexdigest(),
+            "model_version": int(entry["version"]),
+            "site_key": str(resolution["key"]),
+        },
+    )

@@ -36,7 +36,7 @@ def build_parser() -> argparse.ArgumentParser:
     """Build the top-level argument parser.
 
     Returns:
-        The configured parser, with the ``pipeline`` subcommand.
+        The configured parser, with the ``pipeline`` and ``serve`` subcommands.
     """
     parser = argparse.ArgumentParser(prog="siteforge", description=DESCRIPTION)
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
@@ -53,7 +53,36 @@ def build_parser() -> argparse.ArgumentParser:
     pipeline.add_argument(
         "--out", type=Path, help="output directory; default data/sample_run or data"
     )
+    serve = commands.add_parser(
+        "serve", help="serve the pages and the API from the verified tables (ADR-019)"
+    )
+    serve.add_argument("--host", help="the address to listen on; default from SITEFORGE_HOST")
+    serve.add_argument("--port", type=int, help="the port; default from SITEFORGE_PORT")
     return parser
+
+
+def _serve(host: str | None, port: int | None) -> int:
+    import uvicorn
+
+    from siteforge.api.app import create_app
+    from siteforge.api.store import StoreError, load_store
+    from siteforge.config import get_settings
+
+    settings = get_settings()
+    try:
+        store = load_store(
+            settings.data_dir, settings.manifests_dir, settings.models_dir, settings.dataset
+        )
+    except StoreError as error:
+        print(f"Refused to start: {error}")
+        return 1
+    identity = store.identity
+    print(
+        f"Serving the {identity['dataset']}, data of {identity['snapshot_id']}, "
+        f"manifest {identity['manifest_sha256'][:12]}, model version {identity['model_version']}"
+    )
+    uvicorn.run(create_app(store), host=host or settings.host, port=port or settings.port)
+    return 0
 
 
 def _pipeline(source: str, out: Path | None) -> int:
@@ -94,5 +123,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.command == "pipeline":
         return _pipeline(args.source, args.out)
+    if args.command == "serve":
+        return _serve(args.host, args.port)
     parser.print_help()
     return 0

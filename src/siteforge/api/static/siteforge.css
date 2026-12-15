@@ -64,6 +64,21 @@ a:hover {
   margin-top: 0.5rem;
 }
 
+/* The notice that the data are a sample sits above everything a page says. */
+
+.notice {
+  margin: 1.25rem 0 0;
+  padding: 0.625rem 0.875rem;
+  max-width: none;
+  font-size: var(--small);
+  border: 1.5px solid var(--accent);
+  border-radius: 3px;
+}
+
+.fingerprint {
+  font-variant-numeric: tabular-nums;
+}
+
 /* The masthead says what the product is, once, and steps back. */
 
 .masthead {
