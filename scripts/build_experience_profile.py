@@ -3,6 +3,7 @@
 Usage:
     uv run python scripts/build_experience_profile.py            # compare with the manifest
     uv run python scripts/build_experience_profile.py --record   # write the manifest, once
+    uv run python scripts/build_experience_profile.py --source sample   # the committed sample
 
 It runs after the single evaluation: the cohort holds the names of the test side, so a table
 of resolved sites is model output on those names (ADR-006). The sites are resolved with the
@@ -14,7 +15,12 @@ run before that choice is recorded.
 It writes four tables of model output to ``<data>/resolved/``, outside Gold (ADR-009). With
 ``--record`` it also writes their manifest, ``data/manifests/resolution_bronze.json``, and
 the example ``reports/experience_profile.md``, once. Without it, it compares what it built
-with the committed manifest and writes neither. All logic lives in
+with the committed manifest and writes neither.
+
+With ``--source sample`` it resolves the tables that ``siteforge pipeline --source sample``
+built from the 25 committed trials, into ``data/sample_run/resolved/``, against
+``data/manifests/resolution_sample.json``. That is what an image serves by itself
+(ADR-019); it writes no example report. All logic lives in
 ``siteforge.datasets.experience``.
 """
 
@@ -44,6 +50,20 @@ from siteforge.pipeline import TABLE_KEYS
 
 # The evaluation's record: nothing is resolved on the cohort before it exists.
 RECORD = Path("reports/er_evaluation.json")
+# Where each source's tables are, the manifest that pins them, and the manifest this script
+# records: the cohort's, or those of the committed sample (ADR-007, amended 2026-12-14).
+SOURCES = {
+    "bronze": (
+        Path("data"),
+        Path("data/manifests/pipeline_bronze.json"),
+        Path("data/manifests/resolution_bronze.json"),
+    ),
+    "sample": (
+        Path("data/sample_run"),
+        Path("data/manifests/pipeline_sample.json"),
+        Path("data/manifests/resolution_sample.json"),
+    ),
+}
 # The record of the choice of the product's site key (phase 117).
 SELECTION = "clustering_selection.json"
 
@@ -51,19 +71,30 @@ SELECTION = "clustering_selection.json"
 def main() -> None:
     """Resolve the sites, build the tables and the example, and record or check them."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--data", type=Path, default=Path("data"))
+    parser.add_argument(
+        "--source",
+        choices=sorted(SOURCES),
+        default="bronze",
+        help="the cohort (default) or the committed sample, which an image is built from",
+    )
+    parser.add_argument("--data", type=Path, help="default: data, or data/sample_run")
+    parser.add_argument("--annotations", type=Path, help="default: <data>/annotations")
     parser.add_argument("--model", type=Path, default=Path("models/pair_classifier.joblib"))
     parser.add_argument("--registry", type=Path, default=Path("models/registry.json"))
-    parser.add_argument(
-        "--pipeline-manifest", type=Path, default=Path("data/manifests/pipeline_bronze.json")
-    )
-    parser.add_argument(
-        "--manifest", type=Path, default=Path("data/manifests/resolution_bronze.json")
-    )
+    parser.add_argument("--pipeline-manifest", type=Path, help="default: the source's")
+    parser.add_argument("--manifest", type=Path, help="default: the source's")
     parser.add_argument("--reports", type=Path, default=Path("reports"))
     parser.add_argument("--top", type=int, default=10)
     parser.add_argument("--record", action="store_true", help="write the manifest; only once")
     args = parser.parse_args()
+    data, pipeline_manifest, manifest = SOURCES[args.source]
+    args.data = args.data or data
+    args.pipeline_manifest = args.pipeline_manifest or pipeline_manifest
+    args.manifest = args.manifest or manifest
+    # The sample's tables are built beside it; the annotation stays where it is committed.
+    args.annotations = args.annotations or (
+        args.data / "annotations" if args.source == "bronze" else Path("data/annotations")
+    )
 
     if not (args.reports / RECORD.name).exists() and not RECORD.exists():
         sys.exit(
@@ -85,7 +116,7 @@ def main() -> None:
         "gold/trial_conditions": args.data / "gold" / "trial_conditions.parquet",
         "silver/trials": args.data / "silver" / "trials.parquet",
     }
-    rebuild = "run `uv run siteforge pipeline --source bronze`"
+    rebuild = f"run `uv run siteforge pipeline --source {args.source}`"
     for path, remedy in (
         *((path, rebuild) for path in tables.values()),
         (args.pipeline_manifest, rebuild),
@@ -114,11 +145,11 @@ def main() -> None:
                 f"the registry's champion is version {champion['version']}, but the evaluation "
                 f"({evaluation}) measured version {evaluated} (ADR-017)"
             )
-        now = frozen_inputs(args.data / "annotations")
+        now = frozen_inputs(args.annotations)
         changed = [n for n, digest in champion.get("frozen_inputs", {}).items() if now[n] != digest]
         if changed:
             raise ValueError(f"{', '.join(sorted(changed))} changed since the freeze (ADR-006)")
-        aliases = load_campus_dictionary(args.data / "annotations" / "campus_dictionary.csv")
+        aliases = load_campus_dictionary(args.annotations / "campus_dictionary.csv")
         key = C0  # version 1's, for a comparison made before any key is chosen
         if selection.exists():
             chosen = read_record(selection)
@@ -170,6 +201,9 @@ def main() -> None:
 
     if args.record:
         print(f"Wrote {write_record(manifest, args.manifest)}")
+        if args.source != "bronze":
+            # The example report is the cohort's: 25 trials are a demonstration, not a profile.
+            return
         report = args.reports / "experience_profile.md"
         report.parent.mkdir(parents=True, exist_ok=True)
         report.write_text(
