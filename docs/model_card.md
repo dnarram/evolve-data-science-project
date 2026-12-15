@@ -74,4 +74,4 @@ The extraction requests no field that names a person (ADR-015). Facility names t
 
 ## Reproduce
 
-`notebooks/02_pair_classifier.ipynb` refits the selection and the training from the committed annotation and checks both records, with no local data. With the frozen extract of the `entrega-03` release in place and the model trained as the README shows, `scripts/run_er_evaluation.py --verify` reproduces the whole evaluation, end to end included, and writes nothing.
+`notebooks/02_pair_classifier.ipynb` refits the selection and the training from the committed annotation and checks both records, with no local data. With the frozen extract of the `entrega-03` release in place and the model trained as the README shows, `scripts/run_er_evaluation.py --verify` reproduces the whole evaluation, end to end included, and writes nothing. `scripts/prepare_cohort.py` retrains from the committed annotation and stops if the model is not the registry's; so does the build of the image (`Dockerfile`).
