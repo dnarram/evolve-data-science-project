@@ -869,6 +869,79 @@ takes it, and fixes what the final project builds.
 - **Not applicable.** The project deploys nothing beyond a container run locally: no
   orchestrator, no scheduled job. It calls no language model.
 
+**Amended 2026-12-15 — what the trained model adds to the whole system.** End to end on the
+test side, the product's key C2 reached an F1 of 0.627 (`reports/er_post_evaluation.md`),
+and baseline B3, measured by pairs, 0.628 (`reports/er_evaluation.md`). The comparison
+that says what the trained classifier adds to the system a user sees was never made: the
+same clustering fed by B3. This amendment fixes, before it is run, what is measured, how
+the result is read, and what follows from it. It is written knowing those two figures, so
+it is not a pre-registration either.
+
+*What is measured.*
+
+- **Two systems that differ only in the scorer.** Key C2, average linkage, fed by:
+  - the champion, registry version 2: the logistic regression, threshold 0.35;
+  - baseline B3, registry version 1: the mean of the three similarities, threshold 0.85,
+    fixed by ADR-006 before any name was annotated.
+- **B3 is not tuned.** No other threshold and no other variant of B3 is tried.
+- **Everything else is the same**: the cohort's names, blocking and its candidate pairs,
+  the campus dictionary, and the train-side and test-side pairs of `name_pairs`.
+- **Not compared**: the strict thresholds and the two signals of uncertainty. Key C2 has
+  no guard, so neither changes its sites.
+- **The code** reuses, unchanged, the scoring and resolution of
+  `siteforge.entity_resolution.cluster` and the measures and site bootstrap of
+  `siteforge.entity_resolution.evaluate`. It lives outside
+  `src/siteforge/entity_resolution/`, whose freeze holds (ADR-017).
+
+*One record in two parts*, `reports/baseline_clustering.{json,md}`, written once and
+compared afterwards.
+
+- **The train side.** For each system, end to end on the train-side pairs: precision,
+  recall and F1, the number of sites and the spellings of the largest. The classifier was
+  fitted on those pairs and B3 was not, so the comparison favours the classifier: a lead of
+  B3 there would be conclusive, a lead of the classifier would not. Reported; it decides
+  nothing.
+- **The test side.** A post-evaluation analysis, labelled as computed on a test side
+  already seen.
+  - It is the third reading of the test side, after the single evaluation and the
+    analysis of key C2.
+  - Both systems by pair stratum, with 95 % intervals from the site bootstrap at the
+    evaluation's seed and number of resamples (42 and 1,000).
+  - The interval of the F1 difference, classifier-fed minus B3-fed, from the same
+    resamples.
+  - The classifier-fed figures must equal the end-to-end figures of
+    `reports/er_post_evaluation.json`, points and intervals; if they do not, nothing is
+    written.
+
+*How the result is read, fixed now.* On all test pairs, by the 95 % interval of the F1
+difference, classifier-fed C2 minus B3-fed C2. The documents say, with the measured
+difference and its interval in place of D, L and H:
+
+1. **The lower bound is above zero.** «De extremo a extremo, alimentar la agrupación con
+   el modelo entrenado da un F1 mayor que alimentarla con la línea base B3 (diferencia D,
+   intervalo de L a H): el modelo aporta al sistema completo.»
+2. **The interval contains zero.** «Con 64 centros de prueba, el sistema completo con el
+   modelo entrenado no se distingue del mismo sistema alimentado por la línea base B3
+   (diferencia D, intervalo de L a H): lo que el modelo aporta al sistema completo no está
+   demostrado.»
+3. **The upper bound is below zero.** «De extremo a extremo, la línea base B3 da un F1
+   mayor que el modelo entrenado (diferencia D, intervalo de L a H): en el sistema
+   completo, el modelo entrenado aporta menos que la línea base.»
+
+Each sentence is followed, wherever it appears, by: «Es un análisis posterior sobre datos de
+prueba ya vistos.» The English documents say the same in English. The differences by
+stratum are reported without a reading.
+
+*What follows, whatever it shows.* Nothing changes: not the champion, not the site key,
+not a threshold, not the product. No success criterion is set. The result goes into its
+record and into every document that discusses what the model adds, in the words above,
+even if that delays another stage.
+
+*When.* The author's merge of this amendment is the order to run it, once, after its code
+is merged. If it has not been run by the end of Wednesday 2026-12-16, it is abandoned and
+the documents keep saying that the comparison was not made. That limit only allows
+abandoning before the run: once run, the result is published.
+
 **Resuming recruitment prediction** requires solving three problems first:
 
 1. *A constant target.* ADR-001's rate is identical for every site of a trial, so a ranking
