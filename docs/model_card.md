@@ -59,7 +59,7 @@ The success criterion of ADR-013 is met: in the middle and tail strata, the clas
 
 ## Monitoring and retraining
 
-- **Drift.** `scripts/check_drift.py` compares the scores the champion gives to the new names of a later extract of the registry with those it gave on the cohort, as a population stability index over ten bins. At 0.25 or more, a convention that is not tuned, it raises an alert. **Its window is a later extract, not use of the service**: nobody has used the application, so this is simulated traffic (ADR-020). It reads no label.
+- **Drift.** `scripts/check_drift.py` compares the scores the champion gives to the new names of a later extract of the registry with those it gave on the cohort, as a population stability index over ten bins. At 0.25 or more, a convention that is not tuned, it raises an alert. **Its window is a later extract, not use of the service**: nobody has used the application, so this is simulated traffic (ADR-020). It reads no label. The first check, on an extract five days after the cohort, found 3 new names, an index of 0.025 and no alert ([record](../reports/drift.md)): it shows the check runs, not that the model is stable over time.
 - **Retraining is manual.** Its triggers and its steps are in [`docs/retraining.md`](retraining.md). A retrained model replaces the champion only by the rule of ADR-017.
 
 ## What the score is not

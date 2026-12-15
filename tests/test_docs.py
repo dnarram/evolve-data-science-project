@@ -306,6 +306,7 @@ RECORDS_LIVE = tuple(
         "reports/clustering_selection.json",
         "reports/er_post_evaluation.json",
         "data/manifests/resolution_bronze.json",
+        "reports/drift.json",
     )
 )
 
