@@ -1,0 +1,28 @@
+# The build context is an allowlist: nothing enters an image unless it is named here.
+# Local data, extracts, secrets and course material stay out (ADR-007, ADR-019).
+*
+
+!pyproject.toml
+!uv.lock
+!README.md
+!LICENSE
+!NOTICE
+!src
+!scripts
+!data/sample
+!data/annotations
+!data/manifests
+!models/registry.json
+!reports/model_selection.json
+!reports/training.json
+!reports/er_evaluation.json
+!reports/clustering_selection.json
+!tests/fixtures/er_cases.json
+
+# Never, whatever is allowed above.
+**/.env
+**/.env.*
+**/credentials*
+**/*.pdf
+**/__pycache__
+data/manifests/entrega-*

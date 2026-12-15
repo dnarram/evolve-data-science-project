@@ -8,7 +8,8 @@ checked path to the full cohort, and document how everything runs (ADR-019).
 ## Files
 
 ```
-Dockerfile, .dockerignore, docker-compose.yml          (new)
+Dockerfile, .dockerignore, docker-compose.yml, NOTICE  (new)
+src/siteforge/__main__.py, src/siteforge/cli.py        (new, modify: `serve --check`)
 scripts/prepare_cohort.py                              (new: one checked command)
 scripts/build_experience_profile.py                    (modify: a --source for the sample)
 data/manifests/resolution_sample.json                  (generated, committed; ADR-007)
@@ -32,6 +33,12 @@ README.md, docs/model_card.md, CONTRIBUTING.md         (modify)
 - **How it runs.** As an unprivileged user; one process, `siteforge serve`; a
   `HEALTHCHECK` on `/health`.
 - **Compose** runs the one service and can mount a directory with the cohort's tables.
+- **The build context is an allowlist.** `.dockerignore` excludes everything and names what
+  enters; secrets, PDFs and local data are denied whatever is allowed.
+- **The last stage keeps only what is served.** The annotation and the labelled pairs are
+  used by the build and stay in its stage.
+- **`siteforge serve --check`** verifies what would be served and exits. The build and
+  `prepare_cohort.py` end with it.
 - **The path to the cohort is one command after a download.**
   - `prepare_cohort.py <extract>` checks the extract's fingerprint against
     `data/manifests/bronze.json`, then runs the pipeline, the training and the resolution.

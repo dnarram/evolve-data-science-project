@@ -1,0 +1,23 @@
+# One service (ADR-019). By default it serves the image's own sample of 25 trials:
+#
+#   docker compose up --build            # then open http://localhost:8000
+#
+# To serve the full cohort, prepare it first (README, "The full cohort"), then:
+#
+#   SITEFORGE_DATASET=cohort SITEFORGE_DATA_DIR=/cohort docker compose up
+#
+# The application checks every mounted table against the committed manifests and refuses to
+# start on one that does not match.
+services:
+  siteforge:
+    build: .
+    image: siteforge:local
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      SITEFORGE_DATASET: ${SITEFORGE_DATASET:-sample}
+      SITEFORGE_DATA_DIR: ${SITEFORGE_DATA_DIR:-/app/data}
+    volumes:
+      # The cohort's tables, read-only; unused while the sample is served.
+      - ./data:/cohort:ro
+    read_only: true

@@ -59,10 +59,15 @@ def build_parser() -> argparse.ArgumentParser:
     )
     serve.add_argument("--host", help="the address to listen on; default from SITEFORGE_HOST")
     serve.add_argument("--port", type=int, help="the port; default from SITEFORGE_PORT")
+    serve.add_argument(
+        "--check",
+        action="store_true",
+        help="verify the tables and the model, say what would be served, and exit",
+    )
     return parser
 
 
-def _serve(host: str | None, port: int | None) -> int:
+def _serve(host: str | None, port: int | None, check: bool = False) -> int:
     import uvicorn
 
     from siteforge.api.app import create_app
@@ -85,6 +90,8 @@ def _serve(host: str | None, port: int | None) -> int:
         f"manifest {identity['manifest_sha256'][:12]}, model version {identity['model_version']}",
         file=sys.stderr,
     )
+    if check:
+        return 0
     # From here on every line of the process is one JSON object (ADR-020).
     configure_logging()
     uvicorn.run(
@@ -132,6 +139,6 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.command == "pipeline":
         return _pipeline(args.source, args.out)
     if args.command == "serve":
-        return _serve(args.host, args.port)
+        return _serve(args.host, args.port, args.check)
     parser.print_help()
     return 0

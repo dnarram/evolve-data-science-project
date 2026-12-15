@@ -1,0 +1,38 @@
+{
+  "champion": {
+    "family": "logistic",
+    "role": "trained",
+    "version": 2
+  },
+  "example": {
+    "mesh_term": "Breast Neoplasms",
+    "sites": 48,
+    "trials": 1
+  },
+  "key": "c2",
+  "largest_site_variants": 6,
+  "placeholder_shaped_sites": 0,
+  "possible_mixtures": 8,
+  "site_keys": 94,
+  "sites": 71,
+  "snapshot_id": "2026-12-09T10:00:05",
+  "tables": {
+    "site_experience": {
+      "fingerprint": "eabb172a6d5a92d022cd83f8a475607edde5d08655053c4e2c9083acc5452a45",
+      "rows": 121
+    },
+    "site_links": {
+      "fingerprint": "265336629077cc202252208dd096543f0cd0ce80c57550255ef70ad86abe57fd",
+      "rows": 1
+    },
+    "site_resolution": {
+      "fingerprint": "547e546c4c3f6dff792809a112afeb996dbc6de5d1713a726ad02cd2a89f01ba",
+      "rows": 94
+    },
+    "sites": {
+      "fingerprint": "ca9b92678f680d06a4736ae697af949732af1dfd7137badb7097debc8b670923",
+      "rows": 71
+    }
+  },
+  "withdrawn_trials_excluded": 0
+}

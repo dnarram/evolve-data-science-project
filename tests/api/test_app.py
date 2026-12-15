@@ -352,6 +352,10 @@ def test_serve_starts_the_verified_store(
         # Said to whoever starts it, on standard error: standard output is the JSON log.
         said = capsys.readouterr()
         assert "Serving the cohort, data of 2026-12-09T10:00:05" in said.err and said.out == ""
+        # A check verifies the same store and starts nothing.
+        started.clear()
+        assert cli.main(["serve", "--check"]) == 0 and started == {}
+        assert "Serving the cohort" in capsys.readouterr().err
         # What cannot be verified is not served.
         monkeypatch.setenv("SITEFORGE_DATASET", "sample")
         get_settings.cache_clear()

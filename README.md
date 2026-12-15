@@ -171,6 +171,8 @@ language stay out of it.
 ├── data/                  # Ignored by git, except manifests, a small sample and annotations
 ├── models/                # The registry snapshot; the trained model itself is not versioned
 ├── reports/               # Generated reports and records
+├── Dockerfile             # The image: built and checked from the repository alone
+├── docker-compose.yml     # The one service; the cohort as an optional volume
 └── docs/
     ├── entregas/          # Coursework deliverables (Spanish, as submitted)
     ├── en/                # English versions of deliverables
@@ -275,6 +277,107 @@ An invalid input gets a 422 with a message, an unknown or withheld site a 404, a
 a plain page; none shows a traceback. `/openapi.json` describes the JSON interface. The
 interactive documentation pages are off, because they would load scripts from another site.
 
+### Run it with Docker
+
+The image is built from this repository alone and serves a **demonstration on the 25
+committed trials**. Every page says so, and so does `/health`.
+
+```bash
+docker build -t siteforge .
+docker run --rm -p 8000:8000 siteforge     # open http://localhost:8000
+curl -s localhost:8000/health              # "dataset": "sample", the date and the fingerprint
+```
+
+Or, with Compose: `docker compose up --build`.
+
+- **What runs in the container.** One process, `siteforge serve`: the pages and the JSON
+  interface. It runs as an unprivileged user, on a read-only file system under Compose,
+  with a health check on `/health`.
+- **What the build does.** It installs the locked dependencies, then runs the product's own
+  steps on the sample: the pipeline, the training from the committed annotation, the
+  promotion and the resolution of the sites. Each step compares with its committed record.
+  **If the trained model is not the registry's, the build fails**: the training
+  fingerprint and the threshold must match exactly, and the metrics within 0.01.
+- **What the image holds.** The code, the sample's tables, the model, the manifests, the
+  licence and a notice with the registry's attribution. It holds no cohort data and no
+  annotation: those stay in the build stage
+  ([ADR-007](docs/plan/decisions.md), [ADR-019](docs/plan/decisions.md)).
+- **Its size** is about 1.4 GB. Nearly all of it is the scientific Python libraries the
+  package depends on; the tables, the model and the manifests take under 3 MB.
+
+### The full cohort
+
+The figures of this README come from the full cohort, 3,185 trials. Its frozen extract is
+attached to the
+[`entrega-03` release](https://github.com/dnarram/evolve-data-science-project/releases/tag/entrega-03)
+as `studies.jsonl.gz` (7 MB). One download and one command prepare it:
+
+```bash
+curl -L -O https://github.com/dnarram/evolve-data-science-project/releases/download/entrega-03/studies.jsonl.gz
+uv run python scripts/prepare_cohort.py studies.jsonl.gz   # check, build, train, resolve
+uv run siteforge serve                                     # now "dataset": "cohort"
+```
+
+With Docker, mount the prepared tables instead:
+
+```bash
+SITEFORGE_DATASET=cohort SITEFORGE_DATA_DIR=/cohort docker compose up
+```
+
+`prepare_cohort.py` checks the file against `data/manifests/bronze.json` before it writes
+anything. Then it runs the pipeline, the training, the promotion and the resolution, and
+the check the application makes before serving. Each step is compared with its committed
+manifest or record, and it stops at the first that differs. It trains nothing new: it
+reproduces the registered champion. On a laptop it takes about a minute.
+
+### Architecture
+
+One service, with no database and no orchestrator. Everything before it is a batch step
+that leaves a file and a record of that file.
+
+```mermaid
+flowchart LR
+    R[ClinicalTrials.gov API] -->|extract| B[Bronze: study records]
+    B -->|pipeline| G[Silver and Gold tables]
+    A[Hand annotation] -->|pairs| T[Training]
+    T -->|promotion rule| M[Champion model]
+    G --> S[Site resolution]
+    M --> S
+    S --> V[Resolved tables]
+    V --> W[siteforge serve]
+    M --> W
+    W -->|pages| U[Person choosing sites]
+    W -->|JSON| C[Another program]
+    W -->|JSON lines| L[Logs, metric, drift]
+```
+
+- **Where it runs.** On one machine: as a local process (`uv run siteforge serve`) or as
+  one container. It is not deployed anywhere; publishing the image is a later step, on
+  the author's order.
+- **Inference is batch and online.** In batch, the sites of the whole cohort are resolved
+  once, and `predict_pairs.py` scores a file of pairs. Online, `POST /api/pairs` scores
+  one pair on request.
+- **What the service trusts.** Nothing it has not checked: the tables against the
+  manifests, the model against the registry snapshot.
+
+### What each step leaves
+
+| Step | Artefact, not versioned | Its metadata, versioned |
+|---|---|---|
+| Extraction | `data/bronze/studies.jsonl` | `data/manifests/bronze.json`: data timestamp, search, filters, funnel, fingerprint |
+| Pipeline | `data/silver/`, `data/gold/` | `data/manifests/pipeline_bronze.json`: rows and a fingerprint per table, exclusions, coverage |
+| Model selection | — | `reports/model_selection.json`: candidates, folds, seed, the rule and its result |
+| Training | `models/pair_classifier.joblib`, the MLflow run | `reports/training.json`: training fingerprint, digests of the annotation, threshold, metrics |
+| Promotion | The MLflow aliases | `models/registry.json`: versions, champion and challenger, the decision |
+| Evaluation | — | `reports/er_evaluation.json`, `reports/er_post_evaluation.json` |
+| Site key | — | `reports/clustering_selection.json`: four candidates, the rule, the choice |
+| Resolution | `data/resolved/` | `data/manifests/resolution_bronze.json`: key, champion, rows and fingerprints |
+| Serving | JSON log lines | `/health`: data set, date, manifest fingerprint, model version |
+| Drift | A later extract, unversioned | `reports/drift_baseline.json`, `reports/drift.json` |
+
+The sample has the same two manifests, `pipeline_sample.json` and
+`resolution_sample.json`: they are what an image checks itself against.
+
 ### Logs, a metric and drift
 
 **The traffic behind every figure of this section is simulated.** Nobody has used the
@@ -308,13 +411,8 @@ uv run python scripts/log_metrics.py app.log  # the metric, from the log
 To reproduce every reported figure exactly, the end-to-end ones included, use the frozen
 extract they come from. It is attached to the
 [`entrega-03` release](https://github.com/dnarram/evolve-data-science-project/releases/tag/entrega-03)
-as `studies.jsonl.gz`, with its attribution and checksums:
-
-```bash
-mkdir -p data/bronze && gunzip -c studies.jsonl.gz > data/bronze/studies.jsonl
-shasum -a 256 data/bronze/studies.jsonl   # equals "fingerprint" in data/manifests/bronze.json
-uv run siteforge pipeline --source bronze # the cohort's Silver and Gold, as the manifests record them
-```
+as `studies.jsonl.gz`, with its attribution and checksums. `scripts/prepare_cohort.py`
+([above](#the-full-cohort)) checks it and builds everything from it.
 
 With the cohort's tables in place, `run_er_evaluation.py --verify` also checks blocking and
 the end-to-end figures, and `build_experience_profile.py` compares the resolution with its
@@ -359,11 +457,12 @@ The scripts under `scripts/` are thin entry points; all logic is in the package:
 | `promote_model.py` | Decides whether the challenger becomes the champion. A dry run unless `--promote` is given |
 | `predict_pairs.py` | Scores a CSV of name pairs with the registry's champion, in batch |
 | `run_er_evaluation.py` | Evaluates once on the test side. It refuses a second run without `--rerun "reason"`; `--verify` reproduces it and writes nothing. `--analysis` computed, once, the test-side figures of the chosen site key as a post-evaluation analysis in its own record; it now reproduces that record |
-| `build_experience_profile.py` | Resolves the cohort's names into sites with the champion, in `data/resolved/`, and compares the result with the resolution manifest; `--record` wrote that manifest and the profile example, once |
+| `build_experience_profile.py` | Resolves the cohort's names into sites with the champion, in `data/resolved/`, and compares the result with the resolution manifest; `--record` wrote that manifest and the profile example, once. `--source sample` does the same for the 25 committed trials, against `resolution_sample.json` |
 | `select_clustering.py` | Resolves the cohort under four site keys and applies the rule of ADR-013 on the train-side pairs; `--record` wrote `reports/clustering_selection.json`, once; without it, it reproduces that record |
 | `replay_requests.py` | Sends simulated traffic to a running service: the searches and candidate pairs of the committed sample |
 | `log_metrics.py` | Derives the metric from the service's log: requests, scored pairs and the histogram of scores |
 | `check_drift.py` | Measures the drift of the scores of a later extract's new names against the cohort's; `--baseline` and `--record` each wrote a record once: [`reports/drift.md`](reports/drift.md) |
+| `prepare_cohort.py` | From the frozen extract to a cohort ready to serve, in one command: it checks the extract, then runs and checks the pipeline, the training, the promotion and the resolution |
 | `build_fixtures.py` | Built the frozen test fixture; it refuses to rebuild it without `--refreeze` |
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the project's rules and the pull-request
