@@ -83,3 +83,14 @@ jobs:
           python3 -c "import json; health = json.load(open('health.json')); assert health['status'] == 'ok' and health['dataset'] == 'sample', health"
           curl --silent --fail http://127.0.0.1:8000/ | grep --quiet "muestra de 25 ensayos"
           [ "$(docker exec siteforge id -u)" != "0" ]
+
+      # The first screen's links are what a visitor clicks first: each must answer.
+      - name: Every link of the first screen answers
+        run: |
+          links=$(curl --silent --fail http://127.0.0.1:8000/ \
+            | grep -o 'href="/[^"#]*"' | sed -e 's/^href="//' -e 's/"$//' -e 's/&amp;/\&/g' | sort -u)
+          [ "$(echo "$links" | grep -c 'indicacion=')" -ge 1 ]
+          for link in $links; do
+            curl --silent --fail --output /dev/null "http://127.0.0.1:8000$link" \
+              || { echo "No answer: $link"; exit 1; }
+          done
