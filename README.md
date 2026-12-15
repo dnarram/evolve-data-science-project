@@ -76,7 +76,7 @@ Every decision is recorded as a short ADR in
 | Batch inference with the registered model | Built — `scripts/predict_pairs.py` |
 | Resolved sites of the cohort and the experience profile | Run under the key C2 — [example](reports/experience_profile.md): 921 sites, the largest of 183 spellings; 138 flagged as a possible mixture ([resolution manifest](data/manifests/resolution_bronze.json)) |
 | Version 2: the site key the product shows, chosen on the train side | Chosen — [record](reports/clustering_selection.md): average linkage (C2), with a train-side precision of 0.991 and recall of 0.626 end to end. On the test side already seen, as a [post-evaluation analysis](reports/er_post_evaluation.md) and not an evaluation: precision 0.857, recall 0.495, F1 0.627 end to end ([ADR-013](docs/plan/decisions.md)) |
-| Front end: views and page templates, in Spanish | Built (`src/siteforge/api/`), with a static [mockup](docs/mockup/resultados.html) rendered from real output; no page is served yet ([ADR-018](docs/plan/decisions.md)) |
+| Front end: views and page templates, in Spanish | Built (`src/siteforge/api/`), with a static [mockup](docs/mockup/resultados.html) rendered from real output; the application below serves these templates ([ADR-018](docs/plan/decisions.md)) |
 | The application: the pages and a JSON interface, with online scoring of a pair | Built — `siteforge serve`. It verifies its tables and its model before serving, and says which data it serves ([ADR-019](docs/plan/decisions.md)) |
 
 ### Measured so far
@@ -235,7 +235,8 @@ A run leaves:
 - the trained model in `models/pair_classifier.joblib`;
 - an MLflow store. The runs and the registered versions are in `mlflow.db`, and their
   artifacts and models in `mlartifacts/`. The registered model has a signature, and the
-  aliases are `champion` and `challenger`. Inspect it with
+  aliases are `champion` and `challenger`. After the promotion both point at version 2:
+  the challenger won, and no newer challenger has been trained. Inspect it with
   `uv run mlflow ui --backend-store-uri sqlite:///mlflow.db`.
 
 None of them is versioned. What is versioned is the evidence: `reports/model_selection.json`,
@@ -244,17 +245,25 @@ training fingerprint, the digests of the frozen annotation, the threshold and th
 The [model card](docs/model_card.md) summarizes them.
 
 **How it runs.** Everything runs locally. The data steps are command-line steps, and one
-service, `siteforge serve`, serves the pages and the JSON interface. There is no database
-server and, for now, no container: the data are Parquet files, MLflow uses a SQLite file,
-and batch inference reads one CSV and writes another. GitHub Actions runs the quality gate
-on every pull request: tests, both notebooks and a training-to-prediction smoke test on
-synthetic pairs.
+service, `siteforge serve`, serves the pages and the JSON interface, as a process or as a
+container. There is no database server: the data are Parquet files, MLflow uses a SQLite
+file, and batch inference reads one CSV and writes another. GitHub Actions runs two jobs on
+every pull request. The quality gate runs the tests, both notebooks and a
+training-to-prediction smoke test on synthetic pairs; the other builds the image, starts
+it and reads its health endpoint.
 
 ### The application
 
+After the steps above, two commands serve the committed sample of 25 trials:
+
 ```bash
-uv run siteforge serve     # http://127.0.0.1:8000, from the tables under data/
+uv run python scripts/build_experience_profile.py --source sample   # resolve the sample's sites
+SITEFORGE_DATASET=sample SITEFORGE_DATA_DIR=data/sample_run uv run siteforge serve
 ```
+
+Open http://127.0.0.1:8000. With no setting, `uv run siteforge serve` serves the full
+cohort from the tables under `data/`, once [it is prepared](#the-full-cohort); until then
+it refuses to start and names the table it lacks.
 
 Before it serves anything, the application checks every table against the committed
 manifests and the model against the registry snapshot. If one does not match, it does not
@@ -426,6 +435,7 @@ application, so there is no real traffic to observe ([ADR-020](docs/plan/decisio
 - **Retraining** is manual: [`docs/retraining.md`](docs/retraining.md) says when and how.
 
 ```bash
+# With the sample, set SITEFORGE_DATASET and SITEFORGE_DATA_DIR as shown above.
 uv run siteforge serve > app.log &
 uv run python scripts/replay_requests.py      # simulated traffic, from the sample
 uv run python scripts/log_metrics.py app.log  # the metric, from the log
