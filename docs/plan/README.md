@@ -91,7 +91,7 @@ demo of `future/phase-170-ui.md` is superseded and is not executed.
 | 26 | `phase-119-second-evaluation.md` | The chosen key's post-evaluation analysis, in its own record; resolution and profile | Done: `reports/er_post_evaluation.md`, a post-evaluation analysis on a test side already seen (R2); the resolution and the profile under C2 (R3) |
 | 27 | `phase-124-mockup.md` | The front end's views and templates; the static mockup rendered from real output | Done: `docs/mockup/`, rendered from `reports/mockup_data.json`; captures in `docs/entregas/img/04_*.png` |
 | 28 | `phase-125-deliverable-4.md` | Deliverable 4 document and its English version; the audit before the tag | Done, audited before its tag, `entrega-04`. Its records are frozen under `reports/entrega-04/` and `data/manifests/entrega-04/`, and its mockup and captures are pinned by digest |
-| 29 | `phase-128-withdrawn-trials.md` | Withdrawn trials left out of a site's experience, and declared; the resolution and the profile recorded again | Pending |
+| 29 | `phase-128-withdrawn-trials.md` | Withdrawn trials left out of a site's experience, and declared; the resolution and the profile recorded again | Code done; the records wait for the author's order |
 | 30 | `phase-160-api.md` | The application: the pages and a JSON interface from the same views, online scoring of a pair, a health endpoint | Pending |
 | 31 | `phase-165-observability.md` | Structured logs, a metric from them, drift against a baseline with a tested alert, a retraining strategy | Pending |
 | 32 | `phase-180-reproducibility.md` | The image, self-sufficient with the sample; the checked path to the cohort; the README | Pending |
@@ -125,8 +125,9 @@ executed files still state the earlier version:
 - phase 104: Gold's key replaced by the resolved identity (ADR-009, amended 2026-12-12);
 - phase 108: Deliverable 2's figures, now read from `data/manifests/entrega-02/`.
 - phase 124: the mockup under `docs/mockup/` is Deliverable 4's and is pinned as tagged.
-  Before the final project changes a template, the test that renders those pages from the
-  live templates gives way to their digests, and the application's pages live elsewhere.
+  Phase 128 changed the templates, so the mockup's builder (`siteforge.api.mockup`,
+  `scripts/make_mockup.py`, `scripts/capture_mockup.py`) and its tests left the main branch.
+  They are at tag `entrega-04`, where they reproduce the pages.
 
 Some acceptance commands no longer hold as written. Run-once scripts now refuse, as
 designed, and checks made before later phases added files no longer pass as written

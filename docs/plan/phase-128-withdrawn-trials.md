@@ -14,7 +14,8 @@ src/siteforge/api/views.py                    (modify: a fourth caution; no with
 src/siteforge/api/templates/*.j2              (modify: the caution's text; the marks go)
 scripts/build_experience_profile.py           (modify: passes the trials' statuses)
 tests/datasets/test_experience.py, tests/api/ (modify)
-tests/test_mockup.py                          (modify: the mockup is checked by its digests)
+src/siteforge/api/mockup.py, scripts/make_mockup.py, scripts/capture_mockup.py,
+tests/test_mockup.py                          (remove: the mockup's builder; see T128.3)
 data/manifests/resolution_bronze.json         (recorded again)
 reports/experience_profile.md                 (recorded again)
 docs/data/data_dictionary.md, README.md       (modify)
@@ -38,8 +39,10 @@ docs/data/data_dictionary.md, README.md       (modify)
   - The per-row and per-trial marks of withdrawn trials go: there is nothing left to mark.
 - **Deliverable 4 does not change.**
   - Its records stay frozen under `entrega-04/`, and its mockup under `docs/mockup/`.
-  - The test that rendered the mockup from the live templates is retired. The digests
-    pinned in `tests/test_docs.py` keep the pages as tagged.
+  - The mockup's builder leaves the main branch with its tests: it rendered the pages
+    from templates that now move on, so here it could no longer reproduce them. It stays
+    at tag `entrega-04`. The digests pinned in `tests/test_docs.py` keep the pages as
+    tagged.
 - **The records are written again in their own commits** (ADR-007), on the author's order.
 
 ## Out of scope
@@ -60,10 +63,11 @@ trials and returns the table. `resolution_manifest` records how many trials were
 `views.cautions` returns a fourth entry, `withdrawn`, with the number from the manifest.
 The templates state it. The views and templates lose the withdrawn marks.
 
-### T128.3 — The mockup's test
+### T128.3 — The mockup's builder
 
-`tests/test_mockup.py` keeps the tests of the rules on invented hospitals and of the
-captures' sidecar. The test that compared `docs/mockup/` with a live rendering goes.
+`siteforge.api.mockup`, its two scripts and `tests/test_mockup.py` are removed. The plan
+first kept the tests of its rules; with the builder gone they tested nothing the project
+uses. `reports/mockup_data.json` stays where Deliverable 4 links it.
 
 ### T128.4 — The records (on the author's order)
 
