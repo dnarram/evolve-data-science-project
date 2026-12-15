@@ -263,12 +263,15 @@ def test_the_four_cautions_come_as_data_in_their_order() -> None:
 
 
 def test_the_provenance_names_the_data_the_model_and_the_key() -> None:
-    assert views.provenance(PIPELINE_MANIFEST, RESOLUTION_MANIFEST) == {
-        "snapshot_id": "2026-12-09T10:00:05",
-        "champion_version": 2,
-        "champion_family": "logistic",
-        "key": "b2",
+    named = {"snapshot_id": "2026-12-09T10:00:05", "champion_version": 2,
+             "champion_family": "logistic", "key": "b2", "trials": 6}  # fmt: skip
+    # With nothing served, a page says nothing of a data set.
+    assert views.provenance(PIPELINE_MANIFEST, RESOLUTION_MANIFEST) == named | {
+        "dataset": None,
+        "manifest_sha256": None,
     }
+    served = views.provenance(PIPELINE_MANIFEST, RESOLUTION_MANIFEST, "sample", "ab" * 32)
+    assert served == named | {"dataset": "sample", "manifest_sha256": "ab" * 32}
 
 
 def test_the_views_write_no_sentence(data: views.Tables) -> None:

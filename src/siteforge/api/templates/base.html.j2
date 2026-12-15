@@ -15,6 +15,9 @@
 <p>Experiencia demostrable de centros españoles en ensayos clínicos de oncología, con los ensayos que la acreditan.</p>
 </header>
 <main id="contenido">
+{% if provenance.dataset == "sample" %}
+<p class="notice" role="note"><strong>Demostración.</strong> Esta página muestra una muestra de {{ provenance.trials | thousands }} ensayos, no la cohorte completa.</p>
+{% endif %}
 {% block lead %}{% endblock %}
 <ul class="cautions" aria-label="Antes de leer los resultados">
 {% for caution in cautions %}
@@ -60,6 +63,9 @@
 </main>
 <footer class="attribution">
 <p>Fuente: ClinicalTrials.gov, base de datos del Gobierno de los Estados Unidos (U.S. National Library of Medicine), tal como ClinicalTrials.gov procesó los datos el {{ provenance.snapshot_id | day }}. Modificaciones: registros limitados a los ensayos de la cohorte y a los campos solicitados; ningún valor cambiado. Uso sujeto a los términos y condiciones de ClinicalTrials.gov.</p>
+{% if provenance.dataset %}
+<p>Datos servidos: {% if provenance.dataset == "sample" %}muestra de {{ provenance.trials | thousands }} ensayos{% else %}cohorte completa, {{ provenance.trials | thousands }} ensayos{% endif %}, del {{ provenance.snapshot_id | day }}. Huella del manifiesto: <span class="fingerprint">{{ provenance.manifest_sha256[:12] }}</span>.</p>
+{% endif %}
 <p>Centros agrupados automáticamente con la versión {{ provenance.champion_version }} del modelo de SiteForge. Prototipo: diseño aún no probado con usuarios.</p>
 </footer>
 </body>

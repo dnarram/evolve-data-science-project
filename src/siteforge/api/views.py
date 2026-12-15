@@ -446,17 +446,26 @@ def cautions(
 
 
 def provenance(
-    pipeline_manifest: Mapping[str, Any], resolution_manifest: Mapping[str, Any]
+    pipeline_manifest: Mapping[str, Any],
+    resolution_manifest: Mapping[str, Any],
+    dataset: str | None = None,
+    manifest_sha256: str | None = None,
 ) -> dict[str, Any]:
     """Return what the attribution of a page states: the data, the model and the key.
 
     Args:
         pipeline_manifest: The manifest of the Bronze pipeline run.
         resolution_manifest: The manifest of the resolution the tables come from.
+        dataset: Which data an application serves, ``"sample"`` or ``"cohort"``; ``None``
+            when nothing is served.
+        manifest_sha256: The fingerprint of the resolution manifest the tables were
+            checked against, with ``dataset``.
 
     Returns:
         ``snapshot_id``, the date ClinicalTrials.gov processed the data (ADR-014);
-        ``champion_version`` and ``champion_family``; and ``key``.
+        ``champion_version`` and ``champion_family``; ``key``; and what a served page says
+        of its data (ADR-018): ``dataset``, ``manifest_sha256`` and ``trials``, the number of
+        trials the data hold.
     """
     champion = resolution_manifest["champion"]
     return {
@@ -464,4 +473,7 @@ def provenance(
         "champion_version": int(champion["version"]),
         "champion_family": str(champion["family"]),
         "key": str(resolution_manifest["key"]),
+        "dataset": dataset,
+        "manifest_sha256": manifest_sha256,
+        "trials": int(pipeline_manifest["tables"]["silver/trials"]["rows"]),
     }

@@ -1,0 +1,156 @@
+"""The typed inputs and outputs of the application's JSON interface (ADR-019)."""
+
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field, field_validator
+
+Phase = Literal["EARLY_PHASE1", "PHASE1", "PHASE2", "PHASE3", "PHASE4", "NA"]
+
+
+class Health(BaseModel):
+    """The service's state, and what data it serves."""
+
+    status: Literal["ok"]
+    dataset: Literal["cohort", "sample"]
+    snapshot_id: str
+    manifest_sha256: str
+    model_version: int
+    site_key: str
+    version: str
+
+
+class Indication(BaseModel):
+    """An indication a search can ask for, with its number of trials."""
+
+    mesh_term: str
+    trials: int
+
+
+class Query(BaseModel):
+    """What was searched: the indication as typed or as the catalogue spells it, and a phase."""
+
+    mesh_term: str
+    phase: Phase | None
+
+
+class SiteRow(BaseModel):
+    """One site of a search, with the trials behind its count and its uncertainty."""
+
+    site_id: str | None
+    name: str | None
+    withheld: bool
+    n_trials: int
+    first_year: int | None
+    last_year: int | None
+    nct_ids: list[str]
+    n_spellings: int
+    placeholder: bool
+    possible_mixture: bool
+    unmerged_variants: int
+
+
+class Sites(BaseModel):
+    """The answer to a search: its state and its rows of sites, ordered and not ranked."""
+
+    state: Literal["start", "unknown_term", "no_result", "results"]
+    query: Query
+    key: str
+    lower_bounds: bool
+    sites: int
+    trials: int
+    largest: int
+    indication_trials: int
+    sites_without_phase: int
+    suggestions: list[str]
+    popular: list[Indication]
+    rows: list[SiteRow]
+
+
+class Spelling(BaseModel):
+    """One way the registry writes a site; ``name`` is withheld when it carries a title."""
+
+    name: str | None
+    occurrences: int
+
+
+class Variant(BaseModel):
+    """A site the model finds similar and did not join; its trials are never added."""
+
+    site_id: str | None
+    name: str | None
+    withheld: bool
+    max_score: float
+    n_links: int
+    n_trials: int
+    n_trials_in_search: int | None
+
+
+class Trial(BaseModel):
+    """One trial of a site."""
+
+    nct_id: str
+    title: str | None
+    phase: str
+    start_year: int | None
+    status: str | None
+
+
+class Search(BaseModel):
+    """The search a site's detail was opened from."""
+
+    mesh_term: str
+    phase: Phase | None
+    n_trials: int
+
+
+class Site(BaseModel):
+    """One site: every name it gathers, the similar names left apart, and its trials."""
+
+    site_id: str
+    name: str
+    key: str
+    lower_bounds: bool
+    placeholder: bool
+    possible_mixture: bool
+    strict_groups: int
+    n_spellings: int
+    spellings: list[Spelling]
+    n_trials: int
+    first_year: int | None
+    last_year: int | None
+    search: Search | None
+    variants: list[Variant]
+    trials: list[Trial]
+
+
+class PairRequest(BaseModel):
+    """Two facility names to compare."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    name_a: str = Field(max_length=500)
+    name_b: str = Field(max_length=500)
+
+    @field_validator("name_a", "name_b")
+    @classmethod
+    def not_blank(cls, value: str) -> str:
+        """Refuse a name that is empty or only white space."""
+        if not value.strip():
+            raise ValueError("must not be empty")
+        return value
+
+
+class PairScore(BaseModel):
+    """The champion's answer for two names.
+
+    ``probability`` and ``same_site`` are given only when ``status`` is ``scored``: a
+    sponsor placeholder is ``masked`` and a name that normalizes to nothing is ``blank``.
+    A normalized name that carries a physician's title is withheld (ADR-015).
+    """
+
+    name_a_normalized: str
+    name_b_normalized: str
+    status: Literal["scored", "masked", "blank"]
+    probability: float | None
+    same_site: bool | None
+    model_version: int

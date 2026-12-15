@@ -71,7 +71,11 @@ EXPERIENCE: dict[str, tuple[str, ...]] = {
     "centro-sur": ("NCT00000005",),
 }
 
-PIPELINE_MANIFEST = {"coverage": 0.705732, "source": {"snapshot_id": "2026-12-09T10:00:05"}}
+PIPELINE_MANIFEST = {
+    "coverage": 0.705732,
+    "source": {"snapshot_id": "2026-12-09T10:00:05"},
+    "tables": {"silver/trials": {"rows": len(TRIALS)}},
+}
 RESOLUTION_MANIFEST = {
     "champion": {"version": 2, "role": "trained", "family": "logistic"},
     "key": "b2",
