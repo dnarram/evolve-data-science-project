@@ -61,10 +61,11 @@ SECTIONS_4 = (
 # decides. They are a draft's until then.
 SECTIONS_5 = (
     "## 1. Qué hace el MVP y para quién",
-    "## 2. Cómo ejecutarlo",
-    "## 3. Qué cambió desde la Entrega 4",
-    "## 4. La rúbrica MLOps, con su evidencia",
-    "## 5. Límites",
+    "## 2. Cómo está construido y qué mide",
+    "## 3. Cómo ejecutarlo y qué probar",
+    "## 4. Qué cambió desde la Entrega 4",
+    "## 5. La rúbrica MLOps, con su evidencia",
+    "## 6. Límites y trabajo futuro",
 )
 # Each deliverable: its graded Spanish file, its English version and its five headings.
 DELIVERABLES = {
@@ -551,7 +552,9 @@ RECORDS_5 = (
         for path in (
             "reports/withdrawn_effect.json",
             "reports/drift_baseline.json",
+            "reports/er_evaluation.json",
             "data/manifests/bronze.json",
+            "data/manifests/pipeline_bronze.json",
             "data/manifests/resolution_sample.json",
         )
     ),
@@ -571,7 +574,16 @@ def _figures_5() -> set[str]:
                 figures.add(str(leaf))
             elif isinstance(leaf, float):
                 figures |= {str(abs(leaf)), f"{abs(leaf):.3f}", f"{abs(leaf):.2f}"}
+                figures.add(f"{leaf * 100:.1f}")  # a share, as a percentage
     return figures
+
+
+def _rubric_count() -> tuple[int, int]:
+    """Return the items met and the items listed in the rubric's checklist."""
+    checklist = (ROOT / "docs" / "plan" / "rubric-checklist.md").read_text(encoding="utf-8")
+    rows = re.findall(r"^\| (\d+) \| .*? \| (met|not met) \| ", checklist, flags=re.MULTILINE)
+    assert [int(number) for number, _ in rows] == list(range(1, len(rows) + 1))
+    return sum(state == "met" for _, state in rows), len(rows)
 
 
 @pytest.mark.parametrize(
@@ -587,7 +599,9 @@ def test_every_figure_of_the_final_document_is_in_a_committed_record(
     prose.write_text(_CODE.sub("", document.read_text(encoding="utf-8")), encoding="utf-8")
     quoted = _numbers(prose, thousands=thousands, decimal=decimal)
     figures = {n for n in quoted if "." in n or int(n) > 100}
-    assert figures - _figures_5() == set()
+    # The rubric's score is derived, not recorded: the items met over those that apply.
+    met, listed = _rubric_count()
+    assert figures - _figures_5() - {f"{10 * met / listed:.1f}"} == set()
 
 
 def test_the_final_document_quotes_the_effect_of_withdrawn_trials_as_recorded() -> None:
@@ -618,23 +632,35 @@ def test_the_final_document_declares_what_it_must() -> None:
         "un análisis posterior a la evaluación y no una segunda evaluación",
         "No se ha probado con usuarios",
         "esperan la orden del autor",
+        "Un revisor independiente auditó el repositorio",
+        "La rama principal no está protegida",
+        "Un solo anotador",
     ):
         assert statement in text, statement
     assert "> **Draft.**" in ENGLISH_5.read_text(encoding="utf-8")
 
 
 def test_the_final_document_counts_the_rubric_as_the_checklist_does() -> None:
-    checklist = (ROOT / "docs" / "plan" / "rubric-checklist.md").read_text(encoding="utf-8")
-    rows = re.findall(r"^\| (\d+) \| .*? \| (met|not met) \| ", checklist, flags=re.MULTILINE)
-    assert [int(number) for number, _ in rows] == list(range(1, len(rows) + 1))
-    met = sum(state == "met" for _, state in rows)
+    met, listed = _rubric_count()
     text = SPANISH_5.read_text(encoding="utf-8")
-    assert f"Se cumplen {met} de las {len(rows)} líneas" in text
+    score = f"{10 * met / listed:.1f}".replace(".", ",")
+    assert f"Se cumplen {met} de los {listed} ítems: {score} sobre 10" in text
     # The blocks of the document's table add up to the same count.
     blocks = re.findall(r"^\| [^|]+ \| (\d+) de (\d+) \| ", text, flags=re.MULTILINE)
     assert sum(int(done) for done, _ in blocks) == met
-    assert sum(int(total) for _, total in blocks) == len(rows)
+    assert sum(int(total) for _, total in blocks) == listed
 
 
-def test_the_final_document_keeps_to_2000_words() -> None:
-    assert _words(SPANISH_5) <= 2000
+@pytest.mark.parametrize("document", [SPANISH_5, ENGLISH_5], ids=["spanish", "english"])
+def test_the_final_document_shows_the_running_application(document: Path) -> None:
+    # Two captures of the application on the cohort: the search's results and a site's detail.
+    text = document.read_text(encoding="utf-8")
+    shown = re.findall(r"!\[[^\]]+\]\((?:\.\./entregas/)?img/(05_[a-z_]+\.png)\)", text)
+    assert shown == ["05_resultados.png", "05_detalle_de_centro.png"]
+    assert set(shown) == {path.name for path in MOCKUP_IMAGES.glob("05_*.png")}
+
+
+def test_the_final_document_is_short() -> None:
+    # No brief fixes its length. The bound is the project's own: a quarter more than the
+    # earlier deliverables, for a document that covers the whole product.
+    assert _words(SPANISH_5) <= 2500
