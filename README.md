@@ -525,6 +525,7 @@ The scripts under `scripts/` are thin entry points; all logic is in the package:
 | `check_drift.py` | Measures the drift of the scores of a later extract's new names against the cohort's; `--baseline` and `--record` each wrote a record once: [`reports/drift.md`](reports/drift.md) |
 | `prepare_cohort.py` | From the frozen extract to a cohort ready to serve, in one command: it checks the extract, then runs and checks the pipeline, the training, the promotion and the resolution |
 | `withdrawn_effect.py` | Counts, for the example indication, how many sites change their figure now that withdrawn trials are left out, against Deliverable 4. `--record` wrote [`reports/withdrawn_effect.json`](reports/withdrawn_effect.json), once: 16 sites change, by 2 trials at most, and 2 of them are left with none |
+| `baseline_clustering.py` | Measures key C2 fed by baseline B3 beside key C2 fed by the champion, as ADR-013 fixed before the run; `--record` writes `reports/baseline_clustering.json` once. Not run yet |
 | `build_thesis.py` | Prints the thesis's Markdown to PDF with headless Chrome and records what each PDF was built from; `--check` compares them |
 | `build_fixtures.py` | Built the frozen test fixture; it refuses to rebuild it without `--refreeze` |
 
