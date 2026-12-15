@@ -111,6 +111,13 @@ def main() -> None:
     records = name_records(build_site_names(silver.facility_rows), silver.facility_rows)
     known = set(site_names.loc[~site_names["is_masked"], "name_normalized"])
     window = pairs_with_a_new_name(score_candidates(records, scorer), known)
+    if window.empty:
+        # Nothing to compare is not drift: an index needs scores on both sides.
+        print(
+            f"The extract of {later['snapshot_id']} holds no candidate pair with a name the "
+            "baseline does not have: nothing to compare, and nothing written."
+        )
+        return
     current = {
         "snapshot_id": later["snapshot_id"],
         "fingerprint": file_sha256(extract),

@@ -2,6 +2,7 @@
 
 import json
 import math
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -157,3 +158,63 @@ def test_the_drift_script_wants_one_of_its_two_modes() -> None:
     script = ROOT / "scripts" / "check_drift.py"
     done = subprocess.run([sys.executable, str(script)], capture_output=True, text=True)
     assert done.returncode != 0 and "--baseline or --extract" in done.stderr
+
+
+# --- the drift script on real tables (needs the cohort and the trained model) -----------------
+
+SAMPLE = ROOT / "data" / "sample" / "studies.jsonl"
+INVENTED = " Pabellon Inventado Zzqx"
+
+
+def _extract(directory: Path, rename: bool) -> Path:
+    """Write a later 'extract' made from the committed sample: as it is, or with new names."""
+    records = [json.loads(line) for line in SAMPLE.read_text(encoding="utf-8").splitlines()]
+    if rename:
+        for record in records:
+            module = record["protocolSection"].get("contactsLocationsModule", {})
+            for location in module.get("locations", []):
+                if location.get("facility"):
+                    location["facility"] += INVENTED
+    directory.mkdir()
+    lines = "\n".join(json.dumps(record, ensure_ascii=False) for record in records)
+    (directory / "studies.jsonl").write_text(lines + "\n", encoding="utf-8")
+    manifest = {"snapshot_id": "2027-01-01T00:00:00"}
+    (directory / "bronze.json").write_text(json.dumps(manifest), encoding="utf-8")
+    return directory
+
+
+def _check_drift(extract: Path, reports: Path) -> subprocess.CompletedProcess[str]:
+    # Its own reports folder, with the baseline alone: nothing recorded is compared or touched.
+    reports.mkdir()
+    baseline = ROOT / "reports" / "drift_baseline.json"
+    (reports / "drift_baseline.json").write_bytes(baseline.read_bytes())
+    script = str(ROOT / "scripts" / "check_drift.py")
+    return subprocess.run(
+        [sys.executable, script, "--extract", str(extract), "--reports", str(reports)],
+        capture_output=True,
+        text=True,
+    )
+
+
+@pytest.mark.data
+def test_an_extract_with_no_new_name_is_not_drift(tmp_path: Path) -> None:
+    # Every name of the sample is in the cohort: there is no window, and so no index.
+    done = _check_drift(_extract(tmp_path / "same", rename=False), tmp_path / "reports")
+    assert done.returncode == 0, done.stderr
+    assert "nothing to compare, and nothing written" in done.stdout
+    assert sorted(path.name for path in (tmp_path / "reports").iterdir()) == ["drift_baseline.json"]
+
+
+@pytest.mark.data
+def test_the_drift_script_exits_with_an_error_when_the_alert_fires(tmp_path: Path) -> None:
+    # Invented names that share a long ending score high against each other: scores the
+    # cohort hardly ever gives. The script says so, exits with its alert code, and without
+    # --record writes nothing.
+    done = _check_drift(_extract(tmp_path / "renamed", rename=True), tmp_path / "reports")
+    said = re.search(
+        r"Simulated window: ([\d,]+) new names, ([\d,]+) pairs\. Index ([\d.]+);", done.stdout
+    )
+    assert said, done.stdout + done.stderr
+    assert int(said[1].replace(",", "")) > 0 and float(said[3].rstrip(".")) >= mon.ALERT
+    assert done.returncode == 3 and "drift alert" in done.stderr
+    assert sorted(path.name for path in (tmp_path / "reports").iterdir()) == ["drift_baseline.json"]
