@@ -137,6 +137,32 @@ cap of ADR-012 is applied at labelling, not here. Discarding a trial because its
 be censored would also discard perfectly good name variants and would skew the occurrence
 distribution that the gold-standard sampling is stratified on.
 
+
+**Amended 2026-12-15 — the paraneoplastic syndromes are not oncology** (ADR-021, version 3).
+
+- **How they enter.** The search keeps a trial when Neoplasms is among its MeSH terms or
+  their ancestors. MeSH files Myasthenia Gravis under Paraneoplastic Syndromes, Nervous
+  System (tree numbers C04.588.614.550.500 and C04.730.856.490, in MeSH 2025 and 2026), so
+  every myasthenia trial descends from Neoplasms. In an exploration of 2026-12-15, 37
+  trials of the extract have no own MeSH term in the Neoplasms branch outside those
+  syndromes: 30 of myasthenia gravis, one of Lambert–Eaton myasthenic syndrome, four of
+  neuromyelitis optica and related demyelinating diseases, and two of ectopic ACTH and
+  Cushing's syndromes. Phase 305 records the figure before any document quotes it.
+- **The rule.** A trial is oncology when one of its own MeSH terms
+  (`conditionBrowseModule.meshes`) has a tree number in C04 outside C04.730 (Paraneoplastic
+  Syndromes) and C04.588.614.550 (Paraneoplastic Syndromes, Nervous System). An own term
+  that is a supplementary concept has no tree number and counts as oncology: no trial is
+  excluded because of one.
+- **Which MeSH.** The year whose names the registry uses: 2025. All 843 descriptor names of
+  the extract are 2025's; three of them changed in 2026.
+- **What it does.** Like withdrawn trials (ADR-013), the others leave the product's
+  experience and its catalogue. They are counted, and listed by identifier and own terms in
+  a record.
+- **Why a rule and not a sentence.** By the registry's own vocabulary these trials are not
+  cancer trials. Declared and kept, they would stay in every count the product shows.
+- **What stays.** The extract, its search and its manifests. Versions 1 and 2 count these
+  trials, as their records do.
+
 ---
 
 ## ADR-003 — A hospital and its campus institutes are one entity
@@ -181,6 +207,40 @@ compare two records, never a reason to merge them. This is enforced by a test as
 the similarity function's signature accepts no geographic argument at all. Any map of sites
 must carry an explicit caveat that markers are municipal centroids (the demo UI is future
 work, ADR-013).
+
+
+**Amended 2026-12-15 — geography never proves identity; it may prevent a merge**
+(ADR-021, version 3).
+
+- **What does not change.** Coordinates are never used: they are municipal centroids.
+  Similarity takes names only, and the test of its signature stays. Geography never joins
+  two names, never places a name in a site and never raises a score.
+- **What is added.** A veto in clustering: two components whose names were registered in
+  different provinces are not merged. ADR-021 states its two forms. A veto can only keep
+  names apart.
+- **Why the province, not the city.** The city field carries typos (`Bacelona`), English
+  names (`Seville`) and the municipalities around one campus (L'Hospitalet de Llobregat
+  beside Barcelona). A veto by city would split campuses. A province is wide enough for a
+  campus and narrow enough for the cross-city merges at the head of the lists (ADR-021).
+- **How a row's province is read** (phase 310); the first step that applies decides:
+  1. *The postal code*: its first two digits, when they are 01 to 52. No official
+     statement of this rule was found, so it is measured. In the exploration of
+     2026-12-15, 15,639 facility rows carry both a postal code and a city found in the
+     register of step 2, and the two give the same province in 99.6 % of them.
+  2. *The city*, folded (case, accents, apostrophes and hyphens) and matched exactly
+     against the names in the INE's register of municipalities of 1 January 2026, with
+     their co-official forms (`Donostia/San Sebastián`) and article forms (`Hospitalet de
+     Llobregat, L'`). Province codes as the INE publishes them
+     (https://www.ine.es/daco/daco42/codmun/cod_provincia.htm).
+  3. *A short table*, written in phase 310 with a source for each line: English names
+     (`Seville`) and the name of a province or an island used as a city (`Navarra`,
+     `Mallorca`).
+  4. *Otherwise unknown.* An unknown province vetoes nothing.
+- **When the two disagree**, the postal code holds: the city is the field this ADR found
+  wrong. The exploration found 64 such rows, 12 of them `Madrid` with a Barcelona postal
+  code. Steps 1 and 2 alone placed 98.3 % of the facility rows.
+- **The cost is measured before the veto is adopted:** the development pairs it would keep
+  apart though labelled one site, listed for the author to read (ADR-021, point 4).
 
 ---
 
@@ -384,6 +444,55 @@ already demands `--annotation-final` and records the frozen hashes
 afterwards reruns phases 76 to 90. The author also decided, on 2026-12-13 and from the
 label counts alone, not to add tail names; the sample stayed at 476.
 
+
+**Amended 2026-12-15 — version 3: the annotation becomes development data, and new names are
+drawn for its test** (ADR-021).
+
+- **Development data.** The 476 annotated names are development data for version 3, on
+  both sides of the split. The split file stays as the record of versions 1 and 2. From now
+  on the old test side may be read for development: its pairs, its errors and its labels.
+  A label the author corrects is corrected with its reason, as above, and versions 1 and 2
+  keep their records.
+- **The pool.** The raw facility names of the Bronze extract that are not among the 476,
+  are not placeholders (ADR-016), occur in a trial the product keeps (ADR-002, amended
+  2026-12-15), and were not seen during design.
+- **Names seen during design.** Every name that the reports of the review of 2026-12-15 or
+  the planning of version 3 quote, or show as a site's identifier, is listed in
+  `data/annotations/test_v3_seen.csv` before the draw, read by eye (ADR-015), and is not
+  eligible. The list closes when the draw runs. From the draw on, every output of version
+  3's development shows a drawn name only as a count.
+- **Strata.** As above: 10 occurrences or more, 2 to 9, and 1. The head is exhausted, since
+  its 276 names are development data. The draw records that, and draws from the middle and
+  the tail.
+- **Size.** *Useful* means that each stratum's interval of end-to-end F1 is no wider than
+  ±0.10.
+  - *From the evaluation of 2026-12-13.* The test side held 41 middle and 45 tail names, as
+    the pair counts of `reports/er_evaluation.md` give them. The key C2's intervals were
+    0.378–0.700 and 0.413–0.816 (`reports/er_post_evaluation.md`). Scaled by the square root
+    of the number of names, ±0.10 takes about 107 labelled middle names and 183 tail ones.
+  - *With the reserved labels.* Of the sample of 2026-12-10, 22 % of the middle names and
+    21 % of the tail names were `MASKED` or `AMBIGUOUS`. That makes 138 middle and 232 tail
+    names drawn, 370 in all. Leaving the detected placeholders out of the pool lowers the
+    share.
+  - *Checked before the draw.* A simulation on development data checks the estimate for the
+    new design of pairs below. The larger of the two sizes is drawn, unless the author sets
+    a smaller budget; the widths it can expect are then written down before the draw.
+- **The draw.** Without replacement, seed 42, once, by a script, into
+  `data/annotations/test_v3_template.csv`. No script redraws it or writes to the annotated
+  file.
+- **Annotation (HUMAN-03).** By the author, with this ADR's guide: slugs, `MASKED`,
+  `AMBIGUOUS` and the campus rule. A test name may carry a `site_id` already used in
+  development. The author sees no output of version 2 or version 3 on these names before
+  the evaluation. Version 3's candidates, its rule of choice and the campus dictionary are
+  fixed before the annotation starts.
+- **Pairs.** Every pair of a test name with another annotated name, from development or
+  from the test; two development names never form a test pair. A pair is positive when both
+  names carry the same `site_id`, and its stratum is its rarer name's. The figures are also
+  given apart for test names whose site holds a development name (known sites) and for the
+  others (new sites).
+- **Uncertainty, and once.** Sites are resampled 1,000 times, seed 42, as above. The
+  evaluation runs once; reproduction and a corrected label follow the rules above.
+
 ---
 
 ## ADR-007 — Test fixtures are a documented exception to the no-versioned-data rule
@@ -482,6 +591,26 @@ in full: the detail listed 25 trials of any indication and 20 of 170 spellings.
   licence. The cohort is never inside an image: it is mounted.
 - **The cohort stays a download and a rebuild.** The frozen Bronze extract is attached to
   the final tag's release, as it was to `entrega-03`. Derived tables are not published.
+
+
+**Amended 2026-12-15 — two reference tables** (ADR-021, version 3).
+
+- Two small tables derived from official files are versioned under `data/reference/`. A
+  script builds each from its source file, whose address and SHA-256 are pinned in
+  `data/manifests/`, and compares the result with the committed table, as records are
+  compared.
+  - `mesh_2025_trees.csv`: the name and tree numbers, in MeSH 2025, of each MeSH
+    identifier the extract and the sample carry (U.S. National Library of Medicine,
+    `desc2025.xml`). NLM's terms for MeSH data ask that NLM be acknowledged as the source
+    and that the version used be identified
+    (https://www.nlm.nih.gov/databases/download/terms_and_conditions_mesh.html). The table's
+    header and the README do both.
+  - `ine_municipalities_2026.csv`: each municipality's name and province code, from the
+    INE's register of 1 January 2026
+    (https://www.ine.es/daco/daco42/codmun/diccionario26.xlsx). The INE's conditions of
+    reuse are read, and quoted in phase 310, before the table is committed.
+- **Why committed.** The image and CI build without reaching these sites, and both tables
+  are small.
 
 ---
 
@@ -1266,6 +1395,25 @@ on 2026-12-14, replaces "run 2" above.
 - **The freeze holds.** The analysis composes the frozen code from outside it.
 - **The champion** is unchanged, whatever the analysis shows.
 
+
+**Amended 2026-12-15 — version 3, and the end of the freeze** (ADR-021).
+
+- **Registry version 3** is the classifier of the system chosen on development data,
+  trained on all 476 development names (ADR-021, point 4). It becomes the champion. For
+  version 3 that choice, made on the same five folds for every candidate, replaces the
+  promotion criterion above.
+- **The freeze** of `src/siteforge/entity_resolution/` ends for version 3's code when
+  ADR-021 is merged. In its place:
+  - *Versions 1 and 2 are kept as code* at the commits that produced them. The first pull
+    request of version 3's code names the last commit before it.
+  - *Their records still reproduce.* Before each merge of version 3's code, every record of
+    versions 1 and 2 is checked on the head of the branch through its existing check: with
+    the extract on the author's machine, and with the sample in CI.
+  - *Version 3's code is added, never substituted*: new functions, a new key and new
+    parameters whose defaults keep version 2's behaviour.
+- **Rule 5** above, "evaluated on a test side that has already been seen", does not apply
+  to version 3, which has a test side of its own (ADR-006, amended 2026-12-15).
+
 ---
 
 ## ADR-018 — The front end: the rules that bind its code
@@ -1335,6 +1483,26 @@ shows starts here.
 - **The mockup of Deliverable 4 does not change.** `docs/mockup/` is pinned by digest. The
   templates move on, so the test that rendered those pages from the live templates is
   retired, and the application's pages are tested on their own.
+
+
+**Amended 2026-12-15 — the first screen offers diseases** (ADR-021, version 3).
+
+- **The rule.** The first screen offers the eight terms that most trials carry as their
+  own, among MeSH descriptors with a tree number in the Neoplasms branch (C04), leaving out:
+  - the branch's organising headings themselves: C04 Neoplasms, C04.588 Neoplasms by Site
+    and C04.557 Neoplasms by Histologic Type;
+  - Neoplastic Processes, C04.697: metastasis, local recurrence, invasiveness;
+  - the paraneoplastic syndromes, C04.730 and C04.588.614.550.
+  As before, it offers only terms that some site has.
+- **Measured in the exploration of 2026-12-15**; phase 305 records it:
+  - The rule keeps 301 of the 869 terms.
+  - Of today's first screen it removes `Neoplasm Metastasis` and `Recurrence`, a disease
+    attribute (C23). It brings in acute myeloid leukaemia and prostate cancer.
+  - The 26 supplementary concepts of the extract are never offered first. Among them is
+    `Parkinson Disease 4, Autosomal Dominant Lewy Body`, which the registry gives to 71
+    trials: the titles of 63 of them name PD-1, PD-L1 or a drug against them.
+- **The search** still finds every term. A term the rule leaves out says so on its page;
+  the wording is the interface's, after version 3's evaluation (ADR-021).
 
 ---
 
@@ -1478,3 +1646,150 @@ bins the calibration already uses.
 **Consequences.** The rubric's items are met with real code and real records, and with
 simulated traffic that is declared as such. A drift figure from this project says how far
 the registry's new names are from the old ones, not how the service behaved under use.
+
+---
+
+## ADR-021 — Version 3: the head of the lists corrected, and evaluated on new names
+
+**Context.** On 2026-12-15 a domain review read the top rows of the product's lists and
+found errors that a feasibility lead rejects in minutes. The author decided the same day
+to correct them in a third version, evaluated on names that no version was built on.
+
+- **What the review found.**
+  - *Merges across cities.* The row shown as Hospital General Universitario de Elche
+    gathers names of hospitals in Alicante, Valencia, Toledo, Albacete and Guadalajara. The
+    row of Hospital Regional Universitario de Málaga gathers hospitals of A Coruña, Sevilla
+    and Navarra. Quirón Dexeus, in Barcelona, gathers Quirón Madrid. Clínica Universidad de
+    Navarra gathers its Pamplona and Madrid sites.
+  - *Merges within a city.* Hospital Universitario La Paz gathers Hospital Universitario de
+    La Princesa and other Madrid hospitals.
+  - *Splits.* Hospital Universitario Vall d'Hebron is two rows of one top 15, as are
+    Hospital Clínic and Clínica Universidad de Navarra.
+  - *The catalogue.* The first screen offers terms that are not diseases (`Recurrence`,
+    `Neoplasm Metastasis`). The catalogue holds the registry's mapping errors, and the
+    oncology cohort holds trials of myasthenia gravis (ADR-002, amended 2026-12-15).
+- **What an exploration measured the same day**, outside the repository. The phases below
+  record each figure before any document quotes it.
+  - *Provinces.* Of the 30 sites in the top 15 rows of five indications (the five that most
+    trials carry as their own), five draw 5 % or more of their located occurrences from a
+    province other than their main one, by postal code. They are the cross-city merges
+    above, and no other site is.
+  - *Unjoined variants.* The ≈ links between those 30 sites are 27. The 18 that join rows
+    of different provinces all join different hospitals. Of the 9 within one province, the
+    three with most strict links are the splits above, with 41, 25 and 17 links. The other
+    six join different hospitals, with 8 links or fewer.
+  - *Generic words.* Strict links between different hospitals of one city score up to 0.88,
+    such as Hospital Universitario 12 de Octubre and Hospital Universitario La Paz at
+    0.881. The words every hospital shares carry the similarity.
+  - *Vall d'Hebron.* Its two rows are joined by 25 strict links, the strongest at 0.791.
+    Average linkage keeps them apart because the mean over all the scored pairs between
+    them stays below the threshold. Their normalized names differ in the apostrophe:
+    `vall d'hebron` and `vall d hebron`.
+- **Version 2** is frozen (ADR-017) and its records stand.
+
+**Decision.**
+
+1. **What is kept.** Versions 1 and 2: their code at the commits that produced them, their
+   records, and the checks that reproduce them. Deliverables 1 to 4. The evaluation of
+   2026-12-13 remains the evaluation of versions 1 and 2. Version 3 adds; it replaces
+   nothing.
+
+2. **What version 3 may change: a closed list of candidates.** None is adopted unless
+   development data choose it (point 4). The list closes before the author starts annotating
+   the new test sample (ADR-006, amended 2026-12-15). A candidate thought of afterwards is
+   reported as an analysis and never chosen.
+   - *Normalization v3.* Version 2's normalization, after which each apostrophe becomes a
+     space, so that `vall d'hebron` and `vall d hebron` are one name. Nothing else: it
+     still guesses nothing.
+   - *The province veto* (ADR-004, amended 2026-12-15). Two components whose names were
+     registered in different provinces are not merged. It has two forms:
+     - V1 compares every province that a name's rows give;
+     - V2 compares each component's main province, the one that holds most of its located
+       occurrences.
+   - *Key C3.* C2 with the veto, followed by one pass that joins two components of the same
+     province linked by at least k strict links, for k = 20, 15 or 10.
+   - *Classifier v3.* The three name similarities of version 2 and a fourth, of names only:
+     the similarity of the two token sets, with each token weighted by its rarity among the
+     cohort's normalized names (inverse document frequency). So `hospital universitario`
+     weighs little, and `paz` or `princesa` weigh much. Logistic regression, with its
+     threshold chosen out of fold, as version 2's was (ADR-013).
+   - *The signals.* △ also counts the provinces that a site's names come from. ≈ lists only
+     sites of the same province, ordered by their number of strict links.
+   - *Rows of the campus dictionary* (HUMAN-01, ADR-003). The author may add rows that join
+     a hospital's former or co-official name to its site, each with a public source, before
+     the annotation of the new test sample starts. No row is added after it starts.
+
+3. **The cohort and the catalogue.**
+   - Trials whose own terms reach Neoplasms only through the paraneoplastic syndromes leave
+     the product's experience (ADR-002, amended 2026-12-15).
+   - The first screen offers only diseases of the Neoplasms branch (ADR-018, amended
+     2026-12-15).
+
+4. **The choice, on development data only.**
+   - *Development data*: all 476 annotated names, on both sides of the split of ADR-006.
+   - *Folds*: five, by site, stratified as the split, seed 42.
+   - *The candidate systems* combine four switches, each of them off in version 2:
+     normalization v3; classifier v3; a veto, V1 or V2; and, with a veto, the strict pass
+     of key C3 with k = 20, 15 or 10. That makes 36 systems, version 2's own recipe among
+     them.
+   - *Each system is measured out of fold*:
+     1. its classifier is trained on four folds, its threshold chosen out of fold within
+        them by version 2's rule;
+     2. it scores every candidate pair of the cohort;
+     3. the key clusters the whole cohort with those scores, with the campus dictionary;
+     4. the fifth fold's pairs are read end to end.
+     Precision, recall and F1 are pooled over the five folds, by pair stratum.
+   - *The rule*:
+     1. a system is eligible when its pooled precision on all pairs is at least that of
+        version 2's recipe minus 0.01, so that no system is chosen that merges worse;
+     2. among the eligible, the highest pooled F1 on all pairs leads;
+     3. an eligible system within 0.005 of it with fewer switches on is preferred. Among
+        equals, the first in this order wins: normalization before classifier before veto,
+        V1 before V2, and k = 20 before 15 before 10.
+   - *The registry.* The chosen system's classifier is trained once on all 476 development
+     names, its threshold chosen out of fold by version 2's rule, and registered as
+     version 3. It becomes the champion (ADR-017, amended 2026-12-15).
+   - *For the author to read.* The development record lists the labelled pairs that the
+     chosen system gets wrong and version 2's recipe got right, and the reverse.
+
+5. **The evaluation, once, on new names** (ADR-006, amended 2026-12-15).
+   - *Three systems*, end to end:
+     - version 2;
+     - version 3 as chosen;
+     - C2 fed by baseline B3 (ADR-013, amended 2026-12-15), for continuity.
+   - *The test side decides nothing* (ADR-017). The product uses the system chosen on
+     development data, whatever the evaluation shows.
+   - *The reading* comes from the 95 % interval of the difference in end-to-end F1, version
+     3 minus version 2, on all test pairs. It is written with the sentence fixed here for
+     its outcome, and both systems' precision and recall are given beside it:
+     1. «Sobre nombres nuevos, la versión 3 da un F1 de extremo a extremo mayor que la
+        versión 2 (diferencia D, intervalo de L a H): corrige más de lo que estropea.»
+     2. «Sobre nombres nuevos, la versión 3 no se distingue de la versión 2 (diferencia D,
+        intervalo de L a H): lo que corrige no se traduce en una diferencia medible.»
+     3. «Sobre nombres nuevos, la versión 3 da un F1 de extremo a extremo menor que la
+        versión 2 (diferencia D, intervalo de L a H): estropea más de lo que corrige.»
+   - The English documents say the same in English. The differences by stratum, and
+     between known and new sites, are reported without a reading.
+
+6. **The head of the lists, measured without labels.** These are recorded and decide
+   nothing. For the five indications that most trials carry as their own under the
+   first-screen rule, the top 15 rows of version 2 and of version 3 are read for:
+   - the rows whose located occurrences come from more than one province, with 5 % or more
+     outside the main one;
+   - the ≈ links between top rows within one province, with their canonical names, for the
+     author to read;
+   - the case of Vall d'Hebron: whether ≈ links the rows that hold the names of that
+     development site, and in which position.
+
+**Consequences.**
+
+- Every document's figures move to version 3's once it is evaluated. Versions 1 and 2 stay,
+  as history, with their own.
+- The freeze of the package ends for version 3's code; reproduction protects version 2
+  (ADR-017, amended 2026-12-15).
+- The cost is the author's: the rows of the dictionary, and the annotation of the new
+  sample, about 370 names (ADR-006, amended 2026-12-15).
+- What version 3 cannot correct is declared:
+  - a hospital renamed or translated without a row in the dictionary;
+  - two hospitals of one province whose names share every distinctive word;
+  - a row whose names carry neither a postal code nor a city the register knows.
