@@ -319,7 +319,10 @@ Or, with Compose: `docker compose up --build`.
 
 **Neither is published yet.** Both are published from the final tag, on the author's
 order, by [`publish.yml`](.github/workflows/publish.yml); until then, build them from this
-repository as shown above. Once published:
+repository as shown above. The rehearsal has been made: on 2026-12-15 the tag
+`rehearsal-1` published version 0.1.0 to
+[TestPyPI](https://test.pypi.org/project/siteforge-trials/), and the workflow installed it
+from there and ran it. Once published:
 
 ```bash
 pip install siteforge-trials            # the code; the command and the import are `siteforge`

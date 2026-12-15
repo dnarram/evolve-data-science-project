@@ -191,7 +191,7 @@ run and nothing written. A clean clone on Linux followed the README.
 
 | Finding | What was done |
 |---|---|
-| Items 39 and 40: nothing is published | Unchanged: both wait for the author's order |
+| Items 39 and 40: nothing is published | Still not met. The rehearsal ran on 2026-12-15: the tag `rehearsal-1` published the package to TestPyPI and installed it from there. Both real publications wait for the author's order |
 | Item 14, doubtful: `uv run siteforge serve` failed on a clean clone, because the README gave no command to serve the sample without Docker | The README gives the two commands; the clean clone ran them |
 | The README said "no container" and "no page is served yet", and the model card gave batch inference only | Corrected |
 | `main` is not protected, so "the gate blocks" is a convention | A repository setting, the author's to make; the evidence cited for item 64 is now what the reviewer verified |

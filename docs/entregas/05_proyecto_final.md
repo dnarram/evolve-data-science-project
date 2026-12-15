@@ -117,7 +117,7 @@ El comando comprueba que el fichero es el extracto esperado antes de escribir na
 | Métrica | Peticiones por ruta y estado, y el histograma de puntuaciones, derivados de los logs |
 | Deriva y alerta | Comparación de las puntuaciones de nombres nuevos del registro con las de la cohorte |
 | Reentrenamiento | Manual, con sus desencadenantes y sus pasos escritos |
-| Publicación | Preparada: el contenido de los paquetes está probado; el ensayo en TestPyPI y las dos publicaciones esperan la orden del autor |
+| Publicación | Ensayada: el paquete se publicó en TestPyPI y se instaló desde allí, y su contenido está probado. Las dos publicaciones reales esperan la orden del autor |
 
 ## 5. La rúbrica MLOps, con su evidencia
 
