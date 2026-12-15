@@ -26,10 +26,17 @@ pyproject.toml                           (modify: version 1.0.0)
   author decides.
 - **Proposed content**, short:
   - what the MVP does and for whom;
-  - how to run it: the image, and the path to the cohort;
+  - how it is built and what it measures: the piece each deliverable contributes, the
+    model's measured quality, and what is checked automatically. The audit's cold read
+    asked for this section, which the first draft lacked;
+  - how to run it and what to try: the image, and the path to the cohort;
   - what changed since Deliverable 4;
-  - the rubric's count, item by item, with its evidence;
-  - the limits.
+  - the rubric's count by block, with its evidence and the audit's result. The count item
+    by item is the checklist's, which the document links;
+  - the limits and the future work.
+- **It shows the product.** Two captures of the running application on the cohort, read
+  by eye before they are committed (ADR-015).
+- **Its length** has no brief. The project's own bound is 2,500 words.
 - **What it must state.**
   - Withdrawn trials are no longer counted: why, and **how many sites of the example
     change their figure** against Deliverable 4.
