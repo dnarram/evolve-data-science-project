@@ -238,7 +238,9 @@ def experience_profile(
     in_indication = set(trial_conditions.loc[trial_conditions["mesh_term"] == mesh_term, "nct_id"])
     rows = site_experience[site_experience["nct_id"].isin(in_indication)]
     if phase is not None:
-        rows = rows[rows["phase"].map(lambda value: phase in str(value).split("/"))]
+        # astype(bool): on no row, the mask must still select rows, not columns.
+        in_phase = rows["phase"].map(lambda value: phase in str(value).split("/"))
+        rows = rows[in_phase.astype(bool)]
     name_of = sites.set_index("site_id")["canonical_name"]
     profile = [
         {

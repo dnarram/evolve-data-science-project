@@ -69,19 +69,31 @@ def build_parser() -> argparse.ArgumentParser:
 
 def _serve(host: str | None, port: int | None, check: bool = False) -> int:
     import uvicorn
+    from pydantic import ValidationError
 
     from siteforge.api.app import create_app
     from siteforge.api.logs import configure_logging
     from siteforge.api.store import StoreError, load_store
     from siteforge.config import get_settings
 
-    settings = get_settings()
+    try:
+        settings = get_settings()
+    except ValidationError as error:  # a setting the service does not know, such as a data set
+        wrong = "; ".join(f"{'.'.join(map(str, e['loc']))}: {e['msg']}" for e in error.errors())
+        print(f"Refused to start: a setting is not valid: {wrong}", file=sys.stderr)
+        return 1
     try:
         store = load_store(
             settings.data_dir, settings.manifests_dir, settings.models_dir, settings.dataset
         )
     except StoreError as error:
         print(f"Refused to start: {error}", file=sys.stderr)
+        return 1
+    try:
+        # What serving reads from the manifests at start, the check reads too.
+        application = create_app(store)
+    except (KeyError, ValueError) as error:
+        print(f"Refused to start: the manifests lack what the pages need: {error}", file=sys.stderr)
         return 1
     identity = store.identity
     # For whoever starts it; standard output is kept for the JSON log lines alone.
@@ -95,7 +107,7 @@ def _serve(host: str | None, port: int | None, check: bool = False) -> int:
     # From here on every line of the process is one JSON object (ADR-020).
     configure_logging()
     uvicorn.run(
-        create_app(store), host=host or settings.host, port=port or settings.port, log_config=None
+        application, host=host or settings.host, port=port or settings.port, log_config=None
     )
     return 0
 

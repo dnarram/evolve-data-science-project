@@ -12,10 +12,13 @@ from collections.abc import Mapping
 from datetime import UTC, datetime
 from typing import Any, Final
 
+from siteforge.entity_resolution.normalize import normalize_name
 from siteforge.ingestion.quality import PERSON_NAME_PLACEHOLDER, has_person_title
 
 LOGGER: Final[str] = "siteforge.api"
 REQUEST: Final[str] = "request"
+# A value typed into a search is logged up to this length; the rest is cut, never the line.
+LOGGED_CHARACTERS: Final[int] = 200
 PAIR: Final[str] = "pair_scored"
 # Loggers of the server, brought to the same handler so that every line is JSON.
 _SERVER_LOGGERS: Final[tuple[str, ...]] = ("uvicorn", "uvicorn.error", "uvicorn.access")
@@ -32,7 +35,9 @@ def withheld(text: str | None) -> str | None:
     """
     if text is None:
         return None
-    return PERSON_NAME_PLACEHOLDER if has_person_title(text) else text
+    # As written, and as normalized: "Drª" reads as a title only once folded to "dra".
+    titled = has_person_title(text) or has_person_title(normalize_name(text))
+    return PERSON_NAME_PLACEHOLDER if titled else text
 
 
 class JsonFormatter(logging.Formatter):
@@ -80,6 +85,13 @@ def configure_logging(level: int = logging.INFO) -> None:
     logging.getLogger("uvicorn.access").disabled = True
 
 
+def _short(text: str | None) -> str | None:
+    """Return a logged text cut to :data:`LOGGED_CHARACTERS`, with an ellipsis if it was cut."""
+    if text is None or len(text) <= LOGGED_CHARACTERS:
+        return text
+    return text[:LOGGED_CHARACTERS] + "…"
+
+
 def log_request(
     route: str,
     method: str,
@@ -105,7 +117,7 @@ def log_request(
         "status": status,
         "duration_ms": round(duration_ms, 1),
         "dataset": dataset,
-        "query": {name: withheld(value) for name, value in sorted(query.items())},
+        "query": {name: _short(withheld(value)) for name, value in sorted(query.items())},
     }
     logging.getLogger(LOGGER).info(REQUEST, extra={"fields": fields})
 

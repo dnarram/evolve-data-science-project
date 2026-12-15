@@ -6,11 +6,12 @@ what came back. Every route but the scoring of a pair is a read, and none change
 
 import time
 from collections.abc import Awaitable, Callable
+from http import HTTPStatus
 from typing import Annotated, Any, Final
 from urllib.parse import quote, urlencode
 
 import pandas as pd
-from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi import FastAPI, HTTPException, Path, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse, Response
 from starlette.exceptions import HTTPException as StarletteHTTPException
@@ -27,6 +28,34 @@ STYLESHEET: Final[str] = "/static/siteforge.css"
 # English. Nothing else of an address is logged.
 SEARCHED: Final[tuple[str, ...]] = ("indicacion", "fase", "indication", "phase")
 UNMATCHED: Final[str] = "unmatched"
+# A page or a state is read with GET, or checked with HEAD (curl -I, uptime monitors).
+READ: Final[list[str]] = ["GET", "HEAD"]
+# The longest indication or site identifier an address may carry: the longest term of the
+# registry and the longest identifier are far shorter.
+LONGEST: Final[int] = 200
+Term = Annotated[str | None, Query(max_length=LONGEST)]
+SiteId = Annotated[str, Path(min_length=1, max_length=LONGEST)]
+# Every answer says what it may load and where it may be framed. The pages run no script and
+# load nothing from another site; the one inline style is the width of a row's bar.
+SECURITY_HEADERS: Final[dict[str, str]] = {
+    "Content-Security-Policy": (
+        "default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
+        "form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
+    ),
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+}
+# What a refusal says: the pages speak Spanish and the interface English.
+MESSAGES: Final[dict[str, dict[bool, str]]] = {
+    "no_site": {False: "Ese centro no existe.", True: "No such site."},
+    "no_term": {False: "Esa indicación no existe.", True: "No such indication."},
+}
+# The server's own refusals, said in the pages' language.
+PAGE_ERRORS: Final[dict[int, str]] = {
+    404: "Esa página no existe.",
+    405: "Esa dirección no admite esta petición.",
+}
 
 
 def _query(term: str | None, phase: str | None) -> str:
@@ -85,29 +114,43 @@ def create_app(store: Store) -> FastAPI:
         request: Request, call_next: Callable[[Request], Awaitable[Response]]
     ) -> Response:
         started = time.perf_counter()
-        response = await call_next(request)
-        route = request.scope.get("route")
-        logs.log_request(
-            # The route's template, never the address: an address may hold a name.
-            route=getattr(route, "path", UNMATCHED),
-            method=request.method,
-            status=response.status_code,
-            duration_ms=1000 * (time.perf_counter() - started),
-            dataset=str(store.identity["dataset"]),
-            query={
-                name: request.query_params[name]
-                for name in SEARCHED
-                if name in request.query_params
-            },
-        )
-        return response
+        # A failure the handlers answer never comes back here as a response: it is a 500.
+        status = 500
+        try:
+            response = await call_next(request)
+            status = response.status_code
+            for name, value in SECURITY_HEADERS.items():
+                response.headers.setdefault(name, value)
+            return response
+        finally:
+            route = request.scope.get("route")
+            logs.log_request(
+                # The route's template, never the address: an address may hold a name.
+                route=getattr(route, "path", UNMATCHED),
+                method=request.method,
+                status=status,
+                duration_ms=1000 * (time.perf_counter() - started),
+                dataset=str(store.identity["dataset"]),
+                query={
+                    name: request.query_params[name]
+                    for name in SEARCHED
+                    if name in request.query_params
+                },
+            )
 
     @app.exception_handler(StarletteHTTPException)
     async def http_error(request: Request, error: StarletteHTTPException) -> Response:
+        headers = dict(error.headers or {})  # a 405 says which methods are allowed
         if request.url.path.startswith(API):
-            return JSONResponse({"detail": error.detail}, status_code=error.status_code)
+            body = {"detail": error.detail}
+            return JSONResponse(body, status_code=error.status_code, headers=headers)
         title = "Página no encontrada" if error.status_code == 404 else "No se puede mostrar"
-        return _error_page(error.status_code, title, str(error.detail))
+        detail = str(error.detail)
+        if detail == HTTPStatus(error.status_code).phrase:  # the server's own, in English
+            detail = PAGE_ERRORS.get(error.status_code, "La petición no se puede atender.")
+        page = _error_page(error.status_code, title, detail)
+        page.headers.update(headers)
+        return page
 
     @app.exception_handler(RequestValidationError)
     async def invalid_input(request: Request, error: RequestValidationError) -> Response:
@@ -126,7 +169,7 @@ def create_app(store: Store) -> FastAPI:
         message = "El servicio ha fallado. Vuelva a intentarlo; si se repite, el fallo es nuestro."
         return _error_page(500, "El servicio ha fallado", message)
 
-    @app.get("/health", response_model=schemas.Health)
+    @app.api_route("/health", methods=READ, response_model=schemas.Health)
     def health() -> dict[str, Any]:
         """Return the service's state and what data it serves."""
         return {"status": "ok", **store.identity, "version": __version__}
@@ -135,18 +178,22 @@ def create_app(store: Store) -> FastAPI:
     def style() -> Response:
         return Response(stylesheet, media_type="text/css")
 
-    @app.get("/", response_class=HTMLResponse, include_in_schema=False)
-    def search_page(indicacion: str | None = None, fase: str | None = None) -> str:
+    @app.api_route("/", methods=READ, response_class=HTMLResponse, include_in_schema=False)
+    def search_page(indicacion: Term = None, fase: str | None = None) -> str:
         result = views.site_rows(tables, indicacion, _phase(fase), key)
         return pages.render_search(result, catalogue, cautions, provenance, LINKS)
 
-    @app.get("/centro/{site_id}", response_class=HTMLResponse, include_in_schema=False)
-    def site_page(site_id: str, indicacion: str | None = None, fase: str | None = None) -> str:
-        detail = _detail(site_id, indicacion or None, _phase(fase))
+    @app.api_route(
+        "/centro/{site_id}", methods=READ, response_class=HTMLResponse, include_in_schema=False
+    )
+    def site_page(site_id: SiteId, indicacion: Term = None, fase: str | None = None) -> str:
+        detail = _detail(site_id, indicacion or None, _phase(fase), api=False)
         return pages.render_site(detail, cautions, provenance, LINKS)
 
     @app.get("/preseleccion.csv", include_in_schema=False)
-    def shortlist(indicacion: str, fase: str | None = None) -> Response:
+    def shortlist(
+        indicacion: Annotated[str, Query(max_length=LONGEST)], fase: str | None = None
+    ) -> Response:
         result = views.site_rows(tables, indicacion, _phase(fase), key)
         if result["state"] != views.RESULTS:
             raise HTTPException(status_code=404, detail="Esa búsqueda no tiene centros.")
@@ -154,13 +201,13 @@ def create_app(store: Store) -> FastAPI:
         headers = {"Content-Disposition": 'attachment; filename="preseleccion.csv"'}
         return PlainTextResponse(text, media_type="text/csv; charset=utf-8", headers=headers)
 
-    def _detail(site_id: str, term: str | None, phase: str | None) -> dict[str, Any]:
+    def _detail(site_id: str, term: str | None, phase: str | None, api: bool) -> dict[str, Any]:
         try:
             return views.site_detail(tables, site_id, key, term, phase)
         except KeyError:
-            raise HTTPException(status_code=404, detail="Ese centro no existe.") from None
+            raise HTTPException(404, detail=MESSAGES["no_site"][api]) from None
         except ValueError:
-            raise HTTPException(status_code=422, detail="Esa indicación no existe.") from None
+            raise HTTPException(422, detail=MESSAGES["no_term"][api]) from None
 
     @app.get("/api/indications", response_model=list[schemas.Indication])
     def indications() -> list[dict[str, Any]]:
@@ -177,10 +224,10 @@ def create_app(store: Store) -> FastAPI:
 
     @app.get("/api/sites/{site_id}", response_model=schemas.Site)
     def site(
-        site_id: str, indication: str | None = None, phase: schemas.Phase | None = None
+        site_id: SiteId, indication: Term = None, phase: schemas.Phase | None = None
     ) -> dict[str, Any]:
         """Return one site: its names, the similar names left apart, and its trials."""
-        return _detail(site_id, indication, phase)
+        return _detail(site_id, indication, phase, api=True)
 
     @app.post("/api/pairs", response_model=schemas.PairScore)
     def pair(request: schemas.PairRequest) -> dict[str, Any]:

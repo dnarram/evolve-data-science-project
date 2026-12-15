@@ -24,6 +24,8 @@ SHOWN_SPELLINGS: Final[int] = 20
 # What a spreadsheet set to Spanish expects of a CSV: a semicolon between fields, and a mark
 # that says the file is UTF-8.
 CSV_SEPARATOR: Final[str] = ";"
+# What makes a spreadsheet read a cell as a formula (CWE-1236).
+FORMULA_STARTS: Final[tuple[str, ...]] = ("=", "+", "-", "@", "\t", "\r")
 BYTE_ORDER_MARK: Final[str] = "\ufeff"
 
 
@@ -66,8 +68,16 @@ def day(snapshot_id: str) -> str:
 
 
 def csv_cell(value: Any) -> str:
-    """Return a value as one CSV field, quoted if it holds a separator, a quote or a line break."""
+    """Return a value as one CSV field, quoted if it holds a separator, a quote or a line break.
+
+    A spreadsheet reads a cell that starts with ``=``, ``+``, ``-``, ``@``, a tab or a carriage
+    return as a formula. The names come from the registry, typed by others, so such a cell
+    gets a leading apostrophe and is read as text. No value of the download starts that way
+    by right: names, identifiers, terms, years and counts.
+    """
     text = "" if value is None else str(value)
+    if text.startswith(FORMULA_STARTS):
+        text = "'" + text
     special = any(c in text for c in (CSV_SEPARATOR, '"', "\n", "\r"))
     return '"' + text.replace('"', '""') + '"' if special else text
 

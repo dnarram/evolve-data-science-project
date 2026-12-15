@@ -144,3 +144,36 @@ def test_configure_logging_writes_every_line_as_json(capsys: pytest.CaptureFixtu
     assert [line["event"] for line in lines] == ["Started server process", "pair_scored", "failed"]
     assert lines[0]["logger"] == "uvicorn.error" and lines[2]["exception"] == "RuntimeError"
     assert logs.withheld(None) is None and logs.withheld("Centro Sur") == "Centro Sur"
+
+
+def test_a_failure_is_logged_as_a_500(
+    store: Store, monkeypatch: pytest.MonkeyPatch, written: tuple[TestClient, io.StringIO]
+) -> None:
+    _, stream = written
+
+    def broken(*args: object, **kwargs: object) -> None:
+        raise RuntimeError("a failure")
+
+    monkeypatch.setattr(application.views, "site_rows", broken)
+    failing = TestClient(application.create_app(store), raise_server_exceptions=False)
+    assert failing.get("/", params={"indicacion": "Breast Neoplasms"}).status_code == 500
+    (line,) = _lines(stream)
+    assert line["status"] == 500 and line["route"] == "/"
+    assert log_metric(stream.getvalue().splitlines())["requests"] == {"GET / 500": 1}
+
+
+def test_a_long_search_is_logged_cut_and_still_one_line(
+    written: tuple[TestClient, io.StringIO],
+) -> None:
+    client, stream = written
+    client.get("/", params={"indicacion": "x" * 5000})
+    (line,) = _lines(stream)
+    logged = line["query"]["indicacion"]
+    assert len(logged) == logs.LOGGED_CHARACTERS + 1 and logged.endswith("…")
+    assert line["status"] == 422
+
+
+def test_a_title_the_normalization_reveals_is_withheld_too() -> None:
+    # "Drª" is a title once folded to "dra", as the interface's answer already withholds it.
+    assert logs.withheld("Clinica Drª Inventada") == "[name with a personal title, withheld]"
+    assert logs.withheld("Hospital Universitario Norte") == "Hospital Universitario Norte"

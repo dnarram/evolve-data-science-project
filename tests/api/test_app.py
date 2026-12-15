@@ -1,5 +1,6 @@
 """The application: every route, its contract, what it says of its data, and its guards."""
 
+import dataclasses
 import json
 import statistics
 import time
@@ -361,5 +362,144 @@ def test_serve_starts_the_verified_store(
         get_settings.cache_clear()
         assert cli.main(["serve"]) == 1
         assert "Refused to start" in capsys.readouterr().err
+    finally:
+        get_settings.cache_clear()
+
+
+# --- the fixes of the hostile review (2026-12-15) -----------------------------------------------
+
+
+def test_an_unreadable_file_is_a_refusal_not_a_traceback(tmp_path: Path) -> None:
+    data, manifests, models = _directory(tmp_path)
+    pipeline = manifests / "pipeline_bronze.json"
+    kept = pipeline.read_text(encoding="utf-8")
+    pipeline.write_text("{not json", encoding="utf-8")
+    with pytest.raises(StoreError, match="pipeline_bronze.json cannot be read"):
+        load_store(data, manifests, models, "cohort")
+    pipeline.write_text(json.dumps({"source": {}}), encoding="utf-8")
+    with pytest.raises(StoreError, match="lacks the entry 'tables'"):
+        load_store(data, manifests, models, "cohort")
+    pipeline.write_text(kept, encoding="utf-8")
+    table = data / "resolved" / "sites.parquet"
+    table.write_bytes(b"not a parquet file")
+    with pytest.raises(StoreError, match="sites.parquet cannot be read"):
+        load_store(data, manifests, models, "cohort")
+
+
+def test_a_model_file_that_is_not_a_model_is_refused(tmp_path: Path) -> None:
+    data, manifests, models = _directory(tmp_path)
+    registry = json.loads((models / "registry.json").read_text(encoding="utf-8"))
+    registry["versions"][0] |= {"role": "trained", "family": "logistic"}
+    (models / "registry.json").write_text(json.dumps(registry), encoding="utf-8")
+    (models / "pair_classifier.joblib").write_bytes(b"not a model")
+    with pytest.raises(StoreError, match="the registry or the model cannot be used"):
+        load_store(data, manifests, models, "cohort")
+
+
+def test_serve_says_why_it_refuses_a_corrupt_store(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    from siteforge.config import get_settings
+
+    data, manifests, models = _directory(tmp_path)
+    (manifests / "resolution_bronze.json").write_text("[]", encoding="utf-8")
+    for name, value in (("DATA_DIR", data), ("MANIFESTS_DIR", manifests), ("MODELS_DIR", models)):
+        monkeypatch.setenv(f"SITEFORGE_{name}", str(value))
+    get_settings.cache_clear()
+    try:
+        assert cli.main(["serve", "--check"]) == 1
+        said = capsys.readouterr()
+        assert "Refused to start" in said.err and "is not a manifest" in said.err
+        assert "Traceback" not in said.err
+    finally:
+        get_settings.cache_clear()
+
+
+def test_every_answer_says_what_it_may_load(client: TestClient) -> None:
+    for path in ("/", f"/centro/{NORTE}", "/api/indications", "/health", "/no/such/page"):
+        headers = client.get(path).headers
+        assert "script-src" not in headers["content-security-policy"]  # none: default-src 'none'
+        assert headers["content-security-policy"].startswith("default-src 'none'")
+        assert headers["x-content-type-options"] == "nosniff", path
+        assert headers["x-frame-options"] == "DENY", path
+
+
+def test_an_address_too_long_is_refused(client: TestClient) -> None:
+    long = "x" * 201
+    for path in (f"/?indicacion={long}", f"/centro/{long}", f"/preseleccion.csv?indicacion={long}"):
+        page = client.get(path)
+        assert page.status_code == 422 and "<h1>No se puede mostrar</h1>" in page.text, path
+    for path in (f"/api/sites/{long}", f"/api/sites/{NORTE}?indication={long}"):
+        assert client.get(path).status_code == 422, path
+    # 200 characters are allowed: an unknown term is a state, not an error.
+    assert client.get(f"/?indicacion={'x' * 200}").status_code == 200
+
+
+def test_the_interface_refuses_in_english_and_the_pages_in_spanish(client: TestClient) -> None:
+    assert client.get("/api/sites/no-such-site").json() == {"detail": "No such site."}
+    answer = client.get(f"/api/sites/{NORTE}", params={"indication": "nope"})
+    assert answer.status_code == 422 and answer.json() == {"detail": "No such indication."}
+    assert "Ese centro no existe." in client.get("/centro/no-such-site").text
+    unknown = client.get("/no/such/page")
+    assert unknown.status_code == 404 and "Esa página no existe." in unknown.text
+    assert "Not Found" not in unknown.text
+    assert client.get("/api/no/such/route").json() == {"detail": "Not Found"}
+
+
+def test_a_term_with_no_identifiable_site_is_a_page_not_a_failure(store: Store) -> None:
+    from tests.api.test_pages import _with_a_term_no_site_has
+
+    other = dataclasses.replace(store, tables=_with_a_term_no_site_has("Carcinoid Tumor"))
+    served = TestClient(application.create_app(other), raise_server_exceptions=False)
+    page = served.get("/", params={"indicacion": "Carcinoid Tumor"})
+    assert page.status_code == 200 and "Ningún centro identificable en" in page.text
+    assert served.get("/api/sites", params={"indication": "Carcinoid Tumor"}).json()["state"] == (
+        views.NO_RESULT
+    )
+
+
+def test_a_page_and_the_health_answer_head_and_a_refusal_says_what_is_allowed(
+    client: TestClient,
+) -> None:
+    for path in ("/health", "/", f"/centro/{NORTE}"):
+        assert client.head(path).status_code == 200, path
+    refused = client.post("/")
+    assert refused.status_code == 405 and "GET" in refused.headers["allow"]
+    assert "Esa dirección no admite esta petición." in refused.text
+    assert "GET" in client.delete("/api/sites").headers["allow"]
+
+
+def test_the_check_refuses_what_serving_would_fail_on(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    from siteforge.config import get_settings
+
+    data, manifests, models = _directory(tmp_path)
+    path = manifests / "resolution_bronze.json"
+    resolution = json.loads(path.read_text(encoding="utf-8"))
+    del resolution["withdrawn_trials_excluded"]  # read by a caution, not by the store
+    path.write_text(json.dumps(resolution), encoding="utf-8")
+    for name, value in (("DATA_DIR", data), ("MANIFESTS_DIR", manifests), ("MODELS_DIR", models)):
+        monkeypatch.setenv(f"SITEFORGE_{name}", str(value))
+    get_settings.cache_clear()
+    try:
+        assert cli.main(["serve", "--check"]) == 1
+        assert "lack what the pages need" in capsys.readouterr().err
+    finally:
+        get_settings.cache_clear()
+
+
+def test_a_setting_the_service_does_not_know_is_a_refusal_not_a_traceback(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    from siteforge.config import get_settings
+
+    monkeypatch.setenv("SITEFORGE_DATASET", "demo")  # neither "cohort" nor "sample"
+    get_settings.cache_clear()
+    try:
+        assert cli.main(["serve", "--check"]) == 1
+        error = capsys.readouterr().err
+        assert error.startswith("Refused to start: a setting is not valid: dataset")
+        assert "Traceback" not in error
     finally:
         get_settings.cache_clear()

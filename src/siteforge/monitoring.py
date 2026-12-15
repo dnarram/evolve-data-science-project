@@ -62,15 +62,21 @@ def log_metric(lines: Iterable[str]) -> dict[str, Any]:
         try:
             entry = json.loads(line)
             event = entry["event"]
-        except (ValueError, KeyError, TypeError):
+            if event == _REQUEST:
+                request = f"{entry['method']} {entry['route']} {entry['status']}"
+            elif event == _PAIR:
+                status, probability = str(entry["status"]), entry.get("probability")
+                score = None if probability is None else float(probability)
+        except (ValueError, KeyError, TypeError, AttributeError):
+            # Not one of the application's lines, or one cut short: counted, never fatal.
             skipped += 1
             continue
         if event == _REQUEST:
-            requests[f"{entry['method']} {entry['route']} {entry['status']}"] += 1
+            requests[request] += 1
         elif event == _PAIR:
-            pairs[str(entry["status"])] += 1
-            if entry.get("probability") is not None:
-                scores.append(float(entry["probability"]))
+            pairs[status] += 1
+            if score is not None:
+                scores.append(score)
     return {
         "requests": dict(sorted(requests.items())),
         "pairs": dict(sorted(pairs.items())),
