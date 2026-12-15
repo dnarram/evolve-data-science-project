@@ -185,7 +185,11 @@ def test_the_summary_says_how_many_trials_have_a_site() -> None:
     )
     text = _Page(html).text
     assert "Figuran en 2 de los 9 ensayos de la cohorte en esta indicación y fase" in text
-    assert "los demás no tienen ningún centro con nombre identificable" in text
+    # The trials not shown are those with no named site, and the withdrawn ones (ADR-013).
+    assert (
+        "los demás no tienen ningún centro con nombre identificable, o se retiraron antes de"
+        " reclutar." in text
+    )
     assert "<title>Breast Neoplasms, fase 3: SiteForge</title>" in html
 
 
