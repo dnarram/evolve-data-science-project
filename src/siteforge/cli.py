@@ -83,6 +83,12 @@ def _serve(host: str | None, port: int | None, check: bool = False) -> int:
     except StoreError as error:
         print(f"Refused to start: {error}", file=sys.stderr)
         return 1
+    try:
+        # What serving reads from the manifests at start, the check reads too.
+        application = create_app(store)
+    except (KeyError, ValueError) as error:
+        print(f"Refused to start: the manifests lack what the pages need: {error}", file=sys.stderr)
+        return 1
     identity = store.identity
     # For whoever starts it; standard output is kept for the JSON log lines alone.
     print(
@@ -95,7 +101,7 @@ def _serve(host: str | None, port: int | None, check: bool = False) -> int:
     # From here on every line of the process is one JSON object (ADR-020).
     configure_logging()
     uvicorn.run(
-        create_app(store), host=host or settings.host, port=port or settings.port, log_config=None
+        application, host=host or settings.host, port=port or settings.port, log_config=None
     )
     return 0
 

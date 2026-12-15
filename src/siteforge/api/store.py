@@ -89,10 +89,23 @@ class Store:
 def _checked(path: Path, keys: tuple[str, ...], pinned: dict[str, Any]) -> pd.DataFrame:
     if not path.exists():
         raise StoreError(f"{path} not found")
-    frame = read_table(path)
+    try:
+        frame = read_table(path)
+    except Exception as error:  # a corrupt file: whatever the reader raises, refuse
+        raise StoreError(f"{path} cannot be read: {error}") from error
     if table_fingerprint(frame, keys) != pinned["fingerprint"]:
         raise StoreError(f"{path} is not the table its manifest pins")
     return frame
+
+
+def _manifest(path: Path) -> dict[str, Any]:
+    try:
+        manifest = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        raise StoreError(f"{path} cannot be read: {error}") from error
+    if not isinstance(manifest, dict):
+        raise StoreError(f"{path} is not a manifest")
+    return manifest
 
 
 def load_store(data_dir: Path, manifests_dir: Path, models_dir: Path, dataset: str) -> Store:
@@ -120,9 +133,21 @@ def load_store(data_dir: Path, manifests_dir: Path, models_dir: Path, dataset: s
     for path in (pipeline_path, resolution_path, models_dir / "registry.json"):
         if not path.exists():
             raise StoreError(f"{path} not found")
-    pipeline = json.loads(pipeline_path.read_text(encoding="utf-8"))
-    resolution = json.loads(resolution_path.read_text(encoding="utf-8"))
+    pipeline, resolution = _manifest(pipeline_path), _manifest(resolution_path)
+    try:
+        return _verified(pipeline, resolution, resolution_path, data_dir, models_dir, dataset)
+    except KeyError as error:
+        raise StoreError(f"a manifest or the registry lacks the entry {error}") from error
 
+
+def _verified(
+    pipeline: dict[str, Any],
+    resolution: dict[str, Any],
+    resolution_path: Path,
+    data_dir: Path,
+    models_dir: Path,
+    dataset: str,
+) -> Store:
     frames = {
         field: _checked(data_dir / f"{name}.parquet", TABLE_KEYS[name], pipeline["tables"][name])
         for field, name in PIPELINE_TABLES.items()
@@ -135,8 +160,10 @@ def load_store(data_dir: Path, manifests_dir: Path, models_dir: Path, dataset: s
         entry, scorer = champion_scorer(
             read_record(models_dir / "registry.json"), models_dir / "pair_classifier.joblib"
         )
-    except ValueError as error:
+    except ValueError as error:  # a stale model, or one that is missing: said as it is
         raise StoreError(str(error)) from error
+    except Exception as error:  # a corrupt or foreign registry or model file: refuse
+        raise StoreError(f"the registry or the model cannot be used: {error!r}") from error
     if entry["version"] != resolution["champion"]["version"]:
         raise StoreError(
             f"the sites were resolved with model version {resolution['champion']['version']}, "

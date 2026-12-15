@@ -5,7 +5,7 @@
 {% set query = result.query %}
 {% block title %}
 {%- if result.state == "unknown_term" %}Término no encontrado: {{ query.mesh_term }}
-{%- elif result.state == "no_result" %}Sin centros: {{ query.mesh_term }}, {{ phase_name(query.phase) | lower }}
+{%- elif result.state == "no_result" %}Sin centros: {{ query.mesh_term }}{% if query.phase %}, {{ phase_name(query.phase) | lower }}{% endif %}
 {%- elif query.mesh_term %}{{ query.mesh_term }}{% if query.phase %}, {{ phase_name(query.phase) | lower }}{% endif %}
 {%- else %}Buscar centros{% endif %}
 {%- endblock %}
@@ -61,9 +61,18 @@ Pruebe con una sola palabra en inglés, como «lung» o «breast».
 </section>
 {% elif result.state == "no_result" %}
 <section class="empty" aria-labelledby="sin-resultados">
+{% if query.phase and result.sites_without_phase %}
 <h2 id="sin-resultados">Ningún centro con ensayos de {{ phase_name(query.phase) | lower }} en {{ term(query.mesh_term) }}</h2>
 {% set url = links.search(query.mesh_term, none) %}
 <p>Sin el filtro de fase hay {{ result.sites_without_phase | thousands }} centros.{% if url %} <a href="{{ url }}">Ver todas las fases</a>{% endif %}</p>
+{% else %}
+{# The term is in the registry, but no site of its trials can be named or counted. #}
+<h2 id="sin-resultados">Ningún centro identificable en {{ term(query.mesh_term) }}{% if query.phase %}, {{ phase_name(query.phase) | lower }}{% endif %}</h2>
+{% set where = "con esta indicación" ~ (" en esta fase" if query.phase else "") %}
+<p>{% if result.indication_trials == 0 %}La cohorte no tiene ningún ensayo {{ where }}.
+{%- elif result.indication_trials == 1 %}La cohorte tiene un ensayo {{ where }}, y no tiene ningún centro con nombre identificable, o se retiró antes de reclutar.
+{%- else %}La cohorte tiene {{ result.indication_trials | thousands }} ensayos {{ where }}, y ninguno tiene un centro con nombre identificable que cuente: no lo tienen, o se retiraron antes de reclutar.{% endif %}</p>
+{% endif %}
 </section>
 {% elif result.state == "results" %}
 <section aria-labelledby="resultados">

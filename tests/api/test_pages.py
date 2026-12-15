@@ -1,9 +1,11 @@
 import csv
+import dataclasses
 import io
 import re
 from html.parser import HTMLParser
 from pathlib import Path
 
+import pandas as pd
 import pytest
 
 from siteforge.api import pages, views
@@ -478,3 +480,49 @@ def test_every_site_of_the_synthetic_tables_is_exercised() -> None:
     html = _search("Neoplasms")
     assert html.count("<tr>") == 1 + len(SITES)
     assert Path(pages.STYLESHEET).name == "siteforge.css"
+
+
+def test_a_cell_a_spreadsheet_would_run_is_made_text() -> None:
+    # The names come from the registry, typed by others (CWE-1236).
+    assert pages.csv_cell("=HYPERLINK(1)") == "'=HYPERLINK(1)"
+    for start in ("+", "-", "@", "\t", "\r"):
+        assert pages.csv_cell(f"{start}1").lstrip('"').startswith("'")  # a "\r" is quoted too
+    assert pages.csv_cell('=A1; "B"') == '"\'=A1; ""B"""'
+    # What starts as a name, a number, a date or an identifier is left as it is.
+    for value in ("Hospital Norte", "12", "2019", "NCT00000001", "Fase 2", 3):
+        assert not pages.csv_cell(value).startswith("'")
+
+
+def _with_a_term_no_site_has(term: str) -> views.Tables:
+    """The synthetic tables, with one more trial: it carries ``term``, and no site has it."""
+    data = tables()
+    trial = data.trials.iloc[[0]].assign(nct_id="NCT00000099")
+    condition = pd.DataFrame([{"nct_id": "NCT00000099", "mesh_term": term, "source": "mesh"}])
+    return dataclasses.replace(
+        data,
+        trials=pd.concat([data.trials, trial], ignore_index=True),
+        trial_conditions=pd.concat([data.trial_conditions, condition], ignore_index=True),
+    )
+
+
+def test_a_term_with_no_identifiable_site_has_its_own_page() -> None:
+    data = _with_a_term_no_site_has("Carcinoid Tumor")
+    result = views.site_rows(data, "Carcinoid Tumor", None, "b2")
+    assert result["state"] == views.NO_RESULT and result["sites_without_phase"] == 0
+    frame = (
+        views.indication_catalogue(data.trial_conditions),
+        views.cautions(PIPELINE_MANIFEST, RESOLUTION_MANIFEST),
+        views.provenance(PIPELINE_MANIFEST, RESOLUTION_MANIFEST),
+        links(),
+    )
+    html = pages.render_search(result, *frame)
+    page = _Page(html)
+    assert "Ningún centro identificable en Carcinoid Tumor" in page.text
+    assert "La cohorte tiene un ensayo con esta indicación, y no tiene ningún centro" in page.text
+    assert "<title>Sin centros: Carcinoid Tumor: SiteForge</title>" in html
+    assert "Sin el filtro de fase" not in page.text  # there is no filter to lift
+    # With a phase, the same term says the same, and names the phase.
+    with_phase = _Page(
+        pages.render_search(views.site_rows(data, "Carcinoid Tumor", "PHASE2", "b2"), *frame)
+    )
+    assert "Ningún centro identificable en Carcinoid Tumor, fase 2" in with_phase.text

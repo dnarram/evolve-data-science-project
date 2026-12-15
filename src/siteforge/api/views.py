@@ -81,17 +81,23 @@ def indication_catalogue(trial_conditions: pd.DataFrame) -> list[dict[str, Any]]
     return [{"mesh_term": str(term), "trials": int(trials[term])} for term in ordered]
 
 
-def popular_indications(trial_conditions: pd.DataFrame, n: int = POPULAR) -> list[dict[str, Any]]:
+def popular_indications(
+    trial_conditions: pd.DataFrame,
+    n: int = POPULAR,
+    site_experience: pd.DataFrame | None = None,
+) -> list[dict[str, Any]]:
     """Return the indications a first screen offers: those most trials carry as their own.
 
     The terms with most trials are the broad ancestors of the MeSH tree, such as the
     cohort's own term, which every trial carries; nobody looks for sites in them. So the
     offer is ordered by the trials that carry a term as their own, and leaves out a term
-    that every trial of the cohort carries.
+    that every trial of the cohort carries. Given the experience, it also leaves out a
+    term that no site has: a first screen offers searches that find something.
 
     Args:
         trial_conditions: The Gold table of the same name.
         n: How many to offer.
+        site_experience: The table of the same name; ``None`` offers every term.
 
     Returns:
         Up to ``n`` entries, ``mesh_term`` and ``trials``, the latter counted as the
@@ -103,10 +109,17 @@ def popular_indications(trial_conditions: pd.DataFrame, n: int = POPULAR) -> lis
         .groupby("mesh_term")["nct_id"]
         .nunique()
     )
+    with_sites = None
+    if site_experience is not None:
+        experienced = set(site_experience["nct_id"])
+        carried = trial_conditions.loc[trial_conditions["nct_id"].isin(experienced), "mesh_term"]
+        with_sites = set(carried)
     offered = [
         entry
         for entry in indication_catalogue(trial_conditions)
-        if entry["trials"] < cohort and int(own.get(entry["mesh_term"], 0)) > 0
+        if entry["trials"] < cohort
+        and int(own.get(entry["mesh_term"], 0)) > 0
+        and (with_sites is None or entry["mesh_term"] in with_sites)
     ]
     offered.sort(key=lambda entry: (-int(own[entry["mesh_term"]]), entry["mesh_term"]))
     return offered[:n]
@@ -234,7 +247,8 @@ def site_rows(tables: Tables, mesh_term: str | None, phase: str | None, key: str
         "rows": [],
     }
     if not typed:
-        return result | {"popular": popular_indications(tables.trial_conditions)}
+        offered = popular_indications(tables.trial_conditions, POPULAR, tables.site_experience)
+        return result | {"popular": offered}
     term = _known_term(tables, typed)
     if term is None:
         suggestions = suggest_terms(tables.trial_conditions, typed)

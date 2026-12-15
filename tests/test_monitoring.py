@@ -218,3 +218,15 @@ def test_the_drift_script_exits_with_an_error_when_the_alert_fires(tmp_path: Pat
     assert int(said[1].replace(",", "")) > 0 and float(said[3].rstrip(".")) >= mon.ALERT
     assert done.returncode == 3 and "drift alert" in done.stderr
     assert sorted(path.name for path in (tmp_path / "reports").iterdir()) == ["drift_baseline.json"]
+
+
+def test_a_line_cut_short_is_skipped_not_fatal() -> None:
+    lines = [
+        json.dumps({"event": "request", "method": "GET"}),  # no route, no status
+        json.dumps({"event": "pair_scored"}),  # no status
+        json.dumps({"event": "pair_scored", "status": "scored", "probability": "high"}),
+        json.dumps("a string"),
+        json.dumps({"event": "request", "method": "GET", "route": "/", "status": 200}),
+    ]
+    metric = mon.log_metric(lines)
+    assert metric["requests"] == {"GET / 200": 1} and metric["skipped"] == 4
