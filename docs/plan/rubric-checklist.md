@@ -5,9 +5,10 @@ The final project is diagnosed with the course's MLOps maturity rubric: each ite
 the items met over the items that apply, times ten. The rubric's text is the course's and
 is not copied here: each item below is a short paraphrase.
 
-This file is the plan's forecast, written on 2026-12-14 before any of the final project's
-code. It is the author's reading, not the official diagnosis. Phase 190 replaces it with
-what an independent audit finds.
+This file was the plan's forecast, written on 2026-12-14 before any of the final project's
+code. Its "Today" column was brought up to date on 2026-12-15, after phases 128 to 185. It
+is the author's reading, not the official diagnosis. Phase 190 replaces it with what an
+independent audit finds.
 
 ## What applies
 
@@ -23,8 +24,9 @@ The rubric's own summary counts 39 items for the professional base, and its list
 lines. Every line is listed here, so the applicable total reads 72; with the rubric's
 count it is 71. The audit of phase 190 will ask which line the rubric does not count.
 
-**Forecast.** Today 54 of the 72 lines are met. At the close all 72 are planned to be met.
-Two of them, the publications, depend on the author's order and accounts.
+**Where it stands.** On 2026-12-14, 54 of the 72 lines were met. On 2026-12-15, 70 are.
+The two that remain are the publications, which are prepared and depend on the author's
+order and accounts. At the close all 72 are planned to be met.
 
 ## Professional base
 
@@ -55,10 +57,10 @@ Two of them, the publications, depend on the author's order and accounts.
 | 16 | How to prepare the environment | met | met | `README.md` | — |
 | 17 | How to train the model | met | met | `README.md` | — |
 | 18 | How to get a prediction | met | met | `README.md`: batch, and online | 160 |
-| 19 | What runs in Docker, which image and how | not met | met | `README.md` | 180 |
+| 19 | What runs in Docker, which image and how | met | met | `README.md` | 180 |
 | 20 | The type of inference declared | met | met | `README.md`: batch and online | 160 |
-| 21 | Online endpoints documented | not met | met | `README.md`: route, method, input, output | 160, 180 |
-| 22 | The deployed architecture described | not met | met | `README.md`: one service, where it runs | 180 |
+| 21 | Online endpoints documented | met | met | `README.md`: route, method, input, output | 160, 180 |
+| 22 | The deployed architecture described | met | met | `README.md`: one service, where it runs | 180 |
 | 23 | Artefacts and metadata documented | met | met | `README.md`, extended with logs and the drift record | 165, 180 |
 | 24 | A model card | met | met | `docs/model_card.md` | — |
 | 25 | A licence | met | met | `LICENSE` | — |
@@ -79,11 +81,11 @@ Two of them, the publications, depend on the author's order and accounts.
 
 | # | Item | Today | At the close | Evidence | Phase |
 |---|---|---|---|---|---|
-| 33 | A `Dockerfile` | not met | met | `Dockerfile` | 180 |
-| 34 | The image builds | not met | met | A CI job builds it | 180 |
-| 35 | The image starts and does its step | not met | met | The CI job starts it and reads `/health` | 180 |
-| 36 | A health check | not met | met | `HEALTHCHECK` on `/health` | 180 |
-| 37 | A Compose file, if several services | not met | met | `docker-compose.yml`: one service and the cohort's volume | 180 |
+| 33 | A `Dockerfile` | met | met | `Dockerfile` | 180 |
+| 34 | The image builds | met | met | A CI job builds it | 180 |
+| 35 | The image starts and does its step | met | met | The CI job starts it and reads `/health` | 180 |
+| 36 | A health check | met | met | `HEALTHCHECK` on `/health` | 180 |
+| 37 | A Compose file, if several services | met | met | `docker-compose.yml`: one service and the cohort's volume | 180 |
 
 ### Publication
 
@@ -122,9 +124,9 @@ Two of them, the publications, depend on the author's order and accounts.
 | 51 | An API with a health endpoint, or a batch script, tried on an example | met | met | `scripts/predict_pairs.py`; then `/health` and `/api/pairs` | 160 |
 | 52 | A typed interface | met | met | The batch contract; then the API's schemas | 160 |
 | 53 | The model loaded from its registry or artefact | met | met | `load_model`; the application's store | 160 |
-| 54 | A test of the API | not met | met | `tests/api/test_app.py` | 160 |
+| 54 | A test of the API | met | met | `tests/api/test_app.py` | 160 |
 | 55 | A contract test that refuses invalid input | met | met | The batch contract's tests; then the API's | 160 |
-| 56 | A test of bounded latency | not met | met | Two loose, stated guards | 160 |
+| 56 | A test of bounded latency | met | met | Two loose, stated guards | 160 |
 
 ### CI with quality gates
 
@@ -145,12 +147,12 @@ Two of them, the publications, depend on the author's order and accounts.
 
 | # | Item | Today | At the close | Evidence | Phase |
 |---|---|---|---|---|---|
-| 67 | Structured, parseable logs | not met | met | JSON lines; `tests/api/test_logs.py` | 165 |
-| 68 | Inference produces logs | not met | met | One line per scored pair | 165 |
-| 69 | A metric derived from the logs | not met | met | `scripts/log_metrics.py`, on replayed traffic | 165 |
-| 70 | An alert with a test | not met | met | `drift_alert` and its test | 165 |
-| 71 | Drift measured against a baseline | not met | met | `reports/drift.json` | 165 |
-| 72 | A retraining strategy | not met | met | `docs/retraining.md` | 165 |
+| 67 | Structured, parseable logs | met | met | JSON lines; `tests/api/test_logs.py` | 165 |
+| 68 | Inference produces logs | met | met | One line per scored pair | 165 |
+| 69 | A metric derived from the logs | met | met | `scripts/log_metrics.py`, on replayed traffic | 165 |
+| 70 | An alert with a test | met | met | `drift_alert` and its test | 165 |
+| 71 | Drift measured against a baseline | met | met | `reports/drift.json` | 165 |
+| 72 | A retraining strategy | met | met | `docs/retraining.md` | 165 |
 
 ## What will not be met, and what could fail
 
