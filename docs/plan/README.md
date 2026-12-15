@@ -92,7 +92,7 @@ demo of `future/phase-170-ui.md` is superseded and is not executed.
 | 27 | `phase-124-mockup.md` | The front end's views and templates; the static mockup rendered from real output | Done: `docs/mockup/`, rendered from `reports/mockup_data.json`; captures in `docs/entregas/img/04_*.png` |
 | 28 | `phase-125-deliverable-4.md` | Deliverable 4 document and its English version; the audit before the tag | Done, audited before its tag, `entrega-04`. Its records are frozen under `reports/entrega-04/` and `data/manifests/entrega-04/`, and its mockup and captures are pinned by digest |
 | 29 | `phase-128-withdrawn-trials.md` | Withdrawn trials left out of a site's experience, and declared; the resolution and the profile recorded again | Code done; the records wait for the author's order |
-| 30 | `phase-160-api.md` | The application: the pages and a JSON interface from the same views, online scoring of a pair, a health endpoint | Pending |
+| 30 | `phase-160-api.md` | The application: the pages and a JSON interface from the same views, online scoring of a pair, a health endpoint | Done on synthetic tables. It serves the cohort once phase 128's records are written |
 | 31 | `phase-165-observability.md` | Structured logs, a metric from them, drift against a baseline with a tested alert, a retraining strategy | Pending |
 | 32 | `phase-180-reproducibility.md` | The image, self-sufficient with the sample; the checked path to the cohort; the README | Pending |
 | 33 | `phase-185-publication.md` | The package to PyPI and the image to Docker Hub, rehearsed first and published on the author's order | Pending |

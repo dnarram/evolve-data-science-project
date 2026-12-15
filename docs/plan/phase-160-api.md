@@ -13,6 +13,7 @@ src/siteforge/api/app.py             (new: the application and its routes)
 src/siteforge/api/schemas.py         (new: typed inputs and outputs)
 src/siteforge/api/store.py           (new: reads and verifies the data directory)
 src/siteforge/api/templates/*.j2     (modify: the data set's identity; an error page)
+src/siteforge/config.py              (modify: what is served, and where it listens)
 src/siteforge/cli.py                 (modify: `siteforge serve`)
 tests/api/test_app.py                (new)
 pyproject.toml, uv.lock              (modify: fastapi and uvicorn pinned; httpx for tests)
@@ -31,7 +32,8 @@ README.md                            (modify: the endpoints)
   - An unknown indication is not an error: the search page and `/api/sites` answer with
     the state "unknown term" and its suggestions.
 - **The store verifies before it serves.**
-  - It reads one directory, given by configuration.
+  - It reads one directory, given by configuration, and is told which data set to expect:
+    the cohort or the sample. Each has its pair of committed manifests.
   - It checks every table's fingerprint against the manifests beside them, and the model
     against the registry snapshot. On a mismatch the application does not start.
   - It reads everything once, at start.
@@ -46,6 +48,8 @@ README.md                            (modify: the endpoints)
   - A scored pair: the median of five calls under 1 second.
   - A search on the sample: the median of five calls under 2 seconds.
   - The bounds are constants in the test, with a comment saying what they are for.
+- **The interactive documentation pages are off.** They load scripts from another site,
+  which ADR-018 does not allow of a page of the product. `/openapi.json` stays.
 - **No authentication, no database, no write.** Every route but `/api/pairs` is a GET, and
   none changes anything.
 
