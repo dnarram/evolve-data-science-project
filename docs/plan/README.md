@@ -97,11 +97,13 @@ demo of `future/phase-170-ui.md` is superseded and is not executed.
 | 32 | `phase-180-reproducibility.md` | The image, self-sufficient with the sample; the checked path to the cohort; the README | Done: the image builds and is healthy; from a clean clone and the release's extract, every step of the path to the cohort reproduced its record |
 | 33 | `phase-185-publication.md` | The package to PyPI and the image to Docker Hub, rehearsed first and published on the author's order | Rehearsed: on 2026-12-15 the tag `rehearsal-1` published version 0.1.0 to TestPyPI, and the workflow installed it from there and ran it. Both real publications wait for the author's order |
 | 34 | `phase-190-final-project.md` | The final document, the audit against the rubric and from a clean clone, and the tag | In progress: the count of sites that change is recorded, the document is drafted, and the audit is done and its findings fixed ([checklist](rubric-checklist.md)). Pending, each on the author's order: version 1.0.0, the tag and the publications |
+| 35 | `phase-195-thesis.md` | What the professor asked for on 2026-12-15: a Master's thesis in Spanish and English with its PDF, a presentation, the script of a video, and the README's index of the delivery | In progress |
 
 Orders 1 to 11 are the data and the labels, and close Deliverable 2. Orders 12 to 23 are
 the model, its evaluation and the product's output, and close Deliverable 3. Orders 24 to 26
 are version 2 (ADR-013, amended 2026-12-13 and 2026-12-14): the site key the product shows.
-Orders 27 and 28 are the front end's design, and close Deliverable 4. Orders 29 to 34 are
+Orders 27 and 28 are the front end's design, and close Deliverable 4. Order 35 is the
+thesis, the presentation and the video's script. Orders 29 to 34 are
 the final project (ADR-013 as amended for it, ADR-019 and ADR-020); its forecast against
 the course's rubric is [`rubric-checklist.md`](rubric-checklist.md).
 
