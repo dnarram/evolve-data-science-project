@@ -52,7 +52,7 @@ TRIALS: dict[str, tuple[str | None, str, str, str | None, str]] = {
         "Breast Neoplasms",
     ),
     "NCT00000005": ("Estudio E de pulmón", "COMPLETED", "PHASE2", "2014-02-01", "Lung Neoplasms"),
-    "NCT00000006": (None, "WITHDRAWN", "NA", None, "Breast Neoplasms"),
+    "NCT00000006": (None, "SUSPENDED", "NA", None, "Breast Neoplasms"),
 }
 
 # site_id: the trials it took part in
@@ -75,6 +75,7 @@ PIPELINE_MANIFEST = {"coverage": 0.705732, "source": {"snapshot_id": "2026-12-09
 RESOLUTION_MANIFEST = {
     "champion": {"version": 2, "role": "trained", "family": "logistic"},
     "key": "b2",
+    "withdrawn_trials_excluded": 24,
 }
 
 

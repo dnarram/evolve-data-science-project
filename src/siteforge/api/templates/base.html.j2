@@ -26,6 +26,8 @@
 <li><a href="#lectura-centro">Cada cifra depende de qué nombres ha unido el modelo.</a> Puede quedarse corta, o incluir otro hospital.</li>
 {% elif caution.code == "cohort" %}
 <li><a href="#lectura-cohorte">Los datos son parciales.</a> Faltan los ensayos que aún reclutan, y solo el {{ caution.coverage | percent }} de las filas de centros del registro lleva un nombre identificable.</li>
+{% elif caution.code == "withdrawn" %}
+<li><a href="#lectura-retirados">Los ensayos retirados no cuentan.</a> {% if caution.excluded == 1 %}Queda fuera 1 ensayo que el registro da como retirado.{% else %}Quedan fuera {{ caution.excluded | thousands }} ensayos que el registro da como retirados.{% endif %}</li>
 {% endif %}
 {% endfor %}
 </ul>
@@ -35,7 +37,7 @@
 {% for caution in cautions %}
 {% if caution.code == "experience" %}
 <h3 id="lectura-experiencia">Experiencia no es rendimiento</h3>
-<p>Cada fila dice en qué ensayos figura un centro, y enlaza cada uno al registro para que pueda comprobarlo. No dice cuántos pacientes reclutó el centro ni cuántos reclutará: el registro no publica esa cifra por centro. La cifra cuenta todos los ensayos de la cohorte en que figura el centro, también los terminados antes de tiempo y los retirados antes de reclutar, que se indican.</p>
+<p>Cada fila dice en qué ensayos figura un centro, y enlaza cada uno al registro para que pueda comprobarlo. No dice cuántos pacientes reclutó el centro ni cuántos reclutará: el registro no publica esa cifra por centro.</p>
 {% elif caution.code == "site_key" and caution.key == "b2" %}
 <h3 id="lectura-centro">Qué es un centro en esta tabla</h3>
 <p>Un centro es un nombre tal como figura en el registro, una vez normalizado. Nombres distintos no se unen, así que un hospital escrito de varias formas ocupa varias filas y cada cifra es un mínimo. La marca «≈ nombres parecidos sin sumar» dice cuántos nombres encuentra el modelo parecidos al del centro; sus ensayos nunca se suman a los del centro.</p>
@@ -45,6 +47,9 @@
 {% elif caution.code == "cohort" %}
 <h3 id="lectura-cohorte">Qué datos hay y cuáles faltan</h3>
 <p>Los datos son los ensayos de intervención de oncología con centros en España, iniciados desde 2010 y con reclutamiento real y fecha de finalización informados, tal como ClinicalTrials.gov los procesó el {{ caution.snapshot_id | day }}. Los ensayos que aún reclutan no informan esas cifras y no están. El {{ caution.coverage | percent }} de las filas de centros lleva un nombre identificable; el resto lleva el nombre en blanco o un rótulo del promotor y no cuenta para ningún centro.</p>
+{% elif caution.code == "withdrawn" %}
+<h3 id="lectura-retirados">Qué ensayos cuentan</h3>
+<p>Cuenta todo ensayo de la cohorte en que figura el centro, también los terminados antes de tiempo, que sí reclutaron. No cuentan los que el registro da como retirados (<span lang="en">withdrawn</span>), porque se cancelaron antes de reclutar a nadie: {% if caution.excluded == 1 %}es 1 ensayo{% else %}son {{ caution.excluded | thousands }} ensayos{% endif %} con algún centro identificado. La regla lee el estado que publica el registro.</p>
 {% endif %}
 {% endfor %}
 <h3 id="lectura-generico">Nombres que no son un hospital</h3>

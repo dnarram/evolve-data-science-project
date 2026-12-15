@@ -44,6 +44,9 @@ PLACEHOLDER_SHAPE: Final[re.Pattern[str]] = re.compile(
     r"^\s*facility\s*#?\s*\d+\s*$|research facility\s*$", re.IGNORECASE
 )
 OWN_TERM: Final[str] = "mesh"
+# The status the registry gives a trial that was registered with its sites and never
+# enrolled anyone. Such a trial is not experience (ADR-013, amended 2026-12-14).
+WITHDRAWN: Final[str] = "WITHDRAWN"
 WITHHELD_SITE: Final[str] = "[withheld]"
 SHOWN_IDENTIFIERS: Final[int] = 5
 
@@ -95,14 +98,35 @@ def build_resolution(
     return resolution, sites, resolved.site_links
 
 
-def build_site_experience(site_trials: pd.DataFrame, site_resolution: pd.DataFrame) -> pd.DataFrame:
-    """Return one row per resolved site and trial.
+def withdrawn_trials(site_trials: pd.DataFrame, trials: pd.DataFrame) -> set[str]:
+    """Return the withdrawn trials that have a site: those the experience leaves out.
 
-    Two site keys of one trial that resolve to one site count once.
+    The rule reads the status the registry publishes, never an enrollment of zero. A trial
+    terminated early did enrol, and is not one of these.
+
+    Args:
+        site_trials: The Gold table of the same name.
+        trials: The Silver table of the same name; it supplies each trial's status.
+
+    Returns:
+        The identifiers of the trials of ``site_trials`` whose status is ``WITHDRAWN``.
+    """
+    withdrawn = set(trials.loc[trials["overall_status"] == WITHDRAWN, "nct_id"])
+    return {str(nct_id) for nct_id in set(site_trials["nct_id"]) & withdrawn}
+
+
+def build_site_experience(
+    site_trials: pd.DataFrame, site_resolution: pd.DataFrame, trials: pd.DataFrame
+) -> pd.DataFrame:
+    """Return one row per resolved site and trial, withdrawn trials left out.
+
+    Two site keys of one trial that resolve to one site count once. A trial the registry
+    gives as withdrawn is in no site's experience (ADR-013).
 
     Args:
         site_trials: The Gold table of the same name.
         site_resolution: Output of :func:`build_resolution`.
+        trials: The Silver table of the same name; it supplies each trial's status.
 
     Returns:
         The columns of :data:`EXPERIENCE_COLUMNS`, ordered by site and trial.
@@ -116,6 +140,7 @@ def build_site_experience(site_trials: pd.DataFrame, site_resolution: pd.DataFra
         missing = sorted(set(site_trials.loc[site_id.isna(), "site_key"]))[:5]
         raise ValueError(f"site keys with no resolved site, such as {missing}")
     resolved = site_trials.assign(site_id=site_id.astype("string"))
+    resolved = resolved[~resolved["nct_id"].isin(withdrawn_trials(site_trials, trials))]
     resolved = resolved.drop_duplicates(["site_id", "nct_id"])
     ordered = resolved.sort_values(["site_id", "nct_id"], ignore_index=True)
     return ordered[list(EXPERIENCE_COLUMNS)]
@@ -209,6 +234,7 @@ def resolution_manifest(
     mesh_term: str,
     profile: pd.DataFrame,
     key: str,
+    withdrawn_excluded: int,
 ) -> dict[str, Any]:
     """Return the manifest that pins a resolution: what was built, with what, from what.
 
@@ -219,6 +245,7 @@ def resolution_manifest(
         mesh_term: The indication of the example.
         profile: Output of :func:`experience_profile` for it.
         key: The site key the tables were built with, one of ADR-013's.
+        withdrawn_excluded: How many withdrawn trials with a site the experience left out.
 
     Returns:
         Rows and fingerprint of each table; the site key and the champion; the snapshot;
@@ -242,6 +269,7 @@ def resolution_manifest(
         "site_keys": len(tables["site_resolution"]),
         "largest_site_variants": int(sites["n_variants"].max()) if len(sites) else 0,
         "possible_mixtures": int((sites["strict_groups"] > 1).sum()),
+        "withdrawn_trials_excluded": withdrawn_excluded,
         "placeholder_shaped_sites": len(placeholder_shaped_sites(sites)),
         "example": {
             "mesh_term": mesh_term,
@@ -378,6 +406,10 @@ def render_profile(
         "actual enrollment and a completion date, so ongoing experience is missing.",
         "- **Not every row belongs to a site.** Facility rows with a blank name or a sponsor "
         "placeholder identify no site and are in no profile (ADR-016).",
+        f"- **Withdrawn trials are not counted.** {manifest['withdrawn_trials_excluded']:,} "
+        "trials of the cohort with an identified site were withdrawn before enrolling anyone, "
+        "by the status the registry gives them, and are in no profile. A trial terminated "
+        "early did enrol, and is counted (ADR-013).",
         f"- **Placeholders the list does not flag.** {manifest['placeholder_shaped_sites']:,} "
         'resolved sites are made only of names shaped like "Facility 1", which state no '
         "institution but are not in ADR-016's closed list. They are counted here, not "

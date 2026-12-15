@@ -324,11 +324,6 @@ tbody th {
   white-space: nowrap;
 }
 
-.count .quiet {
-  display: block;
-  margin-top: 0.25rem;
-}
-
 .trials th {
   min-width: 0;
   white-space: nowrap;

@@ -119,8 +119,7 @@ def test_a_row_carries_its_evidence_its_period_and_its_uncertainty(data: views.T
     mar = _row(result, "Clínica del Mar Ficticia")
     assert mar["possible_mixture"] and mar["unmerged_variants"] == 0
     assert (mar["first_year"], mar["last_year"]) == (2012, 2019)  # one trial has no start date
-    # A trial withdrawn before enrolling is counted, and named so that the page can say it.
-    assert mar["withdrawn"] == ["NCT00000006"] and norte["withdrawn"] == []
+    assert "withdrawn" not in mar  # a withdrawn trial is in no row: the experience left it out
     assert _row(result, "Facility 1")["placeholder"]
 
 
@@ -216,7 +215,7 @@ def test_the_detail_states_a_mixture_and_missing_values(data: views.Tables) -> N
     assert not detail["lower_bounds"] and detail["variants"] == []
     undated = detail["trials"][-1]  # the trial with no date comes last
     assert undated == {"nct_id": "NCT00000006", "title": None, "phase": "NA",
-                       "start_year": None, "status": "WITHDRAWN"}  # fmt: skip
+                       "start_year": None, "status": "SUSPENDED"}  # fmt: skip
     assert views.site_detail(data, "facility-1", "b2")["placeholder"]
 
 
@@ -252,14 +251,15 @@ def test_a_site_is_withheld_when_only_its_identifier_carries_a_title(data: views
 # --- the cautions and the attribution ---------------------------------------------------------
 
 
-def test_the_three_cautions_come_as_data_in_their_order() -> None:
-    assert views.cautions(PIPELINE_MANIFEST, "c2") == [
+def test_the_four_cautions_come_as_data_in_their_order() -> None:
+    assert views.cautions(PIPELINE_MANIFEST, RESOLUTION_MANIFEST | {"key": "c2"}) == [
         {"code": "experience"},
         {"code": "site_key", "key": "c2"},
         {"code": "cohort", "coverage": 0.705732, "snapshot_id": "2026-12-09T10:00:05"},
+        {"code": "withdrawn", "excluded": 24},
     ]
     with pytest.raises(ValueError, match="unknown site key"):
-        views.cautions(PIPELINE_MANIFEST, "rank")
+        views.cautions(PIPELINE_MANIFEST, RESOLUTION_MANIFEST | {"key": "rank"})
 
 
 def test_the_provenance_names_the_data_the_model_and_the_key() -> None:

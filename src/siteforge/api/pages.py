@@ -1,8 +1,8 @@
 """Pages: the views' data rendered with the templates (phase 124, ADR-018).
 
 Nothing is decided here. A page shows what a view returned, in Spanish, with no script;
-where each link leads is given from outside, so the same templates serve the application's
-routes and the mockup's static files.
+where each link leads is given from outside, so the templates do not know the routes of
+the application that serves them.
 """
 
 import functools
@@ -29,7 +29,7 @@ BYTE_ORDER_MARK: Final[str] = "\ufeff"
 
 @dataclass(frozen=True)
 class Links:
-    """Where the things a page links to live: an application's routes, or a mockup's files.
+    """Where the things a page links to live: the routes of whatever serves the pages.
 
     Attributes:
         home: The main screen, with no search.
