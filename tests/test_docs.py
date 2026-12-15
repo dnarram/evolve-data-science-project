@@ -633,7 +633,7 @@ def test_the_final_document_declares_what_it_must() -> None:
         "No se ha probado con usuarios",
         "esperan la orden del autor",
         "Un revisor independiente auditó el repositorio",
-        "La rama principal no está protegida",
+        "la rama principal no estaba protegida",
         "Un solo anotador",
     ):
         assert statement in text, statement

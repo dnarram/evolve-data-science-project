@@ -123,7 +123,7 @@ The command checks that the file is the expected extract before it writes anythi
 
 The project is diagnosed with the course's MLOps maturity rubric: an item counts if it is met and can be verified in the repository. The [item-by-item detail](../plan/rubric-checklist.md) gives the evidence for each.
 
-**What applies.** The professional base, the model lifecycle and observability: 72 items. The rubric lists 40 for the professional base and its summary table says 39; here all 40 are counted. LLMOps does not apply, because the project uses no language model. Nor does operation, because nothing is deployed or scheduled; if the evaluator judged it applicable, that would be 6 items more.
+**What applies.** The professional base, the model lifecycle and observability: 72 items. The rubric lists 40 for the professional base and its summary table says 39; here all 40 are counted. LLMOps does not apply, because the project uses no language model. Nor does operation, because nothing is deployed or scheduled; asked, the professor left the decision to the author. If it were counted, that would be 6 items more.
 
 | Block | Met | Main evidence |
 |---|---|---|
@@ -140,7 +140,7 @@ The project is diagnosed with the course's MLOps maturity rubric: an item counts
 
 **The count.** 70 of the 72 items are met: 9.7 out of 10. With the two publications it would be all 72.
 
-**Who counted.** An independent reviewer audited the repository item by item, and a clean clone on Linux followed the README. The reviewer gave 69 as met and one as doubtful: the command to serve the demonstration without Docker was missing. It was fixed, with the rest of the findings. The main branch is not protected by a repository rule: that a red check prevents a merge is today a convention.
+**Who counted.** An independent reviewer audited the repository item by item, and a clean clone on Linux followed the README. The reviewer gave 69 as met and one as doubtful: the command to serve the demonstration without Docker was missing. It was fixed, with the rest of the findings. The reviewer also noted that the main branch was not protected; since then it requires both CI checks, of administrators too.
 
 **Two warnings about the evidence.**
 

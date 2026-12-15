@@ -123,7 +123,7 @@ El comando comprueba que el fichero es el extracto esperado antes de escribir na
 
 El proyecto se diagnostica con la rúbrica de madurez MLOps del curso: un ítem vale si se cumple y se puede verificar en el repositorio. El [detalle ítem a ítem](../plan/rubric-checklist.md) da la evidencia de cada uno.
 
-**Qué aplica.** La base profesional, el ciclo de vida del modelo y la observabilidad: 72 ítems. La rúbrica lista 40 de base profesional y su tabla de recuento dice 39; aquí se cuentan los 40. LLMOps no aplica, porque el proyecto no usa ningún modelo de lenguaje. La operación tampoco, porque no hay nada desplegado ni programado; si el evaluador la considerase aplicable, serían 6 ítems más.
+**Qué aplica.** La base profesional, el ciclo de vida del modelo y la observabilidad: 72 ítems. La rúbrica lista 40 de base profesional y su tabla de recuento dice 39; aquí se cuentan los 40. LLMOps no aplica, porque el proyecto no usa ningún modelo de lenguaje. La operación tampoco, porque no hay nada desplegado ni programado; consultado, el profesor dejó la decisión al autor. Si se contase, serían 6 ítems más.
 
 | Bloque | Cumplidos | Evidencia principal |
 |---|---|---|
@@ -140,7 +140,7 @@ El proyecto se diagnostica con la rúbrica de madurez MLOps del curso: un ítem 
 
 **Recuento.** Se cumplen 70 de los 72 ítems: 9,7 sobre 10. Con las dos publicaciones serían los 72.
 
-**Quién lo ha contado.** Un revisor independiente auditó el repositorio ítem a ítem y un clon limpio en Linux siguió el README. El revisor dio 69 por cumplidos y uno por dudoso: faltaba el comando para servir la demostración sin Docker. Se corrigió, junto con el resto de sus hallazgos. La rama principal no está protegida por una regla del repositorio: que un control en rojo impida fusionar es hoy una convención.
+**Quién lo ha contado.** Un revisor independiente auditó el repositorio ítem a ítem y un clon limpio en Linux siguió el README. El revisor dio 69 por cumplidos y uno por dudoso: faltaba el comando para servir la demostración sin Docker. Se corrigió, junto con el resto de sus hallazgos. Señaló también que la rama principal no estaba protegida; desde entonces exige las dos comprobaciones de la CI, también a los administradores.
 
 **Dos advertencias sobre la evidencia.**
 
