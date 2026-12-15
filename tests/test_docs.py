@@ -33,6 +33,7 @@ LINKED_DOCUMENTS = (
     SPANISH_5,
     ENGLISH_5,
     ROOT / "docs" / "entregas" / "06_trabajo_fin_de_master.md",
+    ROOT / "docs" / "en" / "06_masters_thesis.md",
     MODEL_CARD,
 )
 SECTIONS = (
@@ -670,6 +671,7 @@ def test_the_final_document_is_short() -> None:
 # --- The thesis (phase 195) ---------------------------------------------------------------------
 
 THESIS = ROOT / "docs" / "entregas" / "06_trabajo_fin_de_master.md"
+THESIS_ENGLISH = ROOT / "docs" / "en" / "06_masters_thesis.md"
 # Figures the thesis quotes from the literature, each with its source in the references.
 FROM_THE_LITERATURE = {
     "16000",  # sites in Getz (2012)
@@ -712,8 +714,11 @@ def _all_figures() -> set[str]:
 
 @pytest.mark.parametrize(
     ("document", "references", "other_language", "thousands", "decimal"),
-    [(THESIS, "Referencias", "Abstract", ".", ",")],
-    ids=["spanish"],
+    [
+        (THESIS, "Referencias", "Abstract", ".", ","),
+        (THESIS_ENGLISH, "References", "Resumen", ",", "."),
+    ],
+    ids=["spanish", "english"],
 )
 def test_every_figure_of_the_thesis_is_in_a_committed_record(
     document: Path,
@@ -740,7 +745,7 @@ def _headings(document: Path) -> list[str]:
     return re.findall(r"^#{2,3} (.+)$", document.read_text(encoding="utf-8"), flags=re.MULTILINE)
 
 
-@pytest.mark.parametrize("document", [THESIS], ids=["spanish"])
+@pytest.mark.parametrize("document", [THESIS, THESIS_ENGLISH], ids=["spanish", "english"])
 def test_the_thesiss_contents_list_leads_to_its_chapters(document: Path) -> None:
     # Anchors as the repository's site writes them, which the PDF's builder reproduces.
     def slug(heading: str) -> str:
@@ -756,7 +761,9 @@ def test_the_thesiss_contents_list_leads_to_its_chapters(document: Path) -> None
 
 
 @pytest.mark.parametrize(
-    ("document", "references", "conjunction"), [(THESIS, "Referencias", "y")], ids=["spanish"]
+    ("document", "references", "conjunction"),
+    [(THESIS, "Referencias", "y"), (THESIS_ENGLISH, "References", "and")],
+    ids=["spanish", "english"],
 )
 def test_every_citation_has_its_reference_and_every_reference_is_cited(
     document: Path, references: str, conjunction: str
@@ -777,7 +784,8 @@ def test_every_citation_has_its_reference_and_every_reference_is_cited(
         cited = re.search(rf"{re.escape(name)}[^()\n]{{0,40}}[(,] ?{re.escape(year[1])}\)", body)
         assert cited, f"never cited: {entry[:60]}"
     # And no citation points at a reference that is not listed.
-    for surname, year in re.findall(r"\(([A-ZÁÉÍÓÚ][\w.]+)(?: et al\.| y \w+)?, (\d{4})\)", body):
+    unlisted = rf"\(([A-ZÁÉÍÓÚ][\w.]+)(?: et al\.| {conjunction} \w+)?, (\d{{4}})\)"
+    for surname, year in re.findall(unlisted, body):
         assert any(e.startswith(surname) and f"({year})" in e for e in entries), (surname, year)
 
 
@@ -800,3 +808,47 @@ def test_the_thesis_declares_what_it_must() -> None:
         "no se han hecho entrevistas ni pruebas con usuarios",
     ):
         assert statement in text, statement
+
+
+def test_both_versions_of_the_thesis_hold_the_same_numbers(tmp_path: Path) -> None:
+    # The prose of each, without the summary written in the other language's format; and
+    # the two summaries themselves, which each version carries in both languages.
+    # The references are left out: an identifier of an article is not a number of the thesis.
+    spanish = tmp_path / "es.md"
+    text = THESIS.read_text(encoding="utf-8")
+    text = text.replace(_summary(THESIS, "Abstract"), "").replace(
+        _summary(THESIS, "Referencias"), ""
+    )
+    spanish.write_text(text, encoding="utf-8")
+    english = tmp_path / "en.md"
+    text = THESIS_ENGLISH.read_text(encoding="utf-8")
+    listed = _summary(THESIS_ENGLISH, "References")
+    english.write_text(
+        text.replace(_summary(THESIS_ENGLISH, "Resumen"), "").replace(listed, ""), encoding="utf-8"
+    )
+    # The same references in both, entry by entry, whatever the language of "and".
+    ours_listed = _summary(THESIS, "Referencias")
+    assert len(re.findall(r"\(\d{4}\)", ours_listed)) == len(re.findall(r"\(\d{4}\)", listed))
+    ours = _numbers(spanish, thousands=".", decimal=",")
+    theirs = _numbers(english, thousands=",", decimal=".")
+    assert ours - theirs == Counter(), "only in the Spanish version"
+    assert theirs - ours == Counter(), "only in the English version"
+    for heading in ("Resumen", "Abstract"):
+        assert _summary(THESIS, heading).strip() == _summary(THESIS_ENGLISH, heading).strip()
+    assert "(../entregas/06_trabajo_fin_de_master.md)" in text
+    assert "The Spanish file is the graded deliverable" in text
+    # The same tables and the same figures, in the same order.
+    captions = r"^\*(?:Tabla|Table|Figura|Figure) (\d+)\."
+    assert re.findall(
+        captions, THESIS.read_text(encoding="utf-8"), flags=re.MULTILINE
+    ) == re.findall(captions, text, flags=re.MULTILINE)
+
+
+def test_each_thesis_pdf_is_the_one_built_from_its_markdown() -> None:
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("build_thesis", ROOT / "scripts/build_thesis.py")
+    assert spec and spec.loader
+    script = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(script)
+    assert script.check() == []
