@@ -275,6 +275,32 @@ An invalid input gets a 422 with a message, an unknown or withheld site a 404, a
 a plain page; none shows a traceback. `/openapi.json` describes the JSON interface. The
 interactive documentation pages are off, because they would load scripts from another site.
 
+### Logs, a metric and drift
+
+**The traffic behind every figure of this section is simulated.** Nobody has used the
+application, so there is no real traffic to observe ([ADR-020](docs/plan/decisions.md)).
+
+- **Logs.** The service writes one JSON object per line on standard output: one per
+  request (route, method, status, duration, data set) and one per scored pair (status,
+  score, decision, model version). A name, or a text typed into the search, that carries a
+  physician's title is written as a placeholder, never in clear.
+- **A metric from the logs.** `scripts/log_metrics.py` reads those lines and gives the
+  requests by route and status, the scored pairs by status, and the histogram of the
+  scores.
+- **Simulated traffic.** `scripts/replay_requests.py` sends to a running service the
+  searches and the candidate pairs of the committed sample.
+- **Drift.** `scripts/check_drift.py` compares the scores the champion gives to the *new*
+  names of a later extract of the registry with those it gave on the cohort, as a
+  population stability index over ten bins. It reads no label. At 0.25 or more, a
+  convention that is not tuned, it logs a warning and exits with an error.
+- **Retraining** is manual: [`docs/retraining.md`](docs/retraining.md) says when and how.
+
+```bash
+uv run siteforge serve > app.log &
+uv run python scripts/replay_requests.py      # simulated traffic, from the sample
+uv run python scripts/log_metrics.py app.log  # the metric, from the log
+```
+
 To reproduce every reported figure exactly, the end-to-end ones included, use the frozen
 extract they come from. It is attached to the
 [`entrega-03` release](https://github.com/dnarram/evolve-data-science-project/releases/tag/entrega-03)
@@ -331,6 +357,9 @@ The scripts under `scripts/` are thin entry points; all logic is in the package:
 | `run_er_evaluation.py` | Evaluates once on the test side. It refuses a second run without `--rerun "reason"`; `--verify` reproduces it and writes nothing. `--analysis` computed, once, the test-side figures of the chosen site key as a post-evaluation analysis in its own record; it now reproduces that record |
 | `build_experience_profile.py` | Resolves the cohort's names into sites with the champion, in `data/resolved/`, and compares the result with the resolution manifest; `--record` wrote that manifest and the profile example, once |
 | `select_clustering.py` | Resolves the cohort under four site keys and applies the rule of ADR-013 on the train-side pairs; `--record` wrote `reports/clustering_selection.json`, once; without it, it reproduces that record |
+| `replay_requests.py` | Sends simulated traffic to a running service: the searches and candidate pairs of the committed sample |
+| `log_metrics.py` | Derives the metric from the service's log: requests, scored pairs and the histogram of scores |
+| `check_drift.py` | Measures the drift of the scores of a later extract's new names against the cohort's; `--baseline` and `--record` each write a record once. Not run yet |
 | `build_fixtures.py` | Built the frozen test fixture; it refuses to rebuild it without `--refreeze` |
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the project's rules and the pull-request

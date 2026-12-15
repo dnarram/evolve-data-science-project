@@ -57,6 +57,11 @@ The success criterion of ADR-013 is met: in the middle and tail strata, the clas
 - **Collinear features.** The coefficient of `jaro_winkler` is negative in every fit (−7.942). The feature is kept and the fact reported.
 - **Coverage.** Only 70.6 % of facility rows carry a name that can identify a site. Blank names and sponsor placeholders get no prediction. Out of sample, placeholder detection has recall 0.833 in the middle stratum and 0.941 in the tail; the placeholders it misses pass for sites.
 
+## Monitoring and retraining
+
+- **Drift.** `scripts/check_drift.py` compares the scores the champion gives to the new names of a later extract of the registry with those it gave on the cohort, as a population stability index over ten bins. At 0.25 or more, a convention that is not tuned, it raises an alert. **Its window is a later extract, not use of the service**: nobody has used the application, so this is simulated traffic (ADR-020). It reads no label.
+- **Retraining is manual.** Its triggers and its steps are in [`docs/retraining.md`](retraining.md). A retrained model replaces the champion only by the rule of ADR-017.
+
 ## What the score is not
 
 - **Not a calibrated probability.** It is learned under the class balance of the annotated training pairs. No same-site pair reaches 0.95, which is why the chain guard reads its 0.95 through calibration (Brier 0.020).
