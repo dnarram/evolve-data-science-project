@@ -146,6 +146,51 @@ def build_site_experience(
     return ordered[list(EXPERIENCE_COLUMNS)]
 
 
+def withdrawn_effect(
+    site_trials: pd.DataFrame,
+    site_resolution: pd.DataFrame,
+    trials: pd.DataFrame,
+    trial_conditions: pd.DataFrame,
+    mesh_term: str,
+) -> dict[str, int]:
+    """Return what leaving withdrawn trials out changes for the sites of an indication.
+
+    It counts each site's trials twice, with and without the withdrawn ones, from the same
+    tables and the same resolution: the difference is the rule's effect and nothing else.
+
+    Args:
+        site_trials: The Gold table of the same name.
+        site_resolution: Output of :func:`build_resolution`.
+        trials: The Silver table of the same name; it supplies each trial's status.
+        trial_conditions: The Gold table of the same name.
+        mesh_term: The indication; a trial is in it when it carries the term.
+
+    Returns:
+        ``sites_before`` and ``trials_before``, counting withdrawn trials; ``sites_after``
+        and ``trials_after``, leaving them out; ``withdrawn_trials``, those of the
+        indication; ``sites_changed``, the sites whose count differs; ``sites_left``, those
+        of them left with no trial; and ``largest_change``, the most trials one site loses.
+    """
+    in_indication = set(trial_conditions.loc[trial_conditions["mesh_term"] == mesh_term, "nct_id"])
+    site_of = site_resolution.set_index("site_key")["site_id"]
+    rows = site_trials[site_trials["nct_id"].isin(in_indication)]
+    rows = rows.assign(site_id=rows["site_key"].map(site_of)).drop_duplicates(["site_id", "nct_id"])
+    kept = rows[~rows["nct_id"].isin(withdrawn_trials(site_trials, trials))]
+    before = rows.groupby("site_id")["nct_id"].nunique()
+    after = kept.groupby("site_id")["nct_id"].nunique().reindex(before.index, fill_value=0)
+    lost = before - after
+    return {
+        "sites_before": len(before),
+        "trials_before": int(rows["nct_id"].nunique()),
+        "sites_after": int((after > 0).sum()),
+        "trials_after": int(kept["nct_id"].nunique()),
+        "withdrawn_trials": int(rows["nct_id"].nunique() - kept["nct_id"].nunique()),
+        "sites_changed": int((lost > 0).sum()),
+        "sites_left": int((after == 0).sum()),
+        "largest_change": int(lost.max()) if len(lost) else 0,
+    }
+
+
 def example_indication(trial_conditions: pd.DataFrame, cohort_term: str) -> str:
     """Return the indication of the committed example, by a rule fixed before any run.
 

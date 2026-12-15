@@ -7,6 +7,8 @@ between platforms (ADR-007).
 """
 
 import json
+import subprocess
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -138,3 +140,16 @@ def test_every_record_names_the_annotation_as_it_is(frozen: dict[str, str]) -> N
         assert read_record(REPORTS / name)["frozen_inputs"] == frozen
     evaluation = read_record(REPORTS / "er_evaluation.json")["runs"][0]
     assert evaluation["model"]["frozen_inputs"] == frozen
+
+
+def test_the_effect_script_names_what_it_lacks(tmp_path: Path) -> None:
+    # Without the cohort's tables it stops before reading or writing any record.
+    done = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "withdrawn_effect.py"), "--data", str(tmp_path)],
+        capture_output=True,
+        text=True,
+    )
+    assert done.returncode != 0 and "Blocked" in done.stderr and "not found" in done.stderr
+    source = (ROOT / "scripts" / "withdrawn_effect.py").read_text(encoding="utf-8")
+    code = source.split('"""', 2)[2]
+    assert "annotations" not in code and "site_gold_standard" not in code

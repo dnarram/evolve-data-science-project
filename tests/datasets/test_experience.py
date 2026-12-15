@@ -480,3 +480,58 @@ def test_the_script_refuses_an_input_changed_since_the_freeze(tmp_path: Path) ->
     assert (
         result.returncode != 0 and "campus_dictionary.csv changed since the freeze" in result.stderr
     )
+
+
+def test_the_effect_of_leaving_withdrawn_trials_out_is_counted_site_by_site() -> None:
+    # Hand-made: three sites and four trials of one indication; one more trial of another.
+    site_trials = pd.DataFrame(
+        {
+            "site_key": ["a1", "a2", "a1", "b", "b", "c", "c", "a1"],
+            "nct_id": ["N1", "N1", "N2", "N2", "N3", "N3", "N4", "N9"],
+        }
+    )
+    # Two spellings of site A are one site: trial N1 counts once for it.
+    resolution = pd.DataFrame({"site_key": ["a1", "a2", "b", "c"], "site_id": ["A", "A", "B", "C"]})
+    conditions = pd.DataFrame(
+        {"nct_id": ["N1", "N2", "N3", "N4", "N9"], "mesh_term": ["X", "X", "X", "X", "Y"]}
+    )
+
+    def trials(**status: str) -> pd.DataFrame:
+        ids = ["N1", "N2", "N3", "N4", "N9"]
+        return pd.DataFrame(
+            {"nct_id": ids, "overall_status": [status.get(i, "COMPLETED") for i in ids]}
+        )
+
+    none = ex.withdrawn_effect(site_trials, resolution, trials(), conditions, "X")
+    assert none == {
+        "sites_before": 3,
+        "trials_before": 4,
+        "sites_after": 3,
+        "trials_after": 4,
+        "withdrawn_trials": 0,
+        "sites_changed": 0,
+        "sites_left": 0,
+        "largest_change": 0,
+    }
+    # N3 withdrawn: sites B and C lose one trial each and keep another.
+    one = ex.withdrawn_effect(site_trials, resolution, trials(N3="WITHDRAWN"), conditions, "X")
+    assert (one["sites_changed"], one["sites_left"], one["largest_change"]) == (2, 0, 1)
+    assert (one["sites_after"], one["trials_after"], one["withdrawn_trials"]) == (3, 3, 1)
+    # N3 and N4 withdrawn: C loses both and leaves; B loses one. A terminated trial counts.
+    two = ex.withdrawn_effect(
+        site_trials,
+        resolution,
+        trials(N3="WITHDRAWN", N4="WITHDRAWN", N1="TERMINATED"),
+        conditions,
+        "X",
+    )
+    assert (two["sites_changed"], two["sites_left"], two["largest_change"]) == (2, 1, 2)
+    assert (two["sites_before"], two["sites_after"]) == (3, 2)
+    assert (two["trials_before"], two["trials_after"], two["withdrawn_trials"]) == (4, 2, 2)
+    # A withdrawn trial of another indication changes nothing here.
+    other = ex.withdrawn_effect(site_trials, resolution, trials(N9="WITHDRAWN"), conditions, "X")
+    assert other == none
+    # An indication nobody has: nothing to count, and no error.
+    assert (
+        ex.withdrawn_effect(site_trials, resolution, trials(), conditions, "Z")["sites_before"] == 0
+    )
