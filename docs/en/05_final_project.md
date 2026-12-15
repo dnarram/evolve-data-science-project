@@ -43,7 +43,7 @@ The same answers are offered through a JSON API for another program, which also 
 **The pieces.** Each deliverable contributes one:
 
 - **Data (Deliverable 2).** A cohort of 3,185 oncology trials with sites in Spain, extracted from the public ClinicalTrials.gov API and cleaned into Parquet tables.
-- **Model (Deliverable 3).** A logistic regression that scores whether two of the registry's names are the same site, trained on names the author annotated by hand and managed with MLflow.
+- **Model (Deliverable 3).** A logistic regression that scores whether two of the registry's names are the same site, trained on names labelled from an assisted proposal, with a note for each name, that the author reviewed and accepted, and managed with MLflow. Deliverables 2 and 3 call that annotation manual; this corrects them.
 - **Sites (Deliverable 4).** An average-linkage clustering over those scores resolves the registry's 2,810 distinct names into 921 sites.
 - **Application (this deliverable).** A FastAPI service serves the result as pages and through the API, inside a Docker image.
 

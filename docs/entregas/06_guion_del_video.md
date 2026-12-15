@@ -61,7 +61,7 @@ Las diapositivas 9 y 10 son capturas del producto: en el vídeo las sustituye la
 >
 > El método tiene cinco pasos: normalizar los nombres, elegir qué pares comparar, compararlos con tres similitudes de texto, clasificar cada par con una regresión logística y agrupar los pares en centros.
 >
-> Las etiquetas las hice yo a mano: 476 nombres. El reparto es por centro, para evaluar con hospitales que el modelo no ha visto. Y las reglas de decisión se escribieron antes de medir: el criterio de éxito, una sola evaluación y resultados que no se sobrescriben.
+> Las etiquetas parten de una propuesta asistida que revisé y acepté nombre a nombre: 476 nombres. El reparto es por centro, para evaluar con hospitales que el modelo no ha visto. Y las reglas de decisión se escribieron antes de medir: el criterio de éxito, una sola evaluación y resultados que no se sobrescriben.
 
 ### Bloque 4. Resultados (105 segundos)
 

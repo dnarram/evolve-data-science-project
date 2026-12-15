@@ -43,7 +43,7 @@ Las mismas respuestas se ofrecen en una API JSON para otro programa, que además
 **Las piezas.** Cada entrega aporta una:
 
 - **Datos (Entrega 2).** Una cohorte de 3.185 ensayos de oncología con centros en España, extraída de la API pública de ClinicalTrials.gov y limpiada en tablas Parquet.
-- **Modelo (Entrega 3).** Una regresión logística que puntúa si dos nombres del registro son el mismo centro, entrenada con nombres que el autor anotó a mano y gestionada con MLflow.
+- **Modelo (Entrega 3).** Una regresión logística que puntúa si dos nombres del registro son el mismo centro, entrenada con nombres etiquetados a partir de una propuesta asistida, con una nota por nombre, que el autor revisó y aceptó, y gestionada con MLflow. Las Entregas 2 y 3 llaman manual a esa anotación; esto las corrige.
 - **Centros (Entrega 4).** Una agrupación por enlace promedio sobre esas puntuaciones resuelve los 2.810 nombres distintos del registro en 921 centros.
 - **Aplicación (esta entrega).** Un servicio FastAPI sirve el resultado en páginas y en la API, dentro de una imagen Docker.
 

@@ -4,8 +4,12 @@
 > annotation, the split and the campus dictionary were frozen at the first fit on real pairs
 > (phase 76); their SHA-256 digests are recorded with the model in `models/registry.json`,
 > and the scripts refuse a changed file. Do not edit them. The error review below was
-> filled once, after the evaluation. The guide is kept as the record of how the labels were
-> made.
+> filled once, after the evaluation. The guide is kept as the record of the rules the labels
+> follow.
+>
+> **How the labels were made** (corrected on 2026-12-15, ADR-006). The 476 names were
+> labelled from an assisted proposal, with a note for each name, that the author reviewed
+> and accepted. The work was not timed.
 
 You are deciding, for each of 476 facility names taken from the registry, **which physical
 site it refers to**. Two names that receive the same `site_id` become a positive pair; two

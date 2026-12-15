@@ -1,0 +1,89 @@
+# Phase 315 — The new test sample
+
+## Goal
+
+List the names seen during design, report what the chosen size can expect, draw the new
+test sample once, and prepare its template and its guide, as ADR-006 (amended 2026-12-15)
+orders. Then the author annotates it without any proposal (HUMAN-03).
+
+## Files
+
+```
+scripts/list_seen_names.py                 (new: finds pool names in the texts given)
+data/annotations/test_v3_seen.csv          (generated once, read by eye, committed)
+scripts/simulate_test_size.py              (new: the widths the size can expect)
+reports/test_v3_size.{json,md}             (generated once, committed)
+scripts/draw_test_sample.py                (new: the draw; refuses if the template exists)
+data/annotations/test_v3_template.csv      (generated once, committed; shuffled; no proposal)
+data/annotations/test_v3_guide.md          (new: the guide of HUMAN-03)
+src/siteforge/test_sample.py               (new: the pool, the seen names, the draw)
+tests/test_test_sample.py                  (new: synthetic names)
+```
+
+## Closed decisions
+
+- **The frame** is the product's: the trials it keeps, without the withdrawn trials and
+  without those that phase 305's oncology rule leaves out. Occurrences and strata are
+  counted in that frame.
+- **The pool** is ADR-006's: the frame's raw names, not among the 476, not placeholders, and
+  not seen.
+- **Seen names.** The script reads the texts the author gives it: the reports of the review
+  of 2026-12-15 and the outputs of the planning of version 3, kept outside the repository.
+  A pool name is seen when it appears in a text as written, once normalized, or as a site's
+  identifier. The list is read by eye before it is committed (ADR-015); it holds each name
+  and the text that showed it. The draw's record counts, by stratum, the names it excludes;
+  phase 330 declares that count as a possible bias.
+- **The size is the author's choice: 370 names, 138 middle and 232 tail** (±0.10). Before
+  the draw, a simulation on development data only writes down the median width that size
+  can expect for version 2's end-to-end F1, by stratum. It plays the new design many times:
+  a part of the development's middle and tail names stands in for test names, and each is
+  paired with every other annotated name. It reads no drawn name and changes nothing.
+- **The draw.** Seed 42, without replacement, by stratum, once. The rows are then shuffled
+  with the same seed, so that the first 30 are a random part of both strata.
+- **The template proposes nothing.** For each drawn name: the name as written, its
+  occurrences, its stratum, the cities and the trials it was registered with, and an empty
+  `site_id` and `note`. No score, no cluster, no similar name and no suggested site.
+- **The guide** gives ADR-006's rules (slugs, `MASKED`, `AMBIGUOUS`, the campus rule), how to
+  reuse a `site_id` of the development data, and how to time the first 30 names.
+- **After the draw**, every output of phases 320 and 325 shows a drawn name only as a
+  count.
+
+## Tasks
+
+### T315.1 — The seen names
+
+The script and its tests; the list, read by eye and committed.
+
+### T315.2 — The size check
+
+The simulation and its record; the author reads it and fixes the size (the gate).
+
+### T315.3 — The draw, the template and the guide (on the author's order)
+
+Once. A second run refuses. The guide is written beside the template.
+
+### HUMAN-01 — New rows of the campus dictionary
+
+The author's own work, before HUMAN-03 starts. Each row joins a hospital's former or
+co-official name to its site, with a public source; none is added after HUMAN-03 starts.
+
+### HUMAN-03 — The annotation of the new test sample
+
+The author's own work, with the guide, without any proposal, and blind to every output of
+versions 2 and 3 on these names. It starts once ADR-021's list of candidates is closed and
+HUMAN-01 is done.
+
+1. The author annotates and times the first 30 names, and stops.
+2. The hours of the remaining 340 are recalculated from that time and written down.
+3. The author reads them and decides to go on.
+
+## Acceptance criteria
+
+```
+uv run pytest tests/test_test_sample.py -q                → passes
+uv run python scripts/simulate_test_size.py --record      → writes the record once
+uv run python scripts/draw_test_sample.py --record        → writes the template once
+uv run python scripts/draw_test_sample.py                 → Reproduced (same names, same order)
+no drawn name is annotated, a placeholder, or in the seen list
+the template holds no site_id, note, score or suggestion
+```

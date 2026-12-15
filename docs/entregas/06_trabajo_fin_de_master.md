@@ -18,7 +18,7 @@ Repositorio: <https://github.com/dnarram/evolve-data-science-project>
 
 Antes de empezar un ensayo clínico hay que decidir en qué hospitales se hará. Quien prepara esa lista en un promotor pequeño o en un grupo académico suele partir de los centros que ya conoce y de cuestionarios que rellenan los propios centros. El registro público ClinicalTrials.gov dice dónde se hizo cada ensayo, pero no identifica los hospitales: cada promotor escribe el nombre a su manera, y un mismo centro aparece con decenas de grafías.
 
-Este trabajo construye SiteForge, un producto que responde a una pregunta: dada una indicación oncológica y, si se quiere, una fase, qué centros españoles han participado en ensayos parecidos y qué ensayos lo acreditan. Sobre una cohorte de 3.185 ensayos, un clasificador de pares de nombres, entrenado con nombres que el autor anotó a mano, decide qué grafías designan el mismo centro, y una agrupación por enlace promedio forma los centros.
+Este trabajo construye SiteForge, un producto que responde a una pregunta: dada una indicación oncológica y, si se quiere, una fase, qué centros españoles han participado en ensayos parecidos y qué ensayos lo acreditan. Sobre una cohorte de 3.185 ensayos, un clasificador de pares de nombres, entrenado con nombres etiquetados a partir de una propuesta asistida que el autor revisó y aceptó, decide qué grafías designan el mismo centro, y una agrupación por enlace promedio forma los centros.
 
 El clasificador se evaluó una sola vez sobre centros que no había visto. Su F1 fue de 0,723, frente a 0,628 de la mejor línea base sin entrenamiento, y la superó en los estratos de nombres poco frecuentes con intervalos que excluyen el cero. El sistema completo, en cambio, falló en su primera versión: la agrupación encadenaba hospitales distintos, con una precisión de extremo a extremo de 0,050. Una segunda agrupación, elegida con una regla escrita y solo con las etiquetas de entrenamiento, alcanza una precisión de 0,857 y una exhaustividad de 0,495 sobre los datos de prueba ya vistos; son cifras con intervalos anchos, que se presentan como análisis posterior y no como evaluación. El producto resuelve 2.810 nombres en 921 centros y señala su incertidumbre en cada fila.
 
@@ -30,7 +30,7 @@ El resultado es una aplicación web en un contenedor, reproducible desde el repo
 
 Before a clinical trial starts, someone has to decide in which hospitals it will run. In a small sponsor or an academic group, that list usually starts from the sites already known and from questionnaires the sites fill in themselves. The public registry ClinicalTrials.gov says where each trial ran, but it does not identify hospitals: each sponsor writes the name its own way, and one site appears under dozens of spellings.
 
-This thesis builds SiteForge, a product that answers one question: given an oncology indication and, optionally, a phase, which Spanish sites have taken part in similar trials, and which trials prove it. On a cohort of 3,185 trials, a classifier of pairs of names, trained on names the author annotated by hand, decides which spellings refer to the same site, and an average-linkage clustering forms the sites.
+This thesis builds SiteForge, a product that answers one question: given an oncology indication and, optionally, a phase, which Spanish sites have taken part in similar trials, and which trials prove it. On a cohort of 3,185 trials, a classifier of pairs of names, trained on names labelled from an assisted proposal that the author reviewed and accepted, decides which spellings refer to the same site, and an average-linkage clustering forms the sites.
 
 The classifier was evaluated once, on sites it had not seen. Its F1 was 0.723, against 0.628 for the best untrained baseline, and it beat that baseline in the strata of infrequent names with intervals that exclude zero. The whole system, however, failed in its first version: the clustering chained different hospitals together, with an end-to-end precision of 0.050. A second clustering, chosen by a written rule and with the training labels alone, reaches a precision of 0.857 and a recall of 0.495 on test data already seen; these figures have wide intervals, and are presented as a post-evaluation analysis and not as an evaluation. The product resolves 2,810 names into 921 sites and flags its uncertainty on every row.
 
@@ -89,7 +89,7 @@ El capítulo 9 vuelve sobre los cinco y dice hasta dónde se cumple cada uno.
 ### 1.4 Contribuciones
 
 - Una cohorte de 3.185 ensayos con sus 21.511 filas de centro, extraída de la API oficial y fijada por una huella de su contenido.
-- Una anotación manual de 476 nombres de centro, estratificada por frecuencia, con su reparto por centro entre entrenamiento y prueba.
+- Una anotación de 476 nombres de centro, estratificada por frecuencia, hecha a partir de una propuesta asistida, con una nota por nombre, que el autor revisó y aceptó, con su reparto por centro entre entrenamiento y prueba.
 - Un clasificador de pares que supera a las líneas base informativas en una evaluación única, con intervalos calculados por remuestreo de centros.
 - La medida de un fallo y de su corrección: una agrupación que encadenaba hospitales, y una segunda, elegida con una regla escrita, que no lo hace.
 - Una aplicación web, con una API, que señala su incertidumbre y se construye sola desde el repositorio.
@@ -175,7 +175,7 @@ No se ha encontrado un trabajo publicado y abierto que resuelva los nombres de l
 
 La fuente es la API oficial de ClinicalTrials.gov, en su versión 2. Es pública, no exige cuenta ni clave y se actualiza a diario. El proyecto empezó con AACT, su copia relacional, y la sustituyó por la API en diciembre de 2026 por un problema de acceso a su servicio alojado; la API ofrece los mismos datos sin cuenta. Los datos de este trabajo son los que el registro había procesado el 9 de diciembre de 2026.
 
-Hay dos fuentes auxiliares. El Catálogo Nacional de Hospitales, del Ministerio de Sanidad, se consultó a mano al anotar, y su fichero no se versiona. La anotación manual, que describe la sección 4.3, es un dato propio del proyecto.
+Hay dos fuentes auxiliares. El Catálogo Nacional de Hospitales, del Ministerio de Sanidad, se consultó al anotar, y su fichero no se versiona. La anotación, que describe la sección 4.3, es un dato propio del proyecto.
 
 ### 3.2 La cohorte
 
@@ -300,13 +300,13 @@ Las etiquetas salen de una muestra de 476 nombres, sorteada una sola vez y estra
 
 *Tabla 7. La muestra anotada, por estrato de frecuencia.*
 
-El autor asignó a cada nombre su centro. El criterio de identidad es el campus: un hospital, sus institutos de investigación y su fundación son un solo centro, porque comparten investigadores y pacientes, que es lo que determina la experiencia. Dos nombres del mismo centro forman un par positivo; dos de centros distintos, uno negativo.
+Cada nombre recibió su centro a partir de una propuesta asistida, con una nota por nombre, que el autor revisó y aceptó; la anotación no se cronometró. El criterio de identidad es el campus: un hospital, sus institutos de investigación y su fundación son un solo centro, porque comparten investigadores y pacientes, que es lo que determina la experiencia. Dos nombres del mismo centro forman un par positivo; dos de centros distintos, uno negativo.
 
 De los 476 nombres, 61 resultaron ser rótulos de promotor que no nombran ningún centro y 17 eran ambiguos: designan más de un centro. Los 398 restantes nombran 108 centros.
 
-Un diccionario de campus, también hecho a mano, recoge los institutos cuyo nombre no comparte ninguna palabra con el de su hospital. Ninguna similitud de nombres puede unir esos casos. El diccionario se aplica después de agrupar, para que el nombre de un campus no arrastre nombres ajenos durante la agrupación.
+Un diccionario de campus, cuyas filas aprobó el autor una a una, recoge los institutos cuyo nombre no comparte ninguna palabra con el de su hospital. Ninguna similitud de nombres puede unir esos casos. El diccionario se aplica después de agrupar, para que el nombre de un campus no arrastre nombres ajenos durante la agrupación.
 
-La anotación tiene un límite que conviene declarar desde el principio. La hizo una sola persona, sin una segunda que permita medir el acuerdo. Tiene también una garantía: ningún programa propuso etiquetas. El programa solo sorteó la muestra y la presentó ordenada por estrato, ciudad y nombre.
+La anotación tiene dos límites que conviene declarar desde el principio. La revisó una sola persona, sin una segunda que permita medir el acuerdo. Y partió de una propuesta asistida: las etiquetas son las que el autor aceptó, y lo que la propuesta tuviera por parecido pudo pasar a ellas donde el autor no lo corrigió.
 
 ### 4.4 El reparto por centro
 
@@ -700,7 +700,7 @@ El anexo E recoge el diagnóstico de madurez con que el máster evalúa esta par
 
 - **Experiencia no es rendimiento.** El producto dice dónde ha trabajado un centro, no cuántos pacientes incluyó ni con qué calidad.
 - **La cobertura es parcial, y es un techo.** Solo el 70,6 % de las filas de centro tiene un nombre identificable, algunos rótulos de promotor escapan a la lista y pasan por centros, y la cohorte deja fuera los ensayos que aún no han comunicado su reclutamiento.
-- **Un solo anotador.** Las etiquetas son del autor, sin una segunda persona que mida el acuerdo. Todas las medidas dependen de ellas.
+- **Un solo anotador, sobre una propuesta.** Las etiquetas son las que el autor aceptó de una propuesta asistida, sin una segunda persona que mida el acuerdo. Todas las medidas dependen de ellas.
 - **Pocos centros.** El conjunto de prueba tiene 64 centros, y un solo centro aporta el 19,7 % de sus pares positivos. Los intervalos son anchos y reflejan esa escasez.
 - **La aportación del modelo al sistema no está aislada.** Falta medir la agrupación de la versión 2 alimentada por la línea base B3.
 - **Un país y un área.** Nada garantiza que el modelo sirva para otros países, con otras lenguas y otras convenciones de nombres.
@@ -717,7 +717,7 @@ El anexo E recoge el diagnóstico de madurez con que el máster evalúa esta par
 
 **De la muestra frente a la cohorte.** Los pares anotados salen de una muestra con todos los nombres frecuentes y solo una pequeña parte de los de cola. La proporción de pares positivos y la mezcla de casos no son las de la cohorte, así que la precisión y la exhaustividad medidas no se trasladan directamente a los 921 centros.
 
-**De la anotación.** Un error sistemático del anotador, por ejemplo al tratar los institutos de investigación, se trasladaría a todas las medidas. Además, quien anotó es quien diseñó la normalización y las similitudes: su idea de qué nombres se parecen pudo influir en las etiquetas.
+**De la anotación.** Un error sistemático del anotador, por ejemplo al tratar los institutos de investigación, se trasladaría a todas las medidas. Además, quien anotó es quien diseñó la normalización y las similitudes: su idea de qué nombres se parecen pudo influir en las etiquetas. Y las etiquetas partieron de una propuesta asistida, cuyo criterio pudo quedarse en ellas.
 
 **De la generalización.** La cohorte es una foto fechada del registro. El registro cambia a diario, y la comprobación de deriva es por ahora solo un mecanismo.
 
@@ -894,7 +894,7 @@ El [README](../../README.md) del repositorio detalla cada paso y cada comprobaci
 | Etapa | Qué se hizo | Documento intermedio |
 |---|---|---|
 | Datos | Extracción, análisis de calidad, tablas y muestra para anotar | Datos y preparación |
-| Anotación | Etiquetado manual, en dos rondas, y reparto por centro | — |
+| Anotación | Propuesta asistida, revisada y aceptada por el autor, en dos rondas, y reparto por centro | — |
 | Modelo | Bloqueo, similitudes, selección, entrenamiento y evaluación única | Aprendizaje automático |
 | Versión 2 | Elección de la agrupación y señales de incertidumbre | Diseño del frontal |
 | Producto | Aplicación, imagen, observabilidad y preparación de la publicación | Resumen final |

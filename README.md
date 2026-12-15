@@ -20,7 +20,7 @@ with evidence:
 > experience in similar trials, and which trials prove it?
 
 It extracts a cohort of trials from ClinicalTrials.gov, identifies which facility names
-refer to the same site — with a classifier trained on hand-annotated names — and reports
+refer to the same site — with a classifier trained on annotated names — and reports
 each site's experience together with the NCT identifiers of the trials that support it.
 
 ---
@@ -61,8 +61,12 @@ them.
 | 5 | Final project: a short summary and the rubric's diagnosis | Draft notice to be removed at the close; the final tag and the publications are pending | [`docs/entregas/05_proyecto_final.md`](docs/entregas/05_proyecto_final.md) | [`docs/en/05_final_project.md`](docs/en/05_final_project.md) |
 | 6 | Master's thesis, presentation and the video's script | Written and audited; the video is the author's to record | [`docs/entregas/06_trabajo_fin_de_master.md`](docs/entregas/06_trabajo_fin_de_master.md) | [`docs/en/06_masters_thesis.md`](docs/en/06_masters_thesis.md) |
 
-Everything outside `docs/entregas/` is written in English, apart from the author's notes in
-the annotation files.
+Everything outside `docs/entregas/` is written in English, apart from the notes in the
+annotation files.
+
+Deliverables 2 and 3 describe the annotation of the 476 names as made by hand. It was an
+assisted proposal, with a note for each name, that the author reviewed and accepted. As
+submitted documents they are not edited; this paragraph corrects them (2026-12-15).
 
 ---
 
@@ -74,7 +78,7 @@ the annotation files.
 | Data source | The official ClinicalTrials.gov API v2, which needs no account. Extraction is pinned to the registry's data timestamp and fingerprinted |
 | Cohort | Interventional oncology trials with sites in Spain, started 2010 onwards, with actual reported enrollment. "Oncology" is the registry's MeSH tree *Neoplasms*, which also holds a few benign tumours |
 | Verified volume | 3,185 trials · 21,511 facility rows · 5,735 distinct facility names (data of 2026-12-09; [data-quality report](reports/eda_data_quality.md)) |
-| Model | A supervised pair classifier — "are these two names the same site?" — trained on a hand annotation that is split by site, so no site is seen in both training and test |
+| Model | A supervised pair classifier — "are these two names the same site?" — trained on an annotation that is split by site, so no site is seen in both training and test |
 | How it is measured | Pairwise precision, recall and F1 on the test side, by stratum, against three baselines: exact name, normalization only, and untrained similarity. Plus the share of facility rows that can be given an identity at all |
 
 Every decision is recorded as a short ADR in
@@ -92,7 +96,7 @@ Every decision is recorded as a short ADR in
 | Candidate generation: which pairs of names are worth comparing | Built |
 | Name similarities, and the untrained baseline built on them | Built |
 | Annotation sample, guide and train/test split by site | Built — [guide](data/annotations/README.md) |
-| Hand annotation of the 476 sampled names | Done: the three strata are annotated and split by site in two rounds |
+| Annotation of the 476 sampled names | Done: an assisted proposal, with a note for each name, that the author reviewed and accepted; the three strata are split by site in two rounds |
 | Model selection, training, registry and promotion, on the train side | Done — [selection](reports/model_selection.md), [training](reports/training.md), [registry snapshot](models/registry.json), [model card](docs/model_card.md), [notebook](notebooks/02_pair_classifier.ipynb) |
 | The single evaluation on the test side | Done — [`reports/er_evaluation.md`](reports/er_evaluation.md) |
 | Batch inference with the registered model | Built — `scripts/predict_pairs.py` |
@@ -151,9 +155,9 @@ The model, from the committed records:
 - **Coordinates are municipal centroids**, not site locations: the Madrid centroid alone
   carries 5,400 rows and 1,457 distinct names. They may suggest which names to compare,
   never that two names are the same site.
-- **Labels are few, and one person's.** The annotation is a stratified sample of 476 of
-  the 5,735 names, annotated by the author alone, with no second annotator to measure
-  agreement against. On the train side one hospital, Vall d'Hebron, supplies about half of
+- **Labels are few, and one person accepted them.** The annotation is a stratified sample
+  of 476 of the 5,735 names, labelled from an assisted proposal, with a note for each name,
+  that the author reviewed and accepted; no second annotator measured agreement. On the train side one hospital, Vall d'Hebron, supplies about half of
   the positive pairs of rare names (it can be recomputed from the committed annotation and
   split), so results are given by stratum, with intervals.
 
@@ -211,7 +215,8 @@ The work proceeds phase by phase. `docs/plan/` holds one self-contained file per
 each with explicit tasks, closed decisions it may not revisit, and acceptance criteria
 expressed as runnable commands rather than prose.
 [`docs/plan/README.md`](docs/plan/README.md) describes the execution protocol and the tasks
-that rest on the author's own judgement, above all the hand annotation.
+that rest on the author's own judgement, above all the annotation, which the author reviewed
+and accepted name by name.
 
 ---
 
@@ -401,7 +406,7 @@ that leaves a file and a record of that file.
 flowchart LR
     R[ClinicalTrials.gov API] -->|extract| B[Bronze: study records]
     B -->|pipeline| G[Silver and Gold tables]
-    A[Hand annotation] -->|pairs| T[Training]
+    A[Annotation] -->|pairs| T[Training]
     T -->|promotion rule| M[Champion model]
     G --> S[Site resolution]
     M --> S

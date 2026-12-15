@@ -1,10 +1,10 @@
 {
   "docs/en/06_masters_thesis.md": {
-    "markdown_sha256": "0b120ec1c010293a1e18db70b015039195e0deb7edb1da5bae2802fc6d91b2cb",
-    "pdf_sha256": "524c750181205f34150c4e8523072bc6faaaac73d7b9d39bf908002ca0ed0b0a"
+    "markdown_sha256": "4a0aeba579c6a5218d35a3099cce82f5c44ce1f96395dfad586fb318498a2dff",
+    "pdf_sha256": "df46a17b1c6a7f60c7fc8c4f6fabb2714926a5eb5b8872298600699f44c46978"
   },
   "docs/entregas/06_trabajo_fin_de_master.md": {
-    "markdown_sha256": "002ae6c8793169328ace33bfc22b874369e0076995b94df04db252eb9f2dcf05",
-    "pdf_sha256": "a470c0a4ed0df4a1b6f41a3870f1a6a028a2003028ba907763e8b572fd75e526"
+    "markdown_sha256": "96dc44e79d903720ec24be4edc213a8e7864b808e99261fece7585f2ac804e89",
+    "pdf_sha256": "20c07d8313cd18f516eab19889cb10be53290df9a76cf657c94da67921888b93"
   }
 }

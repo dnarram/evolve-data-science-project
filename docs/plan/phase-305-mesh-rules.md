@@ -1,0 +1,64 @@
+# Phase 305 — The MeSH reference, the oncology rule and the first screen
+
+## Goal
+
+Build the MeSH reference table, apply the two rules that use it, and record what they keep
+and leave out, before any document or later phase relies on them (ADR-002, ADR-007 and
+ADR-018, amended 2026-12-15).
+
+## Files
+
+```
+scripts/build_mesh_reference.py          (new: builds or compares the reference table)
+data/manifests/mesh.json                 (new: the source file's address, year and SHA-256)
+data/reference/mesh_2025_trees.csv       (new, versioned: identifier, name, kind, tree numbers)
+src/siteforge/datasets/mesh.py           (new: reads the table; the two rules)
+scripts/mesh_rules.py                    (new: records what the rules keep and leave out)
+reports/mesh_rules.{json,md}             (generated once, committed)
+tests/datasets/test_mesh.py              (new: synthetic MeSH records and trials)
+```
+
+## Closed decisions
+
+- **The source.** NLM's `desc2025.xml`, read from a local copy whose SHA-256 must equal the
+  one pinned in `data/manifests/mesh.json`. MeSH 2025 because the registry's names are
+  2025's (ADR-002, amended 2026-12-15).
+- **What the table holds.** One row per MeSH identifier that the extract or the sample
+  carries: the identifier, the 2025 name, whether it is a descriptor or a supplementary
+  concept, and the tree numbers of a descriptor. The script refuses if an identifier of the
+  extract is not in the source, or if its name in the extract differs from the source's.
+- **Acknowledgement.** The table's first lines and `data/README.md` acknowledge the U.S.
+  National Library of Medicine as the source and give the version (ADR-007, amended
+  2026-12-15).
+- **The oncology rule** (ADR-002) and **the first-screen rule** (ADR-018) are applied by
+  identifier, never by name.
+- **Silver and Gold do not change.** The rules read the reference table and the Bronze
+  extract's identifiers; no table of versions 1 and 2 gains a column.
+
+## Tasks
+
+### T305.1 — The reference table
+
+The build script and its comparison mode, and the table built from the pinned file.
+
+### T305.2 — The rules
+
+`is_oncology_trial` and `offered_first`, tested on invented trees: a paraneoplastic-only
+trial, a trial with a supplementary concept as its only own term, an organising heading, a
+neoplastic process, a disease of C04.
+
+### T305.3 — The record
+
+For the extract: the trials the oncology rule leaves out, by identifier with their own
+terms; their count; the terms the first-screen rule keeps; the first screen before and
+after. Written once; compared afterwards.
+
+## Acceptance criteria
+
+```
+uv run pytest tests/datasets/test_mesh.py -q                 → passes
+uv run python scripts/build_mesh_reference.py desc2025.xml   → Reproduced
+uv run python scripts/mesh_rules.py --record                 → writes the record once
+uv run python scripts/mesh_rules.py                          → Reproduced
+every record of versions 1 and 2                             → reproduces
+```

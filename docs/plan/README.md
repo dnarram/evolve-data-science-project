@@ -22,7 +22,7 @@ The MVP answers one question (ADR-013): *given a protocol (indication and phase)
 Spanish sites have demonstrable experience in similar trials, and which trials prove it?*
 
 It is demonstrated with one metric: pairwise precision, recall and F1 of a supervised pair
-classifier ("are these two names the same site?") on the test side of a hand annotation, by
+classifier ("are these two names the same site?") on the test side of an annotation, by
 stratum, against three baselines — plus the share of facility rows that can be given an
 identity at all.
 
@@ -50,7 +50,7 @@ demo of `future/phase-170-ui.md` is superseded and is not executed.
 - When reality contradicts `decisions.md` — a field differs, a count does not match, a data
   source is unavailable — **stop and report**. Do not improvise a workaround. A decision
   recorded in `decisions.md` can only change by editing `decisions.md` first.
-- Never invent data. If a phase needs a hand-annotated file that does not exist yet, stop.
+- Never invent data. If a phase needs an annotated file that does not exist yet, stop.
 - **The test side of the annotation never trains or tunes anything** (ADR-006). It is
   evaluated once while unseen, in phase 90; version 2's post-evaluation analysis (phase 119)
   is declared as made on a test side already seen, in its own record. The sample, the labels, the split and the campus
@@ -98,7 +98,16 @@ demo of `future/phase-170-ui.md` is superseded and is not executed.
 | 33 | `phase-185-publication.md` | The package to PyPI and the image to Docker Hub, rehearsed first and published on the author's order | Rehearsed: on 2026-12-15 the tag `rehearsal-1` published version 0.1.0 to TestPyPI, and the workflow installed it from there and ran it. Both real publications wait for the author's order |
 | 34 | `phase-190-final-project.md` | The final document, the audit against the rubric and from a clean clone, and the tag | In progress: the count of sites that change is recorded, the document is drafted, and the audit is done and its findings fixed ([checklist](rubric-checklist.md)). Pending, each on the author's order: version 1.0.0, the tag and the publications |
 | 35 | `phase-195-thesis.md` | What the professor asked for on 2026-12-15: a Master's thesis in Spanish and English with its PDF, a presentation, the script of a video, and the README's index of the delivery | Written and audited: the thesis in both languages with its PDFs, the presentation, the video's script and the index. The video is the author's to record; the close waits for the author's order |
-| 36 | `phase-200-baseline-clustering.md` | What the trained model adds to the whole system: key C2 fed by baseline B3 beside key C2 fed by the champion; read as ADR-013 fixed before the run | Decided and coded; the run waits for the merge of the amendment |
+| 36 | `phase-200-baseline-clustering.md` | What the trained model adds to the whole system: key C2 fed by baseline B3 beside key C2 fed by the champion; read as ADR-013 fixed before the run | Run once on 2026-12-16 and reproduced: not distinguished, F1 0.627 against 0.579 (difference 0.049, interval from −0.036 to 0.134); [record](../../reports/baseline_clustering.md). The documents take it in phase 335 |
+| 37 | `phase-300-version-3.md` | Version 3 (ADR-021): the order of its phases, the author's gates, and what every phase keeps true | Decided; nothing is built or run |
+| 38 | `phase-305-mesh-rules.md` | The MeSH reference table; trials that reach Neoplasms only through the paraneoplastic syndromes; the first screen offers diseases | Decided |
+| 39 | `phase-310-province.md` | The province of each facility row: the postal code, then the INE's register of municipalities | Decided |
+| 40 | `phase-315-new-test-sample.md` | The names seen during design, the size checked on development data, and the draw of the new test sample; then the author's annotation (HUMAN-03) | Decided |
+| 41 | `phase-320-version-3-choice.md` | Version 3's candidates, and the choice among them out of fold on the 476 development names | Decided |
+| 42 | `phase-325-head-of-lists.md` | The top 15 rows of five indications, and the case of Vall d'Hebron, for versions 2 and 3, without labels | Decided |
+| 43 | `phase-330-version-3-evaluation.md` | The evaluation of version 3 on the new names, once | Decided |
+| 44 | `phase-335-version-3-product.md` | The product on version 3, its interface and every document with the new figures | Decided |
+| 45 | `phase-340-final-audit.md` | A final audit by reviewers who have not seen the earlier ones, on a candidate tag | Decided |
 
 Orders 1 to 11 are the data and the labels, and close Deliverable 2. Orders 12 to 23 are
 the model, its evaluation and the product's output, and close Deliverable 3. Orders 24 to 26
@@ -107,6 +116,12 @@ Orders 27 and 28 are the front end's design, and close Deliverable 4. Order 35 i
 thesis, the presentation and the video's script. Orders 29 to 34 are
 the final project (ADR-013 as amended for it, ADR-019 and ADR-020); its forecast against
 the course's rubric is [`rubric-checklist.md`](rubric-checklist.md).
+
+**Version 3** (orders 37 to 45, ADR-021) corrects what a domain review found at the head of
+the product's lists on 2026-12-15, and is evaluated on names that no version was built on:
+the 476 annotated names become development data, and a new sample is drawn for its test.
+Versions 1 and 2, their records and Deliverables 1 to 4 stay as they are. Phase 300 gives
+the order and the author's gates.
 
 **Version 2's real run** keeps the same discipline. The code of phases 116, 117 and 119 is
 merged first, with phase 116's records recorded again. Then come the train-side choice of

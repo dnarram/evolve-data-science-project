@@ -15,7 +15,7 @@ and ADR-007 for the exceptions.
 | `sample_run/` | Silver and Gold built from the sample by `siteforge pipeline --source sample`, and the sample's resolved tables, built by `build_experience_profile.py --source sample` | No |
 | `manifests/` | Extraction metadata (API version and data timestamp, search, filters, funnel, counts, content fingerprints), the pipeline's manifests, and `resolution_bronze.json` and `resolution_sample.json`, which pin the resolved tables of the cohort and of the sample. No records. `manifests/entrega-NN/` holds the manifests as they stood at a deliverable's tag (ADR-007) | Yes |
 | `sample/` | A seeded sample of whole cohort records, untouched, so the pipeline runs on real data from a clean clone. Under 1 MB | Yes |
-| `annotations/` | Hand annotations used to train and evaluate site identification (ADR-006) | Yes |
+| `annotations/` | The annotations used to train and evaluate site identification (ADR-006) | Yes |
 
 ## Where the data comes from
 

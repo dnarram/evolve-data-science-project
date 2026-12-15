@@ -798,7 +798,7 @@ def test_the_thesis_declares_what_it_must() -> None:
         "La revisión de la propuesta inicial pidió una sola decisión",
         "No se midió qué daría la misma agrupación alimentada por B3",
         "Además, quien anotó es quien diseñó la normalización",
-        "La hizo una sola persona",
+        "La revisó una sola persona",
         "se evaluó una sola vez",
         "No es, por tanto, un prerregistro",
         "es un análisis posterior a la evaluación",
