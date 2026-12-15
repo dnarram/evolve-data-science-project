@@ -293,6 +293,10 @@ application, so there is no real traffic to observe ([ADR-020](docs/plan/decisio
   names of a later extract of the registry with those it gave on the cohort, as a
   population stability index over ten bins. It reads no label. At 0.25 or more, a
   convention that is not tuned, it logs a warning and exits with an error.
+  - *The first check* ([`reports/drift.md`](reports/drift.md)): an extract of 2026-12-14,
+    five days after the cohort, holds 3 new names. The index is 0.025 and the alert did not
+    fire. Such a short window shows that the check runs on real data, not that the model is
+    stable over time.
 - **Retraining** is manual: [`docs/retraining.md`](docs/retraining.md) says when and how.
 
 ```bash
@@ -359,7 +363,7 @@ The scripts under `scripts/` are thin entry points; all logic is in the package:
 | `select_clustering.py` | Resolves the cohort under four site keys and applies the rule of ADR-013 on the train-side pairs; `--record` wrote `reports/clustering_selection.json`, once; without it, it reproduces that record |
 | `replay_requests.py` | Sends simulated traffic to a running service: the searches and candidate pairs of the committed sample |
 | `log_metrics.py` | Derives the metric from the service's log: requests, scored pairs and the histogram of scores |
-| `check_drift.py` | Measures the drift of the scores of a later extract's new names against the cohort's; `--baseline` and `--record` each write a record once. Not run yet |
+| `check_drift.py` | Measures the drift of the scores of a later extract's new names against the cohort's; `--baseline` and `--record` each wrote a record once: [`reports/drift.md`](reports/drift.md) |
 | `build_fixtures.py` | Built the frozen test fixture; it refuses to rebuild it without `--refreeze` |
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the project's rules and the pull-request
