@@ -229,7 +229,7 @@ def test_no_published_archive_holds_data_or_annotation(
     assert not [path for path in in_wheel if _holds_data(path)]
     # The source archive: the package, and four files about it. Nothing else of the repository.
     root = f"siteforge_trials-{PROJECT['project']['version']}/"
-    about = {"README.md", "LICENSE", "NOTICE", "pyproject.toml", "PKG-INFO", ".gitignore"}
+    about = {"PYPI.md", "LICENSE", "NOTICE", "pyproject.toml", "PKG-INFO", ".gitignore"}
     for path in in_source:
         inside = path.removeprefix(root)
         assert path.startswith(root) and (inside.startswith("src/siteforge/") or inside in about)
@@ -284,3 +284,32 @@ def test_publication_stores_no_secret() -> None:
     image = WORKFLOW.split("\n  image:\n")[1]
     assert image.index("org.siteforge.data.attribution") < image.index("docker push")
     assert image.index('"dataset":"sample"') < image.index("docker push")
+
+
+def test_the_packages_page_resolves_outside_the_repository(
+    archives: tuple[list[str], list[str], str],
+) -> None:
+    # A package index shows this description and cannot follow a link to a file of the
+    # repository: every link is absolute.
+    page = (ROOT / "PYPI.md").read_text(encoding="utf-8")
+    _, _, metadata = archives
+    assert PROJECT["project"]["readme"] == "PYPI.md"
+    assert page.strip() in metadata.replace("\r\n", "\n")
+    links = re.findall(r"\]\(([^)\s]+)\)", page)
+    assert links and all(link.startswith("https://") for link in links), links
+    assert "```mermaid" not in page
+    for said in ("It holds no data", "pip install siteforge-trials", "MIT licence"):
+        assert said in page, said
+
+
+def test_the_packages_page_quotes_what_its_example_gives() -> None:
+    from siteforge.entity_resolution.normalize import normalize_name
+    from siteforge.entity_resolution.similarity import pair_features
+
+    page = (ROOT / "PYPI.md").read_text(encoding="utf-8")
+    raw = re.findall(r'normalize_name\("([^"]+)"\)', page)
+    assert len(raw) == 2
+    a, b = (normalize_name(name) for name in raw)
+    assert f"print(a)  # {a}" in page and f"print(b)  # {b}" in page
+    quoted = ", ".join(f"{value:.3f}" for value in pair_features(a, b))
+    assert f"character trigrams: {quoted}" in page

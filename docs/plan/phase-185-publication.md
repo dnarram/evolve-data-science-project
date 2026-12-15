@@ -39,6 +39,10 @@ README.md                              (modify: how to install and to pull)
   archive the test lists is built as the published one.
 - **The published image is for `linux/amd64`**, the architecture of the runner that builds
   it. A second architecture would retrain the model under emulation; it is not attempted.
+- **The package's page has its own description**, `PYPI.md`. The rehearsal showed the
+  README as the page, with 56 of its 65 links relative and so broken there. The
+  description is short, its links are absolute, and a test checks both that and the
+  output its example quotes.
 - **Before the final tag, in this order:**
   1. the wheel is built and its contents are tested: code, templates and style sheet
      only, **no data and no annotation** (ADR-007);
