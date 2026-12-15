@@ -305,6 +305,28 @@ Or, with Compose: `docker compose up --build`.
 - **Its size** is about 1.4 GB. Nearly all of it is the scientific Python libraries the
   package depends on; the tables, the model and the manifests take under 3 MB.
 
+### The package and the published image
+
+**Neither is published yet.** Both are published from the final tag, on the author's
+order, by [`publish.yml`](.github/workflows/publish.yml); until then, build them from this
+repository as shown above. Once published:
+
+```bash
+pip install siteforge-trials            # the code; the command and the import are `siteforge`
+docker run --rm -p 8000:8000 dnarram/siteforge   # the demonstration on 25 trials
+```
+
+- **The package holds no data.** The wheel and the source archive carry the code, the
+  templates and the style sheet. They carry no extract, no table and no annotation, and
+  a test lists both archives to prove it. To serve anything, the package needs tables:
+  the sample's or the cohort's, built with the steps of this README.
+- **The published image is the one built above**: the sample only, for `linux/amd64`. On
+  another architecture, build it from the repository.
+- **How publication is guarded.** The workflow runs only on a tag: `rehearsal-*` sends the
+  package to TestPyPI and nothing else; `v*` sends the package to PyPI and the image to
+  Docker Hub, and must name the package's version. PyPI is reached by trusted publishing,
+  with no stored token; Docker Hub by two repository secrets.
+
 ### The full cohort
 
 The figures of this README come from the full cohort, 3,185 trials. Its frozen extract is
