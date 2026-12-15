@@ -1,11 +1,24 @@
 [project]
-name = "siteforge"
+# The distribution's name on PyPI; `siteforge` is taken there. The import name and the
+# command stay `siteforge` (ADR-019).
+name = "siteforge-trials"
 version = "0.1.0"
 description = "Clinical trial site identification and profiling from ClinicalTrials.gov data."
 readme = "README.md"
 license = "MIT"
+license-files = ["LICENSE", "NOTICE"]
 authors = [{ name = "David Naranjo Ramírez" }]
 requires-python = ">=3.12,<3.13"
+keywords = ["clinical trials", "ClinicalTrials.gov", "entity resolution", "site selection"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Healthcare Industry",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
 dependencies = [
     "fastapi==0.166.0",
     "httpx==0.29.0",
@@ -23,15 +36,25 @@ dependencies = [
     "uvicorn==0.56.0",
 ]
 
+[project.urls]
+Repository = "https://github.com/dnarram/evolve-data-science-project"
+Documentation = "https://github.com/dnarram/evolve-data-science-project#readme"
+Issues = "https://github.com/dnarram/evolve-data-science-project/issues"
+
 [project.scripts]
 siteforge = "siteforge.cli:main"
 
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling==1.33.0"]
 build-backend = "hatchling.build"
 
+# The published package holds the code, the templates and the style sheet. It holds no
+# data and no annotation (ADR-007); tests/test_packaging.py lists both archives to prove it.
 [tool.hatch.build.targets.wheel]
 packages = ["src/siteforge"]
+
+[tool.hatch.build.targets.sdist]
+only-include = ["src/siteforge", "README.md", "LICENSE", "NOTICE", "pyproject.toml"]
 
 [tool.ruff]
 line-length = 100
@@ -62,6 +85,7 @@ testpaths = ["tests"]
 
 [dependency-groups]
 dev = [
+    "hatchling==1.33.0",
     "ipykernel==7.4.0",
     "mypy==2.4.1",
     "nbmake==1.5.5",

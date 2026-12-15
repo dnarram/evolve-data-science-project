@@ -8,4 +8,4 @@ from importlib.metadata import version
 # the package imports it. A value the user has set is kept.
 os.environ.setdefault("MLFLOW_DISABLE_TELEMETRY", "true")
 
-__version__ = version("siteforge")
+__version__ = version("siteforge-trials")
