@@ -43,6 +43,8 @@ jobs:
           uv venv /tmp/clean
           uv pip install --python /tmp/clean/bin/python dist/*.whl
           cd /tmp && /tmp/clean/bin/siteforge --help
+          # The application and its templates come with the wheel, not only the command.
+          /tmp/clean/bin/python -c "from siteforge.api.app import create_app; from siteforge.api.pages import TEMPLATES; assert (TEMPLATES / 'search.html.j2').is_file()"
 
   testpypi:
     name: Rehearsal, the package to TestPyPI
@@ -99,7 +101,8 @@ jobs:
   image:
     name: The image to Docker Hub
     if: startsWith(github.ref_name, 'v')
-    needs: check
+    # Never an image of a version whose package is not on PyPI.
+    needs: [check, pypi]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

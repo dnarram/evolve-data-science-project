@@ -2,12 +2,10 @@
 #
 #   docker compose up --build            # then open http://localhost:8000
 #
-# To serve the full cohort, prepare it first (README, "The full cohort"), then:
+# It mounts nothing from the host. To serve the full cohort, prepare it first (README,
+# "The full cohort"), then add the file that mounts its tables:
 #
-#   SITEFORGE_DATASET=cohort SITEFORGE_DATA_DIR=/cohort docker compose up
-#
-# The application checks every mounted table against the committed manifests and refuses to
-# start on one that does not match.
+#   docker compose -f docker-compose.yml -f docker-compose.cohort.yml up
 services:
   siteforge:
     build: .
@@ -17,7 +15,4 @@ services:
     environment:
       SITEFORGE_DATASET: ${SITEFORGE_DATASET:-sample}
       SITEFORGE_DATA_DIR: ${SITEFORGE_DATA_DIR:-/app/data}
-    volumes:
-      # The cohort's tables, read-only; unused while the sample is served.
-      - ./data:/cohort:ro
     read_only: true

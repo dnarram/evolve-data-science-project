@@ -195,7 +195,8 @@ language stay out of it.
 ├── models/                # The registry snapshot; the trained model itself is not versioned
 ├── reports/               # Generated reports and records
 ├── Dockerfile             # The image: built and checked from the repository alone
-├── docker-compose.yml     # The one service; the cohort as an optional volume
+├── docker-compose.yml     # The one service, on the image's sample; it mounts nothing
+├── docker-compose.cohort.yml  # Added for the cohort: its tables, read-only
 └── docs/
     ├── entregas/          # Coursework deliverables (Spanish, as submitted)
     ├── en/                # English versions of deliverables
@@ -378,10 +379,11 @@ uv run python scripts/prepare_cohort.py studies.jsonl.gz   # check, build, train
 uv run siteforge serve                                     # now "dataset": "cohort"
 ```
 
-With Docker, mount the prepared tables instead:
+With Docker, mount the prepared tables instead, read-only (`docker-compose.cohort.yml`
+mounts `data/silver`, `data/gold` and `data/resolved`, and nothing else):
 
 ```bash
-SITEFORGE_DATASET=cohort SITEFORGE_DATA_DIR=/cohort docker compose up
+docker compose -f docker-compose.yml -f docker-compose.cohort.yml up
 ```
 
 `prepare_cohort.py` checks the file against `data/manifests/bronze.json` before it writes
