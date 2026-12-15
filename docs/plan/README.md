@@ -95,7 +95,7 @@ demo of `future/phase-170-ui.md` is superseded and is not executed.
 | 30 | `phase-160-api.md` | The application: the pages and a JSON interface from the same views, online scoring of a pair, a health endpoint | Done: `siteforge serve`, tested on synthetic tables and tried on the cohort |
 | 31 | `phase-165-observability.md` | Structured logs, a metric from them, drift against a baseline with a tested alert, a retraining strategy | Done: `reports/drift.md`. On an extract five days after the cohort, 3 new names, an index of 0.025, no alert |
 | 32 | `phase-180-reproducibility.md` | The image, self-sufficient with the sample; the checked path to the cohort; the README | Done: the image builds and is healthy; from a clean clone and the release's extract, every step of the path to the cohort reproduced its record |
-| 33 | `phase-185-publication.md` | The package to PyPI and the image to Docker Hub, rehearsed first and published on the author's order | Pending |
+| 33 | `phase-185-publication.md` | The package to PyPI and the image to Docker Hub, rehearsed first and published on the author's order | Prepared: the name, the tested archives and the workflow. The rehearsal on TestPyPI and both publications wait for the author's order |
 | 34 | `phase-190-final-project.md` | The final document, the audit against the rubric and from a clean clone, and the tag | Pending |
 
 Orders 1 to 11 are the data and the labels, and close Deliverable 2. Orders 12 to 23 are

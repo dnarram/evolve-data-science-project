@@ -27,6 +27,18 @@ README.md                              (modify: how to install and to pull)
 - **No secret in the repository.**
   - PyPI: trusted publishing from the workflow, with no stored token.
   - Docker Hub: an access token kept as a repository secret by the author.
+- **Two kinds of tag, both the author's.**
+  - `rehearsal-*` publishes the package to TestPyPI and installs it from there. It reaches
+    neither PyPI nor Docker Hub.
+  - `v*` publishes to PyPI and to Docker Hub. The workflow fails unless the tag names the
+    package's version, so the final tag is `v1.0.0`.
+- **The source archive is restricted too.** `uv build` makes a wheel and a source archive,
+  and both would be published. The source archive holds the package and four files about
+  it, and the same test lists it.
+- **The build backend is pinned**, in the build and in the development environment, so the
+  archive the test lists is built as the published one.
+- **The published image is for `linux/amd64`**, the architecture of the runner that builds
+  it. A second architecture would retrain the model under emulation; it is not attempted.
 - **Before the final tag, in this order:**
   1. the wheel is built and its contents are tested: code, templates and style sheet
      only, **no data and no annotation** (ADR-007);

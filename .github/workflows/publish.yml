@@ -1,0 +1,140 @@
+name: Publish
+
+# Publication runs only on a tag the author creates, never on a branch or a pull request
+# (ADR-019):
+#
+#   rehearsal-*   the package to TestPyPI, and nothing else
+#   v*            the package to PyPI and the image to Docker Hub; the tag names the version
+#
+# PyPI and TestPyPI use trusted publishing: no token is stored. Docker Hub reads two
+# repository secrets. Each publication is its own job, with its own permission.
+on:
+  push:
+    tags: ["v*", "rehearsal-*"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Build and check what would be published
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Install locked dependencies
+        run: uv sync --locked
+
+      - name: A version tag names the package's version
+        if: startsWith(github.ref_name, 'v')
+        run: |
+          version=$(uv run python -c "import siteforge; print(siteforge.__version__)")
+          [ "v$version" = "$GITHUB_REF_NAME" ]
+
+      # The wheel and the source archive hold no data and no annotation; the image's files.
+      - name: What the archives and the image hold
+        run: uv run pytest -q tests/test_packaging.py --no-cov
+
+      - name: The wheel installs in a clean environment and runs
+        run: |
+          uv build
+          uv venv /tmp/clean
+          uv pip install --python /tmp/clean/bin/python dist/*.whl
+          cd /tmp && /tmp/clean/bin/siteforge --help
+
+  testpypi:
+    name: Rehearsal, the package to TestPyPI
+    if: startsWith(github.ref_name, 'rehearsal-')
+    needs: check
+    runs-on: ubuntu-latest
+    environment: testpypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Build and publish to TestPyPI
+        run: |
+          uv build
+          uv publish --trusted-publishing always --publish-url https://test.pypi.org/legacy/
+
+      # The package comes from TestPyPI; its dependencies, which TestPyPI lacks, from PyPI.
+      - name: Install it from TestPyPI and run it
+        run: |
+          version=$(grep -m1 '^version = ' pyproject.toml | cut -d '"' -f 2)
+          uv venv /tmp/rehearsal
+          for attempt in $(seq 1 10); do
+            uv pip install --python /tmp/rehearsal/bin/python \
+              --index-url https://test.pypi.org/simple/ \
+              --extra-index-url https://pypi.org/simple/ \
+              "siteforge-trials==$version" && break
+            sleep 15
+          done
+          cd /tmp && /tmp/rehearsal/bin/siteforge --version
+
+  pypi:
+    name: The package to PyPI
+    if: startsWith(github.ref_name, 'v')
+    needs: check
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Build and publish to PyPI
+        run: |
+          uv build
+          uv publish --trusted-publishing always
+
+  image:
+    name: The image to Docker Hub
+    if: startsWith(github.ref_name, 'v')
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # The same build as CI's: it retrains the model and fails if it is not the registry's.
+      - name: Build the image
+        run: |
+          docker build \
+            --label "org.opencontainers.image.version=${GITHUB_REF_NAME#v}" \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            -t siteforge:release .
+
+      - name: It serves the sample, and carries the licence and the attribution
+        run: |
+          docker run -d --name siteforge --read-only -p 127.0.0.1:8000:8000 siteforge:release
+          for attempt in $(seq 1 30); do
+            status=$(docker inspect --format '{{.State.Health.Status}}' siteforge)
+            [ "$status" = "healthy" ] && break
+            sleep 2
+          done
+          [ "$status" = "healthy" ]
+          curl --silent --fail http://127.0.0.1:8000/health | grep --quiet '"dataset":"sample"'
+          labels=$(docker inspect --format '{{json .Config.Labels}}' siteforge:release)
+          echo "$labels" | grep --quiet '"org.opencontainers.image.licenses":"MIT"'
+          echo "$labels" | grep --quiet 'org.siteforge.data.attribution'
+          docker exec siteforge test -f /app/LICENSE -a -f /app/NOTICE
+
+      - name: Push to Docker Hub
+        env:
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        run: |
+          echo "$DOCKERHUB_TOKEN" | docker login --username "$DOCKERHUB_USERNAME" --password-stdin
+          for tag in "${GITHUB_REF_NAME#v}" latest; do
+            docker tag siteforge:release "$DOCKERHUB_USERNAME/siteforge:$tag"
+            docker push "$DOCKERHUB_USERNAME/siteforge:$tag"
+          done
+          docker logout
