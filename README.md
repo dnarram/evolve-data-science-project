@@ -174,7 +174,7 @@ language stay out of it.
     ├── entregas/          # Coursework deliverables (Spanish, as submitted)
     ├── en/                # English versions of deliverables
     ├── data/              # Data dictionary
-    ├── mockup/            # The front end's static mockup, rendered from a committed record
+    ├── mockup/            # Deliverable 4's static mockup, as tagged; its builder is at tag entrega-04
     └── plan/              # Phase-by-phase plan and architecture decision records
 ```
 
@@ -300,8 +300,6 @@ The scripts under `scripts/` are thin entry points; all logic is in the package:
 | `run_er_evaluation.py` | Evaluates once on the test side. It refuses a second run without `--rerun "reason"`; `--verify` reproduces it and writes nothing. `--analysis` computed, once, the test-side figures of the chosen site key as a post-evaluation analysis in its own record; it now reproduces that record |
 | `build_experience_profile.py` | Resolves the cohort's names into sites with the champion, in `data/resolved/`, and compares the result with the resolution manifest; `--record` wrote that manifest and the profile example, once |
 | `select_clustering.py` | Resolves the cohort under four site keys and applies the rule of ADR-013 on the train-side pairs; `--record` wrote `reports/clustering_selection.json`, once; without it, it reproduces that record |
-| `make_mockup.py` | Builds the front end's mockup: `--record` wrote `reports/mockup_data.json` and the pages of `docs/mockup/`, once; without it, it checks both and writes nothing |
-| `capture_mockup.py` | Captures the mockup's pages with headless Chrome as the images of Deliverable 4; run by hand |
 | `build_fixtures.py` | Built the frozen test fixture; it refuses to rebuild it without `--refreeze` |
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the project's rules and the pull-request

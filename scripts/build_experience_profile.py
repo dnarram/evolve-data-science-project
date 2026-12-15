@@ -32,6 +32,7 @@ from siteforge.datasets.experience import (
     experience_profile,
     render_profile,
     resolution_manifest,
+    withdrawn_trials,
 )
 from siteforge.datasets.io import table_fingerprint, write_table
 from siteforge.entity_resolution.annotation import frozen_inputs
@@ -82,6 +83,7 @@ def main() -> None:
         "silver/facility_rows": args.data / "silver" / "facility_rows.parquet",
         "gold/site_trials": args.data / "gold" / "site_trials.parquet",
         "gold/trial_conditions": args.data / "gold" / "trial_conditions.parquet",
+        "silver/trials": args.data / "silver" / "trials.parquet",
     }
     rebuild = "run `uv run siteforge pipeline --source bronze`"
     for path, remedy in (
@@ -132,7 +134,8 @@ def main() -> None:
     resolution, sites, links = build_resolution(
         frames["gold/site_names"], frames["silver/facility_rows"], scorer, aliases, key
     )
-    experience = build_site_experience(frames["gold/site_trials"], resolution)
+    site_trials, trials = frames["gold/site_trials"], frames["silver/trials"]
+    experience = build_site_experience(site_trials, resolution, trials)
     built = {
         "site_resolution": resolution,
         "sites": sites,
@@ -146,7 +149,13 @@ def main() -> None:
     profile = experience_profile(experience, conditions, sites, mesh_term)
     manifest = canonical(
         resolution_manifest(
-            built, champion, pinned["source"]["snapshot_id"], mesh_term, profile, key
+            built,
+            champion,
+            pinned["source"]["snapshot_id"],
+            mesh_term,
+            profile,
+            key,
+            len(withdrawn_trials(site_trials, trials)),
         )
     )
     for name, frame in built.items():

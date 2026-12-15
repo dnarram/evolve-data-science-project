@@ -148,7 +148,10 @@ never added together.
 ### site_experience
 
 One row is one resolved site's participation in one trial: what the experience profile is
-computed from. Two site keys of one trial that resolve to one site count once.
+computed from. Two site keys of one trial that resolve to one site count once. A trial the
+registry gives as withdrawn is in no row: it never enrolled anyone, so it is not experience
+(ADR-013). The rule reads the trial's status in Silver, and the resolution manifest counts
+the trials left out.
 
 | Column | Type | Meaning |
 |---|---|---|

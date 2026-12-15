@@ -45,7 +45,7 @@ def _search(term: str | None, phase: str | None = None, key: str = "b2") -> str:
     return pages.render_search(
         views.site_rows(data, term, phase, key),
         views.indication_catalogue(data.trial_conditions),
-        views.cautions(PIPELINE_MANIFEST, key),
+        views.cautions(PIPELINE_MANIFEST, RESOLUTION_MANIFEST | {"key": key}),
         views.provenance(PIPELINE_MANIFEST, RESOLUTION_MANIFEST | {"key": key}),
         links(),
     )
@@ -54,7 +54,7 @@ def _search(term: str | None, phase: str | None = None, key: str = "b2") -> str:
 def _site(site_id: str, key: str = "b2", term: str | None = None, phase: str | None = None) -> str:
     return pages.render_site(
         views.site_detail(tables(), site_id, key, term, phase),
-        views.cautions(PIPELINE_MANIFEST, key),
+        views.cautions(PIPELINE_MANIFEST, RESOLUTION_MANIFEST | {"key": key}),
         views.provenance(PIPELINE_MANIFEST, RESOLUTION_MANIFEST | {"key": key}),
         links(),
     )
@@ -81,8 +81,8 @@ def test_every_page_states_the_cautions_and_the_attribution(name: str) -> None:
     assert html.startswith('<!doctype html>\n<html lang="es">')
     assert html == EVERY_PAGE[name]()  # two renders are byte-identical
     page = _Page(html)
-    # Three one-line cautions above the content, each leading to its full text on the page.
-    for anchor in ("lectura-experiencia", "lectura-centro", "lectura-cohorte"):
+    # Four one-line cautions above the content, each leading to its full text on the page.
+    for anchor in ("lectura-experiencia", "lectura-centro", "lectura-cohorte", "lectura-retirados"):
         assert f"#{anchor}" in page.hrefs and f'id="{anchor}"' in html
     assert html.index('class="cautions"') < html.index("<h2")
     assert "Experiencia no es rendimiento." in page.text
@@ -91,7 +91,11 @@ def test_every_page_states_the_cautions_and_the_attribution(name: str) -> None:
     # Every mark a row may carry is explained on the page, whether or not a row carries it.
     assert "«≈ nombres parecidos sin sumar»" in page.text
     assert "«† Nombre genérico»" in page.text
-    assert "retirados antes de reclutar, que se indican" in page.text
+    # ADR-013: withdrawn trials are left out, and every page says how many.
+    assert "Los ensayos retirados no cuentan." in page.text
+    assert "Quedan fuera 24 ensayos que el registro da como retirados." in page.text
+    assert "también los terminados antes de tiempo, que sí reclutaron" in page.text
+    assert "son 24 ensayos con algún centro identificado" in page.text
     # ADR-014: the source, the date the registry processed the data, the modifications.
     assert "Fuente: ClinicalTrials.gov" in page.text
     assert "procesó los datos el 09/12/2026" in page.text and "ningún valor cambiado" in page.text
@@ -175,7 +179,7 @@ def test_the_summary_says_how_many_trials_have_a_site() -> None:
     html = pages.render_search(
         result,
         views.indication_catalogue(data.trial_conditions),
-        views.cautions(PIPELINE_MANIFEST, "b2"),
+        views.cautions(PIPELINE_MANIFEST, RESOLUTION_MANIFEST),
         views.provenance(PIPELINE_MANIFEST, RESOLUTION_MANIFEST),
         links(),
     )
@@ -185,13 +189,20 @@ def test_the_summary_says_how_many_trials_have_a_site() -> None:
     assert "<title>Breast Neoplasms, fase 3: SiteForge</title>" in html
 
 
-def test_a_withdrawn_trial_is_counted_and_said() -> None:
-    html = _search("Breast Neoplasms", key="c1")
-    mar = next(row for row in html.split("</tr>") if "Clínica del Mar Ficticia" in row)
-    assert "1 retirado antes de reclutar" in mar
-    assert 'NCT00000006</a> <span class="quiet">(retirado)</span>' in mar
-    norte = next(row for row in html.split("</tr>") if "Hospital Universitario Norte" in row)
-    assert "retirado" not in norte
+def test_the_caution_on_withdrawn_trials_gives_the_manifests_number() -> None:
+    data = tables()
+    one = pages.render_search(
+        views.site_rows(data, "Breast Neoplasms", None, "b2"),
+        views.indication_catalogue(data.trial_conditions),
+        views.cautions(PIPELINE_MANIFEST, RESOLUTION_MANIFEST | {"withdrawn_trials_excluded": 1}),
+        views.provenance(PIPELINE_MANIFEST, RESOLUTION_MANIFEST),
+        links(),
+    )
+    text = _Page(one).text
+    assert "Queda fuera 1 ensayo que el registro da como retirado." in text
+    assert "es 1 ensayo con algún centro identificado" in text
+    # No row and no trial is marked: there is nothing left to mark.
+    assert "retirado antes de reclutar" not in one.split('id="lectura"')[0].lower()
 
 
 def test_uncertainty_is_a_symbol_and_words() -> None:
@@ -217,7 +228,7 @@ def test_a_site_with_no_dated_trial_says_so() -> None:
     html = pages.render_search(
         result,
         views.indication_catalogue(data.trial_conditions),
-        views.cautions(PIPELINE_MANIFEST, "b2"),
+        views.cautions(PIPELINE_MANIFEST, RESOLUTION_MANIFEST),
         views.provenance(PIPELINE_MANIFEST, RESOLUTION_MANIFEST),
         links(),
     )
@@ -236,7 +247,7 @@ def test_a_withheld_site_shows_no_name_no_identifier_and_no_link() -> None:
     one = pages.render_search(
         views.site_rows(data, "Breast Neoplasms", None, "b2"),
         views.indication_catalogue(data.trial_conditions),
-        views.cautions(PIPELINE_MANIFEST, "b2"),
+        views.cautions(PIPELINE_MANIFEST, RESOLUTION_MANIFEST),
         views.provenance(PIPELINE_MANIFEST, RESOLUTION_MANIFEST),
         links(detail_of=(NORTE,)),
     )
@@ -336,7 +347,7 @@ def test_the_detail_lists_names_similar_names_and_trials() -> None:
     assert "3 ensayos en la cohorte, 2012–2019." in mixed
     assert "Al menos" not in mixed
     assert "Sin título en el registro" in mixed and "Sin fecha" in mixed
-    assert "Retirado antes de reclutar" in mixed and "No aplica" in mixed
+    assert "Suspendido" in mixed and "No aplica" in mixed
     assert "nombres parecidos sin sumar" not in mixed.split("Cómo leer")[0]
 
 
@@ -345,7 +356,7 @@ def test_a_long_list_of_names_opens_with_a_native_control() -> None:
     many = [{"name": f"Hospital Norte {i:02d}", "occurrences": 1} for i in range(25)]
     html = pages.render_site(
         detail | {"spellings": many, "n_spellings": 25},
-        views.cautions(PIPELINE_MANIFEST, "c1"),
+        views.cautions(PIPELINE_MANIFEST, RESOLUTION_MANIFEST | {"key": "c1"}),
         views.provenance(PIPELINE_MANIFEST, RESOLUTION_MANIFEST),
         links(),
     )
@@ -377,10 +388,7 @@ def test_the_shortlist_is_csv_with_every_trial_behind_each_count() -> None:
                                               "NCT00000001"]  # fmt: skip
     assert rows[0]["nombres_parecidos_sin_sumar"] == "2"
     assert rows[1]["puede_incluir_otro_hospital"] == "sí"
-    assert (
-        rows[1]["retirados_antes_de_reclutar"] == "1"
-        and rows[0]["retirados_antes_de_reclutar"] == "0"
-    )
+    assert "retirados_antes_de_reclutar" not in rows[0]  # withdrawn trials are in no row
     # The file stands on its own: every line says what was searched and of what date.
     assert {(row["indicacion"], row["fase"], row["datos_del_registro"]) for row in rows} == {
         ("Breast Neoplasms", "todas", "09/12/2026")

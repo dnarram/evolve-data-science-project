@@ -31,13 +31,12 @@ SUGGESTIONS: Final[int] = 5
 POPULAR: Final[int] = 8
 # The shortest word of a search that is worth matching on its own.
 MIN_WORD: Final[int] = 3
-# The status of a trial that was registered with its sites and never enrolled anyone.
-WITHDRAWN: Final[str] = "WITHDRAWN"
 
-# The three cautions of ADR-018, in the order a page states them.
+# The four cautions of ADR-018, in the order a page states them.
 EXPERIENCE: Final[str] = "experience"
 SITE_KEY: Final[str] = "site_key"
 COHORT: Final[str] = "cohort"
+WITHDRAWN: Final[str] = "withdrawn"
 
 
 @dataclass(frozen=True)
@@ -162,12 +161,6 @@ def _trials_in(tables: Tables, term: str, phase: str | None) -> set[str]:
     return {nct for nct in carrying if phase in str(phases.get(nct, "")).split("/")}
 
 
-def _withdrawn(tables: Tables) -> set[str]:
-    """Return the trials that were withdrawn: registered with sites, and never enrolling."""
-    trials = tables.trials
-    return {str(nct) for nct in trials.loc[trials["overall_status"] == WITHDRAWN, "nct_id"]}
-
-
 def suggest_terms(trial_conditions: pd.DataFrame, typed: str) -> list[str]:
     """Return the known terms closest to one that is not known, those with most trials first.
 
@@ -218,8 +211,7 @@ def site_rows(tables: Tables, mesh_term: str | None, phase: str | None, key: str
         filter; and ``rows``. A row has ``site_id`` and ``name``, both ``None`` when
         ``withheld``; ``n_trials``, ``first_year`` and ``last_year``; ``nct_ids``, every
         trial behind the count, the most recent start first and the undated last;
-        ``withdrawn``, those of them that were withdrawn before enrolling; ``n_spellings``;
-        ``placeholder``; ``possible_mixture`` and ``unmerged_variants``.
+        ``n_spellings``; ``placeholder``; ``possible_mixture`` and ``unmerged_variants``.
 
     Raises:
         ValueError: if the phase or the key is not a known one.
@@ -262,7 +254,6 @@ def site_rows(tables: Tables, mesh_term: str | None, phase: str | None, key: str
     spellings = tables.sites.set_index("site_id")["n_variants"]
     variants = _variant_counts(tables.site_links)
     placeholders = set(placeholder_shaped_sites(tables.sites))
-    withdrawn = _withdrawn(tables)
     rows: list[dict[str, Any]] = []
     for row in profile.to_dict(orient="records"):
         site_id = str(row["site_id"])
@@ -282,7 +273,6 @@ def site_rows(tables: Tables, mesh_term: str | None, phase: str | None, key: str
                 "first_year": first_year,
                 "last_year": last_year,
                 "nct_ids": nct_ids,
-                "withdrawn": [nct_id for nct_id in nct_ids if nct_id in withdrawn],
                 "n_spellings": int(spellings[site_id]),
                 "placeholder": site_id in placeholders,
                 "possible_mixture": int(groups[site_id]) > 1,
@@ -422,21 +412,26 @@ def site_detail(
     }
 
 
-def cautions(pipeline_manifest: Mapping[str, Any], key: str) -> list[dict[str, Any]]:
-    """Return the three cautions every page states, as data (ADR-018).
+def cautions(
+    pipeline_manifest: Mapping[str, Any], resolution_manifest: Mapping[str, Any]
+) -> list[dict[str, Any]]:
+    """Return the four cautions every page states, as data (ADR-018).
 
     Args:
         pipeline_manifest: The manifest of the Bronze pipeline run.
-        key: The site key the tables were built with.
+        resolution_manifest: The manifest of the resolution the tables come from; it names
+            the site key and counts the withdrawn trials left out.
 
     Returns:
-        Three entries, in order: ``experience`` (experience is not performance);
-        ``site_key``, with the ``key`` that says what a site is; and ``cohort``, with the
-        ``coverage`` of the facility rows and the ``snapshot_id`` of the data.
+        Four entries, in order: ``experience`` (experience is not performance);
+        ``site_key``, with the ``key`` that says what a site is; ``cohort``, with the
+        ``coverage`` of the facility rows and the ``snapshot_id`` of the data; and
+        ``withdrawn``, with the number of withdrawn trials the experience ``excluded``.
 
     Raises:
         ValueError: if the key is not a known one.
     """
+    key = str(resolution_manifest["key"])
     _check_key(key)
     return [
         {"code": EXPERIENCE},
@@ -446,6 +441,7 @@ def cautions(pipeline_manifest: Mapping[str, Any], key: str) -> list[dict[str, A
             "coverage": float(pipeline_manifest["coverage"]),
             "snapshot_id": str(pipeline_manifest["source"]["snapshot_id"]),
         },
+        {"code": WITHDRAWN, "excluded": int(resolution_manifest["withdrawn_trials_excluded"])},
     ]
 
 

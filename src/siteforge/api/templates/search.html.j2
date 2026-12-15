@@ -111,12 +111,11 @@ Ordenados por número de ensayos. No es una clasificación de centros: el orden 
 <td class="count">
 <span class="number">{{ row.n_trials | thousands }}</span>
 <span class="bar" aria-hidden="true"><span style="width: {{ (100 * row.n_trials / result.largest) | round(1) }}%"></span></span>
-{% if row.withdrawn | length == 1 %}<span class="quiet">1 retirado antes de reclutar</span>{% elif row.withdrawn %}<span class="quiet">{{ row.withdrawn | length }} retirados antes de reclutar</span>{% endif %}
 </td>
 <td class="period">{{ period(row.first_year, row.last_year) }}</td>
 <td class="evidence">
 {% for nct_id in row.nct_ids[:shown_evidence] %}
-<span class="trial"><a href="{{ registry_study }}{{ nct_id }}">{{ nct_id }}</a>{% if nct_id in row.withdrawn %} <span class="quiet">(retirado)</span>{% endif %}</span>
+<span class="trial"><a href="{{ registry_study }}{{ nct_id }}">{{ nct_id }}</a></span>
 {% endfor %}
 {% set rest = row.nct_ids | length - shown_evidence %}
 {% if rest > 0 and detail %}<a class="more" href="{{ detail }}#ensayos">y {{ rest | thousands }} más</a>{% elif rest > 0 %}<span class="quiet more">y {{ rest | thousands }} más</span>{% endif %}

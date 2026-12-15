@@ -77,7 +77,7 @@ def built(silver: SilverTables) -> dict[str, pd.DataFrame]:
         "site_resolution": resolution,
         "sites": sites,
         "site_links": links,
-        "site_experience": ex.build_site_experience(site_trials, resolution),
+        "site_experience": ex.build_site_experience(site_trials, resolution, silver.trials),
     }
 
 
@@ -116,10 +116,55 @@ def test_two_keys_of_one_trial_that_are_one_site_count_once(built: dict[str, pd.
     ]  # fmt: skip
 
 
-def test_a_site_key_without_a_site_is_an_error(built: dict[str, pd.DataFrame]) -> None:
+def test_a_site_key_without_a_site_is_an_error(
+    built: dict[str, pd.DataFrame], silver: SilverTables
+) -> None:
     short = built["site_resolution"].iloc[1:]
     with pytest.raises(ValueError, match="no resolved site"):
-        ex.build_site_experience(built["site_trials"], short)
+        ex.build_site_experience(built["site_trials"], short, silver.trials)
+
+
+def _statuses(silver: SilverTables, **status: str) -> pd.DataFrame:
+    """The trials with some statuses changed, as the registry might give them."""
+    trials = silver.trials.copy()
+    trials["overall_status"] = trials["overall_status"].astype("string")
+    for nct_id, value in status.items():
+        trials.loc[trials["nct_id"] == nct_id, "overall_status"] = value
+    return trials
+
+
+def test_a_withdrawn_trial_is_in_no_sites_experience(
+    built: dict[str, pd.DataFrame], silver: SilverTables
+) -> None:
+    site_trials, resolution = built["site_trials"], built["site_resolution"]
+    trials = _statuses(silver, NCT00000002="WITHDRAWN", NCT00000003="TERMINATED")
+    # ADR-013: the rule reads the status the registry gives.
+    assert ex.withdrawn_trials(site_trials, trials) == {"NCT00000002"}
+    experience = ex.build_site_experience(site_trials, resolution, trials)
+    assert "NCT00000002" not in set(experience["nct_id"])
+    # A trial terminated early did enrol, and is counted, as is every other status.
+    assert {"NCT00000001", "NCT00000003"} <= set(experience["nct_id"])
+    kept = built["site_experience"]
+    assert len(experience) == len(kept) - int((kept["nct_id"] == "NCT00000002").sum())
+    # With no withdrawn trial, nothing is left out.
+    assert ex.withdrawn_trials(site_trials, silver.trials) == set()
+    # A withdrawn trial with no site in the tables is not one the experience leaves out.
+    other = pd.concat(
+        [trials, trials.tail(1).assign(nct_id="NCT00000099", overall_status="WITHDRAWN")]
+    )
+    assert ex.withdrawn_trials(site_trials, other) == {"NCT00000002"}
+
+
+def test_the_rule_reads_the_status_and_never_the_enrollment(
+    built: dict[str, pd.DataFrame], silver: SilverTables
+) -> None:
+    # The experience is built from tables that hold no enrollment figure at all, so a trial
+    # that enrolled nobody under another status cannot be left out: only the status decides.
+    columns = [*silver.trials.columns, *built["site_trials"].columns]
+    assert not [column for column in columns if "enroll" in column]
+    for status in ("TERMINATED", "SUSPENDED", "UNKNOWN", "COMPLETED", "ACTIVE_NOT_RECRUITING"):
+        trials = _statuses(silver, NCT00000002=status)
+        assert ex.withdrawn_trials(built["site_trials"], trials) == set(), status
 
 
 # --- the profile ------------------------------------------------------------------------------
@@ -189,7 +234,7 @@ def _manifest(
 ) -> dict[str, Any]:
     tables = {name: built[name] for name in ex.RESOLUTION_KEYS}
     profile = _profile(built, silver, term)
-    return ex.resolution_manifest(tables, CHAMPION, "2026-12-09T10:00:05", term, profile, key)
+    return ex.resolution_manifest(tables, CHAMPION, "2026-12-09T10:00:05", term, profile, key, 3)
 
 
 def test_the_manifest_pins_the_resolution(
@@ -200,6 +245,7 @@ def test_the_manifest_pins_the_resolution(
     assert manifest["sites"] == len(built["sites"]) and manifest["largest_site_variants"] == 2
     assert manifest["placeholder_shaped_sites"] == 2 and manifest["champion"] == CHAMPION
     assert manifest["key"] == "c0" and manifest["possible_mixtures"] == 0
+    assert manifest["withdrawn_trials_excluded"] == 3
     assert _manifest(built, silver, "Breast Neoplasms", "b2")["key"] == "b2"
     assert manifest["example"] == {"mesh_term": "Breast Neoplasms", "sites": 3, "trials": 2}
     assert manifest == _manifest(built, silver, "Breast Neoplasms")
@@ -218,6 +264,9 @@ def test_the_report_withholds_titled_names_and_marks_placeholders(
     assert "facility 2 †" in lung and "marked † above" in lung
     assert "as processed by ClinicalTrials.gov on 2026-12-09T10:00:05" in lung
     assert "Experience is not performance" in lung and "NCT00000003" in lung
+    # The exclusion is declared in the report, with the manifest's number.
+    assert "**Withdrawn trials are not counted.** 3 trials of the cohort" in lung
+    assert "A trial terminated early did enrol, and is counted" in lung
     breast = ex.render_profile(
         _profile(built, silver, "Breast Neoplasms"), built["sites"], built["site_links"],
         _manifest(built, silver, "Breast Neoplasms"), top=1,
