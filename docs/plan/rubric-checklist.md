@@ -30,7 +30,8 @@ coverage, item 8 here. It is met either way.
 project that has them, and its own item on architecture admits a service that runs only
 locally. Nothing here is deployed: there is no orchestrator and no scheduled job. The
 repository does hold a Compose file and a health check, so an evaluator could read it
-otherwise; that is the evaluator's call, and the count would then be over 78 lines.
+otherwise, and the count would then be over 78 lines. Asked on 2026-12-15, the professor
+left the choice to the author; it stays not applicable.
 
 **Where it stands.** On 2026-12-14, 54 of the 72 lines were met. On 2026-12-15, 70 are.
 The two that remain are the publications, which are prepared and depend on the author's
@@ -147,7 +148,7 @@ order and accounts. At the close all 72 are planned to be met.
 | 61 | A coverage threshold | met | met | 90 % | — |
 | 62 | `pip-audit` in the gate | met | met | The same workflow | — |
 | 63 | `detect-secrets` in the gate | met | met | The same workflow | — |
-| 64 | The gate blocks | met | met | No step continues on error; pull request 4, a deliberate lint error, failed and was closed unmerged. `main` is not protected by a repository rule | — |
+| 64 | The gate blocks | met | met | No step continues on error; pull request 4, a deliberate lint error, failed and was closed unmerged. Since 2026-12-15 `main` is protected: both CI checks are required, administrators included | — |
 | 65 | A training smoke test | met | met | `tests/test_lifecycle_smoke.py` | — |
 | 66 | The branch workflow documented | met | met | `CONTRIBUTING.md` | — |
 
@@ -194,7 +195,7 @@ run and nothing written. A clean clone on Linux followed the README.
 | Items 39 and 40: nothing is published | Still not met. The rehearsal ran on 2026-12-15: the tag `rehearsal-1` published the package to TestPyPI and installed it from there. Both real publications wait for the author's order |
 | Item 14, doubtful: `uv run siteforge serve` failed on a clean clone, because the README gave no command to serve the sample without Docker | The README gives the two commands; the clean clone ran them |
 | The README said "no container" and "no page is served yet", and the model card gave batch inference only | Corrected |
-| `main` is not protected, so "the gate blocks" is a convention | A repository setting, the author's to make; the evidence cited for item 64 is now what the reviewer verified |
+| `main` is not protected, so "the gate blocks" is a convention | Fixed by the author on 2026-12-15: the branch requires "Quality gate" and "Image builds and is healthy", and the rule binds administrators too. Read back from the repository's settings |
 | The drift script had one test, of its arguments | Two tests run it on real tables: an extract with no new name, and one that fires the alert. The first found a defect: such an extract stopped the script with an error. Fixed |
 | No output of the logs' metric is committed | Unchanged: the evidence for item 69 is the test |
 | This file cited evidence that was not in the repository, for items 4, 14, 32 and 69 | Corrected above |
