@@ -6,9 +6,10 @@ the items met over the items that apply, times ten. The rubric's text is the cou
 is not copied here: each item below is a short paraphrase.
 
 This file was the plan's forecast, written on 2026-12-14 before any of the final project's
-code. Its "Today" column was brought up to date on 2026-12-15, after phases 128 to 185. It
-is the author's reading, not the official diagnosis. Phase 190 replaces it with what an
-independent audit finds.
+code. Its "Today" column was brought up to date on 2026-12-15, after phases 128 to 185,
+and then corrected with what an independent audit found that day (see
+[the audit](#the-audit-of-2026-12-15)). It is not the official diagnosis: that is the
+evaluator's.
 
 ## What applies
 
@@ -22,7 +23,14 @@ independent audit finds.
 
 The rubric's own summary counts 39 items for the professional base, and its list has 40
 lines. Every line is listed here, so the applicable total reads 72; with the rubric's
-count it is 71. The audit of phase 190 will ask which line the rubric does not count.
+count it is 71. The audit found which line the summary does not count: the one on test
+coverage, item 8 here. It is met either way.
+
+**Why operation does not apply.** The rubric scores its conditional dimensions only for a
+project that has them, and its own item on architecture admits a service that runs only
+locally. Nothing here is deployed: there is no orchestrator and no scheduled job. The
+repository does hold a Compose file and a health check, so an evaluator could read it
+otherwise; that is the evaluator's call, and the count would then be over 78 lines.
 
 **Where it stands.** On 2026-12-14, 54 of the 72 lines were met. On 2026-12-15, 70 are.
 The two that remain are the publications, which are prepared and depend on the author's
@@ -37,7 +45,7 @@ order and accounts. At the close all 72 are planned to be met.
 | 1 | A professional layout | met | met | `src/siteforge/` | — |
 | 2 | `pyproject.toml` | met | met | `pyproject.toml` | — |
 | 3 | Project name documented | met | met | `pyproject.toml`, `README.md` | 185 |
-| 4 | Version documented | met | met | `pyproject.toml`: 1.0.0 at the final tag | 190 |
+| 4 | Version documented | met | met | `pyproject.toml`: 0.1.0 today, 1.0.0 at the final tag; `/health` returns it | 190 |
 | 5 | Entry points defined | met | met | `[project.scripts]`: `siteforge` | — |
 | 6 | Runnable tests | met | met | `tests/`, CI | — |
 | 7 | Where the tests live and how they run | met | met | `README.md`, `CONTRIBUTING.md` | — |
@@ -47,7 +55,7 @@ order and accounts. At the close all 72 are planned to be met.
 | 11 | A notebooks folder, outside the package | met | met | `notebooks/` | — |
 | 12 | Notebooks with executed analysis | met | met | Both notebooks, executed in CI | — |
 | 13 | A folder of repeatable runs | met | met | `scripts/` | — |
-| 14 | The documented commands run without error | met | met | Clean clones on macOS and Linux | 190 |
+| 14 | The documented commands run without error | met | met | CI runs them on a fresh Linux checkout: install, tests, train, promote, predict, notebooks, the image. The audit's clean clone followed the README to the cohort | 190 |
 
 ### Documentation
 
@@ -75,7 +83,7 @@ order and accounts. At the close all 72 are planned to be met.
 | 29 | Data versioned and recoverable | met | met | Manifests with fingerprints; the extract attached to the release | 190 |
 | 30 | Training references the data version | met | met | `reports/training.json`: snapshot and fingerprints | — |
 | 31 | Data tests | met | met | Table contracts, manifest and fingerprint tests | — |
-| 32 | The environment rebuilds from the README | met | met | Clean clones | 190 |
+| 32 | The environment rebuilds from the README | met | met | Every CI run is a fresh checkout and `uv sync --locked`; the audit's clean clone | 190 |
 
 ### Packaging with Docker
 
@@ -139,7 +147,7 @@ order and accounts. At the close all 72 are planned to be met.
 | 61 | A coverage threshold | met | met | 90 % | — |
 | 62 | `pip-audit` in the gate | met | met | The same workflow | — |
 | 63 | `detect-secrets` in the gate | met | met | The same workflow | — |
-| 64 | The gate blocks | met | met | A failing step fails the run | — |
+| 64 | The gate blocks | met | met | No step continues on error; pull request 4, a deliberate lint error, failed and was closed unmerged. `main` is not protected by a repository rule | — |
 | 65 | A training smoke test | met | met | `tests/test_lifecycle_smoke.py` | — |
 | 66 | The branch workflow documented | met | met | `CONTRIBUTING.md` | — |
 
@@ -149,9 +157,9 @@ order and accounts. At the close all 72 are planned to be met.
 |---|---|---|---|---|---|
 | 67 | Structured, parseable logs | met | met | JSON lines; `tests/api/test_logs.py` | 165 |
 | 68 | Inference produces logs | met | met | One line per scored pair | 165 |
-| 69 | A metric derived from the logs | met | met | `scripts/log_metrics.py`, on replayed traffic | 165 |
+| 69 | A metric derived from the logs | met | met | `log_metric`, tested on lines the application wrote (`tests/api/test_logs.py`); `scripts/log_metrics.py` | 165 |
 | 70 | An alert with a test | met | met | `drift_alert` and its test | 165 |
-| 71 | Drift measured against a baseline | met | met | `reports/drift.json` | 165 |
+| 71 | Drift measured against a baseline | met | met | `reports/drift_baseline.json`, `reports/drift.json`; the script's tests on real tables | 165 |
 | 72 | A retraining strategy | met | met | `docs/retraining.md` | 165 |
 
 ## What will not be met, and what could fail
@@ -173,3 +181,37 @@ LLMOps, for the reasons above.
 
 **Nothing else is expected to stay unmet.** If the audit of phase 190 finds an item that
 cannot be met with evidence that runs, it is listed here with its reason, not claimed.
+
+## The audit of 2026-12-15
+
+An independent reviewer read the rubric and the repository, item by item, with no script
+run and nothing written. A clean clone on Linux followed the README.
+
+**The reviewer's count:** 69 lines met, 1 doubtful and 2 not met, of 72.
+
+| Finding | What was done |
+|---|---|
+| Items 39 and 40: nothing is published | Unchanged: both wait for the author's order |
+| Item 14, doubtful: `uv run siteforge serve` failed on a clean clone, because the README gave no command to serve the sample without Docker | The README gives the two commands; the clean clone ran them |
+| The README said "no container" and "no page is served yet", and the model card gave batch inference only | Corrected |
+| `main` is not protected, so "the gate blocks" is a convention | A repository setting, the author's to make; the evidence cited for item 64 is now what the reviewer verified |
+| The drift script had one test, of its arguments | Two tests run it on real tables: an extract with no new name, and one that fires the alert. The first found a defect: such an extract stopped the script with an error. Fixed |
+| No output of the logs' metric is committed | Unchanged: the evidence for item 69 is the test |
+| This file cited evidence that was not in the repository, for items 4, 14, 32 and 69 | Corrected above |
+
+**The clean clone on Linux**, in a container with nothing but Python and uv, from the
+first command of the README:
+
+- the install, the pipeline on the sample and the tests: 811 passed without local data;
+- the model selection, the training and the promotion each reproduced its record, and the
+  batch prediction ran;
+- the sample was resolved and passed the application's check;
+- the frozen extract was downloaded from the release, and `prepare_cohort.py` reproduced
+  every step;
+- the application served the cohort, took the simulated traffic and gave its metric;
+- the evaluation, the post-evaluation analysis, the choice of the site key and the effect
+  of withdrawn trials each reproduced its record;
+- lint, types, 813 tests with the cohort, both notebooks and the package build passed.
+
+macOS is the author's machine, where everything above runs daily; no clean clone on it is
+recorded here.
