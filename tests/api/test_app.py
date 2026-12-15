@@ -487,3 +487,19 @@ def test_the_check_refuses_what_serving_would_fail_on(
         assert "lack what the pages need" in capsys.readouterr().err
     finally:
         get_settings.cache_clear()
+
+
+def test_a_setting_the_service_does_not_know_is_a_refusal_not_a_traceback(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    from siteforge.config import get_settings
+
+    monkeypatch.setenv("SITEFORGE_DATASET", "demo")  # neither "cohort" nor "sample"
+    get_settings.cache_clear()
+    try:
+        assert cli.main(["serve", "--check"]) == 1
+        error = capsys.readouterr().err
+        assert error.startswith("Refused to start: a setting is not valid: dataset")
+        assert "Traceback" not in error
+    finally:
+        get_settings.cache_clear()

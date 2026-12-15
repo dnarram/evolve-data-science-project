@@ -69,13 +69,19 @@ def build_parser() -> argparse.ArgumentParser:
 
 def _serve(host: str | None, port: int | None, check: bool = False) -> int:
     import uvicorn
+    from pydantic import ValidationError
 
     from siteforge.api.app import create_app
     from siteforge.api.logs import configure_logging
     from siteforge.api.store import StoreError, load_store
     from siteforge.config import get_settings
 
-    settings = get_settings()
+    try:
+        settings = get_settings()
+    except ValidationError as error:  # a setting the service does not know, such as a data set
+        wrong = "; ".join(f"{'.'.join(map(str, e['loc']))}: {e['msg']}" for e in error.errors())
+        print(f"Refused to start: a setting is not valid: {wrong}", file=sys.stderr)
+        return 1
     try:
         store = load_store(
             settings.data_dir, settings.manifests_dir, settings.models_dir, settings.dataset
