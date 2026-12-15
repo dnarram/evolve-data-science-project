@@ -70,7 +70,7 @@ Pruebe con una sola palabra en inglés, como «lung» o «breast».
 <h2 id="resultados">{{ result.sites | thousands }} centros con experiencia en {{ term(query.mesh_term) }}{% if query.phase %}, {{ phase_name(query.phase) | lower }}{% endif %}</h2>
 <p class="summary">
 {% if result.trials < result.indication_trials %}
-Figuran en {{ result.trials | thousands }} de los {{ result.indication_trials | thousands }} ensayos de la cohorte en esta indicación{% if query.phase %} y fase{% endif %}; los demás no tienen ningún centro con nombre identificable.
+Figuran en {{ result.trials | thousands }} de los {{ result.indication_trials | thousands }} ensayos de la cohorte en esta indicación{% if query.phase %} y fase{% endif %}; los demás no tienen ningún centro con nombre identificable, o se retiraron antes de reclutar.
 {% else %}
 Figuran en los {{ result.trials | thousands }} ensayos de la cohorte en esta indicación{% if query.phase %} y fase{% endif %}.
 {% endif %}
