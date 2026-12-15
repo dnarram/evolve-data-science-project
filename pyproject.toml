@@ -4,7 +4,9 @@
 name = "siteforge-trials"
 version = "0.1.0"
 description = "Clinical trial site identification and profiling from ClinicalTrials.gov data."
-readme = "README.md"
+# The package's page: a short description with absolute links. The repository's README
+# links to files that a package index cannot resolve.
+readme = "PYPI.md"
 license = "MIT"
 license-files = ["LICENSE", "NOTICE"]
 authors = [{ name = "David Naranjo Ramírez" }]
@@ -54,7 +56,7 @@ build-backend = "hatchling.build"
 packages = ["src/siteforge"]
 
 [tool.hatch.build.targets.sdist]
-only-include = ["src/siteforge", "README.md", "LICENSE", "NOTICE", "pyproject.toml"]
+only-include = ["src/siteforge", "PYPI.md", "LICENSE", "NOTICE", "pyproject.toml"]
 
 [tool.ruff]
 line-length = 100

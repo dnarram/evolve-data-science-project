@@ -329,6 +329,9 @@ pip install siteforge-trials            # the code; the command and the import a
 docker run --rm -p 8000:8000 dnarram/siteforge   # the demonstration on 25 trials
 ```
 
+- **The package's page** on the index shows [`PYPI.md`](PYPI.md), a short description
+  with absolute links, not this README: an index cannot follow a link to a file of the
+  repository.
 - **The package holds no data.** The wheel and the source archive carry the code, the
   templates and the style sheet. They carry no extract, no table and no annotation, and
   a test lists both archives to prove it. To serve anything, the package needs tables:

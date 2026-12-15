@@ -14,7 +14,7 @@ ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=never
 WORKDIR /app
 
 # 1. The locked dependencies, then the package itself; no development tools.
-COPY pyproject.toml uv.lock README.md ./
+COPY pyproject.toml uv.lock PYPI.md ./
 RUN uv sync --locked --no-dev --no-install-project
 COPY src ./src
 RUN uv sync --locked --no-dev --no-editable
