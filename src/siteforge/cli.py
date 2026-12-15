@@ -1,6 +1,7 @@
 """Command-line entry point for SiteForge."""
 
 import argparse
+import sys
 from collections.abc import Sequence
 from pathlib import Path
 from typing import Final
@@ -65,6 +66,7 @@ def _serve(host: str | None, port: int | None) -> int:
     import uvicorn
 
     from siteforge.api.app import create_app
+    from siteforge.api.logs import configure_logging
     from siteforge.api.store import StoreError, load_store
     from siteforge.config import get_settings
 
@@ -74,14 +76,20 @@ def _serve(host: str | None, port: int | None) -> int:
             settings.data_dir, settings.manifests_dir, settings.models_dir, settings.dataset
         )
     except StoreError as error:
-        print(f"Refused to start: {error}")
+        print(f"Refused to start: {error}", file=sys.stderr)
         return 1
     identity = store.identity
+    # For whoever starts it; standard output is kept for the JSON log lines alone.
     print(
         f"Serving the {identity['dataset']}, data of {identity['snapshot_id']}, "
-        f"manifest {identity['manifest_sha256'][:12]}, model version {identity['model_version']}"
+        f"manifest {identity['manifest_sha256'][:12]}, model version {identity['model_version']}",
+        file=sys.stderr,
     )
-    uvicorn.run(create_app(store), host=host or settings.host, port=port or settings.port)
+    # From here on every line of the process is one JSON object (ADR-020).
+    configure_logging()
+    uvicorn.run(
+        create_app(store), host=host or settings.host, port=port or settings.port, log_config=None
+    )
     return 0
 
 

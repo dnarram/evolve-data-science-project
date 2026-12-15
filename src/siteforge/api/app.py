@@ -4,6 +4,8 @@ A route decides nothing. It calls a view or the batch inference, and renders or 
 what came back. Every route but the scoring of a pair is a read, and none changes anything.
 """
 
+import time
+from collections.abc import Awaitable, Callable
 from typing import Annotated, Any, Final
 from urllib.parse import quote, urlencode
 
@@ -14,13 +16,17 @@ from fastapi.responses import HTMLResponse, JSONResponse, PlainTextResponse, Res
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from siteforge import __version__
-from siteforge.api import pages, schemas, views
+from siteforge.api import logs, pages, schemas, views
 from siteforge.api.store import Store
 from siteforge.entity_resolution.inference import score_pairs
 from siteforge.ingestion.quality import PERSON_NAME_PLACEHOLDER, has_person_title
 
 API: Final[str] = "/api/"
 STYLESHEET: Final[str] = "/static/siteforge.css"
+# What a request searched for, by either name: the pages speak Spanish and the interface
+# English. Nothing else of an address is logged.
+SEARCHED: Final[tuple[str, ...]] = ("indicacion", "fase", "indication", "phase")
+UNMATCHED: Final[str] = "unmatched"
 
 
 def _query(term: str | None, phase: str | None) -> str:
@@ -73,6 +79,28 @@ def create_app(store: Store) -> FastAPI:
     )
     catalogue = views.indication_catalogue(tables.trial_conditions)
     stylesheet = pages.STYLESHEET.read_text(encoding="utf-8")
+
+    @app.middleware("http")
+    async def log_each_request(
+        request: Request, call_next: Callable[[Request], Awaitable[Response]]
+    ) -> Response:
+        started = time.perf_counter()
+        response = await call_next(request)
+        route = request.scope.get("route")
+        logs.log_request(
+            # The route's template, never the address: an address may hold a name.
+            route=getattr(route, "path", UNMATCHED),
+            method=request.method,
+            status=response.status_code,
+            duration_ms=1000 * (time.perf_counter() - started),
+            dataset=str(store.identity["dataset"]),
+            query={
+                name: request.query_params[name]
+                for name in SEARCHED
+                if name in request.query_params
+            },
+        )
+        return response
 
     @app.exception_handler(StarletteHTTPException)
     async def http_error(request: Request, error: StarletteHTTPException) -> Response:
@@ -160,6 +188,16 @@ def create_app(store: Store) -> FastAPI:
         asked = pd.DataFrame([{"name_a": request.name_a, "name_b": request.name_b}], dtype="string")
         scored = score_pairs(asked, store.champion, store.champion.version).iloc[0]
         answered = scored["status"] == "scored"
+        probability = float(scored["probability"]) if answered else None
+        same_site = bool(scored["same_site"]) if answered else None
+        logs.log_pair(
+            request.name_a,
+            request.name_b,
+            str(scored["status"]),
+            probability,
+            same_site,
+            int(scored["model_version"]),
+        )
         return {
             **{
                 column: PERSON_NAME_PLACEHOLDER
@@ -168,8 +206,8 @@ def create_app(store: Store) -> FastAPI:
                 for column in ("name_a_normalized", "name_b_normalized")
             },
             "status": str(scored["status"]),
-            "probability": float(scored["probability"]) if answered else None,
-            "same_site": bool(scored["same_site"]) if answered else None,
+            "probability": probability,
+            "same_site": same_site,
             "model_version": int(scored["model_version"]),
         }
 
