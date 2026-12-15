@@ -106,8 +106,18 @@ def test_compose_runs_the_one_service_on_the_sample_by_default() -> None:
     compose = (ROOT / "docker-compose.yml").read_text(encoding="utf-8")
     assert len(re.findall(r"^  \w+:$", compose, flags=re.MULTILINE)) == 1
     assert "SITEFORGE_DATASET: ${SITEFORGE_DATASET:-sample}" in compose
-    assert "./data:/cohort:ro" in compose and "read_only: true" in compose
+    assert "read_only: true" in compose and "volumes:" not in compose  # nothing from the host
     assert '"127.0.0.1:8000:8000"' in compose  # not published beyond the machine
+
+
+def test_the_cohort_mounts_only_its_tables_and_read_only() -> None:
+    cohort = (ROOT / "docker-compose.cohort.yml").read_text(encoding="utf-8")
+    assert re.findall(r"^  (\w+):$", cohort, flags=re.MULTILINE) == ["siteforge"]
+    # Never the annotation, never the Bronze extract: the three folders the store reads.
+    sources = re.findall(r"source: (\S+)", cohort)
+    assert sources == ["./data/silver", "./data/gold", "./data/resolved"]
+    assert cohort.count("read_only: true") == cohort.count("create_host_path: false") == 3
+    assert "SITEFORGE_DATASET: cohort" in cohort and "SITEFORGE_DATA_DIR: /cohort" in cohort
 
 
 def test_the_package_runs_as_a_module() -> None:
@@ -267,7 +277,11 @@ def test_publication_runs_only_on_a_tag_the_author_creates() -> None:
     assert "test.pypi.org" in jobs["testpypi"] and "docker" not in jobs["testpypi"]
     for name in ("pypi", "image"):
         assert "startsWith(github.ref_name, 'v')" in jobs[name], name
-        assert "needs: check" in jobs[name] and "test.pypi.org" not in jobs[name]
+        assert "test.pypi.org" not in jobs[name], name
+    assert "needs: check" in jobs["pypi"]
+    assert "needs: [check, pypi]" in jobs["image"]  # never an image without its package
+    # The wheel's smoke test reaches the application and its templates, not only the command.
+    assert "from siteforge.api.app import create_app" in jobs["check"]
 
 
 def test_publication_stores_no_secret() -> None:

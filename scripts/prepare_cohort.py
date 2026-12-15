@@ -97,7 +97,7 @@ def main() -> None:
         "\nThe cohort is ready and every step reproduced its record. Serve it with:\n"
         "  uv run siteforge serve\n"
         "or, with Docker:\n"
-        "  SITEFORGE_DATASET=cohort SITEFORGE_DATA_DIR=/cohort docker compose up"
+        "  docker compose -f docker-compose.yml -f docker-compose.cohort.yml up"
     )
 
 
