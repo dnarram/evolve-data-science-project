@@ -91,11 +91,19 @@ demo of `future/phase-170-ui.md` is superseded and is not executed.
 | 26 | `phase-119-second-evaluation.md` | The chosen key's post-evaluation analysis, in its own record; resolution and profile | Done: `reports/er_post_evaluation.md`, a post-evaluation analysis on a test side already seen (R2); the resolution and the profile under C2 (R3) |
 | 27 | `phase-124-mockup.md` | The front end's views and templates; the static mockup rendered from real output | Done: `docs/mockup/`, rendered from `reports/mockup_data.json`; captures in `docs/entregas/img/04_*.png` |
 | 28 | `phase-125-deliverable-4.md` | Deliverable 4 document and its English version; the audit before the tag | Done, audited before its tag, `entrega-04`. Its records are frozen under `reports/entrega-04/` and `data/manifests/entrega-04/`, and its mockup and captures are pinned by digest |
+| 29 | `phase-128-withdrawn-trials.md` | Withdrawn trials left out of a site's experience, and declared; the resolution and the profile recorded again | Pending |
+| 30 | `phase-160-api.md` | The application: the pages and a JSON interface from the same views, online scoring of a pair, a health endpoint | Pending |
+| 31 | `phase-165-observability.md` | Structured logs, a metric from them, drift against a baseline with a tested alert, a retraining strategy | Pending |
+| 32 | `phase-180-reproducibility.md` | The image, self-sufficient with the sample; the checked path to the cohort; the README | Pending |
+| 33 | `phase-185-publication.md` | The package to PyPI and the image to Docker Hub, rehearsed first and published on the author's order | Pending |
+| 34 | `phase-190-final-project.md` | The final document, the audit against the rubric and from a clean clone, and the tag | Pending |
 
 Orders 1 to 11 are the data and the labels, and close Deliverable 2. Orders 12 to 23 are
 the model, its evaluation and the product's output, and close Deliverable 3. Orders 24 to 26
 are version 2 (ADR-013, amended 2026-12-13 and 2026-12-14): the site key the product shows.
-Orders 27 and 28 are the front end's design, and close Deliverable 4.
+Orders 27 and 28 are the front end's design, and close Deliverable 4. Orders 29 to 34 are
+the final project (ADR-013 as amended for it, ADR-019 and ADR-020); its forecast against
+the course's rubric is [`rubric-checklist.md`](rubric-checklist.md).
 
 **Version 2's real run** keeps the same discipline. The code of phases 116, 117 and 119 is
 merged first, with phase 116's records recorded again. Then come the train-side choice of
@@ -130,14 +138,18 @@ training (75); registration and promotion (78); the single evaluation (90, 92); 
 resolved sites and the profile (110); the error review (92); the deliverable (115). Each
 step waits for the author's order.
 
-Two more phases are **reduced by ADR-013 and must be rewritten before they run**. Each
-carries a notice saying what stays in scope. The third, phase 110, has been rewritten and
-is in the table above.
+**The final project's real runs** each wait for the author's order:
 
-| Phase | What stays |
-|---|---|
-| `phase-160-api.md` | An API that resolves a name, lists sites by indication with their evidence, and returns one site; it serves the views and templates of phase 124 |
-| `phase-180-reproducibility.md` | Packaging for that API and its pages, and the final README |
+- the resolution and the profile recorded again without withdrawn trials (phase 128);
+- the sample's resolution manifest (phase 180), a small record from the committed sample;
+- the drift baseline and the later extract of the registry (phase 165);
+- the rehearsal on TestPyPI, the two publications and the final tag (phases 185 and 190).
+
+Nothing is published and nothing is tagged without that order. The final document stays a
+draft until the author confirms its format and its date with the professor.
+
+Phases 160 and 180 were reduced by ADR-013 and have been rewritten for the final project;
+they are in the table above.
 
 `phase-10-ingestion.md` is an optional offline alternative — restoring the AACT dump
 locally — and is not on the MVP path (ADR-002).

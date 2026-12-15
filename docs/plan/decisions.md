@@ -469,6 +469,20 @@ identifiers. The detail keeps every spelling of its site and the trials of the s
 opened from, because the audit before the tag found that a row's evidence could not be read
 in full: the detail listed 25 trials of any indication and 20 of 170 spellings.
 
+**Amended 2026-12-14 — what the application, the package and the image may hold.**
+
+- **One more small record.** `data/manifests/resolution_sample.json` pins the tables
+  resolved from the committed sample, so that an image built from the repository alone can
+  check what it serves.
+- **The published package holds no data.** The wheel carries the code, the templates and
+  the style sheet. It carries no extract, no table and no annotation, and a test lists its
+  contents to prove it.
+- **The published image holds the sample only.** It is built from the 25 trials of
+  `data/sample/` and the tables derived from them, with the attribution of ADR-014 and the
+  licence. The cohort is never inside an image: it is mounted.
+- **The cohort stays a download and a rebuild.** The frozen Bronze extract is attached to
+  the final tag's release, as it was to `entrega-03`. Derived tables are not published.
+
 ---
 
 ## ADR-008 — Temporal split, never random
@@ -815,6 +829,45 @@ If a signal does not separate, the deliverable says so.
 - **Phase 170.** `docs/plan/future/phase-170-ui.md` is superseded by this amendment and
   is not executed.
 - **Rules.** The rules that bind the front end's code are ADR-018.
+
+**Amended 2026-12-14 — the final MVP: withdrawn trials, and the application that serves
+the flow.** Deliverable 4 designed the front end and left one decision open. This amendment
+takes it, and fixes what the final project builds.
+
+*A withdrawn trial is not experience.*
+
+- **The rule.** A trial whose registry status is `WITHDRAWN` is left out when a site's
+  experience is built.
+- **By status, not by enrollment.** The rule reads the status the registry publishes. It
+  does not read an enrollment of zero.
+- **What is still counted.** A trial terminated early did enrol, and counts. So does every
+  other status.
+- **Where.** In `siteforge.datasets.experience`, when `site_experience` is built. Nothing
+  under `src/siteforge/entity_resolution/` changes, so the freeze of ADR-017 holds.
+- **Declared, not hidden.**
+  - A fixed caution on every page gives the number of withdrawn trials left out in the
+    cohort. The number is read from the resolution manifest.
+  - The profile report carries the same sentence.
+  - No site gets a section of its own for them.
+- **The records.** The live resolution manifest and profile are recorded again. Those of
+  Deliverable 4 stay frozen under `entrega-04/`, and that deliverable counted withdrawn
+  trials and said so.
+- **Said in the final document**: that the count changed since Deliverable 4, why, and how
+  many sites of the example change their figure.
+
+*What the final project builds.*
+
+- **The flow of Deliverable 4, served.** One application serves the same views and
+  templates: the search, the table of sites, a site's detail, the download, and the states
+  of error.
+- **Online inference.** The application also scores a pair of names on request, with the
+  champion. Batch inference stays.
+- **Rules.** How it is served, packaged and published is ADR-019. What it logs and how drift
+  is watched is ADR-020.
+- **What stays out**, as before: a map, recruitment prediction, a portfolio, accounts,
+  Streamlit, a second language.
+- **Not applicable.** The project deploys nothing beyond a container run locally: no
+  orchestrator, no scheduled job. It calls no language model.
 
 **Resuming recruitment prediction** requires solving three problems first:
 
@@ -1172,3 +1225,159 @@ must obey, so that a test or a review can check them.
 **Consequences.** The mockup is the first rendering of the product, not a drawing of it:
 its views and templates are the ones the final project serves. A change to what the page
 shows starts here.
+
+**Amended 2026-12-14 — for the application of the final project.**
+
+- **Every page says what data it serves.** "Sample of 25 trials" or "full cohort", with
+  the date of the data and the fingerprint of its manifest. The health endpoint says the
+  same.
+- **The sample is announced.** When the application serves the sample, a visible notice
+  says it is a demonstration.
+- **A fourth fixed caution** gives the number of withdrawn trials left out (ADR-013). It
+  is always visible, like the other three.
+- **The mockup of Deliverable 4 does not change.** `docs/mockup/` is pinned by digest. The
+  templates move on, so the test that rendered those pages from the live templates is
+  retired, and the application's pages are tested on their own.
+
+---
+
+## ADR-019 — Serving, packaging and publication
+
+**Context.** ADR-013 brings one application into the final project. The course's MLOps
+rubric scores how it is served, packaged and published, and scores only what the
+repository proves. The author took three decisions on 2026-12-14: the image is
+self-sufficient with the sample and takes the cohort from a volume; the package goes to
+PyPI and the image to Docker Hub; nothing is published without the author's order.
+
+**Decision.**
+
+*One service.* `siteforge.api.app` is a FastAPI application. It serves the pages of ADR-018
+and a JSON interface from the same views.
+
+| Route | Method | What it returns |
+|---|---|---|
+| `/health` | GET | The service's state and what data it serves |
+| `/` | GET | The search page; `indicacion` and `fase` in the address |
+| `/centro/{site_id}` | GET | A site's detail, opened from a search or alone |
+| `/preseleccion.csv` | GET | The download of a search |
+| `/api/indications` | GET | The catalogue of indications |
+| `/api/sites` | GET | The sites of an indication and a phase, with their evidence |
+| `/api/sites/{site_id}` | GET | One site |
+| `/api/pairs` | POST | The champion's score and decision for two names |
+
+- Inputs and outputs are typed. An invalid input gets a controlled error, never a
+  traceback; an unknown or withheld site gets "not found".
+- `fastapi` and `uvicorn` enter `pyproject.toml` in the phase that first uses them.
+
+*It says what it serves, and checks it.*
+
+- At start, the application reads one data directory and verifies every table against
+  the manifests it was given. It refuses to start on a table that does not match.
+- The model is loaded from its file and checked against the registry snapshot, as the
+  scripts do. It is never loaded from a notebook.
+- `/health` and every page give the data set ("sample" or "cohort"), the date of the
+  data, the fingerprint of the manifest, the model's version and the site key.
+
+*The image is self-sufficient with the sample.*
+
+- The build runs the pipeline on the committed sample, trains from the committed
+  annotation and resolves the sample's sites.
+- **The build checks the model against the committed registry**: the training fingerprint
+  and the threshold exactly, the metrics within the tolerance of ADR-007. If they differ,
+  the build fails.
+- The image has a health check, runs as an unprivileged user, and carries the licence and
+  the attribution of ADR-014.
+- A Compose file runs the one service, with the cohort's directory as an optional volume.
+
+*The path to the cohort is short and checked.* Download the frozen extract from the
+release and check its fingerprint; run one command that builds the tables, trains and
+resolves, verifying each step against the committed manifests and records; mount the
+result. The README gives the commands.
+
+*Latency is a guard, not a claim.* A test bounds the time of a scored pair and of a search
+on the sample. The bounds are loose and stated in the test, so that a loaded CI runner
+does not fail them: they catch a regression of an order of magnitude, and say nothing of
+performance.
+
+*Publication.*
+
+- The distribution's name on PyPI is `siteforge-trials`, chosen by the author on
+  2026-12-14: `siteforge` is taken there. The import name stays `siteforge`.
+- Both publications run from a workflow, on the final tag only, and only on the author's
+  order. PyPI uses trusted publishing, so no token is stored; Docker Hub needs a token
+  kept as a repository secret, never in code.
+- Before the final tag: a rehearsal on TestPyPI, and the test that the wheel holds no data
+  and no annotation (ADR-007).
+- The version becomes 1.0.0 at the final tag.
+
+**Consequences.** The image anyone pulls shows a demonstration on 25 trials and says so.
+Showing the cohort takes a download and one command, and the application proves which of
+the two it is serving.
+
+---
+
+## ADR-020 — Observability, drift and retraining
+
+**Context.** The rubric asks for structured logs, a metric derived from them, drift
+measured against a baseline, an alert with a test, and a retraining strategy. Nobody has
+used the application, so there is no real traffic to observe. This ADR says what is logged
+and what is watched, and says plainly that the traffic is simulated.
+
+**Decision.**
+
+*Logs are structured, and hold no titled name.*
+
+- One JSON object per line, on standard output: time, level, event and its fields.
+- **A request** logs its route, method, status and duration, and the data set served.
+- **A scored pair** logs the status, the score, the decision and the model's version.
+- **ADR-015 applies to logs.** A name, or a text typed into the search, that carries a
+  physician's title is written as the placeholder, never in clear. A test checks it.
+
+*One metric is derived from the logs.* A script reads the log lines and gives the requests
+by route and status, the scored pairs by status, and the histogram of scores over the ten
+bins the calibration already uses.
+
+*The traffic is simulated, and every document that shows a figure says so.*
+
+- **For the metric: a replay.** A script sends to the running service the searches and
+  the candidate pairs of the committed sample. The logs it leaves feed the metric.
+- **For drift: a later extract of the registry against the cohort.**
+  - *Baseline.* The cohort of the committed snapshot: the scores of its candidate pairs,
+    in the ten bins.
+  - *Current window.* A later extract, taken with the same search. Its facility names
+    that the baseline does not hold are paired by blocking, and the pairs with a new name
+    are scored by the champion.
+  - *Why this window.* New spellings are what the model meets in use; names it has already
+    seen would hide a change.
+  - *No label is read.* Names are scored without their annotation, and nothing is
+    measured against it (ADR-006).
+- The later extract is not versioned (ADR-007). The record keeps its snapshot, its
+  fingerprint, the two histograms and their counts, and no name.
+
+*Drift is one number, and the alert one threshold.*
+
+- **The number** is the population stability index over the ten bins: the sum, over the
+  bins, of the difference of the two shares times the logarithm of their ratio. A share
+  is floored at 0.0001, so that an empty bin does not make it infinite.
+- **The alert** fires at 0.25 or more.
+- **Where 0.25 comes from.** It is the conventional mark for a change that calls for
+  action, attributed to Lewis (1994) and repeated by Siddiqi (2017). Yurdakul and Naranjo
+  (2020, *Journal of Risk Model Validation*) show that it carries no stated error rate,
+  and arXiv:2307.11878 calls such constants arbitrary. It is adopted as a convention, said
+  to be one, and not tuned after the measurement.
+- **The alert has a test**, on invented distributions below, at and above the threshold.
+- **What it does.** It writes a warning to the log and the check exits with an error.
+  Nothing is retrained or changed by itself.
+
+*Retraining is manual, and its triggers are written down.*
+
+- **When.** The drift alert fires; a new round of annotation is frozen; or a later
+  extract is adopted as the cohort.
+- **How.** The existing scripts, in the order of ADR-017: selection, training,
+  registration, and promotion only if the challenger beats the champion on the same
+  pairs. The test side keeps the rules of ADR-006.
+- **Who.** The author. No job retrains on a schedule.
+
+**Consequences.** The rubric's items are met with real code and real records, and with
+simulated traffic that is declared as such. A drift figure from this project says how far
+the registry's new names are from the old ones, not how the service behaved under use.

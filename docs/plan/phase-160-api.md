@@ -1,150 +1,96 @@
-# Phase 160 — FastAPI service
-
-> **Status: reduced by ADR-013 — to be rewritten before it runs.** Three things stay in
-> scope: resolving a name to a site, listing the sites with experience in an indication
-> with their NCT identifiers, and returning one site. `/recommend`, predicted rates, the
-> portfolio and cost inputs described below are future work. Since ADR-013's amendment of
-> 2026-12-14 the service also serves the pages of the minimal front end, from the views and
-> templates of phase 124 (ADR-018). Do not execute this file as written.
+# Phase 160 — The application: pages and API
 
 ## Goal
 
-Expose site recommendations over HTTP, with every recommendation justified by the historical
-NCT identifiers that support it.
+Serve the flow of Deliverable 4 with one FastAPI application: the pages, a JSON interface
+from the same views, online scoring of a pair of names, and a health endpoint that says
+what data it serves (ADR-019).
 
 ## Files
 
 ```
-src/siteforge/api/schemas.py
-src/siteforge/api/dependencies.py
-src/siteforge/api/routes.py
-src/siteforge/api/app.py
-tests/api/test_routes.py
+src/siteforge/api/app.py             (new: the application and its routes)
+src/siteforge/api/schemas.py         (new: typed inputs and outputs)
+src/siteforge/api/store.py           (new: reads and verifies the data directory)
+src/siteforge/api/templates/*.j2     (modify: the data set's identity; an error page)
+src/siteforge/cli.py                 (modify: `siteforge serve`)
+tests/api/test_app.py                (new)
+pyproject.toml, uv.lock              (modify: fastapi and uvicorn pinned; httpx for tests)
+README.md                            (modify: the endpoints)
 ```
 
 ## Closed decisions
 
-- **Every recommendation carries its supporting NCT identifiers.** This is the project's
-  central promise: the output is auditable, not a black box. A response with a score and no
-  evidence is a defect, not a simplification.
-- Per-site cost is a caller input with a uniform default (ADR-011). The request schema
-  accepts it; the API never invents it.
-- Sites are keyed by the canonical `site_id` from entity resolution, and a site's response
-  carries its name variants so a caller searching for an institute by name still finds it
-  (ADR-003).
-- Map-facing coordinates are municipal centroids and must be labelled as such (ADR-004).
-- No credentials in code; configuration comes from the environment (`CONTRIBUTING.md`).
+- **The routes are ADR-019's table.** Nothing is added to it here.
+- **No logic of its own.** A route calls a view of `siteforge.api.views` or the inference
+  of `siteforge.entity_resolution.inference`, and renders or returns the result.
+- **Typed, with controlled errors.**
+  - An invalid input (an unknown phase, a blank name, a wrong type) gets a 422 with a
+    message, never a traceback.
+  - An unknown or withheld site gets a 404.
+  - An unknown indication is not an error: the search page and `/api/sites` answer with
+    the state "unknown term" and its suggestions.
+- **The store verifies before it serves.**
+  - It reads one directory, given by configuration.
+  - It checks every table's fingerprint against the manifests beside them, and the model
+    against the registry snapshot. On a mismatch the application does not start.
+  - It reads everything once, at start.
+- **What `/health` returns**: `status`; `dataset`, "sample" or "cohort"; `snapshot_id`;
+  `manifest_sha256`; `model_version`; `site_key`; and the package's version.
+- **Every page shows the same identity**, and a notice when the data set is the sample
+  (ADR-018).
+- **`/api/pairs` is the model's online inference.** It takes two names and returns what
+  `score_pairs` returns for one request: both normalized names, the status, the score, the
+  decision and the model's version. Titled names are handled as ADR-015 orders.
+- **Latency is a guard** (ADR-019).
+  - A scored pair: the median of five calls under 1 second.
+  - A search on the sample: the median of five calls under 2 seconds.
+  - The bounds are constants in the test, with a comment saying what they are for.
+- **No authentication, no database, no write.** Every route but `/api/pairs` is a GET, and
+  none changes anything.
 
 ## Out of scope
 
-No UI, no authentication, no model training at request time. The service loads a trained
-model artifact at startup and serves it.
+- Logs and metrics (phase 165), the image (phase 180), publication (phase 185).
+- A search by site name, saved lists, a second language.
 
 ## Tasks
 
-### T160.1 — Schemas
+### T160.1 — The store
 
-```python
-class ProtocolRequest(BaseModel):
-    """A protocol to find sites for."""
+`load_store(directory)` returns the tables, the manifests, the scorer and the identity, or
+raises with the table that does not match.
 
-    indication: str
-    phase: str
-    max_sites: int = 15
-    budget: float | None = None
-    cost_per_site: dict[str, float] | None = None
-    max_sites_per_province: int | None = None
-    min_provinces: int | None = None
+### T160.2 — The schemas and the routes
 
+One pydantic model per JSON input and output. The page routes reuse `pages.render_*`, with
+links built from the application's own routes.
 
-class SiteRecommendation(BaseModel):
-    """One recommended site with its supporting evidence."""
+### T160.3 — `siteforge serve`
 
-    site_id: str
-    canonical_name: str
-    province: str
-    predicted_rate: float
-    prior_trials_in_indication: int
-    supporting_nct_ids: list[str]
-
-
-class RecommendationResponse(BaseModel):
-    """Ranked candidates plus the selected portfolio."""
-
-    ranked_sites: list[SiteRecommendation]
-    portfolio: list[str]
-    portfolio_status: str
-    total_predicted_recruitment: float
-    caveats: list[str]
-```
-
-`caveats` is populated by the service, not the caller. It always contains the uniform-
-allocation caveat and, whenever coordinates are returned, the municipal-centroid caveat. A
-consumer that renders the response sees the limitations without having read the thesis.
-
-### T160.2 — Dependencies
-
-```python
-def get_model() -> LGBMRegressor:
-    """Return the trained model, loaded once at application startup."""
-
-
-def get_site_table() -> pd.DataFrame:
-    """Return the resolved site table with name variants and provinces."""
-```
-
-Loaded once and cached. Artifact paths come from settings, never hardcoded. Startup fails
-loudly with a clear message when an artifact is missing, rather than serving an untrained
-model.
-
-### T160.3 — Routes
-
-```
-POST /recommend      → RecommendationResponse
-GET  /sites/{site_id} → the resolved site with all its raw name variants
-GET  /health         → liveness, plus whether the model artifact is loaded
-```
-
-`/recommend` builds point-in-time features for the request, scores every candidate site,
-calls the portfolio selector, and attaches supporting NCT identifiers to each recommendation.
-
-Supporting identifiers are the site's prior trials in the requested indication, most recent
-first, capped at a small number. They must be real trials that site actually ran — a
-recommendation justified by a trial the site did not participate in is worse than an
-unjustified one.
+A command that starts the application on a host and a port given by configuration.
 
 ### T160.4 — Tests
 
-Use `fastapi.testclient.TestClient` with dependency overrides supplying a stub model and a
-small site table. No database, no trained artifact.
+On a store built from synthetic tables:
 
-- `POST /recommend` returns 200 and a well-formed body.
-- **Every recommendation has at least one supporting NCT identifier**, and each of them
-  appears in the stub site's trial history. This is the test that protects the project's
-  central claim.
-- The portfolio honours `max_sites`.
-- `caveats` always contains the uniform-allocation caveat.
-- An unknown `site_id` returns 404, not 500.
-- An invalid request — negative `max_sites`, `min_provinces` above `max_sites` — returns 422
-  with a message naming the field.
-- `GET /health` reports the model as not loaded when the artifact is absent.
+- every route answers, and the pages equal `pages.render_*` on the same data;
+- `/health` gives the identity, and the sample's notice is on the pages;
+- the contract: invalid inputs get 422, an unknown site 404, with no traceback in the body;
+- a withheld site has no detail and its name is in no response;
+- a store with a changed table refuses to start;
+- the two latency guards.
 
 ## Acceptance criteria
 
 ```
-uv run ruff check .           → All checks passed!
-uv run ruff format --check .  → no files would be reformatted
-uv run mypy src               → Success: no issues found
-uv run pytest -q              → 0 failed
-uv run pytest tests/api/ -v   → every test passes
+uv run ruff check . && uv run ruff format --check . && uv run mypy src → all clean
+uv run pytest tests/api -v                                   → every test passes
+uv run siteforge serve & curl -s localhost:8000/health       → the identity, as JSON
+grep -n "fastapi\|uvicorn" pyproject.toml                    → both pinned
 ```
 
 ## Manual verification
 
-```
-uv run uvicorn siteforge.api.app:app --reload
-```
-
-Open `http://localhost:8000/docs` and issue a `POST /recommend` for a plausible oncology
-protocol. Check by eye that the supporting NCT identifiers are real: look one up on
-ClinicalTrials.gov and confirm the recommended site actually appears among its centres.
+Start the application on the sample and walk the flow with the keyboard alone: search,
+table, detail, back, download. Check that each page says it serves the sample.
