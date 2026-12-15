@@ -633,7 +633,7 @@ def test_the_final_document_declares_what_it_must() -> None:
         "un análisis posterior a la evaluación y no una segunda evaluación",
         "No se ha probado con usuarios",
         "esperan la orden del autor",
-        "Un revisor independiente auditó el repositorio",
+        "Una revisión independiente auditó el repositorio",
         "la rama principal no estaba protegida",
         "Un solo anotador",
     ):
@@ -677,7 +677,10 @@ FROM_THE_LITERATURE = {
     "0.10",  # the lower conventional threshold of the stability index (Yurdakul and Naranjo, 2020)
 }
 _CITED_YEAR = re.compile(r"\((?:[^()]*, )?(?:1[89]|20)\d{2}\)")
-_NUMBERED = re.compile(r"^#+ \d+\.\d+ |(?:sección|section) \d+\.\d+", flags=re.MULTILINE)
+_NUMBERED = re.compile(
+    r"^#+ \d+\.\d+ |(?:sección|secciones|sections?) \d+\.\d+(?: (?:y|a|and|to) \d+\.\d+)?",
+    flags=re.MULTILINE | re.IGNORECASE,
+)
 
 
 def _summary(document: Path, heading: str) -> str:
@@ -783,7 +786,9 @@ def test_the_thesis_declares_what_it_must() -> None:
     # experience and not performance; simulated traffic; nobody has used the product.
     text = THESIS.read_text(encoding="utf-8")
     for statement in (
-        "La revisión de la primera entrega pidió una sola decisión",
+        "La revisión de la propuesta inicial pidió una sola decisión",
+        "No se midió qué daría la misma agrupación alimentada por B3",
+        "Además, quien anotó es quien diseñó la normalización",
         "La hizo una sola persona",
         "se evaluó una sola vez",
         "No es, por tanto, un prerregistro",
