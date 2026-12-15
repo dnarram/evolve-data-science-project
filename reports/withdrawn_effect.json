@@ -1,0 +1,14 @@
+{
+  "key": "c2",
+  "largest_change": 2,
+  "mesh_term": "Carcinoma, Non-Small-Cell Lung",
+  "sites_after": 262,
+  "sites_before": 264,
+  "sites_changed": 16,
+  "sites_left": 2,
+  "snapshot_id": "2026-12-09T10:00:05",
+  "trials_after": 276,
+  "trials_before": 279,
+  "withdrawn_trials": 3,
+  "withdrawn_trials_excluded_in_cohort": 24
+}
