@@ -407,22 +407,6 @@ def test_version_2_records_use_version_2s_placeholders() -> None:
     assert records["occurrences"].tolist() == [2] and records["cities"][0] == ("Bilbao",)
 
 
-def test_the_registry_of_version_3_keeps_version_2s_versions(world: dict) -> None:
-    from siteforge.entity_resolution.classifier_v3 import as_pair_classifier
-
-    model = world["measurement"].models[("v2", True)][0]
-    classifier = as_pair_classifier(model, "fingerprint", {"file": "digest"})
-    version_2 = json.loads((ROOT / "models" / "registry.json").read_text(encoding="utf-8"))
-    entry = v.registry_entry(
-        classifier, v.System(classifier=True), {"names": 77}, "2026-12-15", {"inputs": {}}
-    )
-    snapshot = v.registry_v3(version_2, entry, "0" * 64)
-    assert [version["version"] for version in snapshot["versions"]] == [1, 2, 3]
-    assert snapshot["aliases"] == {"champion": 3}
-    assert entry["system"] == "classifier v3" and entry["normalization"] == "v2"
-    assert version_2["aliases"]["champion"] == 2
-
-
 @pytest.mark.data
 def test_the_cohort_is_the_product_of_version_3s_extract() -> None:
     cohort = v.load_cohort(ROOT)

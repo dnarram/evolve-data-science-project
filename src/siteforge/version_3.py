@@ -56,7 +56,7 @@ from siteforge.entity_resolution.annotation import (
 )
 from siteforge.entity_resolution.blocking import candidate_pairs
 from siteforge.entity_resolution.campus_v3 import CampusRule, NameRow, campus_moves
-from siteforge.entity_resolution.classifier import FOLDS, TRAIN, PairClassifier
+from siteforge.entity_resolution.classifier import FOLDS, TRAIN
 from siteforge.entity_resolution.classifier_v3 import FeatureModel, train_features
 from siteforge.entity_resolution.cluster import C2, Scorer, resolve, score_candidates
 from siteforge.entity_resolution.cluster_v3 import (
@@ -1427,72 +1427,3 @@ def render_selection(record: Mapping[str, Any]) -> str:
         "",
     ]
     return "\n".join(lines)
-
-
-def registry_entry(
-    classifier: PairClassifier,
-    system: System,
-    counts: Mapping[str, int],
-    snapshot_id: str,
-    signature: Mapping[str, Any],
-) -> dict[str, Any]:
-    """Return registry version 3's entry: the chosen system's classifier, trained on all names.
-
-    Args:
-        classifier: The classifier, from
-            :func:`~siteforge.entity_resolution.classifier_v3.as_pair_classifier`.
-        system: The system chosen on development data.
-        counts: The development names, sites and pairs it was trained on.
-        snapshot_id: The data timestamp of version 3's extract.
-        signature: Version 2's entry's signature, which version 3 keeps.
-
-    Returns:
-        The entry, in the shape of version 2's, with the system and its features added.
-    """
-    out_of_fold = {key: classifier.out_of_fold[key] for key in ("precision", "recall", "f1")}
-    return {
-        "version": 3,
-        "role": "trained",
-        "family": classifier.family,
-        "feature_names": list(classifier.feature_names),
-        "normalization": system.normalization_label,
-        "system": system.label,
-        "threshold": classifier.threshold,
-        "strict_threshold": classifier.strict_threshold,
-        "out_of_fold": out_of_fold,
-        "k": FOLDS,
-        "seed": SEED,
-        "training_fingerprint": classifier.training_fingerprint,
-        "frozen_inputs": dict(classifier.frozen_inputs),
-        "training_counts": dict(counts),
-        "snapshot_id": snapshot_id,
-        "signature": dict(signature),
-    }
-
-
-def registry_v3(
-    version_2: Mapping[str, Any], entry: Mapping[str, Any], selection_sha256: str
-) -> dict[str, Any]:
-    """Return version 3's registry snapshot: version 2's versions, then version 3, the champion.
-
-    ADR-017, amended 2026-12-15 and 2026-12-16: the choice on development data replaces the
-    promotion criterion, and the champion moves in version 3's registry only.
-
-    Args:
-        version_2: ``models/registry.json``, as committed; it is not changed.
-        entry: Output of :func:`registry_entry`.
-        selection_sha256: The SHA-256 of ``reports/version_3_selection.json``.
-
-    Returns:
-        The snapshot.
-    """
-    return {
-        "model": version_2["model"],
-        "versions": [*version_2["versions"], dict(entry)],
-        "aliases": {"champion": entry["version"]},
-        "promotion": {
-            "rule": "ADR-021, point 4: the system chosen on development data",
-            "selection_record": "reports/version_3_selection.json",
-            "selection_sha256": selection_sha256,
-        },
-    }
