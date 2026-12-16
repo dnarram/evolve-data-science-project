@@ -12,6 +12,22 @@ You decide, for each facility name drawn from version 3's extract, **which physi
 refers to**. These labels are the ground truth of version 3's single evaluation (phase 330).
 Nothing proposes a label: the template holds only what the registry gives.
 
+## Reviewing the proposal (the author)
+
+1. Make your copy of the proposal once. It is never overwritten, and it is written with
+   semicolons, which a spreadsheet set to Spanish opens in columns:
+
+   ```bash
+   uv run python scripts/review_test_labels.py --prepare
+   ```
+
+2. Read every row. The `note` says where each label came from: `agreed:` when both annotators
+   gave it, `adjudicated:` when the third chose it, with the source. Keep the label, or write
+   the right one in `site_id`, following the rules below. You may edit `note`.
+3. Check the copy, and see your corrections so far, with
+   `uv run python scripts/review_test_labels.py`. When every row is read, record the count once
+   with `--record`.
+
 ## Before you start
 
 - **Blind.** Do not look at any output of version 2 or version 3 on these names: no product
@@ -98,13 +114,15 @@ committed (ADR-015), and it is reported to be listed by its digest.
 
 ## Checking your copy
 
-Save as CSV in UTF-8, then run:
+Save as CSV in UTF-8 (commas or semicolons are both read, and sorting the rows is harmless),
+then run:
 
 ```bash
-uv run python -c "import pandas as pd; from siteforge.test_sample import annotation_problems; r = lambda p: pd.read_csv(p, dtype=str, keep_default_na=False, encoding='utf-8-sig'); a = r('data/annotations/test_v3_annotated.csv'); print('\n'.join(annotation_problems(a, r('data/annotations/test_v3_template.csv'))) or 'No problem'); print(a['site_id'].ne('').groupby(a['stratum']).sum())"
+uv run python scripts/review_test_labels.py
 ```
 
-It lists every problem with its line number, then the names annotated in each stratum.
+It lists every problem with its line number, or shows how many labels were kept and changed in
+each stratum.
 
 ## Source and terms
 

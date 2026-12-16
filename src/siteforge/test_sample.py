@@ -18,7 +18,7 @@ import random
 import re
 import unicodedata
 from collections import Counter
-from collections.abc import Callable, Iterable, Mapping, Sequence
+from collections.abc import Callable, Collection, Iterable, Mapping, Sequence
 from pathlib import Path
 from typing import Any, Final
 
@@ -588,11 +588,15 @@ def annotation_problems(annotated: pd.DataFrame, template: pd.DataFrame) -> list
     """
     if list(annotated.columns) != list(TEMPLATE_COLUMNS):
         return [f"the columns must be {list(TEMPLATE_COLUMNS)}"]
-    if list(annotated["name"]) != list(template["name"]):
-        return ["the names or their order differ from the template: start again from a copy"]
+    aligned = align_to_template(annotated, template)
+    if aligned is None:
+        return ["rows were added, deleted or renamed: start again from a copy"]
+    annotated = aligned
     problems = []
-    fixed = [c for c in TEMPLATE_COLUMNS if c not in ("site_id", "note")]
-    changed = (annotated[fixed] != template[fixed]).any(axis=1)
+    fixed = [c for c in TEMPLATE_COLUMNS if c not in ("name", "site_id", "note")]
+    left = annotated[fixed].apply(lambda column: column.str.strip())
+    right = template[fixed].reset_index(drop=True).apply(lambda column: column.str.strip())
+    changed = (left != right).any(axis=1)
     problems += [
         f"line {i + 2}: a column other than site_id or note was edited"
         for i in changed[changed].index
@@ -601,3 +605,145 @@ def annotation_problems(annotated: pd.DataFrame, template: pd.DataFrame) -> list
         if site and site not in RESERVED and not _SLUG.fullmatch(site):
             problems.append(f"line {i + 2}: {site!r} is neither a slug nor MASKED or AMBIGUOUS")
     return problems
+
+
+def label_kind(label: str, development: Collection[str]) -> str:
+    """Return a label's kind: a reserved value, a development site, or a new site.
+
+    Args:
+        label: A ``site_id`` or a reserved value.
+        development: The development's site identifiers.
+
+    Returns:
+        ``MASKED``, ``AMBIGUOUS``, ``development`` or ``new``.
+    """
+    if label in RESERVED:
+        return label
+    return DEVELOPMENT if label in development else "new"
+
+
+def _groups(labels: Sequence[str]) -> list[frozenset[int]]:
+    """Return, for each name, the positions of the names that share its site."""
+    members: dict[str, set[int]] = {}
+    for position, label in enumerate(labels):
+        if label not in RESERVED:
+            members.setdefault(label, set()).add(position)
+    return [
+        frozenset(members[label]) if label not in RESERVED else frozenset({position})
+        for position, label in enumerate(labels)
+    ]
+
+
+def disagreements(first: Sequence[str], second: Sequence[str]) -> list[int]:
+    """Return the positions where two annotations disagree about a name.
+
+    They agree on a name when both give it the same reserved value, or both give it a site
+    and put the same names in that site, whatever they call it.
+
+    Args:
+        first: One annotator's labels, in template order.
+        second: The other's, in the same order.
+
+    Returns:
+        The positions of the names they disagree about.
+    """
+    groups_a, groups_b = _groups(first), _groups(second)
+    found = []
+    for position, (a, b) in enumerate(zip(first, second, strict=True)):
+        reserved = a in RESERVED or b in RESERVED
+        if (reserved and a != b) or (not reserved and groups_a[position] != groups_b[position]):
+            found.append(position)
+    return found
+
+
+def label_agreement(
+    first: Sequence[str], second: Sequence[str], development: Collection[str]
+) -> dict[str, Any]:
+    """Return how far two annotations agree: on labels, on their kinds, and on sites.
+
+    Args:
+        first: One annotator's labels, in template order.
+        second: The other's, in the same order.
+        development: The development's site identifiers.
+
+    Returns:
+        ``names``; ``exact`` (same label); ``kind_kappa`` (Cohen's kappa over the kinds of
+        :func:`label_kind`); ``same_site_pairs`` (pairs of names both annotators put in one
+        site, against pairs either does) with ``pair_agreement``, their ratio; and
+        ``name_agreement``, the share of names :func:`disagreements` leaves out.
+    """
+    import itertools
+
+    n = len(first)
+    kinds_a = [label_kind(a, development) for a in first]
+    kinds_b = [label_kind(b, development) for b in second]
+    observed = sum(a == b for a, b in zip(kinds_a, kinds_b, strict=True)) / n
+    counts_a, counts_b = Counter(kinds_a), Counter(kinds_b)
+    expected = sum(counts_a[k] * counts_b[k] for k in set(counts_a) | set(counts_b)) / n**2
+    kappa = (observed - expected) / (1 - expected) if expected < 1 else 1.0
+
+    def pairs(labels: Sequence[str]) -> set[tuple[int, int]]:
+        return {
+            (i, j)
+            for i, j in itertools.combinations(range(n), 2)
+            if labels[i] == labels[j] and labels[i] not in RESERVED
+        }
+
+    pairs_a, pairs_b = pairs(first), pairs(second)
+    union = pairs_a | pairs_b
+    return {
+        "names": n,
+        "exact": round(sum(a == b for a, b in zip(first, second, strict=True)) / n, 4),
+        "kind_kappa": round(kappa, 4),
+        "same_site_pairs": {"both": len(pairs_a & pairs_b), "either": len(union)},
+        "pair_agreement": round(len(pairs_a & pairs_b) / len(union), 4) if union else 1.0,
+        "name_agreement": round(1 - len(disagreements(first, second)) / n, 4),
+    }
+
+
+def read_annotation(path: Path) -> pd.DataFrame:
+    """Read a copy of the template as a spreadsheet application saves it, every cell as text.
+
+    A spreadsheet set to Spanish saves with semicolons; both separators are read.
+
+    Args:
+        path: ``test_v3_annotated.csv``, or the template or the proposal.
+
+    Returns:
+        The table.
+
+    Raises:
+        ValueError: if the file is not UTF-8, with the way to save it.
+    """
+    try:
+        header = path.read_text(encoding="utf-8-sig").split("\n", 1)[0]
+    except UnicodeDecodeError as error:
+        raise ValueError(
+            f"{path} is not UTF-8: save it again as 'CSV UTF-8' (Excel) or with the encoding "
+            "'Unicode (UTF-8)' (Numbers)"
+        ) from error
+    separator = ";" if header.count(";") > header.count(",") else ","
+    return pd.read_csv(path, sep=separator, dtype=str, keep_default_na=False, encoding="utf-8-sig")
+
+
+def align_to_template(annotated: pd.DataFrame, template: pd.DataFrame) -> pd.DataFrame | None:
+    """Return the copy with its rows in the template's order, or ``None`` if rows differ.
+
+    Sorting the rows in a spreadsheet is harmless; adding, deleting or renaming one is not.
+    Names are compared without surrounding spaces, which some spreadsheets drop.
+
+    Args:
+        annotated: The author's copy.
+        template: The template.
+
+    Returns:
+        The copy, one row per template row and in its order, or ``None``.
+    """
+    if "name" not in annotated.columns or len(annotated) != len(template):
+        return None
+    keys = annotated["name"].str.strip()
+    wanted = template["name"].str.strip()
+    if keys.duplicated().any() or set(keys) != set(wanted):
+        return None
+    position = {key: i for i, key in enumerate(keys)}
+    return annotated.iloc[[position[key] for key in wanted]].reset_index(drop=True)

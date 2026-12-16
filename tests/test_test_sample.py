@@ -212,3 +212,39 @@ def test_the_annotated_copy_is_checked_against_the_template() -> None:
     problems = annotation_problems(annotated, template)
     assert any("line 4" in p and "slug" in p for p in problems)
     assert any("line 5" in p and "edited" in p for p in problems)
+
+
+def test_agreement_counts_sites_whatever_their_slugs_are_called() -> None:
+    from siteforge.test_sample import disagreements, label_agreement, label_kind
+
+    development = {"la-paz"}
+    first = ["la-paz", "la-paz", "new-a", "new-a", "MASKED", "AMBIGUOUS", "x"]
+    second = ["la-paz", "la-paz", "other-a", "other-a", "MASKED", "MASKED", "y"]
+    assert label_kind("la-paz", development) == "development"
+    assert label_kind("other-a", development) == "new"
+    assert disagreements(first, second) == [5]  # the slugs differ but the sites are the same
+    agreement = label_agreement(first, second, development)
+    assert agreement["same_site_pairs"] == {"both": 2, "either": 2}
+    assert agreement["pair_agreement"] == 1.0 and agreement["name_agreement"] == round(6 / 7, 4)
+    assert agreement["exact"] == round(3 / 7, 4)
+    split = ["la-paz", "la-paz", "new-a", "new-b", "MASKED", "AMBIGUOUS", "x"]
+    assert disagreements(first, split) == [2, 3]
+
+
+def test_a_copy_saved_by_a_spreadsheet_is_read_and_aligned(tmp_path: Path) -> None:
+    from siteforge.test_sample import align_to_template, read_annotation
+
+    template = draw(_pool(), 10, 20, 42).astype(str)
+    copy = template.iloc[::-1].copy()  # sorted the other way round
+    copy.loc[copy.index[0], "site_id"] = "hospital-ficticio"
+    path = tmp_path / "annotated.csv"
+    copy.to_csv(path, sep=";", index=False, encoding="utf-8-sig")  # a Spanish spreadsheet
+    annotated = read_annotation(path)
+    assert annotation_problems(annotated, template) == []
+    aligned = align_to_template(annotated, template)
+    assert aligned is not None and list(aligned["name"]) == list(template["name"])
+    assert align_to_template(annotated.iloc[1:], template) is None  # a row deleted
+    latin = tmp_path / "latin.csv"
+    latin.write_bytes("name;site_id\nCl\xednica;x\n".encode("latin-1"))
+    with pytest.raises(ValueError, match="UTF-8"):
+        read_annotation(latin)
