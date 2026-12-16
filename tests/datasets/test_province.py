@@ -397,3 +397,13 @@ def test_the_frozen_shared_names_are_those_of_the_local_extract() -> None:
         list(rows["name"]), statuses, placed, {"v2": normalize_name, "v3": normalize_name_v3}
     )
     assert shared_names_table(shared, errors).equals(read_shared_names(frozen))
+
+
+def test_postal_digits_and_municipality_codes() -> None:
+    from siteforge.datasets.province import municipality_codes, postal_code_digits
+
+    assert postal_code_digits("E-08035") == "08035"
+    assert postal_code_digits("8035") is None and postal_code_digits(None) is None
+    codes = municipality_codes(MUNICIPALITIES)
+    assert codes["l hospitalet de llobregat"] == {"08101"}
+    assert codes["villanueva"] == {"09100", "47200"}

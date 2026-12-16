@@ -103,6 +103,21 @@ def fold(text: str) -> str:
     return " ".join(re.sub(r"[^a-z0-9]+", " ", plain).split())
 
 
+def postal_code_digits(postal_code: str | None) -> str | None:
+    """Return the five digits of a postal code field, when it holds exactly one such code.
+
+    Args:
+        postal_code: The registry's postal code field, or ``None``.
+
+    Returns:
+        The five digits, or ``None``.
+    """
+    if not postal_code:
+        return None
+    found = _FIVE_DIGITS.search(postal_code)
+    return found.group(1) if found else None
+
+
 def postal_province(postal_code: str | None) -> str | None:
     """Return the province a postal code gives: its first two digits, when they are 01 to 52.
 
@@ -158,6 +173,28 @@ def municipality_provinces(municipalities: pd.DataFrame) -> dict[str, frozenset[
         for form in name_forms(str(name)):
             by_form.setdefault(fold(form), set()).add(str(province))
     return {form: frozenset(provinces) for form, provinces in by_form.items()}
+
+
+def municipality_codes(municipalities: pd.DataFrame) -> dict[str, frozenset[str]]:
+    """Return each folded form of a municipality name with the INE codes that bear it.
+
+    Args:
+        municipalities: The register, with columns ``province``, ``municipality`` and ``name``.
+
+    Returns:
+        Folded form to five-digit codes, the province's two digits then the municipality's
+        three.
+    """
+    by_form: dict[str, set[str]] = {}
+    for province, code, name in zip(
+        municipalities["province"],
+        municipalities["municipality"],
+        municipalities["name"],
+        strict=True,
+    ):
+        for form in name_forms(str(name)):
+            by_form.setdefault(fold(form), set()).add(f"{province}{code}")
+    return {form: frozenset(codes) for form, codes in by_form.items()}
 
 
 def read_ine(path: Path) -> pd.DataFrame:
