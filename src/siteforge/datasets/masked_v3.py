@@ -48,6 +48,31 @@ def read_patterns(path: Path) -> tuple[str, ...]:
     return tuple(patterns)
 
 
+def read_pattern_files(paths: Sequence[Path]) -> tuple[str, ...]:
+    """Read the patterns of several of version 3's files, refusing a pattern listed twice.
+
+    Phase 310's records read the first file alone, as they were recorded; the draw of the
+    new test sample and every version 3 system after it read both (ADR-016, amended at
+    phase 315).
+
+    Args:
+        paths: The files, in order.
+
+    Returns:
+        Their patterns, in order.
+
+    Raises:
+        ValueError: if a file fails :func:`read_patterns`, or two files list one pattern.
+    """
+    patterns: list[str] = []
+    for path in paths:
+        for pattern in read_patterns(path):
+            if pattern in patterns:
+                raise ValueError(f"{path}: {pattern!r} is listed in another file too")
+            patterns.append(pattern)
+    return tuple(patterns)
+
+
 def patterns_v3(added: Sequence[str]) -> tuple[str, ...]:
     """Return version 3's placeholder patterns: version 2's list, then the patterns added.
 

@@ -821,6 +821,34 @@ drawn for its test** (ADR-021).
 - **The guide of HUMAN-03** marks a shared name, or a network name, AMBIGUOUS unless the name
   or its city identifies the site.
 
+**Amended 2026-12-16, before the draw — what phase 315 built and measured.**
+
+- **The frame.** It holds 3,556 trials: the product's 3,602, less 46 withdrawn. Their facility
+  rows carry 318 head names, 1,477 middle and 4,324 tail.
+- **Seen names.**
+  - *What counts as seen.* A name is seen when one of its forms occurs, as whole consecutive
+    words, in a text read. The forms are: as written; with its elided articles restored; and
+    normalized by version 2 and by version 3.
+  - *The texts read.* Every tracked text file, except this phase's own outputs; and the local
+    reviews of 2026-12-15 and 2026-12-16, with HUMAN-01's notes, under `data/reviews/`.
+  - *The list.* `data/annotations/test_v3_seen.csv` holds 2,362 names. A name that carries a
+    title, or that is only a person's name, appears as its digest (ADR-015).
+  - *The direction of the rule.* A name counts as seen even inside a longer name. This errs
+    towards leaving names out, and the count is declared.
+- **The pool.** It holds 5 head, 492 middle and 1,920 tail names
+  (`scripts/draw_test_sample.py`, run without drawing).
+- **The size simulation** (`reports/test_v3_size.md`).
+  - *What it uses.* It needs end-to-end predictions, and before phase 320 only version 2's
+    resolution of its own cohort exists. So it runs on development data with those
+    predictions, and takes the frame's strata from the new extract.
+  - *Its result.* Under the new design of pairs, the interval narrows more slowly with size
+    than the square root assumed. At the sizes the test will label (107 middle, 183 tail),
+    the median half-width is about ±0.13 for the middle and ±0.11 for the tail.
+  - *Its two cautions.* These figures come from a line drawn beyond the sizes simulated. And
+    the stand-ins belong to development sites only, while a real test brings new sites;
+    so the figures are more likely too wide than too narrow.
+  - *The size.* Only the author changes it (the gate of phase 315).
+
 ---
 
 ## ADR-007 — Test fixtures are a documented exception to the no-versioned-data rule
@@ -1603,6 +1631,21 @@ any other source, and reviewed before any sample is committed (ADR-007).
   - So the extraction refuses when one of the three new fields is carried by no record of
     the cohort. The manifest records how many records carry each requested field.
 
+**Amended 2026-12-16, before the draw — a facility name that is only a person's name.**
+
+- *What the check found.* The registry's facility field sometimes holds a person's name with
+  no institution and no title. Before the draw, every frame name with no institutional word
+  was read by eye. Of the 91 names read, 33 are only a person's name; they fold to 32
+  digests.
+- *How they are listed.* `data/curation/person_names_v3.csv` holds their SHA-256 only: the
+  digest of the name's folded words, never the name.
+- *What follows.*
+  - They leave the pool of the test sample.
+  - Any generated file shows them only as their digest, as it does a name with a title.
+  - The product of version 3 withholds them as it withholds titled names (phase 335).
+- *What is unchanged.* Phase 310's records read names as they were recorded; this list
+  changes none of them.
+
 ---
 
 ## ADR-016 — Masked sites
@@ -1672,6 +1715,24 @@ check also reads two kinds of name that no pattern catches yet; phase 310's read
 row of each:
 - a cooperative group registered in place of a site;
 - a person's name with no title (ADR-015).
+
+**Amended 2026-12-16, at phase 315 — the check before the draw.**
+
+- *How it read the frame.* It read, by two narrow shapes, the frame names that the list does
+  not mask: names left with no distinctive word once generic words and codes are removed,
+  and names that carry a sponsor's name. It also read names of cooperative groups.
+- *What it found.* 18 placeholder names of five shapes: numbered facilities, lists of site
+  codes, a sponsor's numbered site, a sponsor's "investigating site", and a company's name.
+  It also found three cooperative groups registered in place of a site.
+- *Where the patterns go.* The 8 patterns go into a second file,
+  `data/curation/placeholder_patterns_v3_draw.csv`. Phase 310's records keep reading the
+  first file, as they were recorded. The draw, and every version 3 system after it, read
+  both.
+- *Hospital groups are not placeholders.* A hospital group's name, such as
+  "Grupo Hospitalario QuironSalud", identifies an institution but not its site: it stays
+  for the annotation, which marks it AMBIGUOUS.
+- *The persons.* Names that are only a person's name are left out of the pool by ADR-015's
+  list, not by a pattern.
 
 ---
 
@@ -2324,3 +2385,21 @@ to correct them in a third version, evaluated on names that no version was built
   - trials with no MeSH term that the condition-text table cannot map.
 - **The order of phases** is phase 300's, amended on 2026-12-16. The extract (phase 302) comes
   first, and HUMAN-01 comes before the draw.
+
+**Closed 2026-12-16, before the draw (phase 315) — the list of candidates.**
+
+- *The candidates.* They are the 36 defined above, from four switches:
+  - normalization v3, with the elided article;
+  - classifier v3;
+  - the province veto, V1 or V2;
+  - with a veto, key C3 with k = 20, 15 or 10.
+- *The fixed inputs of every version 3 system:*
+  - the campus rules of HUMAN-01 (`data/curation/campus_rules_v3.csv`);
+  - the split of the names two sites share, with its own veto;
+  - V1's definition;
+  - normalization v3;
+  - version 3's placeholders (both files);
+  - the list of person names.
+- *The rule of choice* is point 4's, unchanged.
+- *What follows.* No candidate is added from now on. One thought of later is reported as an
+  analysis and never chosen.

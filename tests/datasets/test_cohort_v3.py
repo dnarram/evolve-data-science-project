@@ -162,3 +162,14 @@ def test_a_flagged_trial_without_a_decision_stops_the_record() -> None:
 def test_the_catalogue_offers_the_ancestors_the_registry_gives() -> None:
     assert ancestor_terms(INDEXED[0]) == ["D009369"]
     assert ancestor_terms(RECORDS[-1]) == []
+
+
+def test_the_product_trials_are_those_the_record_counts() -> None:
+    from siteforge.datasets.cohort_v3 import product_trials
+
+    exclusions = _decisions(("NCT201", "exclude"))
+    marks = _marks(correct=39)
+    record = _record(exclusions, marks)
+    trials = product_trials(RECORDS, REFERENCE, NAMES, set(), exclusions, PHRASES, CHECKS, marks)
+    assert len(trials) == record["product_trials"]
+    assert "NCT201" not in trials and "NCT399" not in trials

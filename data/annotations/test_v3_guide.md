@@ -1,0 +1,108 @@
+# Annotation guide for version 3's test sample (HUMAN-03)
+
+> **Status: waiting for the draw.** The author orders the draw; then
+> `scripts/draw_test_sample.py --record` writes `test_v3_template.csv` once. This guide is
+> written before it, as ADR-006 (amended 2026-12-15 and 2026-12-16) orders.
+
+You decide, for each facility name drawn from version 3's extract, **which physical site it
+refers to**. These labels are the ground truth of version 3's single evaluation (phase 330).
+Nothing proposes a label: the template holds only what the registry gives.
+
+## Before you start
+
+- **Blind.** Do not look at any output of version 2 or version 3 on these names: no product
+  page, no cluster, no score, no similar name, no record of phases 320 to 330. The
+  annotation is what those outputs are measured against.
+- **Closed inputs.** Version 3's candidates, its rule of choice and its campus rules are fixed
+  before you start (ADR-021, ADR-003). Nothing you write here changes them.
+- **Your own work.** No program, assisted or automatic, proposes a label (ADR-006).
+
+## Files
+
+| File | What it is | Who writes it |
+|---|---|---|
+| `test_v3_template.csv` | The drawn names, shuffled, written once by the draw | The script. Never edit it |
+| `test_v3_annotated.csv` | Your copy of the template, with your labels | You |
+| `test_v3_seen.csv` | The names left out of the draw because they were seen during design | The script |
+| `site_gold_standard.csv` | The 476 development names, whose `site_id` values you reuse | Nobody: it is frozen |
+
+Create your copy once, without overwriting an existing one:
+
+```bash
+cp -n data/annotations/test_v3_template.csv data/annotations/test_v3_annotated.csv
+```
+
+## Columns
+
+| Column | Meaning | You edit it? |
+|---|---|---|
+| `name` | The facility name exactly as registered | No |
+| `occurrences` | How many facility rows of version 3's frame carry that name | No |
+| `stratum` | `head` (10 rows or more), `mid` (2 to 9) or `tail` (1) | No |
+| `cities` | The cities registered with the name, most frequent first: a hint, never evidence for a model | No |
+| `trials` | The trials the name was registered in | No |
+| `site_id` | The site the name refers to, or a reserved value | **Yes** |
+| `note` | A doubt, or a source you checked | Optional |
+
+Do not add, delete, rename or reorder rows or columns. The rows are shuffled on purpose: the
+first 30 are a random part of both strata.
+
+## Choosing `site_id`
+
+The rules of the development annotation (`README.md`, ADR-006) hold:
+
+1. **One `site_id` per physical site.** Every spelling, abbreviation, translation, service or
+   department of one hospital takes the same value.
+2. **A hospital and its campus institutes are one site** (ADR-003): VHIO is Vall d'Hebron.
+   A hospital's **former name** takes its current site's value: Carlos Haya is the Hospital
+   Regional Universitario de Málaga, Son Dureta is Son Espases.
+3. **Different hospitals are different sites**, even within one group or one city.
+4. **Reuse the development's values.** When the site is one the development annotation named,
+   write its `site_id` exactly. List them with:
+
+   ```bash
+   uv run python -c "import pandas as pd; s = pd.read_csv('data/annotations/site_gold_standard.csv', dtype=str, keep_default_na=False)['site_id']; print('\n'.join(sorted(set(s) - {'', 'MASKED', 'AMBIGUOUS'})))"
+   ```
+
+   For a new site, write a lowercase slug: letters without accents, digits and single
+   hyphens, such as `hospital-general-de-ejemplo` (an invented name). Keep it identical every
+   time.
+5. **Judge the name as a whole.** If its rows point to one site (the `cities` help), annotate
+   it. You may look the name up on ClinicalTrials.gov or in the Catálogo Nacional de
+   Hospitales, and write what you found in `note`.
+
+## Reserved values
+
+| Value | Use it when |
+|---|---|
+| `MASKED` | The name states no institution where patients are treated: a sponsor's placeholder, a bare code, a company or a cooperative group named in place of a site, or a person's name |
+| `AMBIGUOUS` | The name states an institution but not which of its sites. **A name that two sites share, or a network's name** (ICO, START, NEXT Oncology, HM CIOCC, IdiPAZ, Biobizkaia), is `AMBIGUOUS` unless the name or its city identifies the site (ADR-006, amended 2026-12-16) |
+| *(empty)* | Not annotated yet |
+
+Write the reserved values in capitals. They belong to no site and enter no pair.
+
+If a name is a person's name, write `MASKED` and say so in `note`: no file may show it once
+committed (ADR-015), and it is reported to be listed by its digest.
+
+## Timing the first 30 names
+
+1. Start a stopwatch, annotate rows 1 to 30 in order, and stop it.
+2. Write the minutes down, and stop annotating.
+3. The hours of the other names are recalculated from that time and written down; you read
+   them and decide to go on (ADR-006).
+
+## Checking your copy
+
+Save as CSV in UTF-8, then run:
+
+```bash
+uv run python -c "import pandas as pd; from siteforge.test_sample import annotation_problems; r = lambda p: pd.read_csv(p, dtype=str, keep_default_na=False, encoding='utf-8-sig'); a = r('data/annotations/test_v3_annotated.csv'); print('\n'.join(annotation_problems(a, r('data/annotations/test_v3_template.csv'))) or 'No problem'); print(a['site_id'].ne('').groupby(a['stratum']).sum())"
+```
+
+It lists every problem with its line number, then the names annotated in each stratum.
+
+## Source and terms
+
+The names come from **ClinicalTrials.gov**, a database of the U.S. National Library of
+Medicine, used under its [Terms and Conditions](https://clinicaltrials.gov/about-site/terms-conditions),
+as processed on the date given as `snapshot_id` in `data/manifests/v3/bronze.json`.

@@ -1,0 +1,53 @@
+{
+  "design": "each stand-in name paired with every other labelled development name",
+  "development_labelled": {
+    "head": 241,
+    "mid": 78,
+    "tail": 79
+  },
+  "drawn": {
+    "mid": 138,
+    "tail": 232
+  },
+  "expected": {
+    "mid": {
+      "exponent": -0.233,
+      "median_width_by_size": {
+        "20": 0.399,
+        "30": 0.352,
+        "40": 0.335,
+        "50": 0.319,
+        "60": 0.308
+      },
+      "target_labelled": 107,
+      "width_at_target": 0.267
+    },
+    "tail": {
+      "exponent": -0.243,
+      "median_width_by_size": {
+        "20": 0.362,
+        "30": 0.347,
+        "40": 0.317,
+        "50": 0.289,
+        "60": 0.283
+      },
+      "target_labelled": 183,
+      "width_at_target": 0.216
+    }
+  },
+  "frame_names_v3": {
+    "head": 318,
+    "mid": 1477,
+    "tail": 4324
+  },
+  "replicates": 40,
+  "resamples": 500,
+  "seed": 42,
+  "sizes_simulated": [
+    20,
+    30,
+    40,
+    50,
+    60
+  ]
+}

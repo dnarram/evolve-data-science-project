@@ -119,3 +119,32 @@ the template holds no site_id, note, score or suggestion
   `reports/v3/campus_rules.{json,md}` once, from the approved rules, with counts only.
   - Before approval, `--rules DRAFT.csv --names-to FOLDER` shows what a draft moves, with the
     names, in a folder outside the repository, for the author and the domain review.
+
+## Amended 2026-12-16 — what was built, before the draw
+
+- **Files**, besides those above:
+
+  ```
+  src/siteforge/test_sample.py                  (the frame, the seen names, the pool, the
+                                                 draw, the template's check, the simulation)
+  data/curation/person_names_v3.csv             (digests of names that are a person's, ADR-015)
+  data/curation/placeholder_patterns_v3_draw.csv (the patterns found before the draw, ADR-016)
+  data/annotations/test_v3_guide.md             (the guide of HUMAN-03)
+  reports/test_v3_draw.{json,md}                (the draw's record: counts and digests)
+  ```
+
+  `siteforge.datasets.cohort_v3.product_trials` gives the product's trials, which the frame
+  needs; the cohort's record still reproduces.
+- **The order kept:** the checks before the draw, the seen list, the size record, and then,
+  on the author's order, the draw.
+- **Acceptance criteria**, in place of those above:
+
+  ```
+  uv run pytest tests/test_test_sample.py -q                 → passes
+  uv run python scripts/list_seen_names.py                   → Reproduced
+  uv run python scripts/simulate_test_size.py                → Reproduced
+  uv run python scripts/draw_test_sample.py                  → the pool, without drawing
+  uv run python scripts/draw_test_sample.py --record         → on the author's order, once
+  uv run python scripts/draw_test_sample.py                  → Reproduced (same names, same order)
+  every record of versions 1 and 2, and of phases 305 and 310 → reproduces
+  ```
