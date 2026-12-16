@@ -1,0 +1,103 @@
+fragment,note
+c[aá]ncer,cancer; also the Spanish cáncer
+(?<!pseudo)tumou?r(?![- ]necrosis),tumor or tumour; not tumor necrosis factor nor pseudotumor
+carcinom,
+lymphom,
+leuka?emi,
+myeloma,was myelom; myeloma does not match myelomeningocele
+neoplas,
+(?<!non-)(?<!non )(?<!non)malignan(?!t hyper),not non-malignant; not malignant hyperthermia or hypertension
+sarcoma,was sarcom; sarcoma does not match sarcomere
+melanom,
+gliom,
+blastoma,was blastom; blastoma does not match blastomere (one embryo-biopsy trial measured) nor blastomycosis
+met[aá]sta,metastasis; also the Spanish metástasis
+mesotheliom,
+myelodysplas,
+myelofibros,
+\bMDS\b(?!-UPDRS),an acronym bounded as a word; not the Parkinson scale MDS-UPDRS
+neuroendocrine,
+\bN?SCLC\b,adds 4 of the 14 missed (6 in the broad set)
+\bGIST\b,adds 2 of the 14 missed
+\bAML\b,adds 1 of the 14 missed; also renal angiomyolipoma (candidate only)
+\bCLL\b,
+richter,Richter transformation; adds 1 of the 14 missed
+meningiom,adds 1 of the 14 missed (by title and conditions)
+\bm?CRPC\b,adds 1 of the 14 missed (by title and conditions)
+castration[- ]resistant,
+philadelphia chromosome,adds 1 of the 14 missed (with BCR-ABL)
+BCR-?ABL1?,
+oncolog,adds 1 of the 14 missed (condition Medical Oncology)
+chemotherap,adds 1 of the 14 missed (CIPN); pulls one HIV trial
+mammogra,breast cancer prevention and screening
+breast screening,adds 1 of the 14 missed
+\bAL amyloid,AL amyloidosis only; amyloid alone pulls 5 ATTR trials
+light[- ]chain amyloid,
+smou?ldering,smoldering myeloma
+\bHCC\b,
+\bRCC\b,
+\bCML\b,
+\bCMML\b,
+\bMPN\b,
+\bDLBCL\b,
+\bNHL\b,
+\bPTCL\b,
+\bCTCL\b,
+\bBPDCN\b,
+\b[BT][- ]?(cell )?ALL\b,B-ALL or T-cell ALL; the bare word ALL is a trap (Pediatric ALL and Adult ALL used as age groups)
+\bLAL\b,Spanish acronym of ALL; also lysosomal acid lipase deficiency (candidate only)
+\bm?CRC\b,
+\bPDAC\b,
+\bTNBC\b,
+\bHNSCC\b,
+\bSCCHN\b,
+\bcSCC\b,
+\bHER2\b,
+\bBRCA,
+hodgkin,
+lymphoblastic,
+lymphoprolif,
+myeloprolif,
+refractory ana?emia,MDS synonym
+excess (of )?blasts,MDS synonym
+polycythemia vera,
+thrombocythemi,
+mastocyt,
+histiocyt,also haemophagocytic lymphohistiocytosis (candidate only)
+erdheim,
+rosai,
+xanthogranulom,
+waldenstr,
+macroglobulin,
+plasmacytom,
+mycosis fungoides,
+s[eé]zary,
+carcinoid,
+thymom,
+seminom,
+germinom,
+teratom,
+germ cell,
+chordom,
+astrocytom,
+ependymom,
+craniopharyngiom,
+pheochromocytom,
+paragangliom,
+insulinom,
+gastrinom,
+desmoid,
+\bwilms,
+radiotherap,
+radiation therap,
+brachytherap,
+\bSBRT\b,
+\bSABR\b,
+linfoma,Spanish condition term
+leucemi,Spanish condition term
+mielodispl,Spanish condition term
+mielofibros,Spanish condition term
+mieloma,Spanish condition term; does not match mielomeningocele
+mesoteliom,Spanish condition term
+quimioterap,Spanish condition term
+radioterap,Spanish condition term

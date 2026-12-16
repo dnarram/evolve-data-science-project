@@ -3,7 +3,9 @@
 Only the fields in :data:`FIELDS` are ever requested. None of them names a person (ADR-015).
 """
 
+import re
 import time
+from collections.abc import Iterator, Sequence
 from typing import Any, Final
 
 import httpx
@@ -32,10 +34,21 @@ FIELDS: Final[tuple[str, ...]] = (
     "LocationGeoPoint",
 )
 
+# Version 3 asks for three more fields, by their leaf paths (ADR-015, amended 2026-12-16).
+# None names a person; all three are free text, kept out of the product and the logs.
+NEW_FIELDS_V3: Final[tuple[str, ...]] = (
+    "protocolSection.designModule.designInfo.primaryPurpose",
+    "protocolSection.conditionsModule.conditions",
+    "protocolSection.conditionsModule.keywords",
+)
+FIELDS_V3: Final[tuple[str, ...]] = FIELDS + NEW_FIELDS_V3
+
 USER_AGENT: Final[str] = f"siteforge/{__version__}"
 # Statuses worth asking again for: rate limiting and server-side failures.
 _TRANSIENT_STATUSES: Final[frozenset[int]] = frozenset({429, 500, 502, 503, 504})
 _FORBIDDEN_IN_SEARCH_VALUES: Final[tuple[str, ...]] = ('"', "[", "]")
+# An API enumeration value, such as INTERVENTIONAL, goes into a search unquoted.
+_ENUMERATION: Final[re.Pattern[str]] = re.compile(r"^[A-Z_]+$")
 
 
 def make_client(settings: Settings, timeout_s: float = 120.0) -> httpx.Client:
@@ -80,6 +93,34 @@ def search_expression(settings: Settings) -> str:
         f'AREA[LocationCountry]"{country}" AND '
         f'(AREA[ConditionMeshTerm]"{term}" OR AREA[ConditionAncestorTerm]"{term}")'
     )
+
+
+def search_expression_v3(settings: Settings) -> str:
+    """Return version 3's broad search: every interventional trial with a site in the country.
+
+    The condition is decided afterwards, in code, by the routes of ADR-002 (amended
+    2026-12-16): a MeSH search cannot reach the trials the registry indexes with no MeSH
+    term.
+
+    Args:
+        settings: Configuration holding ``country`` and ``study_type``.
+
+    Returns:
+        An API ``filter.advanced`` expression.
+
+    Raises:
+        ValueError: If the country holds a quote or a bracket, or the study type is not an
+            enumeration value.
+    """
+    if any(char in settings.country for char in _FORBIDDEN_IN_SEARCH_VALUES):
+        raise ValueError(
+            f"Setting 'country' may not contain quotes or brackets: {settings.country!r}"
+        )
+    if not _ENUMERATION.fullmatch(settings.study_type):
+        raise ValueError(
+            f"Setting 'study_type' must be an enumeration value: {settings.study_type!r}"
+        )
+    return f'AREA[LocationCountry]"{settings.country}" AND AREA[StudyType]{settings.study_type}'
 
 
 def fetch_data_timestamp(client: httpx.Client) -> tuple[str, str]:
@@ -182,3 +223,65 @@ def fetch_studies(
             f"{len(set(identifiers))} of them distinct"
         )
     return records
+
+
+def iter_studies(
+    client: httpx.Client,
+    expression: str,
+    fields: Sequence[str],
+    page_size: int = 1000,
+    attempts: int = 3,
+    backoff_s: float = 2.0,
+) -> Iterator[dict[str, Any]]:
+    """Yield every study matching a search, page by page, then check that all arrived.
+
+    Version 3's search returns several times more studies than its cohort keeps. Yielding
+    them lets the caller keep only the cohort; the checks of :func:`fetch_studies` run once
+    the last page has been read.
+
+    Args:
+        client: Client from :func:`make_client`.
+        expression: A ``filter.advanced`` expression.
+        fields: The fields to request.
+        page_size: Records per page; the API accepts at most 1000.
+        attempts: How many times a request is tried when the API is rate-limiting or failing.
+        backoff_s: Seconds waited after the first failed try; each further wait is longer.
+
+    Yields:
+        The study records, in the order the API returns them.
+
+    Raises:
+        httpx.HTTPError: If the API still answers with an error after the last try.
+        IncompleteExtractionError: If the studies received are not the ones announced: a
+            different count, a repeated study or a repeated page token.
+    """
+    params: dict[str, str | int] = {
+        "filter.advanced": expression,
+        "fields": ",".join(fields),
+        "pageSize": page_size,
+        "countTotal": "true",
+    }
+    seen: set[str] = set()
+    received = 0
+    tokens: set[str] = set()
+    total: int | None = None
+    while True:
+        body = _get_json(client, "/studies", params, attempts, backoff_s)
+        if total is None:
+            total = int(body["totalCount"])
+        for record in body.get("studies", []):
+            received += 1
+            seen.add(record["protocolSection"]["identificationModule"]["nctId"])
+            yield record
+        token = body.get("nextPageToken")
+        if not token:
+            break
+        if token in tokens:
+            raise IncompleteExtractionError(f"the API repeated the page token {token!r}")
+        tokens.add(token)
+        params["pageToken"] = token
+    if received != total or len(seen) != received:
+        raise IncompleteExtractionError(
+            f"the API announced {total} studies and returned {received}, {len(seen)} of them "
+            "distinct"
+        )

@@ -10,7 +10,9 @@ from pathlib import Path
 from typing import Any
 
 from siteforge import __version__
-from siteforge.ingestion.bronze import BronzeExtract, nct_id, read_jsonl
+from siteforge.ingestion.bronze import BronzeExtract, BronzeExtractV3, nct_id, read_jsonl
+from siteforge.ingestion.cohort import ROUTES
+from siteforge.ingestion.curation import CuratedList
 
 
 def content_fingerprint(records: Iterable[dict[str, Any]]) -> str:
@@ -92,6 +94,54 @@ def bronze_manifest(extract: BronzeExtract, path: Path, api_base_url: str) -> di
         "filters": extract.filters,
         # A list, not a mapping: the steps are cumulative and their order is the meaning.
         "funnel": [{"step": step, "remaining": n} for step, n in extract.funnel.items()],
+        "records": len(written),
+        "fingerprint": content_fingerprint(written),
+        "siteforge_version": __version__,
+    }
+
+
+def bronze_manifest_v3(
+    extract: BronzeExtractV3,
+    path: Path,
+    api_base_url: str,
+    lists: Mapping[str, CuratedList],
+) -> dict[str, object]:
+    """Build the manifest of version 3's extraction (ADR-014, amended 2026-12-16).
+
+    Version 2's manifest, plus each route's count, each field's coverage, and the path,
+    size and SHA-256 of each list the routes read.
+
+    Args:
+        extract: The extraction.
+        path: The JSON Lines file written for it.
+        api_base_url: Base URL of the API the records came from.
+        lists: The curated lists the routes read, by name.
+
+    Returns:
+        The manifest, ready to serialise.
+    """
+    written = read_jsonl(path)
+    routes = dict.fromkeys(ROUTES, 0)
+    for nct in (nct_id(record) for record in written):
+        routes[extract.routes[nct]] += 1
+    return {
+        "version": 3,
+        "snapshot_id": extract.data_timestamp,
+        "source": {"api_base_url": api_base_url, "api_version": extract.api_version},
+        "extracted_at": extract.extracted_at.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "search": extract.search,
+        "filters": extract.filters,
+        "funnel": [{"step": step, "remaining": n} for step, n in extract.funnel.items()],
+        "routes": routes,
+        "coverage": extract.coverage,
+        "lists": {
+            name: {
+                "path": curated.path.as_posix(),
+                "entries": len(curated.values),
+                "sha256": curated.sha256,
+            }
+            for name, curated in sorted(lists.items())
+        },
         "records": len(written),
         "fingerprint": content_fingerprint(written),
         "siteforge_version": __version__,
