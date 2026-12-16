@@ -92,6 +92,7 @@ dev = [
     "markdown==3.11.4",
     "mypy==2.4.1",
     "nbmake==1.5.5",
+    "openpyxl==3.1.5",
     "pandas-stubs==3.1.2.261202",
     "pre-commit==4.7.0",
     "pytest==9.2.0",

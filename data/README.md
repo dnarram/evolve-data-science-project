@@ -16,9 +16,10 @@ and ADR-007 for the exceptions.
 | `manifests/` | Extraction metadata (API version and data timestamp, search, filters, funnel, counts, content fingerprints), the pipeline's manifests, and `resolution_bronze.json` and `resolution_sample.json`, which pin the resolved tables of the cohort and of the sample. No records. `manifests/entrega-NN/` holds the manifests as they stood at a deliverable's tag (ADR-007) | Yes |
 | `sample/` | A seeded sample of whole cohort records, untouched, so the pipeline runs on real data from a clean clone. Under 1 MB | Yes |
 | `annotations/` | The annotations used to train and evaluate site identification (ADR-006) | Yes |
-| `curation/` | The curated lists version 3 reads, each reviewed before it is committed: route E's descriptors, the oncology words, the organising headings, the known-mismapped descriptors, the terms never offered, the condition-text table with its transfer check, and the reviewed exclusion list, whose rows say who decided (ADR-007, amended 2026-12-16) | Yes |
+| `curation/` | The curated lists version 3 reads, each reviewed before it is committed: route E's descriptors, the oncology words, the organising headings, the known-mismapped descriptors, the terms never offered, the condition-text table with its transfer check, the reviewed exclusion list, whose rows say who decided, the placeholder patterns version 3 adds to version 2's list, the units of a shared name that the domain review judged a registry error, and the names two sites share, frozen by `scripts/province.py` (ADR-004, ADR-007 and ADR-016, amended 2026-12-16) | Yes |
+| `ine/` | The INE's register of municipalities of 1 January 2026, `diccionario26.xlsx`, downloaded from the address `manifests/ine.json` pins with its SHA-256. Needed only to rebuild the municipality table | No |
 | `mesh/` | The two MeSH 2025 files of the U.S. National Library of Medicine, `desc2025.gz` and `supp2025.gz`, downloaded from the addresses `manifests/mesh.json` pins with their SHA-256. Needed only to rebuild the reference table | No |
-| `reference/` | `mesh_2025_trees.csv`: for each MeSH identifier version 3's extract and its sample carry, its name, kind and tree numbers, and the descriptors a supplementary concept maps to, with those descriptors and their ancestors. Built by `scripts/build_mesh_reference.py`. MeSH 2025, courtesy of the U.S. National Library of Medicine | Yes |
+| `reference/` | `mesh_2025_trees.csv`: for each MeSH identifier version 3's extract and its sample carry, its name, kind and tree numbers, and the descriptors a supplementary concept maps to, with those descriptors and their ancestors. Built by `scripts/build_mesh_reference.py`. MeSH 2025, courtesy of the U.S. National Library of Medicine. `ine_municipalities_2026.csv`: each municipality's province code, code and name, from the INE's register of 1 January 2026, built by `scripts/build_ine_reference.py` under the INE's conditions of reuse (below). `ine_provinces.csv`: the INE's names of the 52 provinces, transcribed from its list of province codes with the same credit. `place_names.csv`: the short table of ADR-004, English names, names of an island, and former official names of a province or a municipality, each with its province and a public source | Yes |
 | `v3/` | Version 3's extract, `v3/bronze/studies.jsonl`, written once by `scripts/extract_bronze_v3.py` | No |
 | `sample_v3/` | A sample of version 3's extract, drawn as `sample/` was | Yes |
 
@@ -48,6 +49,29 @@ States Government database. Data are used under the ClinicalTrials.gov
 
 AACT, the relational copy of the same registry maintained by the Clinical Trials
 Transformation Initiative, is the documented equivalent source (ADR-002).
+
+## The INE's conditions of reuse
+
+Read on 2026-12-16 in the INE's legal notice
+(https://www.ine.es/ss/Satellite?L=0&c=Page&cid=1254735849170&p=1254735849170&pagename=Ayuda%2FINELayout),
+before `reference/ine_municipalities_2026.csv` was committed (ADR-007, amended 2026-12-15).
+Quoted in Spanish, as published:
+
+- *What may be reused.* "Esta reutilización podrá tener objeto comercial o no comercial";
+  and "el INE solo autoriza la reutilización de aquélla cuya fuente original sea el propio
+  INE". The register of municipalities is the INE's own.
+- *How to cite it.* For data that have been processed, as these are (two columns kept, one
+  renamed): "Elaboración propia con datos extraídos del sitio web del INE: www.ine.es". The
+  table's first line says so.
+- *The date.* "Debe mencionarse la fecha de la última actualización de la información objeto
+  de reutilización": the register is of 1 January 2026, published on 4 February 2026, and
+  the table's first line gives both.
+- *Two prohibitions.* "Se prohíbe expresamente desnaturalizar el sentido de la información",
+  and "No se podrá indicar, insinuar o sugerir que el INE participa, patrocina o apoya la
+  reutilización". The INE has no part in this project.
+- *The law.* "Esta licencia de uso se rige por las leyes españolas." The page's footer names
+  the licence CC BY-SA 4.0 but links to CC BY 4.0; the conditions above are those its reuse
+  section states.
 
 ## How it is used
 
