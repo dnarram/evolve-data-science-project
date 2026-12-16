@@ -1,0 +1,309 @@
+"""Version 3's cohort record: the rules of phase 305 applied to version 3's extract.
+
+ADR-002 and ADR-018, amended 2026-12-16. The record says which indexed trials the oncology
+rule leaves out, what the reviewed exclusion list decided, how the condition-text table
+did on the indexed trials and in the transfer check, which no-MeSH trials it
+admits, and what the first screen and the catalogue offer.
+"""
+
+import random
+from collections import Counter
+from collections.abc import Collection, Mapping, Sequence
+from typing import Any, Final
+
+import pandas as pd
+
+from siteforge.datasets.condition_text import Phrase, PhraseCheck, assign, trial_texts
+from siteforge.datasets.exclusions import Flagged, excluded_trials
+from siteforge.datasets.oncology import Reference, in_catalogue, offered_first, oncology_trial
+
+TRANSFER_SAMPLE: Final[int] = 40
+TRANSFER_PASS: Final[int] = 38
+FIRST_SCREEN: Final[int] = 8
+
+
+def own_terms(record: Mapping[str, Any]) -> list[str]:
+    """Return the identifiers of a record's own MeSH terms.
+
+    Args:
+        record: A study record.
+
+    Returns:
+        The identifiers, in record order.
+    """
+    browse = (record.get("derivedSection") or {}).get("conditionBrowseModule") or {}
+    return [entry["id"] for entry in browse.get("meshes") or []]
+
+
+def ancestor_terms(record: Mapping[str, Any]) -> list[str]:
+    """Return the identifiers of the ancestors the registry gives a record's own MeSH terms.
+
+    Args:
+        record: A study record.
+
+    Returns:
+        The identifiers, in record order.
+    """
+    browse = (record.get("derivedSection") or {}).get("conditionBrowseModule") or {}
+    return [entry["id"] for entry in browse.get("ancestors") or []]
+
+
+def nct(record: Mapping[str, Any]) -> str:
+    """Return a record's trial identifier.
+
+    Args:
+        record: A study record.
+
+    Returns:
+        The identifier.
+    """
+    return str(record["protocolSection"]["identificationModule"]["nctId"])
+
+
+def transfer_score(marks: pd.DataFrame) -> tuple[int, int]:
+    """Return how many of the transfer check's trials the domain review marked correct.
+
+    Args:
+        marks: The filled sample, with a column ``correct`` holding ``yes`` or ``no``.
+
+    Returns:
+        ``(correct, read)``.
+
+    Raises:
+        ValueError: if a mark is missing or is neither yes nor no.
+    """
+    values = marks["correct"].str.strip().str.lower()
+    if not values.isin(["yes", "no"]).all():
+        raise ValueError("every trial of the transfer check needs a mark: yes or no")
+    return int((values == "yes").sum()), len(values)
+
+
+def transfer_sample(
+    admitted: Sequence[tuple[str, Sequence[str]]], names: Mapping[str, str], seed: int = 42
+) -> dict[str, str]:
+    """Return the transfer check's sample: admitted trials drawn with a seed, as the tool did.
+
+    Args:
+        admitted: Each admitted no-MeSH trial, in extract order, with its sorted descriptors.
+        names: Each MeSH identifier's name.
+        seed: The draw's seed.
+
+    Returns:
+        Each sampled trial's identifier, with the names of its descriptors joined by "; ".
+    """
+    drawn = random.Random(seed).sample(list(admitted), min(TRANSFER_SAMPLE, len(admitted)))
+    return {trial: "; ".join(names.get(ui, ui) for ui in terms) for trial, terms in drawn}
+
+
+def cohort_record(
+    records: Sequence[Mapping[str, Any]],
+    reference: Reference,
+    names: Mapping[str, str],
+    extra: Collection[str],
+    organising: Collection[str],
+    not_offered: Mapping[str, Collection[str]],
+    flagged: Sequence[Flagged],
+    exclusions: pd.DataFrame,
+    phrases: Sequence[Phrase],
+    checks: Mapping[tuple[str, ...], PhraseCheck],
+    marks: pd.DataFrame,
+) -> dict[str, Any]:
+    """Return phase 305's record.
+
+    Args:
+        records: Version 3's extract.
+        reference: The MeSH reference.
+        names: Each MeSH identifier's name.
+        extra: Route E's descriptors.
+        organising: The organising headings.
+        not_offered: The curated terms left out, under ``first_screen`` and ``catalogue``.
+        flagged: Output of :func:`siteforge.datasets.exclusions.flag_trials`.
+        exclusions: The reviewed exclusion list (ADR-002), with a reason for each row.
+        phrases: The condition-text table.
+        checks: Its checks on the indexed trials.
+        marks: The transfer check: ``nct_id``, ``assigned`` and ``correct``.
+
+    Returns:
+        The record, ready to write.
+
+    Raises:
+        ValueError: if a flagged trial has no decision, or the transfer check was marked on
+            another sample or other assignments.
+    """
+    decided = set(exclusions["nct_id"])
+    missing = [trial.nct_id for trial in flagged if trial.nct_id not in decided]
+    if missing:
+        raise ValueError(f"flagged trials without a decision: {missing}")
+    excluded = excluded_trials(exclusions)
+    indexed = [record for record in records if own_terms(record)]
+    left_out = [r for r in indexed if not oncology_trial(own_terms(r), reference, extra)]
+    oncology = [r for r in indexed if oncology_trial(own_terms(r), reference, extra)]
+    kept_indexed = [r for r in oncology if nct(r) not in excluded]
+    route_t = [record for record in records if not own_terms(record)]
+    assigned = {nct(r): sorted(assign(phrases, checks, trial_texts(r))) for r in route_t}
+    candidates = [(trial, terms) for trial, terms in assigned.items() if terms]
+    # The marks must be those of today's sample and assignments, or they check nothing.
+    sample = transfer_sample(candidates, names)
+    marked = dict(zip(marks["nct_id"], marks["assigned"], strict=True))
+    if marked != sample:
+        raise ValueError(
+            "the transfer check was marked on another sample or other assignments: redo it on "
+            "today's sample"
+        )
+    correct, read = transfer_score(marks)
+    passed = correct >= TRANSFER_PASS and read == TRANSFER_SAMPLE
+    admitted = (
+        {trial: terms for trial, terms in candidates if trial not in excluded} if passed else {}
+    )
+    product = [nct(r) for r in kept_indexed] + sorted(admitted)
+    reasons = dict(zip(exclusions["nct_id"], exclusions["reason"], strict=True))
+    oncology_ids = {nct(r) for r in oncology}
+    candidate_ids = {trial for trial, _ in candidates}
+    flagged_ids = {trial.nct_id for trial in flagged}
+
+    def route(trial: str) -> str:
+        if trial in oncology_ids:
+            return "indexed"
+        return "condition_text" if trial in candidate_ids else "outside the cohort"
+
+    own_counts: Counter[str] = Counter()
+    for record in kept_indexed:
+        own_counts.update(set(own_terms(record)))
+    first = sorted(
+        (
+            (count, ui)
+            for ui, count in own_counts.items()
+            if offered_first(ui, reference, extra, organising, not_offered["first_screen"])
+        ),
+        key=lambda item: (-item[0], names[item[1]]),
+    )
+    # As version 2's catalogue does, a trial offers its own terms and their ancestors; a
+    # trial the table admits offers the descriptors it assigns.
+    carried = {
+        ui for record in kept_indexed for ui in own_terms(record) + ancestor_terms(record)
+    } | {ui for terms in admitted.values() for ui in terms}
+    return {
+        "extract_records": len(records),
+        "indexed": len(indexed),
+        "oncology_rule": {
+            "left_out": len(left_out),
+            "left_out_trials": [
+                {"nct_id": nct(r), "own_terms": [names[ui] for ui in own_terms(r)]}
+                for r in left_out
+            ],
+        },
+        "flags": {
+            "flagged": len(flagged),
+            "by_flag": dict(Counter(" ".join(trial.flags) for trial in flagged)),
+            "excluded": sorted(excluded & flagged_ids),
+            "kept": sorted(decided - excluded),
+        },
+        "exclusion_list": [
+            {"nct_id": trial, "route": route(trial), "reason": reasons[trial]}
+            for trial in sorted(excluded)
+        ],
+        "condition_text": {
+            "phrases": len(phrases),
+            "kept": sum(check.kept for check in checks.values()),
+            "checks": [
+                {
+                    "phrase": " ".join(phrase.tokens),
+                    "mesh_id": phrase.mesh_id,
+                    "trials": checks[phrase.tokens].trials,
+                    "right": checks[phrase.tokens].right,
+                    "kept": checks[phrase.tokens].kept,
+                }
+                for phrase in phrases
+            ],
+            "transfer_check": {"correct": correct, "read": read, "passed": passed},
+            "route_t": len(route_t),
+            "admitted_by_table": len(candidates) if passed else 0,
+            "admitted": len(admitted),
+            "admitted_by_descriptor": dict(
+                sorted(Counter(names[ui] for terms in admitted.values() for ui in terms).items())
+            ),
+        },
+        "product_trials": len(product),
+        "first_screen": [
+            {"mesh_id": ui, "name": names[ui], "own_trials": count}
+            for count, ui in first[:FIRST_SCREEN]
+        ],
+        "first_screen_eligible": len(first),
+        "catalogue_terms": sum(
+            in_catalogue(ui, reference, extra, not_offered["catalogue"]) for ui in carried
+        ),
+        "not_offered": {where: sorted(ids) for where, ids in sorted(not_offered.items())},
+    }
+
+
+def render_cohort_record(record: Mapping[str, Any]) -> str:
+    """Render phase 305's record as Markdown.
+
+    Args:
+        record: Output of :func:`cohort_record`.
+
+    Returns:
+        The document.
+    """
+    table = record["condition_text"]
+    transfer = table["transfer_check"]
+    listed = record["exclusion_list"]
+    by_route = Counter(row["route"] for row in listed)
+    lines = [
+        "# Version 3's cohort: the rules applied",
+        "",
+        "Generated by `scripts/cohort_v3.py`. Do not edit by hand.",
+        "",
+        "Decided before the run: ADR-002 and ADR-018, amended 2026-12-16.",
+        "",
+        "| | Trials |",
+        "|---|---|",
+        f"| Version 3's extract | {record['extract_records']:,} |",
+        f"| Indexed with MeSH terms | {record['indexed']:,} |",
+        f"| Indexed, left out by the oncology rule | {record['oncology_rule']['left_out']:,} |",
+        f"| Flagged by R1 or R2 | {record['flags']['flagged']:,} |",
+        f"| Indexed, excluded by the reviewed list | {by_route['indexed']:,} |",
+        f"| With no MeSH term (route T) | {table['route_t']:,} |",
+        f"| Admitted by the condition-text table | {table['admitted_by_table']:,} |",
+        "| Admitted by the table, excluded by the reviewed list | "
+        f"{by_route['condition_text']:,} |",
+        f"| **In the product's cohort** | **{record['product_trials']:,}** |",
+        "",
+        "## The condition-text table",
+        "",
+        f"{table['phrases']} phrases, {table['kept']} kept on the indexed trials (at least 20"
+        " trials and 95 % right). The transfer check: "
+        f"{transfer['correct']} of {transfer['read']} correct, "
+        + ("passed." if transfer["passed"] else "failed, so no trial is admitted."),
+        "",
+        "| Phrase | Descriptor | Trials | Right | Kept |",
+        "|---|---|---|---|---|",
+        *(
+            f"| {c['phrase']} | {c['mesh_id']} | {c['trials']} | {c['right']} | "
+            f"{'yes' if c['kept'] else 'no'} |"
+            for c in table["checks"]
+        ),
+        "",
+        "## The reviewed exclusion list",
+        "",
+        f"{record['flags']['flagged']} flagged trials were read: {len(record['flags']['kept'])} "
+        f"kept and {len(record['flags']['excluded'])} excluded. Each row, with its evidence and "
+        "who decided, is in `data/curation/excluded_trials.csv`.",
+        "",
+        "| Trial | Route | Reason |",
+        "|---|---|---|",
+        *(f"| {row['nct_id']} | {row['route']} | {row['reason']} |" for row in listed),
+        "",
+        "## The first screen",
+        "",
+        f"{record['first_screen_eligible']} terms are eligible, ranked by the indexed trials "
+        f"that carry them as their own. The catalogue offers {record['catalogue_terms']}: the "
+        "qualifying terms that the cohort's trials carry as their own, as the registry's "
+        "ancestors or by the table's assignment, without the curated left-outs.",
+        "",
+        "| Indication | Own trials |",
+        "|---|---|",
+        *(f"| {item['name']} | {item['own_trials']} |" for item in record["first_screen"]),
+        "",
+    ]
+    return "\n".join(lines)

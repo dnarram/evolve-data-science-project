@@ -250,6 +250,28 @@ amended on 2026-12-16).
     table reads what route T reads: the title, the conditions and the keywords. It is
     validated on the same fields of the indexed trials.
   - It needs entries for the acronyms that now bring candidates in.
+- **Decided by the domain gate of phase 305, on version 3's extract.**
+  - *The cohort counts the neoplastic processes.* C04.697 holds metastasis, residual
+    neoplasm and circulating tumour cells, and a trial the registry indexes only as Neoplasm
+    Metastasis is a cancer trial. So the cohort's rule does not leave that subtree out; the
+    first screen and the catalogue still do, because none of them is an indication (ADR-018).
+    On the extract of 2026-12-15 this brings back 37 trials: 35 oncology, and 2 artefacts
+    that the flags pick for the author.
+  - *The flags read the cohort's rule*, so a trial that qualifies only through that subtree
+    is still read.
+  - *An excluded trial is excluded whatever its route*, the condition-text table's included.
+  - *Ligatures are folded before accents* (œ as oe, æ as ae), so that "œsophageal" keeps its
+    letters.
+  - *The transfer check holds for one sample.* The record refuses marks made on another
+    sample, or on other assignments. If the author's exclusions change the trials or
+    descriptors the table admits, the automated domain review marks the new sample.
+  - *Who decided the flagged trials of the extract of 2026-12-15.* The author delegated the
+    decision to a second automated domain review, independent of the first. It read each
+    trial's registry record without the first review's proposals; blind, the two agreed on
+    51 of the 55 flagged trials (Cohen's kappa 0.85). Shown the first review's reasons on the
+    other four, it kept its own decisions. Its rulings are the list's decisions, signed as
+    such: 32 trials excluded and 23 kept. It also confirmed the admission of four no-MeSH
+    trials that the first review had singled out as borderline.
 
 ---
 
@@ -1828,6 +1850,12 @@ as amended on 2026-12-16).
   drug against them, not 63. A supplementary concept is found through its mapped
   descriptor: a search for oesophageal cancer finds the trials indexed only as
   "Adenocarcinoma Of Esophagus".
+- **Terms never offered** (decided by the domain gate of phase 305). The list is
+  `data/curation/not_offered.csv`, read by the automated domain review:
+  - *The first screen* leaves out Multiple Endocrine Neoplasia Types 1 and 2a. Most of their
+    trials take the term from the word "men", or from the gene of a RET inhibitor.
+  - *The catalogue* leaves out the root, Neoplasms, which is no indication, and two
+    supplementary concepts the registry gives in error.
 - **The purpose control** (ADR-013, amended 2026-12-16).
   - The pages, the CSV and the API accept the selectable purposes and refuse any other.
   - Every answer lists the trials outside the count.

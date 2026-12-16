@@ -1,0 +1,6 @@
+mesh_id,name,where,reason
+D018761,Multiple Endocrine Neoplasia Type 1,first_screen,most of its trials take the term from the word Men; the domain review of phase 305
+D018813,Multiple Endocrine Neoplasia Type 2a,first_screen,its trials are RET-inhibitor trials indexed by the gene; the domain review of phase 305
+D009369,Neoplasms,catalogue,the root is no indication; the domain review of phase 305
+C536928,Turcot syndrome,catalogue,given to MSI-H or dMMR basket trials; the domain review of phase 305
+C565054,"Myeloproliferative Disorder, Chronic, with Eosinophilia",catalogue,given to a malignant pleural effusion trial; the domain review of phase 305

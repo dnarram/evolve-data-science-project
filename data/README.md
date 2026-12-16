@@ -16,6 +16,11 @@ and ADR-007 for the exceptions.
 | `manifests/` | Extraction metadata (API version and data timestamp, search, filters, funnel, counts, content fingerprints), the pipeline's manifests, and `resolution_bronze.json` and `resolution_sample.json`, which pin the resolved tables of the cohort and of the sample. No records. `manifests/entrega-NN/` holds the manifests as they stood at a deliverable's tag (ADR-007) | Yes |
 | `sample/` | A seeded sample of whole cohort records, untouched, so the pipeline runs on real data from a clean clone. Under 1 MB | Yes |
 | `annotations/` | The annotations used to train and evaluate site identification (ADR-006) | Yes |
+| `curation/` | The curated lists version 3 reads, each reviewed before it is committed: route E's descriptors, the oncology words, the organising headings, the known-mismapped descriptors, the terms never offered, the condition-text table with its transfer check, and the reviewed exclusion list, whose rows say who decided (ADR-007, amended 2026-12-16) | Yes |
+| `mesh/` | The two MeSH 2025 files of the U.S. National Library of Medicine, `desc2025.gz` and `supp2025.gz`, downloaded from the addresses `manifests/mesh.json` pins with their SHA-256. Needed only to rebuild the reference table | No |
+| `reference/` | `mesh_2025_trees.csv`: for each MeSH identifier version 3's extract and its sample carry, its name, kind and tree numbers, and the descriptors a supplementary concept maps to, with those descriptors and their ancestors. Built by `scripts/build_mesh_reference.py`. MeSH 2025, courtesy of the U.S. National Library of Medicine | Yes |
+| `v3/` | Version 3's extract, `v3/bronze/studies.jsonl`, written once by `scripts/extract_bronze_v3.py` | No |
+| `sample_v3/` | A sample of version 3's extract, drawn as `sample/` was | Yes |
 
 ## Where the data comes from
 

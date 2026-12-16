@@ -1,0 +1,2524 @@
+{
+  "catalogue_terms": 296,
+  "condition_text": {
+    "admitted": 460,
+    "admitted_by_descriptor": {
+      "Biliary Tract Neoplasms": 1,
+      "Breast Neoplasms": 37,
+      "Carcinoma, Hepatocellular": 7,
+      "Carcinoma, Non-Small-Cell Lung": 4,
+      "Carcinoma, Renal Cell": 3,
+      "Cholangiocarcinoma": 2,
+      "Colorectal Neoplasms": 16,
+      "Endometrial Neoplasms": 4,
+      "Fallopian Tube Neoplasms": 1,
+      "Glioblastoma": 1,
+      "Head and Neck Neoplasms": 4,
+      "Leukemia": 9,
+      "Leukemia, Lymphocytic, Chronic, B-Cell": 4,
+      "Leukemia, Myelogenous, Chronic, BCR-ABL Positive": 1,
+      "Leukemia, Myeloid, Acute": 5,
+      "Liver Neoplasms": 1,
+      "Lung Neoplasms": 66,
+      "Lymphoma": 3,
+      "Lymphoma, B-Cell": 9,
+      "Lymphoma, B-Cell, Marginal Zone": 1,
+      "Lymphoma, Non-Hodgkin": 8,
+      "Lymphoma, T-Cell": 1,
+      "Melanoma": 4,
+      "Mesothelioma": 3,
+      "Multiple Myeloma": 7,
+      "Neoplasms": 224,
+      "Ovarian Neoplasms": 8,
+      "Pancreatic Neoplasms": 26,
+      "Prostatic Neoplasms": 29,
+      "Sarcoma": 1,
+      "Stomach Neoplasms": 12,
+      "Urinary Bladder Neoplasms": 20,
+      "Uterine Cervical Neoplasms": 1
+    },
+    "admitted_by_table": 460,
+    "checks": [
+      {
+        "kept": true,
+        "mesh_id": "D009369",
+        "phrase": "solid tumor",
+        "right": 367,
+        "trials": 367
+      },
+      {
+        "kept": false,
+        "mesh_id": "D009369",
+        "phrase": "solid cancer",
+        "right": 5,
+        "trials": 5
+      },
+      {
+        "kept": false,
+        "mesh_id": "D009369",
+        "phrase": "solid malignancy",
+        "right": 13,
+        "trials": 13
+      },
+      {
+        "kept": true,
+        "mesh_id": "D009369",
+        "phrase": "advanced solid",
+        "right": 185,
+        "trials": 185
+      },
+      {
+        "kept": true,
+        "mesh_id": "D009369",
+        "phrase": "advanced cancer",
+        "right": 59,
+        "trials": 59
+      },
+      {
+        "kept": false,
+        "mesh_id": "D009369",
+        "phrase": "advanced tumor",
+        "right": 7,
+        "trials": 7
+      },
+      {
+        "kept": true,
+        "mesh_id": "D009369",
+        "phrase": "malignancy",
+        "right": 58,
+        "trials": 58
+      },
+      {
+        "kept": false,
+        "mesh_id": "D009369",
+        "phrase": "malignant neoplasm",
+        "right": 7,
+        "trials": 7
+      },
+      {
+        "kept": false,
+        "mesh_id": "D009369",
+        "phrase": "malignant tumor",
+        "right": 6,
+        "trials": 6
+      },
+      {
+        "kept": true,
+        "mesh_id": "D009369",
+        "phrase": "neoplasm",
+        "right": 459,
+        "trials": 459
+      },
+      {
+        "kept": false,
+        "mesh_id": "D009369",
+        "phrase": "pan tumor",
+        "right": 0,
+        "trials": 0
+      },
+      {
+        "kept": false,
+        "mesh_id": "D009369",
+        "phrase": "non cns tumor",
+        "right": 0,
+        "trials": 0
+      },
+      {
+        "kept": true,
+        "mesh_id": "D009369",
+        "phrase": "metastasis",
+        "right": 65,
+        "trials": 65
+      },
+      {
+        "kept": true,
+        "mesh_id": "D009369",
+        "phrase": "cancer patients",
+        "right": 80,
+        "trials": 80
+      },
+      {
+        "kept": false,
+        "mesh_id": "D009369",
+        "phrase": "early detection of cancer",
+        "right": 2,
+        "trials": 2
+      },
+      {
+        "kept": false,
+        "mesh_id": "D009369",
+        "phrase": "chemotherapy induced",
+        "right": 12,
+        "trials": 12
+      },
+      {
+        "kept": false,
+        "mesh_id": "D009369",
+        "phrase": "kirsten rat sarcoma",
+        "right": 2,
+        "trials": 2
+      },
+      {
+        "kept": false,
+        "mesh_id": "D009369",
+        "phrase": "anaplastic lymphoma kinase",
+        "right": 15,
+        "trials": 15
+      },
+      {
+        "kept": false,
+        "mesh_id": "D009369",
+        "phrase": "leukaemia inhibitory factor",
+        "right": 0,
+        "trials": 0
+      },
+      {
+        "kept": false,
+        "mesh_id": "D009369",
+        "phrase": "b cell lymphoma 2",
+        "right": 1,
+        "trials": 1
+      },
+      {
+        "kept": false,
+        "mesh_id": "D009369",
+        "phrase": "breast cancer gene",
+        "right": 1,
+        "trials": 1
+      },
+      {
+        "kept": false,
+        "mesh_id": "D009369",
+        "phrase": "breast cancer susceptibility gene",
+        "right": 2,
+        "trials": 2
+      },
+      {
+        "kept": false,
+        "mesh_id": "D002277",
+        "phrase": "carcinoma",
+        "right": 156,
+        "trials": 251
+      },
+      {
+        "kept": false,
+        "mesh_id": "D000230",
+        "phrase": "adenocarcinoma",
+        "right": 40,
+        "trials": 75
+      },
+      {
+        "kept": false,
+        "mesh_id": "D002294",
+        "phrase": "squamous cell carcinoma",
+        "right": 45,
+        "trials": 52
+      },
+      {
+        "kept": true,
+        "mesh_id": "D008175",
+        "phrase": "lung cancer",
+        "right": 124,
+        "trials": 127
+      },
+      {
+        "kept": false,
+        "mesh_id": "D008175",
+        "phrase": "lung carcinoma",
+        "right": 5,
+        "trials": 5
+      },
+      {
+        "kept": false,
+        "mesh_id": "D002289",
+        "phrase": "non small cell lung cancer",
+        "right": 430,
+        "trials": 461
+      },
+      {
+        "kept": true,
+        "mesh_id": "D002289",
+        "phrase": "non small cell lung carcinoma",
+        "right": 31,
+        "trials": 31
+      },
+      {
+        "kept": false,
+        "mesh_id": "D002289",
+        "phrase": "non small cell lung",
+        "right": 97,
+        "trials": 104
+      },
+      {
+        "kept": false,
+        "mesh_id": "D002289",
+        "phrase": "nsclc",
+        "right": 285,
+        "trials": 320
+      },
+      {
+        "kept": false,
+        "mesh_id": "D002289",
+        "phrase": "non squamous lung cancer",
+        "right": 1,
+        "trials": 2
+      },
+      {
+        "kept": false,
+        "mesh_id": "D002289",
+        "phrase": "squamous cell lung cancer",
+        "right": 2,
+        "trials": 3
+      },
+      {
+        "kept": false,
+        "mesh_id": "D055752",
+        "phrase": "small cell lung cancer",
+        "right": 76,
+        "trials": 82
+      },
+      {
+        "kept": false,
+        "mesh_id": "D055752",
+        "phrase": "small cell lung carcinoma",
+        "right": 16,
+        "trials": 16
+      },
+      {
+        "kept": false,
+        "mesh_id": "D055752",
+        "phrase": "small cell lung",
+        "right": 2,
+        "trials": 2
+      },
+      {
+        "kept": false,
+        "mesh_id": "D055752",
+        "phrase": "sclc",
+        "right": 40,
+        "trials": 44
+      },
+      {
+        "kept": false,
+        "mesh_id": "D000077192",
+        "phrase": "lung adenocarcinoma",
+        "right": 11,
+        "trials": 13
+      },
+      {
+        "kept": true,
+        "mesh_id": "D001943",
+        "phrase": "breast cancer",
+        "right": 404,
+        "trials": 419
+      },
+      {
+        "kept": false,
+        "mesh_id": "D001943",
+        "phrase": "breast carcinoma",
+        "right": 13,
+        "trials": 15
+      },
+      {
+        "kept": false,
+        "mesh_id": "D001943",
+        "phrase": "carcinoma of breast",
+        "right": 3,
+        "trials": 3
+      },
+      {
+        "kept": false,
+        "mesh_id": "D001943",
+        "phrase": "neoplasm of breast",
+        "right": 3,
+        "trials": 3
+      },
+      {
+        "kept": false,
+        "mesh_id": "D001943",
+        "phrase": "breast screening",
+        "right": 0,
+        "trials": 0
+      },
+      {
+        "kept": false,
+        "mesh_id": "D064726",
+        "phrase": "triple negative breast cancer",
+        "right": 91,
+        "trials": 106
+      },
+      {
+        "kept": false,
+        "mesh_id": "D064726",
+        "phrase": "tnbc",
+        "right": 36,
+        "trials": 42
+      },
+      {
+        "kept": true,
+        "mesh_id": "D015179",
+        "phrase": "colorectal cancer",
+        "right": 216,
+        "trials": 220
+      },
+      {
+        "kept": false,
+        "mesh_id": "D015179",
+        "phrase": "colorectal carcinoma",
+        "right": 16,
+        "trials": 16
+      },
+      {
+        "kept": false,
+        "mesh_id": "D015179",
+        "phrase": "crc",
+        "right": 37,
+        "trials": 41
+      },
+      {
+        "kept": true,
+        "mesh_id": "D015179",
+        "phrase": "mcrc",
+        "right": 21,
+        "trials": 21
+      },
+      {
+        "kept": false,
+        "mesh_id": "D003110",
+        "phrase": "colon cancer",
+        "right": 30,
+        "trials": 32
+      },
+      {
+        "kept": false,
+        "mesh_id": "D012004",
+        "phrase": "rectal cancer",
+        "right": 18,
+        "trials": 21
+      },
+      {
+        "kept": false,
+        "mesh_id": "D001005",
+        "phrase": "anal carcinoma",
+        "right": 1,
+        "trials": 1
+      },
+      {
+        "kept": false,
+        "mesh_id": "D001005",
+        "phrase": "carcinoma of the anal canal",
+        "right": 1,
+        "trials": 3
+      },
+      {
+        "kept": false,
+        "mesh_id": "D001005",
+        "phrase": "carcinoma of anal canal",
+        "right": 0,
+        "trials": 0
+      },
+      {
+        "kept": true,
+        "mesh_id": "D013274",
+        "phrase": "gastric cancer",
+        "right": 79,
+        "trials": 82
+      },
+      {
+        "kept": false,
+        "mesh_id": "D013274",
+        "phrase": "gastric adenocarcinoma",
+        "right": 9,
+        "trials": 15
+      },
+      {
+        "kept": false,
+        "mesh_id": "D013274",
+        "phrase": "adenocarcinoma of the stomach",
+        "right": 1,
+        "trials": 2
+      },
+      {
+        "kept": false,
+        "mesh_id": "D013274",
+        "phrase": "cancer of the stomach",
+        "right": 2,
+        "trials": 2
+      },
+      {
+        "kept": false,
+        "mesh_id": "D013274",
+        "phrase": "adenocarcinoma gastric",
+        "right": 0,
+        "trials": 1
+      },
+      {
+        "kept": false,
+        "mesh_id": "D013274",
+        "phrase": "stomach cancer",
+        "right": 5,
+        "trials": 5
+      },
+      {
+        "kept": false,
+        "mesh_id": "D013274",
+        "phrase": "gastroesophageal junction adenocarcinoma",
+        "right": 16,
+        "trials": 19
+      },
+      {
+        "kept": false,
+        "mesh_id": "D013274",
+        "phrase": "gastroesophageal junction cancer",
+        "right": 15,
+        "trials": 19
+      },
+      {
+        "kept": false,
+        "mesh_id": "D013274",
+        "phrase": "gastroesophageal junction carcinoma",
+        "right": 3,
+        "trials": 3
+      },
+      {
+        "kept": false,
+        "mesh_id": "D013274",
+        "phrase": "esophagogastric junction adenocarcinoma",
+        "right": 0,
+        "trials": 0
+      },
+      {
+        "kept": false,
+        "mesh_id": "D013274",
+        "phrase": "esophagogastric junction cancer",
+        "right": 1,
+        "trials": 2
+      },
+      {
+        "kept": false,
+        "mesh_id": "D004938",
+        "phrase": "esophageal cancer",
+        "right": 18,
+        "trials": 19
+      },
+      {
+        "kept": false,
+        "mesh_id": "D004938",
+        "phrase": "oesophageal cancer",
+        "right": 1,
+        "trials": 3
+      },
+      {
+        "kept": false,
+        "mesh_id": "D004938",
+        "phrase": "sophageal cancer",
+        "right": 0,
+        "trials": 0
+      },
+      {
+        "kept": false,
+        "mesh_id": "D000077277",
+        "phrase": "esophageal squamous cell carcinoma",
+        "right": 16,
+        "trials": 17
+      },
+      {
+        "kept": true,
+        "mesh_id": "D010190",
+        "phrase": "pancreatic cancer",
+        "right": 72,
+        "trials": 74
+      },
+      {
+        "kept": false,
+        "mesh_id": "D010190",
+        "phrase": "pancreatic carcinoma",
+        "right": 1,
+        "trials": 1
+      },
+      {
+        "kept": false,
+        "mesh_id": "D010190",
+        "phrase": "pancreatic adenocarcinoma",
+        "right": 11,
+        "trials": 20
+      },
+      {
+        "kept": false,
+        "mesh_id": "D010190",
+        "phrase": "pancreas adenocarcinoma",
+        "right": 0,
+        "trials": 0
+      },
+      {
+        "kept": false,
+        "mesh_id": "D010190",
+        "phrase": "adenocarcinoma of the pancreas",
+        "right": 3,
+        "trials": 3
+      },
+      {
+        "kept": false,
+        "mesh_id": "D010190",
+        "phrase": "pancreatic tumor",
+        "right": 3,
+        "trials": 4
+      },
+      {
+        "kept": false,
+        "mesh_id": "D021441",
+        "phrase": "pancreatic ductal adenocarcinoma",
+        "right": 1,
+        "trials": 21
+      },
+      {
+        "kept": false,
+        "mesh_id": "D021441",
+        "phrase": "pdac",
+        "right": 0,
+        "trials": 7
+      },
+      {
+        "kept": false,
+        "mesh_id": "D021441",
+        "phrase": "mpdac",
+        "right": 0,
+        "trials": 2
+      },
+      {
+        "kept": true,
+        "mesh_id": "D006528",
+        "phrase": "hepatocellular carcinoma",
+        "right": 85,
+        "trials": 87
+      },
+      {
+        "kept": false,
+        "mesh_id": "D006528",
+        "phrase": "hepatocarcinoma",
+        "right": 0,
+        "trials": 0
+      },
+      {
+        "kept": false,
+        "mesh_id": "D006528",
+        "phrase": "hcc",
+        "right": 33,
+        "trials": 39
+      },
+      {
+        "kept": true,
+        "mesh_id": "D008113",
+        "phrase": "liver cancer",
+        "right": 24,
+        "trials": 25
+      },
+      {
+        "kept": false,
+        "mesh_id": "D008113",
+        "phrase": "liver metastasis",
+        "right": 5,
+        "trials": 15
+      },
+      {
+        "kept": true,
+        "mesh_id": "D018281",
+        "phrase": "cholangiocarcinoma",
+        "right": 33,
+        "trials": 34
+      },
+      {
+        "kept": true,
+        "mesh_id": "D001661",
+        "phrase": "biliary tract cancer",
+        "right": 22,
+        "trials": 23
+      },
+      {
+        "kept": false,
+        "mesh_id": "D010534",
+        "phrase": "peritoneal metastasis",
+        "right": 0,
+        "trials": 0
+      },
+      {
+        "kept": false,
+        "mesh_id": "D010534",
+        "phrase": "peritoneal cancer",
+        "right": 4,
+        "trials": 30
+      },
+      {
+        "kept": false,
+        "mesh_id": "D010534",
+        "phrase": "peritoneal carcinomatosis",
+        "right": 2,
+        "trials": 2
+      },
+      {
+        "kept": true,
+        "mesh_id": "D011471",
+        "phrase": "prostate cancer",
+        "right": 105,
+        "trials": 107
+      },
+      {
+        "kept": false,
+        "mesh_id": "D011471",
+        "phrase": "prostate carcinoma",
+        "right": 1,
+        "trials": 1
+      },
+      {
+        "kept": false,
+        "mesh_id": "D064129",
+        "phrase": "castration resistant prostate cancer",
+        "right": 7,
+        "trials": 64
+      },
+      {
+        "kept": false,
+        "mesh_id": "D064129",
+        "phrase": "castrate resistant prostate cancer",
+        "right": 1,
+        "trials": 12
+      },
+      {
+        "kept": false,
+        "mesh_id": "D064129",
+        "phrase": "hormone refractory prostate cancer",
+        "right": 0,
+        "trials": 2
+      },
+      {
+        "kept": false,
+        "mesh_id": "D064129",
+        "phrase": "crpc",
+        "right": 1,
+        "trials": 8
+      },
+      {
+        "kept": false,
+        "mesh_id": "D064129",
+        "phrase": "mcrpc",
+        "right": 3,
+        "trials": 25
+      },
+      {
+        "kept": true,
+        "mesh_id": "D001749",
+        "phrase": "bladder cancer",
+        "right": 75,
+        "trials": 78
+      },
+      {
+        "kept": false,
+        "mesh_id": "D001749",
+        "phrase": "bladder carcinoma",
+        "right": 1,
+        "trials": 1
+      },
+      {
+        "kept": false,
+        "mesh_id": "D002295",
+        "phrase": "urothelial cancer",
+        "right": 16,
+        "trials": 34
+      },
+      {
+        "kept": false,
+        "mesh_id": "D002295",
+        "phrase": "urothelial carcinoma",
+        "right": 41,
+        "trials": 49
+      },
+      {
+        "kept": false,
+        "mesh_id": "D002295",
+        "phrase": "transitional cell carcinoma",
+        "right": 6,
+        "trials": 6
+      },
+      {
+        "kept": false,
+        "mesh_id": "D002295",
+        "phrase": "transitional cell cancer",
+        "right": 0,
+        "trials": 1
+      },
+      {
+        "kept": false,
+        "mesh_id": "D014571",
+        "phrase": "upper tract urothelial",
+        "right": 0,
+        "trials": 0
+      },
+      {
+        "kept": false,
+        "mesh_id": "D014571",
+        "phrase": "upper tract urothelial cancer",
+        "right": 0,
+        "trials": 0
+      },
+      {
+        "kept": false,
+        "mesh_id": "D014571",
+        "phrase": "upper tract urothelial carcinoma",
+        "right": 0,
+        "trials": 0
+      },
+      {
+        "kept": false,
+        "mesh_id": "D014571",
+        "phrase": "utuc",
+        "right": 0,
+        "trials": 0
+      },
+      {
+        "kept": false,
+        "mesh_id": "D014571",
+        "phrase": "transitional cell cancer of renal pelvis",
+        "right": 0,
+        "trials": 0
+      },
+      {
+        "kept": false,
+        "mesh_id": "D014571",
+        "phrase": "transitional cell cancer of the renal pelvis",
+        "right": 0,
+        "trials": 0
+      },
+      {
+        "kept": true,
+        "mesh_id": "D002292",
+        "phrase": "renal cell carcinoma",
+        "right": 75,
+        "trials": 75
+      },
+      {
+        "kept": false,
+        "mesh_id": "D002292",
+        "phrase": "renal cell cancer",
+        "right": 12,
+        "trials": 12
+      },
+      {
+        "kept": true,
+        "mesh_id": "D002292",
+        "phrase": "rcc",
+        "right": 29,
+        "trials": 29
+      },
+      {
+        "kept": false,
+        "mesh_id": "D007680",
+        "phrase": "kidney cancer",
+        "right": 9,
+        "trials": 9
+      },
+      {
+        "kept": false,
+        "mesh_id": "D010412",
+        "phrase": "penile squamous cell carcinoma",
+        "right": 1,
+        "trials": 2
+      },
+      {
+        "kept": false,
+        "mesh_id": "D010412",
+        "phrase": "penile carcinoma",
+        "right": 0,
+        "trials": 0
+      },
+      {
+        "kept": true,
+        "mesh_id": "D010051",
+        "phrase": "ovarian cancer",
+        "right": 125,
+        "trials": 130
+      },
+      {
+        "kept": false,
+        "mesh_id": "D010051",
+        "phrase": "ovarian carcinoma",
+        "right": 13,
+        "trials": 13
+      },
+      {
+        "kept": false,
+        "mesh_id": "D000077216",
+        "phrase": "epithelial ovarian cancer",
+        "right": 15,
+        "trials": 25
+      },
+      {
+        "kept": false,
+        "mesh_id": "D000077216",
+        "phrase": "ovarian epithelial cancer",
+        "right": 1,
+        "trials": 2
+      },
+      {
+        "kept": true,
+        "mesh_id": "D005185",
+        "phrase": "fallopian tube cancer",
+        "right": 32,
+        "trials": 32
+      },
+      {
+        "kept": true,
+        "mesh_id": "D016889",
+        "phrase": "endometrial cancer",
+        "right": 38,
+        "trials": 40
+      },
+      {
+        "kept": false,
+        "mesh_id": "D016889",
+        "phrase": "endometrial carcinoma",
+        "right": 9,
+        "trials": 9
+      },
+      {
+        "kept": false,
+        "mesh_id": "D016889",
+        "phrase": "endometrial adenocarcinoma",
+        "right": 0,
+        "trials": 1
+      },
+      {
+        "kept": false,
+        "mesh_id": "D016889",
+        "phrase": "uterine serous carcinoma",
+        "right": 0,
+        "trials": 0
+      },
+      {
+        "kept": true,
+        "mesh_id": "D002583",
+        "phrase": "cervical cancer",
+        "right": 37,
+        "trials": 38
+      },
+      {
+        "kept": false,
+        "mesh_id": "D005833",
+        "phrase": "gynecological cancer",
+        "right": 5,
+        "trials": 6
+      },
+      {
+        "kept": false,
+        "mesh_id": "D005833",
+        "phrase": "gynecologic cancer",
+        "right": 1,
+        "trials": 1
+      },
+      {
+        "kept": true,
+        "mesh_id": "D008545",
+        "phrase": "melanoma",
+        "right": 183,
+        "trials": 189
+      },
+      {
+        "kept": false,
+        "mesh_id": "D000098943",
+        "phrase": "uveal melanoma",
+        "right": 12,
+        "trials": 13
+      },
+      {
+        "kept": false,
+        "mesh_id": "D002294",
+        "phrase": "cutaneous squamous cell carcinoma",
+        "right": 4,
+        "trials": 7
+      },
+      {
+        "kept": false,
+        "mesh_id": "D002294",
+        "phrase": "cscc",
+        "right": 2,
+        "trials": 5
+      },
+      {
+        "kept": false,
+        "mesh_id": "D002280",
+        "phrase": "basal cell carcinoma",
+        "right": 8,
+        "trials": 8
+      },
+      {
+        "kept": false,
+        "mesh_id": "D015266",
+        "phrase": "merkel cell carcinoma",
+        "right": 11,
+        "trials": 11
+      },
+      {
+        "kept": true,
+        "mesh_id": "D006258",
+        "phrase": "head and neck cancer",
+        "right": 70,
+        "trials": 72
+      },
+      {
+        "kept": false,
+        "mesh_id": "D006258",
+        "phrase": "carcinoma of the head and neck",
+        "right": 1,
+        "trials": 1
+      },
+      {
+        "kept": false,
+        "mesh_id": "D000077195",
+        "phrase": "head and neck squamous cell carcinoma",
+        "right": 46,
+        "trials": 51
+      },
+      {
+        "kept": false,
+        "mesh_id": "D000077195",
+        "phrase": "squamous cell carcinoma of the head and neck",
+        "right": 24,
+        "trials": 31
+      },
+      {
+        "kept": false,
+        "mesh_id": "D000077195",
+        "phrase": "hnscc",
+        "right": 36,
+        "trials": 38
+      },
+      {
+        "kept": false,
+        "mesh_id": "D000077195",
+        "phrase": "scchn",
+        "right": 17,
+        "trials": 24
+      },
+      {
+        "kept": false,
+        "mesh_id": "D000077274",
+        "phrase": "nasopharyngeal carcinoma",
+        "right": 3,
+        "trials": 3
+      },
+      {
+        "kept": false,
+        "mesh_id": "D013964",
+        "phrase": "thyroid cancer",
+        "right": 17,
+        "trials": 26
+      },
+      {
+        "kept": false,
+        "mesh_id": "D001932",
+        "phrase": "brain tumor",
+        "right": 15,
+        "trials": 17
+      },
+      {
+        "kept": false,
+        "mesh_id": "D001932",
+        "phrase": "brain metastasis",
+        "right": 16,
+        "trials": 21
+      },
+      {
+        "kept": true,
+        "mesh_id": "D005909",
+        "phrase": "glioblastoma",
+        "right": 57,
+        "trials": 59
+      },
+      {
+        "kept": false,
+        "mesh_id": "D005910",
+        "phrase": "low grade glioma",
+        "right": 2,
+        "trials": 2
+      },
+      {
+        "kept": false,
+        "mesh_id": "D005910",
+        "phrase": "high grade glioma",
+        "right": 9,
+        "trials": 9
+      },
+      {
+        "kept": false,
+        "mesh_id": "D005910",
+        "phrase": "malignant glioma",
+        "right": 5,
+        "trials": 5
+      },
+      {
+        "kept": false,
+        "mesh_id": "D005910",
+        "phrase": "idh mutant glioma",
+        "right": 0,
+        "trials": 0
+      },
+      {
+        "kept": false,
+        "mesh_id": "D005910",
+        "phrase": "idh1 mutant glioma",
+        "right": 0,
+        "trials": 0
+      },
+      {
+        "kept": false,
+        "mesh_id": "D005910",
+        "phrase": "idh2 mutant glioma",
+        "right": 0,
+        "trials": 0
+      },
+      {
+        "kept": false,
+        "mesh_id": "D005910",
+        "phrase": "brainstem glioma",
+        "right": 0,
+        "trials": 0
+      },
+      {
+        "kept": false,
+        "mesh_id": "D000080443",
+        "phrase": "diffuse intrinsic pontine glioma",
+        "right": 3,
+        "trials": 5
+      },
+      {
+        "kept": false,
+        "mesh_id": "D008577",
+        "phrase": "meningioma",
+        "right": 0,
+        "trials": 0
+      },
+      {
+        "kept": false,
+        "mesh_id": "D008527",
+        "phrase": "medulloblastoma",
+        "right": 9,
+        "trials": 9
+      },
+      {
+        "kept": false,
+        "mesh_id": "D009447",
+        "phrase": "neuroblastoma",
+        "right": 18,
+        "trials": 18
+      },
+      {
+        "kept": false,
+        "mesh_id": "D012509",
+        "phrase": "sarcoma",
+        "right": 33,
+        "trials": 38
+      },
+      {
+        "kept": true,
+        "mesh_id": "D012509",
+        "phrase": "soft tissue sarcoma",
+        "right": 28,
+        "trials": 29
+      },
+      {
+        "kept": false,
+        "mesh_id": "D012516",
+        "phrase": "osteosarcoma",
+        "right": 7,
+        "trials": 9
+      },
+      {
+        "kept": false,
+        "mesh_id": "D012512",
+        "phrase": "ewing sarcoma",
+        "right": 8,
+        "trials": 8
+      },
+      {
+        "kept": false,
+        "mesh_id": "D012208",
+        "phrase": "rhabdomyosarcoma",
+        "right": 8,
+        "trials": 8
+      },
+      {
+        "kept": false,
+        "mesh_id": "D007890",
+        "phrase": "leiomyosarcoma",
+        "right": 6,
+        "trials": 6
+      },
+      {
+        "kept": false,
+        "mesh_id": "D002813",
+        "phrase": "chondrosarcoma",
+        "right": 3,
+        "trials": 7
+      },
+      {
+        "kept": false,
+        "mesh_id": "D046152",
+        "phrase": "gastrointestinal stromal tumor",
+        "right": 14,
+        "trials": 16
+      },
+      {
+        "kept": false,
+        "mesh_id": "D046152",
+        "phrase": "gist",
+        "right": 14,
+        "trials": 17
+      },
+      {
+        "kept": true,
+        "mesh_id": "D008654",
+        "phrase": "mesothelioma",
+        "right": 20,
+        "trials": 20
+      },
+      {
+        "kept": false,
+        "mesh_id": "D000086002",
+        "phrase": "malignant pleural mesothelioma",
+        "right": 4,
+        "trials": 5
+      },
+      {
+        "kept": false,
+        "mesh_id": "D000086002",
+        "phrase": "pleural mesothelioma",
+        "right": 3,
+        "trials": 3
+      },
+      {
+        "kept": false,
+        "mesh_id": "D000086002",
+        "phrase": "mpm",
+        "right": 1,
+        "trials": 2
+      },
+      {
+        "kept": false,
+        "mesh_id": "D018358",
+        "phrase": "neuroendocrine tumor",
+        "right": 25,
+        "trials": 31
+      },
+      {
+        "kept": false,
+        "mesh_id": "D018358",
+        "phrase": "neuroendocrine neoplasm",
+        "right": 2,
+        "trials": 3
+      },
+      {
+        "kept": false,
+        "mesh_id": "D018278",
+        "phrase": "neuroendocrine carcinoma",
+        "right": 3,
+        "trials": 5
+      },
+      {
+        "kept": false,
+        "mesh_id": "D009382",
+        "phrase": "unknown primary",
+        "right": 1,
+        "trials": 1
+      },
+      {
+        "kept": true,
+        "mesh_id": "D007938",
+        "phrase": "leukemia",
+        "right": 123,
+        "trials": 126
+      },
+      {
+        "kept": false,
+        "mesh_id": "D007938",
+        "phrase": "leukaemia",
+        "right": 3,
+        "trials": 4
+      },
+      {
+        "kept": false,
+        "mesh_id": "D007938",
+        "phrase": "acute leukemia",
+        "right": 7,
+        "trials": 8
+      },
+      {
+        "kept": true,
+        "mesh_id": "D015470",
+        "phrase": "acute myeloid leukemia",
+        "right": 115,
+        "trials": 118
+      },
+      {
+        "kept": false,
+        "mesh_id": "D015470",
+        "phrase": "acute myeloid leukaemia",
+        "right": 7,
+        "trials": 7
+      },
+      {
+        "kept": true,
+        "mesh_id": "D015470",
+        "phrase": "aml",
+        "right": 93,
+        "trials": 94
+      },
+      {
+        "kept": false,
+        "mesh_id": "D054198",
+        "phrase": "acute lymphoblastic leukemia",
+        "right": 33,
+        "trials": 39
+      },
+      {
+        "kept": false,
+        "mesh_id": "D054198",
+        "phrase": "acute lymphoblastic leukaemia",
+        "right": 0,
+        "trials": 1
+      },
+      {
+        "kept": false,
+        "mesh_id": "D054198",
+        "phrase": "acute lymphocytic leukemia",
+        "right": 1,
+        "trials": 1
+      },
+      {
+        "kept": false,
+        "mesh_id": "D054198",
+        "phrase": "lymphoblastic leukemia",
+        "right": 12,
+        "trials": 12
+      },
+      {
+        "kept": false,
+        "mesh_id": "D054198",
+        "phrase": "lymphoblastic lymphoma",
+        "right": 5,
+        "trials": 5
+      },
+      {
+        "kept": false,
+        "mesh_id": "D054198",
+        "phrase": "b all",
+        "right": 5,
+        "trials": 6
+      },
+      {
+        "kept": false,
+        "mesh_id": "D054198",
+        "phrase": "t all",
+        "right": 1,
+        "trials": 1
+      },
+      {
+        "kept": false,
+        "mesh_id": "D054198",
+        "phrase": "b cell all",
+        "right": 1,
+        "trials": 2
+      },
+      {
+        "kept": false,
+        "mesh_id": "D054198",
+        "phrase": "t cell all",
+        "right": 0,
+        "trials": 0
+      },
+      {
+        "kept": false,
+        "mesh_id": "D007938",
+        "phrase": "philadelphia chromosome",
+        "right": 10,
+        "trials": 10
+      },
+      {
+        "kept": false,
+        "mesh_id": "D007938",
+        "phrase": "bcr abl",
+        "right": 7,
+        "trials": 7
+      },
+      {
+        "kept": false,
+        "mesh_id": "D007938",
+        "phrase": "bcr abl1",
+        "right": 0,
+        "trials": 0
+      },
+      {
+        "kept": false,
+        "mesh_id": "D054198",
+        "phrase": "cd19 positive all",
+        "right": 0,
+        "trials": 0
+      },
+      {
+        "kept": false,
+        "mesh_id": "D007945",
+        "phrase": "lymphoid leukemia",
+        "right": 5,
+        "trials": 5
+      },
+      {
+        "kept": true,
+        "mesh_id": "D015451",
+        "phrase": "chronic lymphocytic leukemia",
+        "right": 70,
+        "trials": 70
+      },
+      {
+        "kept": false,
+        "mesh_id": "D015451",
+        "phrase": "chronic lymphocytic leukaemia",
+        "right": 1,
+        "trials": 1
+      },
+      {
+        "kept": true,
+        "mesh_id": "D015451",
+        "phrase": "small lymphocytic lymphoma",
+        "right": 32,
+        "trials": 32
+      },
+      {
+        "kept": true,
+        "mesh_id": "D015451",
+        "phrase": "sll",
+        "right": 21,
+        "trials": 22
+      },
+      {
+        "kept": true,
+        "mesh_id": "D015451",
+        "phrase": "cll",
+        "right": 42,
+        "trials": 44
+      },
+      {
+        "kept": true,
+        "mesh_id": "D015464",
+        "phrase": "chronic myeloid leukemia",
+        "right": 22,
+        "trials": 22
+      },
+      {
+        "kept": false,
+        "mesh_id": "D015464",
+        "phrase": "chronic myeloid leukaemia",
+        "right": 0,
+        "trials": 1
+      },
+      {
+        "kept": false,
+        "mesh_id": "D015464",
+        "phrase": "chronic myelogenous leukemia",
+        "right": 13,
+        "trials": 13
+      },
+      {
+        "kept": false,
+        "mesh_id": "D015464",
+        "phrase": "chronic myeloblastic leukaemia",
+        "right": 0,
+        "trials": 0
+      },
+      {
+        "kept": false,
+        "mesh_id": "D015464",
+        "phrase": "cml",
+        "right": 21,
+        "trials": 23
+      },
+      {
+        "kept": false,
+        "mesh_id": "D015477",
+        "phrase": "cmml",
+        "right": 13,
+        "trials": 16
+      },
+      {
+        "kept": true,
+        "mesh_id": "D008223",
+        "phrase": "lymphoma",
+        "right": 151,
+        "trials": 156
+      },
+      {
+        "kept": true,
+        "mesh_id": "D008228",
+        "phrase": "non hodgkin lymphoma",
+        "right": 78,
+        "trials": 79
+      },
+      {
+        "kept": true,
+        "mesh_id": "D008228",
+        "phrase": "non hodgkin s lymphoma",
+        "right": 40,
+        "trials": 40
+      },
+      {
+        "kept": false,
+        "mesh_id": "D008228",
+        "phrase": "non hodgkin s disease",
+        "right": 0,
+        "trials": 0
+      },
+      {
+        "kept": true,
+        "mesh_id": "D008228",
+        "phrase": "nhl",
+        "right": 39,
+        "trials": 40
+      },
+      {
+        "kept": false,
+        "mesh_id": "D006689",
+        "phrase": "hodgkin lymphoma",
+        "right": 14,
+        "trials": 17
+      },
+      {
+        "kept": false,
+        "mesh_id": "D006689",
+        "phrase": "hodgkin s lymphoma",
+        "right": 5,
+        "trials": 5
+      },
+      {
+        "kept": false,
+        "mesh_id": "D006689",
+        "phrase": "classical hodgkin",
+        "right": 7,
+        "trials": 9
+      },
+      {
+        "kept": true,
+        "mesh_id": "D016393",
+        "phrase": "b cell lymphoma",
+        "right": 21,
+        "trials": 21
+      },
+      {
+        "kept": false,
+        "mesh_id": "D016403",
+        "phrase": "large b cell lymphoma",
+        "right": 4,
+        "trials": 7
+      },
+      {
+        "kept": false,
+        "mesh_id": "D016403",
+        "phrase": "diffuse large b cell lymphoma",
+        "right": 81,
+        "trials": 86
+      },
+      {
+        "kept": false,
+        "mesh_id": "D016403",
+        "phrase": "diffuse b cell lymphoma",
+        "right": 0,
+        "trials": 0
+      },
+      {
+        "kept": false,
+        "mesh_id": "D016403",
+        "phrase": "dlbcl",
+        "right": 50,
+        "trials": 63
+      },
+      {
+        "kept": false,
+        "mesh_id": "D008224",
+        "phrase": "follicular lymphoma",
+        "right": 50,
+        "trials": 55
+      },
+      {
+        "kept": true,
+        "mesh_id": "D020522",
+        "phrase": "mantle cell lymphoma",
+        "right": 31,
+        "trials": 31
+      },
+      {
+        "kept": true,
+        "mesh_id": "D018442",
+        "phrase": "marginal zone lymphoma",
+        "right": 20,
+        "trials": 21
+      },
+      {
+        "kept": true,
+        "mesh_id": "D016399",
+        "phrase": "t cell lymphoma",
+        "right": 24,
+        "trials": 25
+      },
+      {
+        "kept": false,
+        "mesh_id": "D016411",
+        "phrase": "ptcl",
+        "right": 9,
+        "trials": 11
+      },
+      {
+        "kept": false,
+        "mesh_id": "D016410",
+        "phrase": "ctcl",
+        "right": 6,
+        "trials": 7
+      },
+      {
+        "kept": false,
+        "mesh_id": "D000099067",
+        "phrase": "blastic plasmacytoid dendritic cell neoplasm",
+        "right": 1,
+        "trials": 1
+      },
+      {
+        "kept": false,
+        "mesh_id": "D000099067",
+        "phrase": "bpdcn",
+        "right": 1,
+        "trials": 1
+      },
+      {
+        "kept": false,
+        "mesh_id": "D016403",
+        "phrase": "richter s transformation",
+        "right": 0,
+        "trials": 0
+      },
+      {
+        "kept": false,
+        "mesh_id": "D016403",
+        "phrase": "richter transformation",
+        "right": 0,
+        "trials": 1
+      },
+      {
+        "kept": false,
+        "mesh_id": "D016403",
+        "phrase": "richter s syndrome",
+        "right": 0,
+        "trials": 1
+      },
+      {
+        "kept": false,
+        "mesh_id": "D016403",
+        "phrase": "richter syndrome",
+        "right": 1,
+        "trials": 1
+      },
+      {
+        "kept": false,
+        "mesh_id": "D016393",
+        "phrase": "b cell malignancy",
+        "right": 10,
+        "trials": 14
+      },
+      {
+        "kept": false,
+        "mesh_id": "D019337",
+        "phrase": "hematologic malignancy",
+        "right": 13,
+        "trials": 17
+      },
+      {
+        "kept": false,
+        "mesh_id": "D019337",
+        "phrase": "hematological malignancy",
+        "right": 14,
+        "trials": 16
+      },
+      {
+        "kept": false,
+        "mesh_id": "D019337",
+        "phrase": "haematological malignancy",
+        "right": 0,
+        "trials": 1
+      },
+      {
+        "kept": true,
+        "mesh_id": "D009101",
+        "phrase": "multiple myeloma",
+        "right": 177,
+        "trials": 180
+      },
+      {
+        "kept": false,
+        "mesh_id": "D009101",
+        "phrase": "myeloma",
+        "right": 19,
+        "trials": 19
+      },
+      {
+        "kept": false,
+        "mesh_id": "D000075122",
+        "phrase": "smoldering multiple myeloma",
+        "right": 2,
+        "trials": 4
+      },
+      {
+        "kept": false,
+        "mesh_id": "D009190",
+        "phrase": "myelodysplastic",
+        "right": 65,
+        "trials": 74
+      },
+      {
+        "kept": false,
+        "mesh_id": "D009190",
+        "phrase": "mds",
+        "right": 53,
+        "trials": 60
+      },
+      {
+        "kept": false,
+        "mesh_id": "D055728",
+        "phrase": "myelofibrosis",
+        "right": 35,
+        "trials": 37
+      },
+      {
+        "kept": false,
+        "mesh_id": "D009196",
+        "phrase": "myeloproliferative",
+        "right": 23,
+        "trials": 25
+      },
+      {
+        "kept": false,
+        "mesh_id": "D009196",
+        "phrase": "mpn",
+        "right": 5,
+        "trials": 7
+      },
+      {
+        "kept": false,
+        "mesh_id": "D000075363",
+        "phrase": "al amyloidosis",
+        "right": 8,
+        "trials": 8
+      },
+      {
+        "kept": false,
+        "mesh_id": "D000075363",
+        "phrase": "light chain amyloidosis",
+        "right": 4,
+        "trials": 4
+      }
+    ],
+    "kept": 48,
+    "phrases": 240,
+    "route_t": 470,
+    "transfer_check": {
+      "correct": 40,
+      "passed": true,
+      "read": 40
+    }
+  },
+  "exclusion_list": [
+    {
+      "nct_id": "NCT01024036",
+      "reason": "HIV/HHV-8-negative multicentric Castleman disease is a non-neoplastic lymphoproliferative disorder (WHO-HAEM5 tumour-like lesion; MeSH Castleman Disease lies outside C04), and prior lymphoma is excluded. It qualifies only through the root Neoplasms, from the keyword 'Tumor'.",
+      "route": "indexed"
+    },
+    {
+      "nct_id": "NCT01163253",
+      "reason": "Open-label tofacitinib extension in moderate-to-severe plaque psoriasis. 'Lymphoma, Follicular' is an automatic mis-mapping: no condition, keyword or eligibility criterion concerns lymphoma.",
+      "route": "indexed"
+    },
+    {
+      "nct_id": "NCT01241591",
+      "reason": "Phase 3 tofacitinib versus etanercept in moderate-to-severe plaque psoriasis. 'Lymphoma, Follicular' is an automatic mis-mapping; neither the disease nor the population involves lymphoma.",
+      "route": "indexed"
+    },
+    {
+      "nct_id": "NCT01294644",
+      "reason": "Deoxycholic acid injection for submental fat in healthy volunteers (BMI 30 or less, cervical adenopathy excluded). 'Lymphoma, Follicular' is an automatic mis-mapping of the only condition, 'Moderate or Severe Submental Fullness'.",
+      "route": "indexed"
+    },
+    {
+      "nct_id": "NCT01305577",
+      "reason": "Deoxycholic acid injection for submental fat in healthy volunteers (BMI 30 or less, cervical adenopathy excluded). 'Lymphoma, Follicular' is an automatic mis-mapping of the only condition, 'Moderate or Severe Submental Fullness'.",
+      "route": "indexed"
+    },
+    {
+      "nct_id": "NCT01416181",
+      "reason": "Natalizumab in secondary progressive multiple sclerosis; a history of malignancy is an exclusion criterion. 'Neoplasm Metastasis' is an automatic mis-mapping, apparently of 'secondary'.",
+      "route": "indexed"
+    },
+    {
+      "nct_id": "NCT01512173",
+      "reason": "Topical propranolol for infantile haemangioma in infants. Hemangioma and Hemangioma, Capillary never qualify by design; the trial qualifies only through the root Neoplasms, taken from generic keywords such as 'neoplasm'.",
+      "route": "indexed"
+    },
+    {
+      "nct_id": "NCT01548170",
+      "reason": "Sunitinib-ketoconazole pharmacokinetic interaction study in 12 healthy male volunteers aged 18-35. 'Cancer' is only the drug's intended use; no patient with a neoplasm takes part, so it shows no oncology trial experience.",
+      "route": "indexed"
+    },
+    {
+      "nct_id": "NCT01691924",
+      "reason": "First-in-human single-dose study of an adenosine A2a antagonist in healthy male volunteers; the registered condition is Parkinson disease. Neoplasms comes only from the keyword 'Cancer' and describes neither disease nor population.",
+      "route": "indexed"
+    },
+    {
+      "nct_id": "NCT02111330",
+      "reason": "Multiple-dose safety and pharmacokinetic study of an adenosine A2a antagonist in healthy volunteers; the registered condition is Parkinson disease. Neoplasms comes only from the keyword 'Cancer' and describes neither disease nor population.",
+      "route": "indexed"
+    },
+    {
+      "nct_id": "NCT02256124",
+      "reason": "Lamotrigine for cognitive deficits in adolescents with NF1; no tumour is treated or measured and brain tumours are excluded. NF1 qualifies only through its neurofibroma lineage, so the oncology indication it confers is not what the trial studies.",
+      "route": "indexed"
+    },
+    {
+      "nct_id": "NCT02835391",
+      "reason": "Haemostatic device versus usual care during any gynaecological procedure; 'Cancer' is one of five listed indications, with no cancer-specific eligibility or stratum. The trial studies surgical bleeding, and fibroids (Leiomyoma) never qualify.",
+      "route": "indexed"
+    },
+    {
+      "nct_id": "NCT03736967",
+      "reason": "REGN3500 with or without dupilumab in moderate-to-severe atopic dermatitis. 'Lymphoma, Follicular' is an automatic mis-mapping (keywords 'Moderate', 'Severe'); no lymphoma in disease or population.",
+      "route": "indexed"
+    },
+    {
+      "nct_id": "NCT03738423",
+      "reason": "REGN3500 dose-ranging study in moderate-to-severe atopic dermatitis. 'Lymphoma, Follicular' is an automatic mis-mapping (keywords 'Moderate', 'Severe'); no lymphoma in disease or population.",
+      "route": "indexed"
+    },
+    {
+      "nct_id": "NCT03774082",
+      "reason": "Ruxolitinib for moderate-to-severe chronic GvHD in children after allogeneic transplant. 'Lymphoma, Follicular' is an automatic mis-mapping; GvHD is a transplant complication and follicular lymphoma is neither the disease nor the population.",
+      "route": "indexed"
+    },
+    {
+      "nct_id": "NCT03872401",
+      "reason": "Evolocumab cardiovascular-outcomes trial in high-risk adults without prior myocardial infarction or stroke. 'Multiple Endocrine Neoplasia Type 1' is an automatic mis-mapping of the keyword '(men)'.",
+      "route": "indexed"
+    },
+    {
+      "nct_id": "NCT04358406",
+      "reason": "Recombinant plasma gelsolin for severe COVID-19 pneumonia; recent systemic cancer treatment is an exclusion. 'Lymphoma, Follicular' is an automatic mis-mapping.",
+      "route": "indexed"
+    },
+    {
+      "nct_id": "NCT04934670",
+      "reason": "T-Guard versus ruxolitinib for grade III-IV steroid-refractory acute GvHD; relapsed or persistent malignancy is excluded. 'Lymphoma, Follicular' is an automatic mis-mapping, apparently of the grade keywords.",
+      "route": "indexed"
+    },
+    {
+      "nct_id": "NCT05560412",
+      "reason": "Zein nanoparticles for glycaemic control in adults with prediabetes and overweight. 'Adult ALL' means all adults, not acute lymphoblastic leukaemia; the qualifying term is a mis-mapping.",
+      "route": "indexed"
+    },
+    {
+      "nct_id": "NCT05711602",
+      "reason": "Pilates programme for people aged 60 or over with type 2 diabetes. 'Adult ALL' means all adults, not acute lymphoblastic leukaemia; the qualifying term is a mis-mapping.",
+      "route": "indexed"
+    },
+    {
+      "nct_id": "NCT05849792",
+      "reason": "Internet-based physical activity for adults with mild or moderate depression. 'Adult ALL' means all adults, not acute lymphoblastic leukaemia; the qualifying term is a mis-mapping.",
+      "route": "indexed"
+    },
+    {
+      "nct_id": "NCT05902585",
+      "reason": "Virtual reality during venipuncture in healthy children aged 7-12. 'Pediatric ALL' means all children, not acute lymphoblastic leukaemia; the qualifying term is a mis-mapping.",
+      "route": "indexed"
+    },
+    {
+      "nct_id": "NCT05921916",
+      "reason": "First-in-human single- and multiple-ascending-dose study of a PPAR-gamma partial agonist in healthy young volunteers. 'Cancer' is only the compound's intended use; no patient with a neoplasm takes part.",
+      "route": "indexed"
+    },
+    {
+      "nct_id": "NCT05962606",
+      "reason": "C5a-neutralising aptamer in severe community-acquired pneumonia in intensive care; active malignancy is excluded. 'Lymphoma, Follicular' is an automatic mis-mapping.",
+      "route": "indexed"
+    },
+    {
+      "nct_id": "NCT06026683",
+      "reason": "Conduction-system versus right-ventricular apical pacing in high-degree atrioventricular block; active cancer treatment is excluded. 'Neoplasm Metastasis' is an automatic mis-mapping, apparently of 'Second and Third Degree'.",
+      "route": "indexed"
+    },
+    {
+      "nct_id": "NCT06060431",
+      "reason": "Pain science education for school pupils aged 11-13. 'Pediatric ALL' means all children, not acute lymphoblastic leukaemia; the qualifying term is a mis-mapping.",
+      "route": "indexed"
+    },
+    {
+      "nct_id": "NCT06080542",
+      "reason": "Aerobic versus high-intensity interval exercise and glycaemia in men with type 1 diabetes. 'Multiple Endocrine Neoplasia Type 1' is an automatic mis-mapping of the keyword 'men'.",
+      "route": "indexed"
+    },
+    {
+      "nct_id": "NCT06135415",
+      "reason": "Tirbanibulin ointment for actinic keratosis; invasive skin cancer in the field is excluded. Actinic keratosis is filed only under Precancerous Conditions (C04.834), left out by design, and qualifies here only through the keyword 'Neoplasms'.",
+      "route": "indexed"
+    },
+    {
+      "nct_id": "NCT06489236",
+      "reason": "Vaccine-hesitancy training for paediatric nurses and paediatricians in primary care. 'Pediatric ALL' is not acute lymphoblastic leukaemia; the qualifying term is a mis-mapping.",
+      "route": "indexed"
+    },
+    {
+      "nct_id": "NCT06716814",
+      "reason": "Roll-over access to efanesoctocog alfa for haemophilia A. 'Lymphoma, Follicular' is an automatic mis-mapping (condition 'Moderate or Severe'); there is no neoplasm in disease or population.",
+      "route": "indexed"
+    },
+    {
+      "nct_id": "NCT06752850",
+      "reason": "Efanesoctocog alfa prophylaxis and synovial hypertrophy in moderate or severe haemophilia A. 'Lymphoma, Follicular' is an automatic mis-mapping; there is no neoplasm in disease or population.",
+      "route": "indexed"
+    },
+    {
+      "nct_id": "NCT06856902",
+      "reason": "Disease-agnostic adherence-model validation across six therapeutic areas in several countries; oncology is one unspecified pilot group and the record does not show that Spanish sites enrolled cancer patients, yet keeping would credit every Spanish site.",
+      "route": "indexed"
+    }
+  ],
+  "extract_records": 3717,
+  "first_screen": [
+    {
+      "mesh_id": "D002289",
+      "name": "Carcinoma, Non-Small-Cell Lung",
+      "own_trials": 462
+    },
+    {
+      "mesh_id": "D001943",
+      "name": "Breast Neoplasms",
+      "own_trials": 402
+    },
+    {
+      "mesh_id": "D015179",
+      "name": "Colorectal Neoplasms",
+      "own_trials": 222
+    },
+    {
+      "mesh_id": "D008545",
+      "name": "Melanoma",
+      "own_trials": 181
+    },
+    {
+      "mesh_id": "D009101",
+      "name": "Multiple Myeloma",
+      "own_trials": 178
+    },
+    {
+      "mesh_id": "D010051",
+      "name": "Ovarian Neoplasms",
+      "own_trials": 136
+    },
+    {
+      "mesh_id": "D015470",
+      "name": "Leukemia, Myeloid, Acute",
+      "own_trials": 126
+    },
+    {
+      "mesh_id": "D011471",
+      "name": "Prostatic Neoplasms",
+      "own_trials": 114
+    }
+  ],
+  "first_screen_eligible": 223,
+  "flags": {
+    "by_flag": {
+      "R1": 24,
+      "R1 R2": 22,
+      "R2": 9
+    },
+    "excluded": [
+      "NCT01024036",
+      "NCT01163253",
+      "NCT01241591",
+      "NCT01294644",
+      "NCT01305577",
+      "NCT01416181",
+      "NCT01512173",
+      "NCT01548170",
+      "NCT01691924",
+      "NCT02111330",
+      "NCT02256124",
+      "NCT02835391",
+      "NCT03736967",
+      "NCT03738423",
+      "NCT03774082",
+      "NCT03872401",
+      "NCT04358406",
+      "NCT04934670",
+      "NCT05560412",
+      "NCT05711602",
+      "NCT05849792",
+      "NCT05902585",
+      "NCT05921916",
+      "NCT05962606",
+      "NCT06026683",
+      "NCT06060431",
+      "NCT06080542",
+      "NCT06135415",
+      "NCT06489236",
+      "NCT06716814",
+      "NCT06752850",
+      "NCT06856902"
+    ],
+    "flagged": 55,
+    "kept": [
+      "NCT01285466",
+      "NCT01483144",
+      "NCT01587040",
+      "NCT01836328",
+      "NCT02150928",
+      "NCT02312960",
+      "NCT02584933",
+      "NCT02613962",
+      "NCT03148418",
+      "NCT03197987",
+      "NCT03259763",
+      "NCT03649971",
+      "NCT03810755",
+      "NCT04019119",
+      "NCT04785547",
+      "NCT04924608",
+      "NCT05014360",
+      "NCT05101148",
+      "NCT05131113",
+      "NCT05309668",
+      "NCT05424055",
+      "NCT05662397",
+      "NCT05694013"
+    ]
+  },
+  "indexed": 3247,
+  "not_offered": {
+    "catalogue": [
+      "C536928",
+      "C565054",
+      "D009369"
+    ],
+    "first_screen": [
+      "D018761",
+      "D018813"
+    ]
+  },
+  "oncology_rule": {
+    "left_out": 73,
+    "left_out_trials": [
+      {
+        "nct_id": "NCT01056341",
+        "own_terms": [
+          "Hemangioma, Capillary"
+        ]
+      },
+      {
+        "nct_id": "NCT01156857",
+        "own_terms": [
+          "Leiomyoma"
+        ]
+      },
+      {
+        "nct_id": "NCT01229436",
+        "own_terms": [
+          "Dupuytren Contracture"
+        ]
+      },
+      {
+        "nct_id": "NCT01252069",
+        "own_terms": [
+          "Leiomyoma"
+        ]
+      },
+      {
+        "nct_id": "NCT01377922",
+        "own_terms": [
+          "Lambert-Eaton Myasthenic Syndrome"
+        ]
+      },
+      {
+        "nct_id": "NCT01419769",
+        "own_terms": [
+          "Pancreatic Pseudocyst"
+        ]
+      },
+      {
+        "nct_id": "NCT01566474",
+        "own_terms": [
+          "Barrett Esophagus"
+        ]
+      },
+      {
+        "nct_id": "NCT01642472",
+        "own_terms": [
+          "Leiomyoma"
+        ]
+      },
+      {
+        "nct_id": "NCT01821391",
+        "own_terms": [
+          "Keratosis, Actinic"
+        ]
+      },
+      {
+        "nct_id": "NCT01892345",
+        "own_terms": [
+          "Neuromyelitis Optica",
+          "Myelitis, Transverse",
+          "Optic Neuritis",
+          "Recurrence",
+          "Demyelinating Diseases"
+        ]
+      },
+      {
+        "nct_id": "NCT01997229",
+        "own_terms": [
+          "Myasthenia Gravis"
+        ]
+      },
+      {
+        "nct_id": "NCT02003144",
+        "own_terms": [
+          "Neuromyelitis Optica",
+          "Myelitis, Transverse",
+          "Optic Neuritis",
+          "Recurrence",
+          "Demyelinating Diseases"
+        ]
+      },
+      {
+        "nct_id": "NCT02131662",
+        "own_terms": [
+          "Leiomyoma"
+        ]
+      },
+      {
+        "nct_id": "NCT02261896",
+        "own_terms": [
+          "Cysts",
+          "Pancreatic Cyst"
+        ]
+      },
+      {
+        "nct_id": "NCT02301624",
+        "own_terms": [
+          "Myasthenia Gravis"
+        ]
+      },
+      {
+        "nct_id": "NCT02425878",
+        "own_terms": [
+          "Leiomyoma"
+        ]
+      },
+      {
+        "nct_id": "NCT02460445",
+        "own_terms": [
+          "Hyperandrogenism",
+          "Metabolic Syndrome",
+          "Polycystic Ovary Syndrome",
+          "Insulin Resistance",
+          "Primary Dysautonomias"
+        ]
+      },
+      {
+        "nct_id": "NCT02465814",
+        "own_terms": [
+          "Leiomyoma",
+          "Menorrhagia"
+        ]
+      },
+      {
+        "nct_id": "NCT02544763",
+        "own_terms": [
+          "Tuberous Sclerosis",
+          "Seizures"
+        ]
+      },
+      {
+        "nct_id": "NCT02731287",
+        "own_terms": [
+          "Hemangioma"
+        ]
+      },
+      {
+        "nct_id": "NCT02785822",
+        "own_terms": [
+          "Polycystic Ovary Syndrome",
+          "Helping Behavior"
+        ]
+      },
+      {
+        "nct_id": "NCT02962414",
+        "own_terms": [
+          "Tuberous Sclerosis",
+          "Seizures"
+        ]
+      },
+      {
+        "nct_id": "NCT02965573",
+        "own_terms": [
+          "Myasthenia Gravis"
+        ]
+      },
+      {
+        "nct_id": "NCT03052751",
+        "own_terms": [
+          "Myasthenia Gravis"
+        ]
+      },
+      {
+        "nct_id": "NCT03185013",
+        "own_terms": [
+          "Uterine Cervical Dysplasia",
+          "Squamous Intraepithelial Lesions"
+        ]
+      },
+      {
+        "nct_id": "NCT03240523",
+        "own_terms": [
+          "Leiomyoma"
+        ]
+      },
+      {
+        "nct_id": "NCT03442985",
+        "own_terms": [
+          "Exostoses, Multiple Hereditary",
+          "Osteochondroma"
+        ]
+      },
+      {
+        "nct_id": "NCT03495089",
+        "own_terms": [
+          "Diabetic Neuropathies",
+          "Diabetes Mellitus, Type 2",
+          "Hamartoma Syndrome, Multiple"
+        ]
+      },
+      {
+        "nct_id": "NCT03650452",
+        "own_terms": [
+          "Epilepsy",
+          "Epilepsies, Myoclonic",
+          "Lennox Gastaut Syndrome",
+          "Brain Diseases",
+          "Central Nervous System Diseases",
+          "Tuberous Sclerosis",
+          "CDKL5 deficiency disorder",
+          "Hypoxia-Ischemia, Brain",
+          "Spasms, Infantile",
+          "Malformations of Cortical Development",
+          "Seizures",
+          "Nervous System Diseases"
+        ]
+      },
+      {
+        "nct_id": "NCT03697109",
+        "own_terms": [
+          "Cushing Syndrome",
+          "Pituitary ACTH Hypersecretion",
+          "ACTH Syndrome, Ectopic",
+          "Diabetes Mellitus, Type 2",
+          "Hypertension"
+        ]
+      },
+      {
+        "nct_id": "NCT03721978",
+        "own_terms": [
+          "Uterine Cervical Dysplasia",
+          "Squamous Intraepithelial Lesions"
+        ]
+      },
+      {
+        "nct_id": "NCT03772587",
+        "own_terms": [
+          "Myasthenia Gravis"
+        ]
+      },
+      {
+        "nct_id": "NCT03826628",
+        "own_terms": [
+          "Tuberous Sclerosis"
+        ]
+      },
+      {
+        "nct_id": "NCT03896295",
+        "own_terms": [
+          "Myasthenia Gravis"
+        ]
+      },
+      {
+        "nct_id": "NCT03920293",
+        "own_terms": [
+          "Myasthenia Gravis"
+        ]
+      },
+      {
+        "nct_id": "NCT03971422",
+        "own_terms": [
+          "Myasthenia Gravis"
+        ]
+      },
+      {
+        "nct_id": "NCT04115293",
+        "own_terms": [
+          "Myasthenia Gravis"
+        ]
+      },
+      {
+        "nct_id": "NCT04124965",
+        "own_terms": [
+          "Myasthenia Gravis"
+        ]
+      },
+      {
+        "nct_id": "NCT04155424",
+        "own_terms": [
+          "Neuromyelitis Optica",
+          "Myelitis, Transverse",
+          "Optic Neuritis",
+          "Recurrence",
+          "Demyelinating Diseases"
+        ]
+      },
+      {
+        "nct_id": "NCT04159805",
+        "own_terms": [
+          "Myasthenia Gravis"
+        ]
+      },
+      {
+        "nct_id": "NCT04161274",
+        "own_terms": [
+          "Wounds and Injuries",
+          "Fibroma",
+          "Skin Diseases"
+        ]
+      },
+      {
+        "nct_id": "NCT04201262",
+        "own_terms": [
+          "Neuromyelitis Optica",
+          "Myelitis, Transverse",
+          "Optic Neuritis",
+          "Recurrence",
+          "Demyelinating Diseases"
+        ]
+      },
+      {
+        "nct_id": "NCT04225871",
+        "own_terms": [
+          "Myasthenia Gravis"
+        ]
+      },
+      {
+        "nct_id": "NCT04308590",
+        "own_terms": [
+          "Cushing Syndrome",
+          "ACTH Syndrome, Ectopic",
+          "Diabetes Mellitus, Type 2",
+          "Hypertension"
+        ]
+      },
+      {
+        "nct_id": "NCT04485104",
+        "own_terms": [
+          "Epilepsy",
+          "Seizures",
+          "Spasms, Infantile",
+          "Tuberous Sclerosis",
+          "Tuberous Sclerosis 1",
+          "Tuberous Sclerosis 2",
+          "Lennox Gastaut Syndrome",
+          "Epilepsies, Myoclonic"
+        ]
+      },
+      {
+        "nct_id": "NCT04524273",
+        "own_terms": [
+          "Myasthenia Gravis"
+        ]
+      },
+      {
+        "nct_id": "NCT04650854",
+        "own_terms": [
+          "Myasthenia Gravis"
+        ]
+      },
+      {
+        "nct_id": "NCT04669704",
+        "own_terms": [
+          "Soft Tissue Injuries",
+          "Wrist Fractures",
+          "Carpal Tunnel Syndrome",
+          "Dupuytren Contracture"
+        ]
+      },
+      {
+        "nct_id": "NCT04670393",
+        "own_terms": [
+          "Infertility, Female",
+          "Polycystic Ovary Syndrome"
+        ]
+      },
+      {
+        "nct_id": "NCT04735432",
+        "own_terms": [
+          "Myasthenia Gravis"
+        ]
+      },
+      {
+        "nct_id": "NCT04818671",
+        "own_terms": [
+          "Myasthenia Gravis"
+        ]
+      },
+      {
+        "nct_id": "NCT04833894",
+        "own_terms": [
+          "Myasthenia Gravis"
+        ]
+      },
+      {
+        "nct_id": "NCT04875026",
+        "own_terms": [
+          "Keratosis, Actinic"
+        ]
+      },
+      {
+        "nct_id": "NCT04963270",
+        "own_terms": [
+          "Myasthenia Gravis"
+        ]
+      },
+      {
+        "nct_id": "NCT04980495",
+        "own_terms": [
+          "Myasthenia Gravis"
+        ]
+      },
+      {
+        "nct_id": "NCT05059327",
+        "own_terms": [
+          "Tuberous Sclerosis",
+          "Seizures"
+        ]
+      },
+      {
+        "nct_id": "NCT05070858",
+        "own_terms": [
+          "Myasthenia Gravis"
+        ]
+      },
+      {
+        "nct_id": "NCT05132569",
+        "own_terms": [
+          "Myasthenia Gravis"
+        ]
+      },
+      {
+        "nct_id": "NCT05218096",
+        "own_terms": [
+          "Myasthenia Gravis"
+        ]
+      },
+      {
+        "nct_id": "NCT05323734",
+        "own_terms": [
+          "Tuberous Sclerosis"
+        ]
+      },
+      {
+        "nct_id": "NCT05340634",
+        "own_terms": [
+          "Polycystic Ovary Syndrome"
+        ]
+      },
+      {
+        "nct_id": "NCT05387525",
+        "own_terms": [
+          "Keratosis, Actinic"
+        ]
+      },
+      {
+        "nct_id": "NCT05403541",
+        "own_terms": [
+          "Myasthenia Gravis"
+        ]
+      },
+      {
+        "nct_id": "NCT05404243",
+        "own_terms": [
+          "Pilonidal Sinus"
+        ]
+      },
+      {
+        "nct_id": "NCT05556096",
+        "own_terms": [
+          "Myasthenia Gravis"
+        ]
+      },
+      {
+        "nct_id": "NCT05604170",
+        "own_terms": [
+          "Tuberous Sclerosis"
+        ]
+      },
+      {
+        "nct_id": "NCT05681715",
+        "own_terms": [
+          "Myasthenia Gravis"
+        ]
+      },
+      {
+        "nct_id": "NCT05741294",
+        "own_terms": [
+          "Keratosis, Actinic",
+          "Keratosis"
+        ]
+      },
+      {
+        "nct_id": "NCT06298552",
+        "own_terms": [
+          "Myasthenia Gravis"
+        ]
+      },
+      {
+        "nct_id": "NCT06456580",
+        "own_terms": [
+          "Myasthenia Gravis"
+        ]
+      },
+      {
+        "nct_id": "NCT06558279",
+        "own_terms": [
+          "Myasthenia Gravis"
+        ]
+      },
+      {
+        "nct_id": "NCT06744920",
+        "own_terms": [
+          "Myasthenia Gravis"
+        ]
+      },
+      {
+        "nct_id": "NCT06799247",
+        "own_terms": [
+          "Myasthenia Gravis"
+        ]
+      }
+    ]
+  },
+  "product_trials": 3602
+}
