@@ -91,3 +91,12 @@ before the draw. Where this section differs from the order above, it prevails.
   digest (ADR-006, amended 2026-12-16).
 - **Version 3's files sit beside version 2's, never over them:** `data/v3/`,
   `data/manifests/v3/`, `models/v3/`, `data/sample_v3/` and `data/curation/`.
+
+## Amended 2026-12-16 — HUMAN-03 by automated proposal
+
+After the draw, the author decided that HUMAN-03's labels are an automated proposal that he
+reviews (ADR-006, amended after the draw). This replaces "without proposals", "the first 30
+timed" and "the author's own work" in the tables above. Two independent automated annotators
+labelled the 375 names, and a third settled the 16 they read differently
+([labels](../../reports/test_v3_labels.md)). The author reviewed all 375 labels and changed
+none ([review](../../reports/test_v3_review.md)). Phase 330 reports how the labels were made.

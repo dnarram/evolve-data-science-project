@@ -38,12 +38,15 @@ ROOT = Path(__file__).resolve().parents[1]
 SEEN = ROOT / "data" / "annotations" / "test_v3_seen.csv"
 REVIEWS = ROOT / "data" / "reviews"
 LOCAL = ("2026-12-15", "2026-12-16", "human-01")
-# Outputs of this phase are not texts in which a name was seen during design.
+# Outputs of this phase, and the labels given to the drawn names after the draw (HUMAN-03),
+# are not texts in which a name was seen during design.
 NOT_READ = {
     "data/annotations/test_v3_seen.csv",
     "data/annotations/test_v3_template.csv",
     "reports/test_v3_draw.json",
     "reports/test_v3_draw.md",
+    "data/annotations/test_v3_proposal.csv",
+    "data/annotations/test_v3_annotated.csv",
 }
 
 

@@ -5,8 +5,9 @@
 > that he reviews (ADR-006, amended after the draw). Two independent automated annotators
 > follow this guide; a third resolves their disagreements. The result is
 > `test_v3_proposal.csv`. The author then accepts or corrects every label in
-> `test_v3_annotated.csv`. The sections below on working without proposals and on timing
-> describe the design that this decision replaced.
+> `test_v3_annotated.csv`: on 2026-12-16 he reviewed all 375 and changed none
+> ([review](../../reports/test_v3_review.md)). The sections below on working without
+> proposals and on timing describe the design that this decision replaced.
 
 You decide, for each facility name drawn from version 3's extract, **which physical site it
 refers to**. These labels are the ground truth of version 3's single evaluation (phase 330).
