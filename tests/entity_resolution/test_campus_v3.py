@@ -159,3 +159,17 @@ def test_the_rules_file_is_read_and_checked(tmp_path: Path) -> None:
             read_campus_rules(_rules_file(tmp_path, **changes))
     draft = _rules_file(tmp_path, approved_by="", approved_on="")
     assert read_campus_rules(draft, require_approval=False)[0].rule == "vhio"
+
+
+def test_the_committed_rules_are_approved_and_bound_version_2s_tokens() -> None:
+    from siteforge.entity_resolution.campus_aliases import load_campus_dictionary
+
+    root = Path(__file__).resolve().parents[2]
+    rules = read_campus_rules(root / "data" / "curation" / "campus_rules_v3.csv")
+    version_2 = load_campus_dictionary(root / "data" / "annotations" / "campus_dictionary.csv")
+    assert {rule.migrates for rule in rules if rule.migrates} == set(version_2)
+    assert all(
+        rule.anchor_phrases or rule.anchor_municipalities or rule.anchor_postal
+        for rule in rules
+        if rule.network
+    )
