@@ -14,10 +14,11 @@ Nothing proposes a label: the template holds only what the registry gives.
 
 ## Reviewing the proposal (the author)
 
-1. Copy the proposal once, without overwriting an existing copy:
+1. Make your copy of the proposal once. It is never overwritten, and it is written with
+   semicolons, which a spreadsheet set to Spanish opens in columns:
 
    ```bash
-   cp -n data/annotations/test_v3_proposal.csv data/annotations/test_v3_annotated.csv
+   uv run python scripts/review_test_labels.py --prepare
    ```
 
 2. Read every row. The `note` says where each label came from: `agreed:` when both annotators

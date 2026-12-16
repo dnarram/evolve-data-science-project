@@ -1,6 +1,7 @@
 """Count the author's corrections of the proposed test labels, once (HUMAN-03, ADR-006).
 
 Usage:
+    uv run python scripts/review_test_labels.py --prepare  # make the copy to review, once
     uv run python scripts/review_test_labels.py            # check the copy and count, no record
     uv run python scripts/review_test_labels.py --record   # once the review is finished
 
@@ -12,6 +13,7 @@ labels the author kept and how many he changed, by stratum. Counts only. All log
 """
 
 import argparse
+import csv
 import sys
 from pathlib import Path
 
@@ -27,7 +29,18 @@ def main() -> None:
     """Check the author's copy, count his corrections, and record or compare."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--record", action="store_true", help="write the record; only once")
+    parser.add_argument("--prepare", action="store_true", help="copy the proposal to review")
     args = parser.parse_args()
+    if args.prepare:
+        copy = ANNOTATIONS / "test_v3_annotated.csv"
+        if copy.exists():
+            sys.exit(f"Refused: {copy} exists; it is never overwritten")
+        # Semicolons, with a byte-order mark: a spreadsheet set to Spanish opens it in columns.
+        read_annotation(ANNOTATIONS / "test_v3_proposal.csv").to_csv(
+            copy, sep=";", index=False, quoting=csv.QUOTE_ALL, encoding="utf-8-sig"
+        )
+        print(f"Wrote {copy}: open it in a spreadsheet and review every row")
+        return
     if args.record and RECORD.exists():
         sys.exit(f"Refused: {RECORD} exists; a record is written once (ADR-017)")
     template = read_annotation(ANNOTATIONS / "test_v3_template.csv")
