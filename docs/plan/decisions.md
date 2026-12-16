@@ -352,6 +352,32 @@ hand in `data/annotations/campus_dictionary.csv` (HUMAN-01), which clustering ap
   - Phrases are written as normalization v3 writes a name.
   - A draft may be read unapproved, for the author's decision; it is never recorded.
   - A name that two sites share counts as one unit per province (ADR-004).
+- **HUMAN-01, decided 2026-12-16.**
+  - *Who decided.* The author delegated the decisions to the project's automated lead review.
+    That review decided with an independent automated domain review; a first automated domain
+    review had drafted the rows. Each fact was checked on an official source, and the
+    approval column of every row says so.
+  - *The 18 rows of `data/curation/campus_rules_v3.csv`:*
+    - version 2's five rows, now bounded: vhio, idipaz, biocruces, campal and ciocc;
+    - three START units: Madrid-FJD, Barcelona and Rioja;
+    - nine hospitals' former names: Carlos Haya; the Complejo Hospitalario de Navarra, the
+      Hospital de Navarra and the Virgen del Camino; Virgen de la Salud in Toledo; Infanta
+      Cristina in Badajoz; Txagorritxu and Santiago Apóstol; Son Dureta; Hospital de
+      Sabadell; Juan Canalejo; and General Yagüe;
+    - one institute: INCLIVA.
+  - *Considered and left out.*
+    - Vigo's Xeral-Cíes: only the press documents the move.
+    - Clínica Puerta de Hierro: its names already hold the target phrase.
+    - Cáceres's San Pedro de Alcántara: no name holds the hospital's current name, so there
+      is no target.
+    - IMIBIC: a single row.
+  - *The target, made exact.* The target phrase is counted only over the names the row does
+    not move, so that a network's or an institute's own cluster cannot become the target.
+  - *An anchor that is an institute's own address.* IdiPAZ's (28046) and Biobizkaia's (48903)
+    postal codes are also their seats. A name that carries only that code goes to the core
+    hospital, even if the trial ran at a member hospital.
+  - *On the extract of 2026-12-15,* the rows move 246 names, with no conflict
+    (`reports/v3/campus_rules.md`).
 
 ---
 

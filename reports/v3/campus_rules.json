@@ -1,0 +1,375 @@
+{
+  "conflicts": 0,
+  "names_moved": 246,
+  "rules": {
+    "araba": {
+      "blocked": {
+        "anchor": 0,
+        "postal": 0,
+        "province": 0,
+        "unless": 0
+      },
+      "moves": {
+        "names": 5,
+        "rows": 15,
+        "rows_by_province": {
+          "01": 15
+        }
+      },
+      "network": "",
+      "target": "araba",
+      "target_province": "01"
+    },
+    "badajoz": {
+      "blocked": {
+        "anchor": 0,
+        "postal": 0,
+        "province": 4,
+        "unless": 0
+      },
+      "moves": {
+        "names": 5,
+        "rows": 30,
+        "rows_by_province": {
+          "06": 30
+        }
+      },
+      "network": "",
+      "target": "universitario de badajoz",
+      "target_province": "06"
+    },
+    "biocruces": {
+      "blocked": {
+        "anchor": 1,
+        "postal": 0,
+        "province": 0,
+        "unless": 0
+      },
+      "moves": {
+        "names": 2,
+        "rows": 2,
+        "rows_by_province": {
+          "48": 2
+        }
+      },
+      "network": "Biobizkaia",
+      "target": "cruces",
+      "target_province": "48",
+      "version_2": {
+        "names": 3,
+        "rows": 3,
+        "rows_by_province": {
+          "48": 3
+        },
+        "token": "biocruces"
+      }
+    },
+    "burgos": {
+      "blocked": {
+        "anchor": 0,
+        "postal": 0,
+        "province": 0,
+        "unless": 0
+      },
+      "moves": {
+        "names": 2,
+        "rows": 3,
+        "rows_by_province": {
+          "09": 3
+        }
+      },
+      "network": "",
+      "target": "universitario de burgos",
+      "target_province": "09"
+    },
+    "campal": {
+      "blocked": {
+        "anchor": 7,
+        "postal": 1,
+        "province": 0,
+        "unless": 0
+      },
+      "moves": {
+        "names": 49,
+        "rows": 191,
+        "rows_by_province": {
+          "28": 189,
+          "unknown": 2
+        }
+      },
+      "network": "HM CIOCC",
+      "target": "sanchinarro",
+      "target_province": "28",
+      "version_2": {
+        "names": 58,
+        "rows": 200,
+        "rows_by_province": {
+          "28": 198,
+          "unknown": 2
+        },
+        "token": "campal"
+      }
+    },
+    "carlos-haya": {
+      "blocked": {
+        "anchor": 0,
+        "postal": 0,
+        "province": 0,
+        "unless": 0
+      },
+      "moves": {
+        "names": 20,
+        "rows": 57,
+        "rows_by_province": {
+          "29": 57
+        }
+      },
+      "network": "",
+      "target": "regional universitario de malaga",
+      "target_province": "29"
+    },
+    "ciocc": {
+      "blocked": {
+        "anchor": 6,
+        "postal": 2,
+        "province": 1,
+        "unless": 0
+      },
+      "moves": {
+        "names": 71,
+        "rows": 136,
+        "rows_by_province": {
+          "28": 136
+        }
+      },
+      "network": "HM CIOCC",
+      "target": "sanchinarro",
+      "target_province": "28",
+      "version_2": {
+        "names": 80,
+        "rows": 148,
+        "rows_by_province": {
+          "08": 1,
+          "28": 147
+        },
+        "token": "ciocc"
+      }
+    },
+    "coruna": {
+      "blocked": {
+        "anchor": 0,
+        "postal": 0,
+        "province": 0,
+        "unless": 0
+      },
+      "moves": {
+        "names": 1,
+        "rows": 3,
+        "rows_by_province": {
+          "15": 3
+        }
+      },
+      "network": "",
+      "target": "complejo hospitalario universitario a coruna",
+      "target_province": "15"
+    },
+    "idipaz": {
+      "blocked": {
+        "anchor": 0,
+        "postal": 0,
+        "province": 0,
+        "unless": 0
+      },
+      "moves": {
+        "names": 1,
+        "rows": 2,
+        "rows_by_province": {
+          "28": 2
+        }
+      },
+      "network": "IdiPAZ",
+      "target": "la paz",
+      "target_province": "28",
+      "version_2": {
+        "names": 1,
+        "rows": 2,
+        "rows_by_province": {
+          "28": 2
+        },
+        "token": "idipaz"
+      }
+    },
+    "incliva": {
+      "blocked": {
+        "anchor": 0,
+        "postal": 0,
+        "province": 0,
+        "unless": 0
+      },
+      "moves": {
+        "names": 13,
+        "rows": 15,
+        "rows_by_province": {
+          "46": 15
+        }
+      },
+      "network": "",
+      "target": "clinico universitario de valencia",
+      "target_province": "46"
+    },
+    "navarra": {
+      "blocked": {
+        "anchor": 0,
+        "postal": 0,
+        "province": 0,
+        "unless": 0
+      },
+      "moves": {
+        "names": 10,
+        "rows": 128,
+        "rows_by_province": {
+          "31": 125,
+          "unknown": 3
+        }
+      },
+      "network": "",
+      "target": "hospital universitario de navarra",
+      "target_province": "31"
+    },
+    "parc-tauli": {
+      "blocked": {
+        "anchor": 0,
+        "postal": 0,
+        "province": 0,
+        "unless": 0
+      },
+      "moves": {
+        "names": 4,
+        "rows": 8,
+        "rows_by_province": {
+          "08": 8
+        }
+      },
+      "network": "",
+      "target": "parc tauli",
+      "target_province": "08"
+    },
+    "son-espases": {
+      "blocked": {
+        "anchor": 0,
+        "postal": 0,
+        "province": 0,
+        "unless": 0
+      },
+      "moves": {
+        "names": 4,
+        "rows": 6,
+        "rows_by_province": {
+          "07": 6
+        }
+      },
+      "network": "",
+      "target": "son espases",
+      "target_province": "07"
+    },
+    "start-barcelona": {
+      "blocked": {
+        "anchor": 0,
+        "postal": 0,
+        "province": 0,
+        "unless": 0
+      },
+      "moves": {
+        "names": 7,
+        "rows": 10,
+        "rows_by_province": {
+          "08": 10
+        }
+      },
+      "network": "START",
+      "target": "nou delfos",
+      "target_province": "08"
+    },
+    "start-fjd": {
+      "blocked": {
+        "anchor": 1,
+        "postal": 1,
+        "province": 0,
+        "unless": 42
+      },
+      "moves": {
+        "names": 34,
+        "rows": 75,
+        "rows_by_province": {
+          "28": 75
+        }
+      },
+      "network": "START",
+      "target": "jimenez diaz",
+      "target_province": "28"
+    },
+    "start-rioja": {
+      "blocked": {
+        "anchor": 0,
+        "postal": 0,
+        "province": 102,
+        "unless": 0
+      },
+      "moves": {
+        "names": 1,
+        "rows": 1,
+        "rows_by_province": {
+          "26": 1
+        }
+      },
+      "network": "START",
+      "target": "san pedro",
+      "target_province": "26"
+    },
+    "toledo": {
+      "blocked": {
+        "anchor": 0,
+        "postal": 0,
+        "province": 2,
+        "unless": 0
+      },
+      "moves": {
+        "names": 7,
+        "rows": 46,
+        "rows_by_province": {
+          "45": 45,
+          "unknown": 1
+        }
+      },
+      "network": "",
+      "target": "universitario de toledo",
+      "target_province": "45"
+    },
+    "vhio": {
+      "blocked": {
+        "anchor": 0,
+        "postal": 0,
+        "province": 0,
+        "unless": 0
+      },
+      "moves": {
+        "names": 34,
+        "rows": 110,
+        "rows_by_province": {
+          "08": 110
+        }
+      },
+      "network": "",
+      "target": "vall d hebron",
+      "target_province": "08",
+      "version_2": {
+        "names": 31,
+        "rows": 88,
+        "rows_by_province": {
+          "08": 88
+        },
+        "token": "vhio"
+      }
+    }
+  }
+}
