@@ -1,0 +1,9 @@
+pattern,example,found_by
+"^[a-z]{1,3}\d+(\s*[,;]\s*[a-z]{1,3}\d+)+$","Es01, Es04, Es09","phase 315, before the draw: a list of site codes"
+^facility\s*#?\s*\d+$,Facility # 1,"phase 315, before the draw: a numbered facility"
+\bclinical\s*#\s*\d+$,Exelixis Clinical #270,"phase 315, before the draw: a sponsor's numbered site"
+\binvestigating site\b,Novartis Investigating Site,"phase 315, before the draw: a sponsor's site"
+^morphosys$,MorphoSys,"phase 315, before the draw: a company named in place of a site"
+^(geicam|pethema study group)$,GEICAM,"phase 315, before the draw: a cooperative group"
+^grupo espa[nñ]ol de investigaci[oó]n en c[aá]ncer de mama$,Grupo Espanol de Investigacion en Cancer de Mama,"phase 315, before the draw: a cooperative group"
+^spanish cooperative (group )?for (the treatment of )?digestive tumou?rs?( therapy)?( \(ttd\))?$,Spanish Cooperative Group for Digestive Tumour Therapy (TTD),"phase 315, before the draw: a cooperative group"

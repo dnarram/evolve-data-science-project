@@ -6,16 +6,28 @@ did on the indexed trials and in the transfer check, which no-MeSH trials it
 admits, and what the first screen and the catalogue offer.
 """
 
+import json
 import random
 from collections import Counter
 from collections.abc import Collection, Mapping, Sequence
+from dataclasses import dataclass
+from pathlib import Path
 from typing import Any, Final
 
 import pandas as pd
 
-from siteforge.datasets.condition_text import Phrase, PhraseCheck, assign, trial_texts
-from siteforge.datasets.exclusions import Flagged, excluded_trials
+from siteforge.datasets.condition_text import (
+    Phrase,
+    PhraseCheck,
+    assign,
+    read_table,
+    trial_texts,
+    validate,
+)
+from siteforge.datasets.exclusions import Flagged, excluded_trials, read_exclusions
+from siteforge.datasets.mesh import read_reference
 from siteforge.datasets.oncology import Reference, in_catalogue, offered_first, oncology_trial
+from siteforge.ingestion.curation import EXTRA_DESCRIPTORS, MESH_ID, read_list
 
 TRANSFER_SAMPLE: Final[int] = 40
 TRANSFER_PASS: Final[int] = 38
@@ -95,6 +107,100 @@ def transfer_sample(
     return {trial: "; ".join(names.get(ui, ui) for ui in terms) for trial, terms in drawn}
 
 
+@dataclass(frozen=True)
+class _CohortParts:
+    excluded: set[str]
+    indexed: list[Mapping[str, Any]]
+    left_out: list[Mapping[str, Any]]
+    oncology: list[Mapping[str, Any]]
+    kept_indexed: list[Mapping[str, Any]]
+    route_t: list[Mapping[str, Any]]
+    candidates: list[tuple[str, list[str]]]
+    admitted: dict[str, list[str]]
+    product: list[str]
+    correct: int
+    read: int
+    passed: bool
+
+
+def _cohort_parts(
+    records: Sequence[Mapping[str, Any]],
+    reference: Reference,
+    names: Mapping[str, str],
+    extra: Collection[str],
+    exclusions: pd.DataFrame,
+    phrases: Sequence[Phrase],
+    checks: Mapping[tuple[str, ...], PhraseCheck],
+    marks: pd.DataFrame,
+) -> _CohortParts:
+    excluded = excluded_trials(exclusions)
+    indexed = [record for record in records if own_terms(record)]
+    left_out = [r for r in indexed if not oncology_trial(own_terms(r), reference, extra)]
+    oncology = [r for r in indexed if oncology_trial(own_terms(r), reference, extra)]
+    kept_indexed = [r for r in oncology if nct(r) not in excluded]
+    route_t = [record for record in records if not own_terms(record)]
+    assigned = {nct(r): sorted(assign(phrases, checks, trial_texts(r))) for r in route_t}
+    candidates = [(trial, terms) for trial, terms in assigned.items() if terms]
+    # The marks must be those of today's sample and assignments, or they check nothing.
+    sample = transfer_sample(candidates, names)
+    marked = dict(zip(marks["nct_id"], marks["assigned"], strict=True))
+    if marked != sample:
+        raise ValueError(
+            "the transfer check was marked on another sample or other assignments: redo it on "
+            "today's sample"
+        )
+    correct, read = transfer_score(marks)
+    passed = correct >= TRANSFER_PASS and read == TRANSFER_SAMPLE
+    admitted = (
+        {trial: terms for trial, terms in candidates if trial not in excluded} if passed else {}
+    )
+    product = [nct(r) for r in kept_indexed] + sorted(admitted)
+    return _CohortParts(
+        excluded,
+        indexed,
+        left_out,
+        oncology,
+        kept_indexed,
+        route_t,
+        candidates,
+        admitted,
+        product,
+        correct,
+        read,
+        passed,
+    )
+
+
+def product_trials(
+    records: Sequence[Mapping[str, Any]],
+    reference: Reference,
+    names: Mapping[str, str],
+    extra: Collection[str],
+    exclusions: pd.DataFrame,
+    phrases: Sequence[Phrase],
+    checks: Mapping[tuple[str, ...], PhraseCheck],
+    marks: pd.DataFrame,
+) -> list[str]:
+    """Return the identifiers of the trials in the product's cohort, as the record counts them.
+
+    Args:
+        records: Version 3's extract.
+        reference: The MeSH reference.
+        names: Each MeSH identifier's name.
+        extra: Route E's descriptors.
+        exclusions: The reviewed exclusion list.
+        phrases: The condition-text table.
+        checks: Its checks on the indexed trials.
+        marks: The transfer check.
+
+    Returns:
+        The kept indexed trials in extract order, then the admitted no-MeSH trials, sorted.
+    """
+    return _cohort_parts(
+        records, reference, names, extra, exclusions, phrases, checks, marks
+    ).product
+
+
 def cohort_record(
     records: Sequence[Mapping[str, Any]],
     reference: Reference,
@@ -134,28 +240,11 @@ def cohort_record(
     missing = [trial.nct_id for trial in flagged if trial.nct_id not in decided]
     if missing:
         raise ValueError(f"flagged trials without a decision: {missing}")
-    excluded = excluded_trials(exclusions)
-    indexed = [record for record in records if own_terms(record)]
-    left_out = [r for r in indexed if not oncology_trial(own_terms(r), reference, extra)]
-    oncology = [r for r in indexed if oncology_trial(own_terms(r), reference, extra)]
-    kept_indexed = [r for r in oncology if nct(r) not in excluded]
-    route_t = [record for record in records if not own_terms(record)]
-    assigned = {nct(r): sorted(assign(phrases, checks, trial_texts(r))) for r in route_t}
-    candidates = [(trial, terms) for trial, terms in assigned.items() if terms]
-    # The marks must be those of today's sample and assignments, or they check nothing.
-    sample = transfer_sample(candidates, names)
-    marked = dict(zip(marks["nct_id"], marks["assigned"], strict=True))
-    if marked != sample:
-        raise ValueError(
-            "the transfer check was marked on another sample or other assignments: redo it on "
-            "today's sample"
-        )
-    correct, read = transfer_score(marks)
-    passed = correct >= TRANSFER_PASS and read == TRANSFER_SAMPLE
-    admitted = (
-        {trial: terms for trial, terms in candidates if trial not in excluded} if passed else {}
-    )
-    product = [nct(r) for r in kept_indexed] + sorted(admitted)
+    parts = _cohort_parts(records, reference, names, extra, exclusions, phrases, checks, marks)
+    excluded, indexed, left_out = parts.excluded, parts.indexed, parts.left_out
+    oncology, kept_indexed, route_t = parts.oncology, parts.kept_indexed, parts.route_t
+    candidates, admitted, product = parts.candidates, parts.admitted, parts.product
+    correct, read, passed = parts.correct, parts.read, parts.passed
     reasons = dict(zip(exclusions["nct_id"], exclusions["reason"], strict=True))
     oncology_ids = {nct(r) for r in oncology}
     candidate_ids = {trial for trial, _ in candidates}
@@ -307,3 +396,48 @@ def render_cohort_record(record: Mapping[str, Any]) -> str:
         "",
     ]
     return "\n".join(lines)
+
+
+def load_product_trials(root: Path, records: Sequence[Mapping[str, Any]]) -> list[str]:
+    """Return the product's trials of version 3's extract, read from the repository's lists.
+
+    The same inputs as ``scripts/cohort_v3.py``; the count must equal the one its record
+    holds, ``reports/v3/cohort.json``.
+
+    Args:
+        root: The repository's root.
+        records: Version 3's extract, already checked against its manifest.
+
+    Returns:
+        Output of :func:`product_trials`.
+
+    Raises:
+        ValueError: if a list is malformed, or the count differs from the record's.
+    """
+    curation = root / "data" / "curation"
+    table = read_reference(root / "data" / "reference" / "mesh_2025_trees.csv")
+    names = dict(zip(table["mesh_id"], table["name"], strict=True))
+    reference = Reference.from_table(table)
+    extra = set(read_list(curation / EXTRA_DESCRIPTORS, "mesh_id", MESH_ID).values)
+    exclusions = read_exclusions(curation / "excluded_trials.csv")
+    phrases = read_table(curation / "condition_text.csv")
+    marks = pd.read_csv(
+        curation / "condition_text_transfer_check.csv", dtype=str, keep_default_na=False
+    )
+    excluded = excluded_trials(exclusions)
+    indexed = [
+        (own_terms(r), trial_texts(r))
+        for r in records
+        if own_terms(r)
+        and oncology_trial(own_terms(r), reference, extra)
+        and nct(r) not in excluded
+    ]
+    checks = validate(phrases, indexed, reference, extra)
+    trials = product_trials(records, reference, names, extra, exclusions, phrases, checks, marks)
+    recorded = json.loads((root / "reports" / "v3" / "cohort.json").read_text(encoding="utf-8"))
+    if len(trials) != recorded["product_trials"]:
+        raise ValueError(
+            f"{len(trials)} product trials, but the cohort's record holds "
+            f"{recorded['product_trials']}"
+        )
+    return trials

@@ -1,0 +1,2363 @@
+name,shown_in
+"""Complejo Hospitalario Universitario A Coruna (CHUAC)""",data/annotations/error_review.csv
+"""Fundacion Jimenez Diaz START Madrid. Oncology Phase I""",data/reviews/human-01/campus_rules_names.csv
+"""H. Valle de Hebrón Servicio de Oncología - (VHIR)""",tests/fixtures/er_cases.json
+"""HOSPITAL 12 DE OCTUBRE Servicio Oncología Médica""",data/annotations/site_gold_standard.csv
+"""Hospital Clinico Universitario de Valencia Servicio de Hematologia y Oncologia Medica""",data/annotations/site_gold_standard.csv
+"""Hospital Universitario Ramón y Cajal Servicio de Oncologia Médica""",data/annotations/site_gold_standard.csv
+"""Hospital Universitario Vall d'Hebron",PYPI.md
+(CIOCC-START) Hospital Universitario HM Sanchinarro,data/reviews/2026-12-16/dictionary_check.txt
+(START) Madrid - Hospital Universitario Fundación Jiménez Díaz Location,data/reviews/human-01/campus_rules_names.csv
+. Hospital Clínico Universitario Virgen de la Victoria,data/annotations/site_gold_standard.csv
+724-01 - Vall d'Hebron Institute of Oncology,data/annotations/site_gold_standard.csv
+724-02 - Hospital Regional Universitario Carlos Haya,data/annotations/site_gold_standard.csv
+724-03 - Instituto Oncologico Baselga - Hospital Quiron,tests/fixtures/er_cases.json
+724-04 - Hospital Unviersitario 12 de Octubre,tests/fixtures/er_cases.json
+724-05 - Hospital Universitario Virgen del Rocío,data/annotations/site_gold_standard.csv
+724-06 - Hospital Universitario Reina Sofia,data/annotations/site_gold_standard.csv
+724-09 - Hospital Universitario HM Sanchinarro,data/annotations/site_gold_standard.csv
+A Coruna,data/annotations/error_review.csv
+ALTHAIA Xarxa Assistencial de Manresa,data/reviews/2026-12-15/clean_machine.txt
+AOC Arcispedale Saint'Anna,data/reviews/human-01/person_name_candidates.txt
+ASCIRES CETIR Viladomat,data/reviews/human-01/person_name_candidates.txt
+Althaia,data/annotations/site_gold_standard.csv
+Althaia Xarxa Asistencial Manresa,data/reviews/human-01/person_name_candidates.txt
+Althaia Xarxa Assistencial de Manresa,data/reviews/2026-12-15/clean_machine.txt
+"Althaia, Xarxa Assistencial",data/reviews/2026-12-15/clean_machine.txt
+Althaia: Xarxa Assistencial de Manresa,data/reviews/2026-12-15/clean_machine.txt
+Antiga Guarderia-Servei d'Oncologia Hospital Vall d'Hebron. P.Vall Hebron 119-129,tests/fixtures/er_cases.json
+Ascires Eresa Campanar,data/reviews/human-01/person_name_candidates.txt
+Athaia Xarxa Manresa,data/reviews/human-01/person_name_candidates.txt
+"Avda. Reyes Catolicos, 2",data/reviews/human-01/campus_rules_names.csv
+Badalona,data/annotations/README.md
+Barcelona,data/annotations/README.md
+Barcelona - Val D'Hebron,tests/fixtures/er_cases.json
+"Barcelona Clinic Liver Cancer Group, Hospital Clinic i Provincial de Barcelona",data/reviews/2026-12-16/phase315/cooperative_group_check.txt
+Barcelona HM Nou Delfos,data/annotations/site_gold_standard.csv
+"Barcelona,H.Vall d´Hebrón,Oncología",tests/fixtures/er_cases.json
+Biocruces Bizkaia research health institute,data/reviews/2026-12-16/dictionary_check.txt
+Biomedical Research Institute INCLIVA,data/reviews/human-01/draft2/campus_rules_names.csv
+Bulevar Sur s/n,data/reviews/human-01/person_name_candidates.txt
+C. Asistencial U. de Salamanca,data/reviews/human-01/person_name_candidates.txt
+C. H. U. de Santiago,data/annotations/error_review.csv
+C. H. de Navarra,data/annotations/site_gold_standard.csv
+C. Hospital Xeral-Cies,data/reviews/human-01/lookup_former_names.txt
+C.H. Regional Reina Sofia,data/annotations/site_gold_standard.csv
+C.H. de Jaén,data/annotations/site_gold_standard.csv
+C.H. de Navarra,data/annotations/site_gold_standard.csv
+"C.H.U, de Santiago",data/annotations/error_review.csv
+C.S. Parc Taulí,data/reviews/human-01/person_name_candidates.txt
+CEIC Hopsital Vall d'Hebron,reports/entrega-04/mockup_data.json
+CEIC Hospital General Universitario de Alicante,data/reviews/2026-12-15/domain_expert.txt
+CEIC Malaga Nordeste - Hospital Regional Universitario Carlos Haya,data/reviews/human-01/draft2/campus_rules_names.csv
+CETIR Viladomat,data/reviews/human-01/person_name_candidates.txt
+CH de Orense,data/reviews/human-01/person_name_candidates.txt
+CHU A Coruña,data/reviews/2026-12-15/domain_expert.txt
+CHU Insular-Materno Infantil /ID# 232362,tests/fixtures/er_cases.json
+CHUAC,data/annotations/error_review.csv
+CHUAC-Complejo Hospitalario Universitario A Coruña,data/annotations/site_gold_standard.csv
+CHUAC-Complejo Hospitalario Universitario A Coruña ( Site 1812),data/annotations/site_gold_standard.csv
+CHUO,data/annotations/site_gold_standard.csv
+CHUS - Hospital Clinico Universitario,data/annotations/site_gold_standard.csv
+CHUS - Hospital Clinico Universitario-Servicio de Oncologia ( Site 0660),data/annotations/site_gold_standard.csv
+CHUS - Hospital Clinico Universitario-Servicio de Oncologia ( Site 2404),data/annotations/site_gold_standard.csv
+CHUS - Hospital Clinico Universitario-Servicio de Oncologia ( Site 2502),data/annotations/site_gold_standard.csv
+CIO Clara Campal,data/reviews/2026-12-16/dictionary_check.txt
+CIOCC (Centro Integral Oncológico Clara Campal),data/reviews/2026-12-16/dictionary_check.txt
+CIOCC - Centro Integral Oncológico Clara Campal / Hospital HM Universitario Sanchinarro,data/reviews/2026-12-16/dictionary_check.txt
+CIOCC Hospital Universitario HM Sanchinarro,data/reviews/2026-12-16/dictionary_check.txt
+CIOCC Sanchinarro,data/annotations/campus_dictionary.csv
+"CIOCC, Centro Integral OncolÃ³gico Clara Campal",data/reviews/2026-12-16/dictionary_check.txt
+CLINICA UNIVERSIDAD DE NAVARRA-Madrid /ID# 205996,data/annotations/site_gold_standard.csv
+CLINICA UNIVERSIDAD DE NAVARRA-Madrid /ID# 214739,data/annotations/site_gold_standard.csv
+CLINICA UNIVERSIDAD DE NAVARRA-Madrid /ID# 226041,data/annotations/site_gold_standard.csv
+CLINICA UNIVERSIDAD DE NAVARRA-Madrid /ID# 229157,data/annotations/site_gold_standard.csv
+CLINICA UNIVERSIDAD DE NAVARRA-Madrid /ID# 230719,data/annotations/site_gold_standard.csv
+CLINICA UNIVERSIDAD DE NAVARRA-Madrid /ID# 230721,data/annotations/site_gold_standard.csv
+CLINICA UNIVERSIDAD DE NAVARRA-Madrid /ID# 243268,data/annotations/site_gold_standard.csv
+CLINICA UNIVERSIDAD DE NAVARRA-Madrid /ID# 244145,data/annotations/site_gold_standard.csv
+CLINICA UNIVERSIDAD DE NAVARRA-Madrid /ID# 254840,data/annotations/site_gold_standard.csv
+CLINICA UNIVERSIDAD DE NAVARRA-Madrid /ID# 261512,data/annotations/site_gold_standard.csv
+CLINICA UNIVERSIDAD DE NAVARRA-Madrid /ID# 269405,data/annotations/site_gold_standard.csv
+CLINICA UNIVERSIDAD DE NAVARRA-Pamplona /ID# 208879,data/reviews/2026-12-16/phase310/eye_checks.txt
+CLINICA UNIVERSIDAD DE NAVARRA-Pamplona /ID# 217170,data/reviews/2026-12-16/phase310/eye_checks.txt
+COMPLEJO HOSPITALARIO DE NAVARRA-oncologia médica ( Site 1210),data/reviews/human-01/draft2/campus_rules_names.csv
+CUN - Madrid,data/annotations/site_gold_standard.csv
+"CUN, Madrid",data/annotations/site_gold_standard.csv
+"CUN, Pamplona",data/annotations/site_gold_standard.csv
+Caceres Hospital Complex - San Pedro de Alcantara General Hospital,data/reviews/human-01/lookup_former_names.txt
+Cafeteria Hospital San Pedro de Alcantara,data/reviews/human-01/lookup_former_names.txt
+Carlos Haya Hospital,data/reviews/human-01/draft2/campus_rules_names.csv
+Catalan Institute Of Oncology,data/curation/shared_names.csv
+Catalan Institute of Oncology,data/curation/shared_names.csv
+Catalans Institute of Oncology Barcelona,docs/mockup/centro.html
+Centro Integral,data/annotations/site_gold_standard.csv
+Centro Integral Oncologico,data/annotations/site_gold_standard.csv
+Centro Integral Oncologico Clara Campal (CIOCC),data/annotations/site_gold_standard.csv
+Centro Integral Oncologico Clara Campal (CIOCC) HM,data/reviews/2026-12-16/dictionary_check.txt
+Centro Integral Oncologico Clara Campal (CIOCC) Hospital Universitario HM Sanchinarro,data/reviews/2026-12-16/dictionary_check.txt
+Centro Integral Oncologico Clara Campal (Ciocc),data/annotations/site_gold_standard.csv
+Centro Integral Oncologico Clara Campal (HM CIOCC),data/reviews/2026-12-16/dictionary_check.txt
+Centro Integral Oncologico Clara Campal - Unidad de Fase I-Oncologica,data/annotations/site_gold_standard.csv
+Centro Integral Oncologico Clara Campal / Hospital HM Universitario Sanchinarro,data/reviews/2026-12-16/dictionary_check.txt
+Centro Integral Oncologico Clara Campal Hospital Universitario HM Sanchinarro,data/reviews/2026-12-16/dictionary_check.txt
+Centro Integral Oncologico Clara Campal START Madrid ( Site 0040),data/reviews/2026-12-16/dictionary_check.txt
+Centro Integral Oncologico Clara Campal START Madrid ( Site 0102),data/reviews/2026-12-16/dictionary_check.txt
+"Centro Integral Oncologico Clara Campal, Hospital de Madrid Norte-San Chinarro",data/reviews/2026-12-16/dictionary_check.txt
+"Centro Integral Oncologico Clara Campal, START Madrid",data/reviews/2026-12-16/dictionary_check.txt
+Centro Integral Oncologico Clara Campal; Servicio de Oncología,data/annotations/site_gold_standard.csv
+Centro Integral Oncologico HM Clara Campal,data/reviews/2026-12-16/dictionary_check.txt
+Centro Integral Oncologíco Clara Campal (CIOCC) HM Hospitales,data/reviews/2026-12-16/dictionary_check.txt
+Centro Integral Oncológico Clara Campal (CIOCC),data/annotations/site_gold_standard.csv
+Centro Integral Oncológico Clara Campal (CIOCC) Hospital,data/reviews/2026-12-16/dictionary_check.txt
+Centro Integral Oncológico Clara Campal (CIOCC) Hospital Universitario HM Sanchinarro,data/reviews/2026-12-16/dictionary_check.txt
+Centro Integral Oncológico Clara Campal - Hospital Universitario HM Sanchinarro,data/reviews/2026-12-16/dictionary_check.txt
+Centro Integral Oncológico Clara Campal - Hospital Universitario Madrid Sanchinarro,data/reviews/2026-12-16/dictionary_check.txt
+Centro Integral Oncológico Clara Campal Ensayos Clínicos START,data/reviews/2026-12-16/dictionary_check.txt
+"Centro Integral Oncológico Clara Campal, Hospital de Madrid Norte-San Chinarro",data/reviews/2026-12-16/dictionary_check.txt
+Centro Intergral Oncologico Clara Campal,data/reviews/2026-12-16/dictionary_check.txt
+Centro Oncologico Clara Campal,data/reviews/2026-12-16/dictionary_check.txt
+Centro Oncologico De Galicia,data/annotations/site_gold_standard.csv
+Centro Oncologico de Galicia ( Site 0706),data/annotations/site_gold_standard.csv
+Centro Oncologico de Galicia ( Site 2806),data/annotations/site_gold_standard.csv
+Centro Oncoloxico de Galicia,data/sample/studies.jsonl
+Centro Oncológico Clara Campal,data/reviews/2026-12-16/dictionary_check.txt
+Centro Oncológico Clara Campal - HM CIOCC,data/reviews/2026-12-16/dictionary_check.txt
+Centro Oncológico de Galícia,data/annotations/site_gold_standard.csv
+Cetir,data/annotations/site_gold_standard.csv
+Ch Provincial de Castellon,data/reviews/human-01/person_name_candidates.txt
+Ciutat Sanitaria i Universitaria de la Vall d'Hebron,reports/entrega-04/mockup_data.json
+Ciutat Sanitària i Universitaria de la Vall d'Hebron,reports/entrega-04/mockup_data.json
+Clara Campal Comprehensive Cancer Center (CIOCC),data/reviews/2026-12-16/dictionary_check.txt
+Clara Campal Comprehensive Cancer Center Hospital,data/reviews/human-01/campus_rules_names.csv
+Clara Campal Comprehesive Cancer Center,data/reviews/human-01/campus_rules_names.csv
+Clara Campal. Hospital Sanchinarro,data/reviews/2026-12-16/dictionary_check.txt
+Clinic de Barcelona,data/annotations/site_gold_standard.csv
+Clinica Mi Tres Torres,data/annotations/site_gold_standard.csv
+Clinica Universidad De Navarra,data/annotations/site_gold_standard.csv
+Clinica Universidad de Navarra ( Site 0444),data/annotations/site_gold_standard.csv
+Clinica Universidad de Navarra - Madrid,data/annotations/site_gold_standard.csv
+Clinica Universidad de Navarra - Madrid /ID# 265299,data/annotations/site_gold_standard.csv
+Clinica Universidad de Navarra - Madrid /ID# 268935,data/annotations/site_gold_standard.csv
+Clinica Universidad de Navarra - Pamplona,data/reviews/2026-12-16/phase310/eye_checks.txt
+Clinica Universidad de Navarra - Pamplona /ID# 224839,data/reviews/2026-12-16/phase310/eye_checks.txt
+Clinica Universidad de Navarra - Pamplona /ID# 228116,data/reviews/2026-12-16/phase310/eye_checks.txt
+Clinica Universidad de Navarra - Pamplona /ID# 230720,data/reviews/2026-12-16/phase310/eye_checks.txt
+Clinica Universidad de Navarra - Pamplona /ID# 242977,data/reviews/2026-12-16/phase310/eye_checks.txt
+Clinica Universidad de Navarra - Pamplona /ID# 245031,data/reviews/2026-12-16/phase310/eye_checks.txt
+Clinica Universidad de Navarra - Pamplona /ID# 248816,data/reviews/2026-12-16/phase310/eye_checks.txt
+Clinica Universidad de Navarra - Pamplona /ID# 253073,data/reviews/2026-12-16/phase310/eye_checks.txt
+Clinica Universidad de Navarra - Pamplona /ID# 260496,data/reviews/2026-12-16/phase310/eye_checks.txt
+Clinica Universidad de Navarra - Pamplona /ID# 266632,data/reviews/2026-12-16/phase310/eye_checks.txt
+Clinica Universidad de Navarra - Pamplona /ID# 268940,data/reviews/2026-12-16/phase310/eye_checks.txt
+Clinica Universidad de Navarra - Pamplona /ID# 269410,data/reviews/2026-12-16/phase310/eye_checks.txt
+Clinica Universidad de Navarra Madrid,data/annotations/site_gold_standard.csv
+Clinica Universidad de Navarra Madrid Site #242,data/annotations/site_gold_standard.csv
+Clinica Universidad de Navarra Pamplona,data/reviews/2026-12-16/phase310/eye_checks.txt
+"Clinica Universidad de Navarra, Pamplona",data/reviews/2026-12-16/phase310/eye_checks.txt
+"Clinica Universidad de Navarra, Servicio de Oncologia",data/annotations/site_gold_standard.csv
+Clinica Universidad de Navarra- Pamplona,data/reviews/2026-12-16/phase310/eye_checks.txt
+Clinica Universidad de Navarra-Madrid,data/annotations/site_gold_standard.csv
+Clinica Universidad de Navarra-Oncology Service,data/annotations/site_gold_standard.csv
+Clinica Universidad de Navarra-Pamplona,data/reviews/2026-12-16/phase310/eye_checks.txt
+Clinica Universitaria De Navarra,data/annotations/site_gold_standard.csv
+Clinica Universitaria de Navarra ( Site 0122),data/curation/shared_names.csv
+Clinica Universitaria de Navarra ( Site 0704),data/curation/shared_names.csv
+Clinica Universitaria de Navarra ( Site 1102),data/curation/shared_names.csv
+Clinica Universitaria de Navarra ( Site 1600),data/curation/shared_names.csv
+Clinica Universitaria de Navarra ( Site 1803),data/curation/shared_names.csv
+Clinica Universitaria de Navarra /ID# 141411,data/curation/shared_names.csv
+Clinica Universitaria de Navarra. ( Site 0082),data/curation/shared_names.csv
+Clinica Universitaria de Navarra; Servicio de Dermatologia,data/curation/shared_names.csv
+Clinica Universitaria de Navarra; Servicio de Hematologia,data/curation/shared_names.csv
+Clinica Universitaria de Navarra; Servicio de oncología,data/annotations/site_gold_standard.csv
+Clinico San Carlos,data/annotations/site_gold_standard.csv
+Clinico San Carlos Hospital,data/annotations/site_gold_standard.csv
+Clínic Barcelona,data/annotations/README.md
+Clínic de Barcelona,data/annotations/site_gold_standard.csv
+Clínica Mi Tres Torres,data/annotations/site_gold_standard.csv
+Clínica Puerta de Hierro,data/reviews/human-01/lookup_former_names.txt
+Clínica Universidad De Navarra,data/annotations/site_gold_standard.csv
+Clínica Universidad Navarra- Servicio de Hematología,data/annotations/site_gold_standard.csv
+Clínica Universidad de Navarra (Pamplona),data/reviews/2026-12-16/phase310/eye_checks.txt
+Clínica Universidad de Navarra - Madrid,data/annotations/site_gold_standard.csv
+Clínica Universidad de Navarra - Pamplona,data/reviews/2026-12-16/phase310/eye_checks.txt
+Clínica Universidad de Navarra -Madrid,data/annotations/site_gold_standard.csv
+Clínica Universidad de Navarra Site#242,data/annotations/site_gold_standard.csv
+"Clínica Universidad de Navarra, Madrid",data/annotations/site_gold_standard.csv
+Clínica Universitaria Navarra,data/annotations/site_gold_standard.csv
+Clínica Universitaria de Navarra,data/annotations/site_gold_standard.csv
+Clínica Universitaria de Navarra Departamento de Oncología,data/curation/shared_names.csv
+Clínico Universitario de Valencia,data/annotations/site_gold_standard.csv
+Complejo Asistencial Son Dureta,data/reviews/human-01/draft2/campus_rules_names.csv
+Complejo Asistencial Universitario De León,data/annotations/site_gold_standard.csv
+Complejo Asistencial Universitario de Leon,data/annotations/site_gold_standard.csv
+Complejo Asistencial Universitario de Leon; Servicio de Oncologia,data/annotations/site_gold_standard.csv
+Complejo Asistencial Universitario de León,data/annotations/site_gold_standard.csv
+Complejo Asistencial de Zamora,data/sample/studies.jsonl
+Complejo Asitencia de Burgos. Hospital General Yague,data/reviews/human-01/draft2/campus_rules_names.csv
+Complejo Hosp de Navarra - Hosp de Navarra,data/reviews/human-01/draft2/campus_rules_names.csv
+Complejo Hospital De Navarra,data/reviews/human-01/draft2/campus_rules_names.csv
+Complejo Hospitalario,data/annotations/error_review.csv
+Complejo Hospitalario Carlos Haya,data/reviews/human-01/draft2/campus_rules_names.csv
+Complejo Hospitalario Carlos Haya de Malaga ( Site 1107),data/reviews/human-01/draft2/campus_rules_names.csv
+Complejo Hospitalario De Caceres - Hospital General San Pedro De Alcantara,data/reviews/human-01/lookup_former_names.txt
+Complejo Hospitalario De Navarra,data/annotations/site_gold_standard.csv
+Complejo Hospitalario De Navarra S Oncologia Medica,data/reviews/human-01/draft2/campus_rules_names.csv
+Complejo Hospitalario Nuestra Señora de la Candelaria; Servicio de Dermatologia,data/annotations/site_gold_standard.csv
+Complejo Hospitalario Nuestra Señora de la Candelaria; Servicio de Hematologia,data/annotations/site_gold_standard.csv
+Complejo Hospitalario Regional Virgen Del Rocio,data/reviews/2026-12-16/phase310/eye_checks.txt
+Complejo Hospitalario Regional Virgen Del Rocio-Department Urology,data/reviews/2026-12-16/phase310/eye_checks.txt
+Complejo Hospitalario Regional Virgen Del Rocío,data/reviews/2026-12-16/phase310/eye_checks.txt
+Complejo Hospitalario Regional Virgen de Las Nieves,data/annotations/site_gold_standard.csv
+Complejo Hospitalario Regional Virgen del Rocío,data/reviews/2026-12-16/phase310/eye_checks.txt
+Complejo Hospitalario San Millan - San Pedro; Servicio de Oncologia,data/annotations/site_gold_standard.csv
+Complejo Hospitalario San Pedro de Alcantara,data/reviews/human-01/lookup_former_names.txt
+Complejo Hospitalario San Pedro de Alcántara,data/reviews/human-01/lookup_former_names.txt
+Complejo Hospitalario Univ A Coruña,data/annotations/error_review.csv
+Complejo Hospitalario Univ. De Santiago,data/annotations/error_review.csv
+Complejo Hospitalario Univ. de Santiago,data/annotations/error_review.csv
+Complejo Hospitalario Universitario,data/annotations/error_review.csv
+Complejo Hospitalario Universitario A Coruna ( Site 1502),data/annotations/error_review.csv
+Complejo Hospitalario Universitario A Coruna (Hospital Teresa Herrera),data/annotations/site_gold_standard.csv
+Complejo Hospitalario Universitario A Coruna. CHUAC ( Site 0182),data/annotations/error_review.csv
+Complejo Hospitalario Universitario A Coruna. CHUAC ( Site 1202),data/annotations/error_review.csv
+Complejo Hospitalario Universitario A Coruna. CHUAC ( Site 1608),data/annotations/error_review.csv
+Complejo Hospitalario Universitario A Coruna. Hospital Teresa Herrera,data/annotations/site_gold_standard.csv
+Complejo Hospitalario Universitario A Coruña (CHUAC),data/annotations/error_review.csv
+Complejo Hospitalario Universitario A Coruña (CHUAC); Servicio de Hematologia,data/annotations/error_review.csv
+Complejo Hospitalario Universitario A Coruña (CHUAC); Servicio de Oncologia,data/annotations/error_review.csv
+Complejo Hospitalario Universitario A Coruña - Servicio de Oncologia,data/annotations/error_review.csv
+Complejo Hospitalario Universitario A Coruña /ID# 268930,data/annotations/error_review.csv
+Complejo Hospitalario Universitario A Coruña /ID# 269414,data/annotations/error_review.csv
+Complejo Hospitalario Universitario A Coruña; Servicio de Endocrinologia,data/annotations/error_review.csv
+Complejo Hospitalario Universitario De Santiago,data/annotations/error_review.csv
+Complejo Hospitalario Universitario De Santiago De Compostela,data/annotations/site_gold_standard.csv
+Complejo Hospitalario Universitario Insular - Materno Infantil,data/curation/registry_error_units.csv
+Complejo Hospitalario Universitario Insular Materno Infantil,data/curation/registry_error_units.csv
+Complejo Hospitalario Universitario Insular Materno-Infantil,data/curation/registry_error_units.csv
+Complejo Hospitalario Universitario Insular Materno-Infantil - Servicio de Oncologia,data/curation/registry_error_units.csv
+Complejo Hospitalario Universitario Insular-Materno Infantil,data/curation/registry_error_units.csv
+Complejo Hospitalario Universitario Insular?Materno Infantil,data/curation/registry_error_units.csv
+Complejo Hospitalario Universitario Insular?Materno Infantil; Servicio de Oncologia,data/curation/registry_error_units.csv
+Complejo Hospitalario Universitario de Santiago ( Site 0506),data/annotations/error_review.csv
+Complejo Hospitalario Universitario de Santiago ( Site 0668),data/annotations/error_review.csv
+Complejo Hospitalario Universitario de Santiago ( Site 1308),data/annotations/error_review.csv
+Complejo Hospitalario Universitario de Santiago (CHUS) /ID# 245378,data/annotations/error_review.csv
+Complejo Hospitalario Universitario de Santiago (CHUS) ; Servicio de Hematologia,data/annotations/error_review.csv
+Complejo Hospitalario Universitario de Santiago - Servicio de Oncologia Medica,data/annotations/error_review.csv
+Complejo Hospitalario Universitario de Santiago /ID# 262723,data/annotations/error_review.csv
+Complejo Hospitalario Universitario de Santiago CHUS,data/annotations/error_review.csv
+Complejo Hospitalario Universitario de Vigo; Servicio de Hematologia,data/annotations/error_review.csv
+Complejo Hospitalario Virgen de la Salud,data/reviews/human-01/draft2/campus_rules_names.csv
+Complejo Hospitalario de Cáceres,data/reviews/human-01/lookup_former_names.txt
+Complejo Hospitalario de Jaen ( Site 0632),data/annotations/site_gold_standard.csv
+Complejo Hospitalario de Jaen ( Site 1713),data/annotations/site_gold_standard.csv
+Complejo Hospitalario de Navarra (CHN),data/reviews/human-01/draft2/campus_rules_names.csv
+Complejo Hospitalario de Navarra /ID# 1142-1197,data/annotations/site_gold_standard.csv
+"Complejo Hospitalario de Navarra, Oncología Médica",data/reviews/human-01/draft2/campus_rules_names.csv
+"Complejo Hospitalario de Navarra, Servicio de Hematologia",data/annotations/site_gold_standard.csv
+Complejo Hospitalario de Navarra; Servicio de Oncologia,data/annotations/site_gold_standard.csv
+Complejo Hospitalario de Toledo,data/reviews/human-01/draft2/campus_rules_names.csv
+Complejo Hospitalario de Toledo (Virgen de la Salud),data/reviews/human-01/draft2/campus_rules_names.csv
+Complejo Hospitalario de Toledo - Hospital Virgen de la Salud,data/reviews/human-01/draft2/campus_rules_names.csv
+Complejo Hospitalario de Toledo- H. Virgen de la Salud,data/reviews/human-01/draft2/campus_rules_names.csv
+Complejo Hospitalario de Toledo- H. Virgen de la Salud; Servicio de Dermatologia,data/reviews/human-01/draft2/campus_rules_names.csv
+Complejo Hospitalario de Toledo- H. Virgen de la Salud; Servicio de Hematología,data/reviews/human-01/draft2/campus_rules_names.csv
+Complejo Hospitalario de Toledo- H. Virgen de la Salud; Servicio de Oncologia,data/reviews/human-01/draft2/campus_rules_names.csv
+Complejo asistencial universitario de Leon,data/annotations/site_gold_standard.csv
+Complejo hospitalario Universitario Insular-Materno Infantil,data/curation/registry_error_units.csv
+Complexo Hospitalario Universitario A Coruna Hospital Teresa Herrera,data/annotations/site_gold_standard.csv
+Complexo Hospitalario Universitario A Coruña Hospital Teresa Herrera,data/annotations/site_gold_standard.csv
+Complexo Hospitalario Universitario De Vigo,data/annotations/error_review.csv
+Complexo Hospitalario Universitario de Santiago,data/annotations/error_review.csv
+Complexo Hospitalario Universitario de Vigo,data/annotations/error_review.csv
+Consorci Hospital General Universitari de Valencia,data/annotations/error_review.csv
+Consorci Sanitari De Terrassa,data/annotations/site_gold_standard.csv
+Consorcio Hospitalario Provincial,data/annotations/site_gold_standard.csv
+Consorcio Hospitalario Provincial de Castellón,data/annotations/site_gold_standard.csv
+Corporacio Sanitaria Parc Tauli - Hospital de Sabadell,data/reviews/human-01/draft2/campus_rules_names.csv
+Corporacio Sanitaria Parc Tauli; Servicio de Hematologia,data/annotations/site_gold_standard.csv
+Corporacio Sanitaria Parc Taulí,data/annotations/site_gold_standard.csv
+Corporació Sanitaria Parc Taulí,data/annotations/site_gold_standard.csv
+Corporació Sanitaria Parc Taulí-Hospital de Sabadell,data/reviews/human-01/draft2/campus_rules_names.csv
+Corporació Sanitària Parc Taulí,data/annotations/site_gold_standard.csv
+Corporación Sanitaria Parc Taulí,data/annotations/site_gold_standard.csv
+Cruces University Hospital,data/reviews/2026-12-16/dictionary_check.txt
+"Department of Radiation Oncology, Cruces University Hospital/ Biocruces Health Research Institute",data/reviews/2026-12-16/dictionary_check.txt
+"Digestive Service, Huc",data/curation/organising_headings.csv
+Donostia Hospital,data/annotations/site_gold_standard.csv
+Donostia University Hospital,data/reviews/2026-12-16/phase310/eye_checks.txt
+Duran I Reynals Hospital Catalan Institute Of Oncology,data/sample/studies.jsonl
+Duran i Reynals Hospital-Catalan Institute of Oncology,data/sample/studies.jsonl
+Duran i Reynals Institut Catala d'Oncologia,data/annotations/site_gold_standard.csv
+ES-Barcelona-VHEBRON,tests/entity_resolution/test_blocking.py
+ES-Girona-ICSTRUETA,data/reviews/human-01/person_name_candidates.txt
+ES-Lleida-ICSVILANOVA,data/reviews/human-01/person_name_candidates.txt
+ES-Palma-SSIB,data/reviews/human-01/person_name_candidates.txt
+ES-Tarragona-JOAN,data/reviews/human-01/person_name_candidates.txt
+"El Centro Integral Oncológico Clara Campal (HM CIOCC),",data/reviews/2026-12-16/dictionary_check.txt
+F. Jiménez Diaz,data/reviews/human-01/person_name_candidates.txt
+Faculty of Physiotherapy,data/reviews/human-01/person_name_candidates.txt
+Farmacia-Ensayos. Planta S - Hospital Universitario HM Sanchinarro-CIOCC-START Madrid,data/reviews/2026-12-16/dictionary_check.txt
+Fund. Jimenez Diaz,data/annotations/site_gold_standard.csv
+Fundacio' Hospital Universitari Vall d'Hebron,reports/entrega-04/mockup_data.json
+Fundacion IVO,data/annotations/error_review.csv
+Fundacion IVO-Instituto Valenciano de Oncologia,data/annotations/error_review.csv
+Fundacion Instituto Valenciano De Oncologia,data/annotations/error_review.csv
+Fundacion Instituto Valenciano de Oncologia (IVO),data/annotations/error_review.csv
+Fundacion Instituto Valenciano de Oncologia IVO,data/annotations/error_review.csv
+Fundacion Instituto Valenciano de Oncologia Ivo,data/annotations/error_review.csv
+Fundacion Instituto Valenciano de Oncología,data/annotations/error_review.csv
+Fundacion Jimenez Diaz - Madrid,data/reviews/2026-12-16/phase310/eye_checks.txt
+Fundacion Jimenez Diaz /ID# 148564,data/annotations/site_gold_standard.csv
+Fundacion Jimenez Diaz /ID# 151231,data/annotations/site_gold_standard.csv
+Fundacion Privada Instituto de Investigacion Oncologica de Vall Hebron,docs/mockup/centro.html
+Fundació Hospital Universitari Vall d'Hebron - Institut de Recerca,reports/entrega-04/mockup_data.json
+Fundación Instituto Valenciano,data/annotations/error_review.csv
+Fundación Instituto Valenciano De Oncología,data/annotations/error_review.csv
+Fundación Instituto Valenciano de Oncologia,data/annotations/error_review.csv
+Fundación Instituto Valenciano de Oncología ( Site 1209),data/annotations/error_review.csv
+Fundación Instituto Valenciano de Oncología ( Site 2705),data/annotations/error_review.csv
+Fundación Instituto Valenciano de Oncología (IVO),data/annotations/error_review.csv
+Fundación Investigación Clínico de Valencia,data/reviews/2026-12-15/domain_expert.txt
+Fundación Jimenez Diaz,data/annotations/site_gold_standard.csv
+Fundación Jimenez Díaz,data/annotations/site_gold_standard.csv
+Fundación Jiménez Diaz,data/annotations/site_gold_standard.csv
+Fundación Jiménez Díaz Hospital,data/annotations/site_gold_standard.csv
+Fundación Privada Instituto de Investigación Oncológica Vall d'Hebron,data/reviews/2026-12-16/dictionary_check.txt
+"Fundación Privada Instituto de Investigación Oncológica Vall d'Hebron (hereinafter ""VHIO"")",data/reviews/2026-12-16/dictionary_check.txt
+Fundación Privada Instituto de Investigación Oncológica de Vall Hebron,docs/mockup/centro.html
+Fundación de Investigación biomédica H. 12 de Octubre,data/annotations/site_gold_standard.csv
+General Universitario Gregorio Maranon,data/annotations/site_gold_standard.csv
+Germans Trias I Pujol,data/annotations/error_review.csv
+Germans Trias i Pujol Hospital,data/annotations/site_gold_standard.csv
+Gregorio Marañón Hospital,data/annotations/site_gold_standard.csv
+Gregorio Maraňón Hospital,data/annotations/site_gold_standard.csv
+Grupo Cardiologico Corpal (Hospital de la Cruz Roja),data/reviews/2026-12-16/phase315/cooperative_group_check.txt
+Grupo Hospital de Madrid (HM) - Hospital Universitario Madrid Sanchinarro - Cent,data/reviews/2026-12-16/phase315/cooperative_group_check.txt
+Grupo Hospitalario Quiron - Hospital Quiron Barcelona,data/reviews/2026-12-16/phase315/cooperative_group_check.txt
+Grupo Hospitalario Quiron - Hospital Universitari Quiron Dexeus,data/reviews/2026-12-16/phase315/cooperative_group_check.txt
+Grupo Hospitalario QuironSalud,data/reviews/2026-12-16/phase315/cooperative_group_check.txt
+Gurutzetako Unibersitate Ospitalea - Hospital Universitario Cruces - Instituto BioCruces,data/reviews/2026-12-16/dictionary_check.txt
+H 12 de Octubre,data/annotations/site_gold_standard.csv
+H Clinic de Barcelona,data/annotations/site_gold_standard.csv
+H General de Valencia,data/annotations/site_gold_standard.csv
+H Madrid. Centro Integral Oncológico Clara Campal,data/reviews/2026-12-16/dictionary_check.txt
+H Marqués de Valdecilla,data/sample/studies.jsonl
+H Morales Meseguer,data/annotations/site_gold_standard.csv
+H Puerta de Hierro Majadahonda,data/annotations/site_gold_standard.csv
+H Son Dureta,data/annotations/site_gold_standard.csv
+H Son Llatzer,data/annotations/site_gold_standard.csv
+H U Ramón y Cajal,data/annotations/site_gold_standard.csv
+H Vall d Hebron,README.md
+H Vall d'Hebron,README.md
+H Vall d'Hebrón,README.md
+H. 12 de Octubre,data/annotations/site_gold_standard.csv
+H. Arnau de Vilanova Lleida,docs/plan/decisions.md
+H. C. U. Valencia,data/annotations/site_gold_standard.csv
+H. Carlos Haya,data/annotations/site_gold_standard.csv
+H. Clinic i Provincial,data/annotations/site_gold_standard.csv
+H. Clinico de Valencia INCLIVA - Departamento de Hematologia y Oncologia Medica 8ª planta,data/reviews/human-01/draft2/campus_rules_names.csv
+H. Clínic Barcelona,data/annotations/site_gold_standard.csv
+H. Clínic i Provincial de Barcelona,data/annotations/site_gold_standard.csv
+H. Clínico San Carlos,data/annotations/site_gold_standard.csv
+H. Clínico San Carlos Servicio de Oncología Médica,data/annotations/site_gold_standard.csv
+H. Clínico Universitario de Salamanca,data/annotations/site_gold_standard.csv
+H. Clínico de Valencia,data/annotations/site_gold_standard.csv
+H. Clínico de Valencia Servicio de Hematología y oncología Médica,data/annotations/site_gold_standard.csv
+"H. Donostia, Hospital Donostia- Servicio de Oncología",data/reviews/2026-12-16/phase310/eye_checks.txt
+H. GENERAL DE VALENCIA Servicio de Oncología Médica,data/annotations/site_gold_standard.csv
+H. General Universitario Morales Meseguer,data/annotations/site_gold_standard.csv
+H. General Universitario de Valencia,data/annotations/error_review.csv
+H. General de Valencia,data/annotations/site_gold_standard.csv
+H. Germans Trias i Pujol,data/annotations/error_review.csv
+"H. Germans Trias i Pujol, ICO-Badalona",data/annotations/error_review.csv
+H. La Fe,data/annotations/site_gold_standard.csv
+H. La Paz,data/annotations/site_gold_standard.csv
+H. Lucus Augusti,data/annotations/site_gold_standard.csv
+H. Madrid Norte Sanchinarro,data/annotations/site_gold_standard.csv
+H. Miguel Servet,data/annotations/site_gold_standard.csv
+H. Morales Meseguer,data/annotations/site_gold_standard.csv
+H. Morales Messeguer,data/reviews/2026-12-16/phase310/eye_checks.txt
+H. Parc Taulí,data/annotations/site_gold_standard.csv
+H. Puerta de Hierro,data/annotations/site_gold_standard.csv
+H. Quirón Zaragoza,data/annotations/site_gold_standard.csv
+H. Ramón y Cajal,data/annotations/site_gold_standard.csv
+H. Ramón y Cajal Servicio de Oncología Médica,data/annotations/site_gold_standard.csv
+H. Reina Sofia,data/annotations/site_gold_standard.csv
+H. San Pedro de Alcántara,data/annotations/site_gold_standard.csv
+H. Sanchinarro,data/reviews/2026-12-16/dictionary_check.txt
+H. Sant Joan de Déu,data/annotations/site_gold_standard.csv
+H. Sant Pau,data/annotations/site_gold_standard.csv
+H. Santa Creu i Sant Pau,data/annotations/site_gold_standard.csv
+H. Severo Ochoa,data/annotations/site_gold_standard.csv
+H. Son Espases,data/annotations/site_gold_standard.csv
+H. Son Llatzer,data/annotations/site_gold_standard.csv
+H. Son Llàtzer,data/annotations/site_gold_standard.csv
+H. Teresa Herrera,data/annotations/site_gold_standard.csv
+H. U Puerta de Hierro,data/annotations/site_gold_standard.csv
+H. U. 12 de Octubre,data/annotations/site_gold_standard.csv
+H. U. Arnau de Vilanova,data/annotations/site_gold_standard.csv
+H. U. Fundación Alcorcón,data/annotations/site_gold_standard.csv
+H. U. Fundación Jiménez Díaz,data/annotations/site_gold_standard.csv
+H. U. Gregorio Marañón,data/annotations/site_gold_standard.csv
+H. U. Marqués de Valdecilla.,data/annotations/site_gold_standard.csv
+H. U. Miguel Servet,data/annotations/site_gold_standard.csv
+H. U. Ramón y Cajal,data/annotations/site_gold_standard.csv
+H. U. Reina Sofía,data/annotations/site_gold_standard.csv
+H. U. Son Espases,data/annotations/site_gold_standard.csv
+H. U. Txagorritxu,data/reviews/human-01/draft2/campus_rules_names.csv
+H. U. Virgen de la Victoria,data/annotations/site_gold_standard.csv
+H. U. de Jaén,data/annotations/error_review.csv
+H. U. de la Princesa,data/annotations/site_gold_standard.csv
+H. Univ. Ramon y Cajal - Servicio de Oncología Medica,data/annotations/site_gold_standard.csv
+H. Univ. Vall dHebron,PYPI.md
+H. Universitari Germans Trias i Pujol,data/annotations/error_review.csv
+H. Universitari Quirón Dexeus,data/reviews/2026-12-15/domain_expert.txt
+H. Universitari Sant Joan de Reus,data/sample/studies.jsonl
+H. Universitari Vall d'Hebrón,PYPI.md
+H. Universitario La Fe Servicio de Hematologia,data/annotations/site_gold_standard.csv
+H. Universitario La Paz,data/annotations/campus_dictionary.csv
+H. Universitario Marqués de Valdecilla,data/annotations/site_gold_standard.csv
+H. Universitario Miguel Servet,data/annotations/site_gold_standard.csv
+H. Universitario Quirón Dexeus,data/reviews/2026-12-15/domain_expert.txt
+H. Universitario Valle de Hebrón Servicio de Hematología,tests/fixtures/er_cases.json
+H. Universitario Virgen de la Macarena,data/annotations/site_gold_standard.csv
+H. Universitario Virgen del Rocío,data/annotations/site_gold_standard.csv
+H. Universitario de Canarias,data/annotations/site_gold_standard.csv
+H. Vall Hebrón,data/reviews/2026-12-15/domain_expert.txt
+H. Vall Hebrón (Vall Hebron Institut de Oncologia - VHIO),data/reviews/2026-12-16/dictionary_check.txt
+H. Vall d'Hebron,README.md
+"H. Vall d'Hebron, Barcelona",tests/fixtures/er_cases.json
+H. Vall d'Hebrón,README.md
+H. Vall d´Hebron,README.md
+H. Valle de Hebron,tests/fixtures/er_cases.json
+H. Valle de Hebrón - Servicio de Oncología - (VHIR),tests/fixtures/er_cases.json
+H. Valle de Hebrón Servicio de Oncología,tests/fixtures/er_cases.json
+H. Valle de Hebrón Servicio de Oncología - (VHIR),tests/fixtures/er_cases.json
+H. Virgen Del Rocio,data/annotations/site_gold_standard.csv
+H. Virgen de Valme,data/annotations/site_gold_standard.csv
+H. Virgen de la Salud,data/annotations/site_gold_standard.csv
+H. Virgen de la Victoria,data/annotations/site_gold_standard.csv
+H. Virgen del Rocio,data/annotations/site_gold_standard.csv
+H. Virgen del Rocío,data/annotations/site_gold_standard.csv
+H. de Donostia,data/annotations/site_gold_standard.csv
+H. de la Santa Creu i Sant Pau,data/annotations/site_gold_standard.csv
+H. la Fé,data/annotations/site_gold_standard.csv
+H.C.U. Valencia,data/annotations/site_gold_standard.csv
+H.C.U.Valencia,data/annotations/site_gold_standard.csv
+H.R.U. Carlos Haya Málaga,data/reviews/human-01/draft2/campus_rules_names.csv
+H.U La Paz,data/annotations/campus_dictionary.csv
+H.U Ramón y Cajal,data/annotations/site_gold_standard.csv
+H.U i Politècnic La Fe,data/reviews/2026-12-16/phase310/eye_checks.txt
+H.U. 12 de Octubre,data/annotations/site_gold_standard.csv
+"H.U. 12 de Octubre,",data/annotations/site_gold_standard.csv
+H.U. Arnau de Vilanova,data/annotations/site_gold_standard.csv
+H.U. Central de Asturias,data/annotations/site_gold_standard.csv
+"H.U. Gregorio Marañón,",data/annotations/site_gold_standard.csv
+H.U. Infanta Leonor,data/annotations/site_gold_standard.csv
+H.U. La Fe,data/annotations/site_gold_standard.csv
+H.U. La Paz,data/annotations/campus_dictionary.csv
+H.U. La Princesa,data/annotations/site_gold_standard.csv
+H.U. Miguel Servet,data/annotations/site_gold_standard.csv
+H.U. Puerta de Hierro,data/annotations/site_gold_standard.csv
+"H.U. Ramon y Cajal, Site #538",data/annotations/site_gold_standard.csv
+H.U. Reina Sofía,data/annotations/site_gold_standard.csv
+H.U. Sant Joan de Reus,data/sample/studies.jsonl
+H.U. Severo Ochoa,data/annotations/site_gold_standard.csv
+H.U. Vall d'Hebron,PYPI.md
+H.U. Vall d'Hebrón,PYPI.md
+H.U. Vall de Hebron ( Site 0112),tests/fixtures/er_cases.json
+H.U. Vall de Hebron ( Site 0701),tests/fixtures/er_cases.json
+H.U. Vall de Hebron ( Site 1052),tests/fixtures/er_cases.json
+H.U. Vall de Hebron ( Site 1600),tests/fixtures/er_cases.json
+H.U. Vall de Hebron ( Site 2700),tests/fixtures/er_cases.json
+H.U. Virgen Macarena,data/annotations/site_gold_standard.csv
+H.U. Virgen de la Victoria,data/annotations/site_gold_standard.csv
+H.U. Virgen del Rocío,data/annotations/site_gold_standard.csv
+H.U. de Burgos,data/annotations/site_gold_standard.csv
+H.U. de Fuenlabrada,data/annotations/site_gold_standard.csv
+H.U.C de Asturias,data/reviews/2026-12-15/domain_expert.txt
+H.U.La Paz,data/annotations/campus_dictionary.csv
+H.U.Marqués de Valdecilla,data/annotations/site_gold_standard.csv
+H.U.Son Espases,data/annotations/site_gold_standard.csv
+H.U.Vall D´Hebrón,PYPI.md
+H.U.Vall d'Hebrón,PYPI.md
+H.U.Virgen del Rocio,data/annotations/site_gold_standard.csv
+H.Univ. Arnau de Vilanova de Lleida,data/annotations/site_gold_standard.csv
+H.VIRGEN DEL ROCIO Servicio de Oncología Médica,data/annotations/site_gold_standard.csv
+H.Virgen Del Rocio,data/annotations/site_gold_standard.csv
+H.del Mar,data/annotations/site_gold_standard.csv
+HM CIOCC Hospital Universitario HM Sanchinarro,data/reviews/2026-12-16/dictionary_check.txt
+HM Centro Integral Oncologico Clara Campal,data/reviews/2026-12-16/dictionary_check.txt
+HM Centro Integral Oncológico Clara Campal,data/reviews/2026-12-16/dictionary_check.txt
+HM Hospitales - Centro Integral Oncologico Clara Campal - CIOCC,data/reviews/human-01/campus_rules_names.csv
+HM Hospitales - Centro Integral Oncológico Clara Campal,data/reviews/2026-12-16/dictionary_check.txt
+HM Nou Delfos General Hospital,data/reviews/human-01/names_seen.txt
+HM Sanchinarro,data/annotations/campus_dictionary.csv
+HM Sanchinarro - CIOCC,data/annotations/campus_dictionary.csv
+HM Sanchinarro - CIOCC; Servicio de Oncologia,data/annotations/campus_dictionary.csv
+HM Sanchinarro ? CIOCC,data/annotations/campus_dictionary.csv
+HM Universitario Sanchinarro,data/annotations/site_gold_standard.csv
+HM-CIOCC,data/annotations/test_v3_guide.md
+HOSPITAL 12 DE OCTUBRE Servicio Oncología Médica,data/annotations/site_gold_standard.csv
+HOSPITAL CLíNICO UNIVERSITARIO DE VALLADOLID,data/annotations/site_gold_standard.csv
+HOSPITAL DE LA SANTA CREU I SANT PAU - Pharmacy,data/annotations/site_gold_standard.csv
+HOSPITAL DE MADRID NORTE SANCHINARRO- CENTRO INTEGRAL ONCOLOGICO CLARA CAMPAL; Servicio Hematologia,data/annotations/site_gold_standard.csv
+HOSPITAL DE MADRID NORTE SANCHINARRO- CENTRO INTEGRAL ONCOLOGICO CLARA CAMPAL; Servicio de Farmacia,data/annotations/site_gold_standard.csv
+HOSPITAL GENERAL UNIVERSITARIO GREGORIO MARAÑON ( Site 1205),data/annotations/site_gold_standard.csv
+HOSPITAL GENERAL UNIVERSITARIO GREGORIO MARAÑON ( Site 1206),data/annotations/site_gold_standard.csv
+HOSPITAL GENERAL UNIVERSITARIO GREGORIO MARAÑON ( Site 1333),data/annotations/site_gold_standard.csv
+HOSPITAL UNIVERSITARIO VIRGEN DEL ROCIO ( Site 1114),data/annotations/site_gold_standard.csv
+HOSPITAL UNiVERSITARIO DONOSTIA,data/annotations/site_gold_standard.csv
+HOSPITAL Universitario 12 DE OCTUBRE,data/annotations/site_gold_standard.csv
+HU San Pedro de Alcantara,data/reviews/human-01/lookup_former_names.txt
+HU Vall Hebron,docs/mockup/centro.html
+Hematology Department Vall d'Hebron Institute of Oncology (VHIO),data/reviews/human-01/campus_rules_names.csv
+Hopsital Universitario Donostia - Donostia Unibertsitate Ospitalea,data/reviews/2026-12-16/phase310/eye_checks.txt
+Hopsital Universitario Madrid Sanchinarro (CIOCC),data/reviews/2026-12-16/dictionary_check.txt
+Hosp Clinico Univ Lozano Blesa,data/annotations/site_gold_standard.csv
+Hosp Regional Univ de Malaga,data/annotations/site_gold_standard.csv
+Hosp Reina Sofia,data/annotations/site_gold_standard.csv
+Hosp Univ 12 de Octubre /ID# 137299,data/annotations/site_gold_standard.csv
+Hosp Univ 12 de Octubre /ID# 137908,data/annotations/site_gold_standard.csv
+Hosp Univ 12 de Octubre /ID# 151252,data/annotations/site_gold_standard.csv
+Hosp Univ Fundacion Alcorcon,data/annotations/site_gold_standard.csv
+Hosp Univ Madrid Sanchinarro,data/annotations/site_gold_standard.csv
+Hosp Univ Madrid Sanchinarro /ID# 130301,data/annotations/site_gold_standard.csv
+Hosp Univ Madrid Sanchinarro /ID# 137414,data/annotations/site_gold_standard.csv
+Hosp Univ Madrid Sanchinarro /ID# 146039,data/annotations/site_gold_standard.csv
+Hosp Univ Puerta de Hierro /ID# 147391,data/annotations/site_gold_standard.csv
+Hosp Univ Virgen Macarena,data/annotations/site_gold_standard.csv
+Hosp de Madrid Norte Sanchinarro; Centro Integral; Onco Clara Campal,data/reviews/2026-12-16/dictionary_check.txt
+Hosp. Arnau de Vilanova de Valencia,data/annotations/site_gold_standard.csv
+Hosp. Clinic I Provincial de Barcelona,data/annotations/site_gold_standard.csv
+Hosp. Clinic de Barcelona,data/annotations/site_gold_standard.csv
+Hosp. Clinico San Carlos,data/annotations/site_gold_standard.csv
+Hosp. Clinico Univ. Lozano Blesa,data/annotations/site_gold_standard.csv
+Hosp. Clinico Univ. de Salamanca,data/annotations/site_gold_standard.csv
+Hosp. Clinico Univ. de Santiago,data/annotations/site_gold_standard.csv
+Hosp. Clinico Univ. de Valencia,data/annotations/site_gold_standard.csv
+Hosp. Costa Del Sol,data/annotations/site_gold_standard.csv
+Hosp. Del Mar,data/annotations/site_gold_standard.csv
+Hosp. Gral. Univ. Gregorio Marañon,data/annotations/site_gold_standard.csv
+Hosp. Gral. Univ. de Alicante,data/annotations/site_gold_standard.csv
+Hosp. Gral. Univ. de Castellon,data/annotations/site_gold_standard.csv
+Hosp. Gral. Univ. de Elche,data/annotations/error_review.csv
+Hosp. Reina Sofia,data/annotations/site_gold_standard.csv
+Hosp. San Pedro de Alcantara,data/annotations/site_gold_standard.csv
+Hosp. Sant Joan de Deu,data/annotations/site_gold_standard.csv
+Hosp. Son Llatzer,data/annotations/site_gold_standard.csv
+Hosp. Univ. Central de Asturias,data/annotations/site_gold_standard.csv
+Hosp. Univ. Donostia,data/annotations/site_gold_standard.csv
+Hosp. Univ. Fund. Jimenez Diaz,data/annotations/site_gold_standard.csv
+Hosp. Univ. Fundacion Alcorcon,data/annotations/site_gold_standard.csv
+Hosp. Univ. Infanta Cristina,data/annotations/site_gold_standard.csv
+Hosp. Univ. Infanta Leonor,data/annotations/site_gold_standard.csv
+Hosp. Univ. Insular de Gran Canaria,data/annotations/site_gold_standard.csv
+Hosp. Univ. Lucus Augusti,data/annotations/site_gold_standard.csv
+Hosp. Univ. Miguel Servet,data/annotations/site_gold_standard.csv
+Hosp. Univ. Puerta De Hierro,data/annotations/site_gold_standard.csv
+Hosp. Univ. Son Espases,data/annotations/site_gold_standard.csv
+Hosp. Univ. Vall D Hebron,PYPI.md
+Hosp. Univ. Virgen de La Arrixaca,data/annotations/site_gold_standard.csv
+Hosp. Univ. Virgen de Las Nieves,data/annotations/site_gold_standard.csv
+Hosp. Univ. de Burgos,data/annotations/site_gold_standard.csv
+Hosp. Univ. de Canarias,data/annotations/site_gold_standard.csv
+Hosp. Univ. de Guadalajara,data/annotations/site_gold_standard.csv
+Hosp. Univ. de Jaen,data/annotations/error_review.csv
+Hosp. Univ. de La Princesa,data/annotations/site_gold_standard.csv
+Hosp. Virgen de La Victoria,data/annotations/site_gold_standard.csv
+Hosp. de Leon,data/annotations/site_gold_standard.csv
+Hosp. de Navarra,data/annotations/site_gold_standard.csv
+Hospital 12 De Octubre,data/annotations/site_gold_standard.csv
+Hospital 12 de Octubre Servicio de Hematología,data/annotations/site_gold_standard.csv
+Hospital 12 de Octubre. Servicio Oncología Médica,data/annotations/site_gold_standard.csv
+Hospital 12 de octubre,data/annotations/site_gold_standard.csv
+Hospital Alvaro Cunqueiro - Servicio de Oncologia,data/annotations/site_gold_standard.csv
+Hospital Arnau De Vilanova,data/annotations/site_gold_standard.csv
+Hospital Arnau de Vilanova (Valencia) Servicio de Hematologia,data/annotations/site_gold_standard.csv
+Hospital Arnau de Vilanova (Valencia) Servicio de Oncologia,data/annotations/site_gold_standard.csv
+Hospital CLinic,data/annotations/site_gold_standard.csv
+Hospital Central de Asturias ( Site 0667),data/annotations/site_gold_standard.csv
+Hospital Central de Asturias ( Site 1002),data/annotations/site_gold_standard.csv
+Hospital Central de Asturias.,data/annotations/site_gold_standard.csv
+Hospital Clara Campal,data/reviews/2026-12-16/dictionary_check.txt
+Hospital Clara Campal - HM Sanchinarro,data/reviews/2026-12-16/dictionary_check.txt
+Hospital Clinic ( Site 0323),data/annotations/site_gold_standard.csv
+Hospital Clinic (Barcelona),data/annotations/site_gold_standard.csv
+Hospital Clinic /ID# 159031,data/annotations/site_gold_standard.csv
+Hospital Clinic Barcelona; Servicio de oncologia,data/annotations/site_gold_standard.csv
+Hospital Clinic De Barcelona,data/annotations/site_gold_standard.csv
+Hospital Clinic De Barcelona - Myeloma and Amyloidosis Unit,data/annotations/site_gold_standard.csv
+Hospital Clinic I Provincial de Barcelona ( Site 0702),data/annotations/site_gold_standard.csv
+Hospital Clinic Universitari de Barcelona,docs/mockup/centro.html
+Hospital Clinic Universitario Biomedical Research institute INCLIVA,data/reviews/human-01/draft2/campus_rules_names.csv
+Hospital Clinic de Barcelona ( Site 0223),data/annotations/site_gold_standard.csv
+Hospital Clinic de Barcelona ( Site 0261),data/annotations/site_gold_standard.csv
+Hospital Clinic de Barcelona ( Site 0452),data/annotations/site_gold_standard.csv
+Hospital Clinic de Barcelona ( Site 1100),data/annotations/site_gold_standard.csv
+Hospital Clinic de Barcelona - Servicio de Oncologia,data/annotations/site_gold_standard.csv
+Hospital Clinic de Barcelona - Servicio de Oncología Médica,data/annotations/site_gold_standard.csv
+Hospital Clinic de Barcelona /ID# 1116-0533,data/annotations/site_gold_standard.csv
+Hospital Clinic de Barcelona /ID# 1128-0533,data/annotations/site_gold_standard.csv
+Hospital Clinic de Barcelona /ID# 1142-0533,data/annotations/site_gold_standard.csv
+Hospital Clinic de Barcelona /ID# 137300,data/annotations/site_gold_standard.csv
+Hospital Clinic de Barcelona /ID# 141643,data/annotations/site_gold_standard.csv
+Hospital Clinic de Barcelona /ID# 143906,data/annotations/site_gold_standard.csv
+Hospital Clinic de Barcelona /ID# 153255,data/annotations/site_gold_standard.csv
+Hospital Clinic de Barcelona /ID# 214264,data/annotations/site_gold_standard.csv
+Hospital Clinic de Barcelona /ID# 215108,data/annotations/site_gold_standard.csv
+Hospital Clinic de Barcelona /ID# 221106,data/annotations/site_gold_standard.csv
+Hospital Clinic de Barcelona /ID# 227772,data/annotations/site_gold_standard.csv
+Hospital Clinic de Barcelona /ID# 242978,data/annotations/site_gold_standard.csv
+Hospital Clinic de Barcelona /ID# 245374,data/annotations/site_gold_standard.csv
+Hospital Clinic de Barcelona /ID# 246543,data/annotations/site_gold_standard.csv
+Hospital Clinic de Barcelona /ID# 260492,data/annotations/site_gold_standard.csv
+Hospital Clinic de Barcelona /ID# 269408,data/annotations/site_gold_standard.csv
+"Hospital Clinic de Barcelona Servicio de Oncología, Esc. 2, Planta 5 dcha",data/annotations/site_gold_standard.csv
+Hospital Clinic de Barcelona- Servicio de Oncología Médica,data/annotations/site_gold_standard.csv
+Hospital Clinic de Barcelona. Servicio Oncologia Medica,data/annotations/site_gold_standard.csv
+Hospital Clinic de Barcelona. Unidad de Nuevas Terapias,data/annotations/site_gold_standard.csv
+Hospital Clinic i Provincial ( Site 0041),data/annotations/site_gold_standard.csv
+Hospital Clinic i Provincial ( Site 0674),data/annotations/site_gold_standard.csv
+Hospital Clinic i Provincial ( Site 0703),data/annotations/site_gold_standard.csv
+Hospital Clinic i Provincial ( Site 1302),data/annotations/site_gold_standard.csv
+Hospital Clinic i Provincial ( Site 1500),data/annotations/site_gold_standard.csv
+Hospital Clinic i Provincial Servicio Hematologia,data/annotations/site_gold_standard.csv
+Hospital Clinic i Provincial de Barcelona ( Site 0061),data/annotations/site_gold_standard.csv
+Hospital Clinic i Provincial de Barcelona - Servicio de Oncologia,data/annotations/site_gold_standard.csv
+"Hospital Clinic i Provincial de Barcelona,",data/annotations/site_gold_standard.csv
+"Hospital Clinic i Provincial,",data/annotations/site_gold_standard.csv
+Hospital Clinic i Provincial; Servicio de Farmacia,data/annotations/site_gold_standard.csv
+Hospital Clinic i Provincial; Servicio de dermatología,data/annotations/site_gold_standard.csv
+"Hospital Clinic, Site #963",data/annotations/site_gold_standard.csv
+Hospital Clinico,data/annotations/site_gold_standard.csv
+Hospital Clinico De Valencia,data/annotations/site_gold_standard.csv
+Hospital Clinico San Carlos ( Site 0324),data/annotations/site_gold_standard.csv
+Hospital Clinico San Carlos ( Site 0597),data/annotations/site_gold_standard.csv
+Hospital Clinico San Carlos ( Site 0902),data/annotations/site_gold_standard.csv
+Hospital Clinico San Carlos ( Site 1051),data/annotations/site_gold_standard.csv
+Hospital Clinico San Carlos ( Site 1209),data/annotations/site_gold_standard.csv
+Hospital Clinico San Carlos ( Site 1503),data/annotations/site_gold_standard.csv
+Hospital Clinico San Carlos-Oncology Department ( Site 1107),data/annotations/site_gold_standard.csv
+Hospital Clinico San Carlos-Oncology Department ( Site 1204),data/annotations/site_gold_standard.csv
+Hospital Clinico San Carlos-Oncology Department ( Site 2703),data/annotations/site_gold_standard.csv
+Hospital Clinico San Carlos... ( Site 1504),data/annotations/site_gold_standard.csv
+Hospital Clinico San Carlos; Servicio de Nefrologia,data/annotations/site_gold_standard.csv
+Hospital Clinico Univ de Salamanca /ID# 147392,data/annotations/site_gold_standard.csv
+Hospital Clinico Univ de Valencia ( Site 1313),data/annotations/site_gold_standard.csv
+Hospital Clinico Univ. de Santiago-CHUS,data/sample/studies.jsonl
+Hospital Clinico Universitario 'Lozano Blesa',data/annotations/site_gold_standard.csv
+Hospital Clinico Universitario Lozano Blesa ( Site 0630),data/annotations/site_gold_standard.csv
+Hospital Clinico Universitario Lozano Blesa ( Site 2703),data/annotations/site_gold_standard.csv
+Hospital Clinico Universitario Lozano Blesa - Dept of Oncology,data/annotations/site_gold_standard.csv
+Hospital Clinico Universitario Lozano Blesa /ID# 159709,data/annotations/site_gold_standard.csv
+"Hospital Clinico Universitario Lozano Blesa, Servicio de Oncologia",data/annotations/site_gold_standard.csv
+Hospital Clinico Universitario Lozano Blesa; Servicio de Hematologia,data/annotations/site_gold_standard.csv
+Hospital Clinico Universitario Lozano Blesa; Servicio de Oncologia,data/annotations/site_gold_standard.csv
+Hospital Clinico Universitario San Cecilio,data/sample/studies.jsonl
+Hospital Clinico Universitario Valencia - INCLIVA,data/reviews/human-01/draft2/campus_rules_names.csv
+Hospital Clinico Universitario Virgen De La Arrixaca,data/annotations/site_gold_standard.csv
+Hospital Clinico Universitario Virgen de La Arrixaca,data/annotations/site_gold_standard.csv
+Hospital Clinico Universitario Virgen de La Victoria,data/annotations/site_gold_standard.csv
+Hospital Clinico Universitario Virgen de la Victoria - Oncology Service,data/annotations/site_gold_standard.csv
+Hospital Clinico Universitario Virgen de la Victoria; Servicio de Hematologia,data/annotations/site_gold_standard.csv
+Hospital Clinico Universitario de Salamanca /ID# 1142-0790,data/annotations/site_gold_standard.csv
+Hospital Clinico Universitario de Salamanca /ID# 200958,data/annotations/site_gold_standard.csv
+Hospital Clinico Universitario de Salamanca; Servicio de Oncologia,data/annotations/site_gold_standard.csv
+Hospital Clinico Universitario de Salamanca;Servicio de Hematologia,data/annotations/site_gold_standard.csv
+Hospital Clinico Universitario de Santiago ( Site 1207),data/annotations/site_gold_standard.csv
+Hospital Clinico Universitario de Valencia ( Site 0090),data/annotations/site_gold_standard.csv
+Hospital Clinico Universitario de Valencia ( Site 0955),data/annotations/site_gold_standard.csv
+Hospital Clinico Universitario de Valencia ( Site 1706),data/annotations/site_gold_standard.csv
+Hospital Clinico Universitario de Valencia (Instituto de Investigacion Sanitaria Incliva),data/reviews/human-01/draft2/campus_rules_names.csv
+Hospital Clinico Universitario de Valencia - Incliva,data/reviews/human-01/draft2/campus_rules_names.csv
+Hospital Clinico Universitario de Valencia - Servicio de Hematologia y Oncologia Medica,data/annotations/site_gold_standard.csv
+Hospital Clinico Universitario de Valencia /ID# 123076,data/annotations/site_gold_standard.csv
+Hospital Clinico Universitario de Valencia /ID# 124959,data/annotations/site_gold_standard.csv
+Hospital Clinico Universitario de Valencia /ID# 132873,data/annotations/site_gold_standard.csv
+Hospital Clinico Universitario de Valencia /ID# 159027,data/annotations/site_gold_standard.csv
+Hospital Clinico Universitario de Valencia /ID# 163925,data/annotations/site_gold_standard.csv
+Hospital Clinico Universitario de Valencia /ID# 211499,data/annotations/site_gold_standard.csv
+Hospital Clinico Universitario de Valencia /ID# 215106,data/annotations/site_gold_standard.csv
+Hospital Clinico Universitario de Valencia /ID# 220875,data/annotations/site_gold_standard.csv
+Hospital Clinico Universitario de Valencia /ID# 221107,data/annotations/site_gold_standard.csv
+Hospital Clinico Universitario de Valencia /ID# 221401,data/annotations/site_gold_standard.csv
+Hospital Clinico Universitario de Valencia /ID# 243269,data/annotations/site_gold_standard.csv
+Hospital Clinico Universitario de Valencia /ID# 257290,data/annotations/site_gold_standard.csv
+Hospital Clinico Universitario de Valencia /ID# 262115,data/annotations/site_gold_standard.csv
+Hospital Clinico Universitario de Valencia /ID# 97975,data/annotations/site_gold_standard.csv
+Hospital Clinico Universitario de Valencia Servicio de Onco-Hematologia,data/annotations/site_gold_standard.csv
+"Hospital Clinico Universitario de Valencia, Servicio de Oncologia",data/annotations/site_gold_standard.csv
+"Hospital Clinico Universitario de Valencia, Site #964",data/annotations/site_gold_standard.csv
+Hospital Clinico Universitario de Valladolid; Servicio de Oncologia,data/annotations/site_gold_standard.csv
+Hospital Clinico Universitario de València,data/annotations/site_gold_standard.csv
+Hospital Clinico Universitário,data/annotations/site_gold_standard.csv
+Hospital Clinico de Valencia,data/annotations/site_gold_standard.csv
+Hospital Clinico de Valencia ( Site 1010),data/annotations/site_gold_standard.csv
+Hospital Clínic de Barcelona,data/annotations/site_gold_standard.csv
+Hospital Clínic i provincial de Barcelona,data/annotations/site_gold_standard.csv
+Hospital Clínico Universitario Lozano Blesa,data/annotations/site_gold_standard.csv
+Hospital Clínico Universitario Virgen de la Arrixaca,data/annotations/site_gold_standard.csv
+Hospital Clínico Universitario de Valencia,data/annotations/site_gold_standard.csv
+Hospital Clìnic,data/annotations/site_gold_standard.csv
+Hospital Clìnic de Barcelona,data/annotations/site_gold_standard.csv
+Hospital Clìnic i Provincial de Barcelona,data/annotations/site_gold_standard.csv
+Hospital Clínic,data/annotations/site_gold_standard.csv
+Hospital Clínic I Provincial de Barcelona,data/annotations/site_gold_standard.csv
+Hospital Clínic Servei d´Hematologia,data/annotations/site_gold_standard.csv
+Hospital Clínic Universitari,data/reviews/human-01/draft2/campus_rules_names.csv
+Hospital Clínic i Provincial; Servicio de Oncología,data/annotations/site_gold_standard.csv
+Hospital Clínic i provincial de Barcelona,data/annotations/site_gold_standard.csv
+Hospital Clínico,data/annotations/site_gold_standard.csv
+Hospital Clínico Universitario,data/annotations/site_gold_standard.csv
+"Hospital Clínico Universitario ""Lozano Blesa""",data/annotations/site_gold_standard.csv
+Hospital Clínico Universitario De Valencia,data/annotations/site_gold_standard.csv
+Hospital Clínico Universitario Lozano,data/annotations/site_gold_standard.csv
+Hospital Clínico Universitario Valencia,data/reviews/human-01/draft2/campus_rules_names.csv
+Hospital Clínico Universitario Virgen De La Arrixaca,data/annotations/site_gold_standard.csv
+Hospital Clínico Universitario Virgen de La Arrixaca,data/annotations/site_gold_standard.csv
+Hospital Clínico Universitario Virgen de la Victoria,data/annotations/site_gold_standard.csv
+Hospital Clínico Universitario de Salamanca- Servicio de Hematología (4a planta),data/annotations/site_gold_standard.csv
+Hospital Clínico Universitario de Salamanca.,data/annotations/site_gold_standard.csv
+Hospital Clínico Universitario de Santiago,data/annotations/site_gold_standard.csv
+Hospital Clínico Universitario de Santiago CHUS,data/sample/studies.jsonl
+Hospital Clínico Universitario de Santiago-CHUS /ID# 229356,data/sample/studies.jsonl
+Hospital Clínico Universitario de Valencia /ID# 268933,data/annotations/site_gold_standard.csv
+Hospital Clínico Universitario de Valencia /ID# 268988,data/annotations/site_gold_standard.csv
+Hospital Clínico Universitario de Valencia /ID# 269412,data/annotations/site_gold_standard.csv
+Hospital Clínico Universitario de Valencia /ID# 269893,data/annotations/site_gold_standard.csv
+Hospital Clínico Universitario de Valencia; Servicio de Oncología,data/annotations/site_gold_standard.csv
+Hospital Clínico de Valencia.,data/annotations/site_gold_standard.csv
+Hospital Clínico universitario de Valencia,data/annotations/site_gold_standard.csv
+Hospital Comarcal General de Elda de Virgen de la Salud,data/reviews/human-01/draft2/campus_rules_names.csv
+Hospital Costa Del Sol,data/annotations/site_gold_standard.csv
+Hospital Costa Del Sol; Servicio de Dermatologia,data/annotations/site_gold_standard.csv
+Hospital Costa del Sol /ID# 234083,data/annotations/site_gold_standard.csv
+Hospital Costa del Sol; Servicio de Hematologia,data/annotations/site_gold_standard.csv
+Hospital Costa del Sol; Servicio de Oncologia,data/annotations/site_gold_standard.csv
+Hospital De Donostia,data/annotations/site_gold_standard.csv
+"Hospital De Madrid, Norte Sanchinarro",data/annotations/site_gold_standard.csv
+Hospital De Mataro,data/annotations/site_gold_standard.csv
+Hospital De Txagorritxu; Servicio de Hematologia,data/reviews/human-01/draft2/campus_rules_names.csv
+Hospital De la Santa Creu I Sant Pau,data/annotations/site_gold_standard.csv
+Hospital De la Santa Creu i Sant Pau,data/annotations/site_gold_standard.csv
+Hospital Del Mar Servicio de Oncologia,data/annotations/site_gold_standard.csv
+Hospital Donostia,data/annotations/site_gold_standard.csv
+Hospital Duran I Reynals,data/annotations/site_gold_standard.csv
+Hospital Duran i Reynals ( Site 1053),data/annotations/site_gold_standard.csv
+Hospital Duran i Reynals ( Site 1201),data/annotations/site_gold_standard.csv
+Hospital Duran i Reynals ( Site 1254),data/annotations/site_gold_standard.csv
+Hospital Duran i Reynals ( Site 1710),data/annotations/site_gold_standard.csv
+Hospital Duran i Reynals ( Site 2701),data/annotations/site_gold_standard.csv
+Hospital Duran i Reynals (ICO),data/annotations/site_gold_standard.csv
+Hospital Duran i Reynals - ICO L Hospitalet,data/annotations/site_gold_standard.csv
+Hospital Duran i Reynals - ICO L'Hospitalet,data/annotations/site_gold_standard.csv
+Hospital Duran i Reynals /ID# 1116-0604,data/annotations/site_gold_standard.csv
+Hospital Duran i Reynals /ID# 1142-0604,data/annotations/site_gold_standard.csv
+Hospital Duran i Reynals /ID# 125161,data/annotations/site_gold_standard.csv
+Hospital Duran i Reynals /ID# 132879,data/annotations/site_gold_standard.csv
+Hospital Duran i Reynals /ID# 137298,data/annotations/site_gold_standard.csv
+Hospital Duran i Reynals /ID# 148989,data/annotations/site_gold_standard.csv
+Hospital Duran i Reynals /ID# 205997,data/annotations/site_gold_standard.csv
+Hospital Duran i Reynals /ID# 222329,data/annotations/site_gold_standard.csv
+Hospital Duran i Reynals /ID# 224007,data/annotations/site_gold_standard.csv
+Hospital Duran i Reynals /ID# 242979,data/annotations/site_gold_standard.csv
+Hospital Duran i Reynals/ICO L'Hospitalet,data/annotations/site_gold_standard.csv
+Hospital Duran i Reynals; Servicio de Hematologia,data/annotations/site_gold_standard.csv
+"Hospital Durán i Reynals, Servicio de Oncología",data/annotations/site_gold_standard.csv
+"Hospital El Angel Grupo Hla, S.L.U",data/reviews/2026-12-16/phase315/cooperative_group_check.txt
+Hospital Fundacion Jimenez Diaz,data/reviews/2026-12-15/domain_expert.txt
+Hospital Fundación Jimenez Diaz,data/reviews/2026-12-15/domain_expert.txt
+Hospital Fundación Jiménez Díaz,data/reviews/2026-12-15/domain_expert.txt
+Hospital Galdakao-Usansolo,data/sample/studies.jsonl
+Hospital General,data/annotations/error_review.csv
+Hospital General - Semisótano,data/sample_v3/studies.jsonl
+Hospital General Carlos Haya,data/reviews/human-01/draft2/campus_rules_names.csv
+Hospital General De Catalunya,data/annotations/site_gold_standard.csv
+Hospital General De Catalunya; Servicio de Oncologia,data/annotations/site_gold_standard.csv
+Hospital General Univ. Gregorio Maranon,data/annotations/site_gold_standard.csv
+Hospital General Univ. Gregorio Marañon,data/annotations/site_gold_standard.csv
+Hospital General Univ. de Alicante,data/annotations/site_gold_standard.csv
+Hospital General Universitari Vall D Hebron,data/annotations/site_gold_standard.csv
+Hospital General Universitari Vall D´Hebron,data/annotations/site_gold_standard.csv
+Hospital General Universitari Vall d Hebron,data/annotations/site_gold_standard.csv
+Hospital General Universitari Vall d Hebron ( Site 0334),data/annotations/site_gold_standard.csv
+Hospital General Universitari Vall d Hebron ( Site 0358),data/annotations/site_gold_standard.csv
+Hospital General Universitari Vall d Hebron ( Site 0432),data/annotations/site_gold_standard.csv
+Hospital General Universitari Vall d Hebron ( Site 0456),data/annotations/site_gold_standard.csv
+Hospital General Universitari Vall d Hebron ( Site 1252),data/annotations/site_gold_standard.csv
+Hospital General Universitari Vall d Hebron ( Site 1301),data/annotations/site_gold_standard.csv
+Hospital General Universitari Vall d Hebron ( Site 1401),data/annotations/site_gold_standard.csv
+Hospital General Universitari Vall d Hebron ( Site 1602),data/annotations/site_gold_standard.csv
+Hospital General Universitari Vall d Hebron ( Site 1607),data/annotations/site_gold_standard.csv
+Hospital General Universitari Vall d Hebron ( Site 1801),data/annotations/site_gold_standard.csv
+Hospital General Universitari Vall d Hebron ( Site 2450),data/annotations/site_gold_standard.csv
+Hospital General Universitari de Valencia,data/annotations/error_review.csv
+Hospital General Universitario,data/annotations/error_review.csv
+Hospital General Universitario De Valencia,data/annotations/error_review.csv
+Hospital General Universitario Elche,data/reviews/2026-12-16/phase305/independent/registry/NCT03197987.json
+Hospital General Universitario Gregorio Maranon ( Site 0191),data/annotations/site_gold_standard.csv
+Hospital General Universitario Gregorio Maranon ( Site 0382),data/annotations/site_gold_standard.csv
+Hospital General Universitario Gregorio Maranon ( Site 0433),data/annotations/site_gold_standard.csv
+Hospital General Universitario Gregorio Maranon ( Site 0454),data/annotations/site_gold_standard.csv
+Hospital General Universitario Gregorio Maranon ( Site 0504),data/annotations/site_gold_standard.csv
+Hospital General Universitario Gregorio Maranon ( Site 0598),data/annotations/site_gold_standard.csv
+Hospital General Universitario Gregorio Maranon ( Site 0676),data/annotations/site_gold_standard.csv
+Hospital General Universitario Gregorio Maranon ( Site 0958),data/annotations/site_gold_standard.csv
+Hospital General Universitario Gregorio Maranon ( Site 1300),data/annotations/site_gold_standard.csv
+Hospital General Universitario Gregorio Maranon ( Site 1505),data/annotations/site_gold_standard.csv
+Hospital General Universitario Gregorio Maranon ( Site 1604),data/annotations/site_gold_standard.csv
+Hospital General Universitario Gregorio Maranon /ID# 124962,data/annotations/site_gold_standard.csv
+Hospital General Universitario Gregorio Maranon /ID# 153260,data/annotations/site_gold_standard.csv
+Hospital General Universitario Gregorio Maranon /ID# 159025,data/annotations/site_gold_standard.csv
+Hospital General Universitario Gregorio Maranon /ID# 200189,data/annotations/site_gold_standard.csv
+Hospital General Universitario Gregorio Maranon /ID# 205999,data/annotations/site_gold_standard.csv
+Hospital General Universitario Gregorio Maranon /ID# 214676,data/annotations/site_gold_standard.csv
+Hospital General Universitario Gregorio Maranon /ID# 221271,data/annotations/site_gold_standard.csv
+Hospital General Universitario Gregorio Maranon /ID# 233279,data/annotations/site_gold_standard.csv
+Hospital General Universitario Gregorio Maranon /ID# 245270,data/annotations/site_gold_standard.csv
+Hospital General Universitario Gregorio Maranon /ID# 246401,data/annotations/site_gold_standard.csv
+Hospital General Universitario Gregorio Maranon /ID# 255772,data/annotations/site_gold_standard.csv
+Hospital General Universitario Gregorio Maranon /ID# 262114,data/annotations/site_gold_standard.csv
+Hospital General Universitario Gregorio Maranon /ID# 97417,data/annotations/site_gold_standard.csv
+Hospital General Universitario Gregorio Maranon. Servicio de Oncologia.,data/annotations/site_gold_standard.csv
+Hospital General Universitario Gregorio Maranón,data/annotations/site_gold_standard.csv
+Hospital General Universitario Gregorio Marañon - Servicio de Oncologia Medica,data/annotations/site_gold_standard.csv
+Hospital General Universitario Gregorio Marañon; Servicio de Hematología,data/annotations/site_gold_standard.csv
+Hospital General Universitario Gregorio Marañón ( Site 0225),data/annotations/site_gold_standard.csv
+Hospital General Universitario José Maria Morales Meseguer,data/annotations/site_gold_standard.csv
+Hospital General Universitario de Alicante ( Site 1806),data/annotations/site_gold_standard.csv
+Hospital General Universitario de Alicante - Farmacia,data/annotations/site_gold_standard.csv
+Hospital General Universitario de Castellón,data/annotations/site_gold_standard.csv
+Hospital General Universitario de Elche ( Site 1155),data/annotations/error_review.csv
+Hospital General Universitario de Elche ( Site 1404),data/annotations/error_review.csv
+Hospital General Universitario de Elche ( Site 1803),data/annotations/error_review.csv
+Hospital General Universitario de Elche - Servicio de Oncologia,data/annotations/error_review.csv
+Hospital General Universitario de Elche Servicio de Farmacia,data/annotations/error_review.csv
+Hospital General Universitario de Elche; Servicio de Hematologia,data/annotations/error_review.csv
+Hospital General Universitario de Elche; Servicio de Oncologia,data/annotations/error_review.csv
+Hospital General Universitario de Valencia ( Site 0262),data/annotations/error_review.csv
+Hospital General Universitario de Valencia ( Site 0451),data/annotations/error_review.csv
+Hospital General Universitario de Valencia ( Site 0595),data/annotations/error_review.csv
+Hospital General Universitario de Valencia ( Site 1200),data/annotations/error_review.csv
+Hospital General Universitario de Valencia ( Site 1203),data/annotations/error_review.csv
+Hospital General Universitario de Valencia ( Site 1610),data/annotations/error_review.csv
+Hospital General Universitario de Valencia - Servico Oncologia,data/annotations/error_review.csv
+Hospital General Universitario de Valencia /ID# 135111,data/annotations/error_review.csv
+Hospital General Universitario de Valencia /ID# 143903,data/annotations/error_review.csv
+Hospital General Universitario de Valencia-oncology service ( Site 2802),data/annotations/error_review.csv
+Hospital General Universitário Gregorio Marañón,data/annotations/site_gold_standard.csv
+Hospital General Vall D'Hebron,reports/entrega-04/mockup_data.json
+Hospital General Vall D'Hebron-Oncology Service,reports/entrega-04/mockup_data.json
+Hospital General Vall d'Hebron,reports/entrega-04/mockup_data.json
+"Hospital General Vall d'Hebron, Barcelona",tests/fixtures/er_cases.json
+Hospital General Virgen de las Nieves,data/sample/studies.jsonl
+Hospital General Yague,data/reviews/human-01/draft2/campus_rules_names.csv
+Hospital General Yagüe,data/reviews/human-01/draft2/campus_rules_names.csv
+Hospital General de Alicante.,data/annotations/site_gold_standard.csv
+Hospital General de Elda Virgen de la Salud,data/reviews/human-01/draft2/campus_rules_names.csv
+Hospital General de Elda; Servicio de Hematologia,data/reviews/human-01/draft2/campus_rules_names.csv
+Hospital General de Elda; Servicio de Oncologia,data/reviews/human-01/draft2/campus_rules_names.csv
+Hospital General de Valencia ( Site 0703),data/annotations/site_gold_standard.csv
+Hospital General de Valencia ( Site 0752),data/annotations/site_gold_standard.csv
+Hospital General de la Vall d' Hebron,reports/entrega-04/mockup_data.json
+Hospital Germans Trias I Pujol,data/annotations/error_review.csv
+Hospital Germans Trias i Pujol ( Site 1207),data/annotations/error_review.csv
+Hospital Germans Trias i Pujol - ICO Badalona,data/annotations/error_review.csv
+Hospital Germans Trías i Pujol,data/annotations/error_review.csv
+Hospital Gral Universitario de Valencia ( Site 1050),data/annotations/error_review.csv
+Hospital Gral. Univ. Gregorio Maranon,data/annotations/site_gold_standard.csv
+Hospital Gregorio Marañón,data/annotations/site_gold_standard.csv
+"Hospital Gregorio Marañón,",data/annotations/site_gold_standard.csv
+Hospital HM Nou Delfos - START Barcelona,data/reviews/human-01/campus_rules_names.csv
+Hospital HM Nou Delfos /ID# 264851,data/annotations/site_gold_standard.csv
+Hospital HM Sanchinarro,data/reviews/2026-12-16/dictionary_check.txt
+"Hospital HM Univ. Sanchinarro, Ensayos START",data/reviews/human-01/campus_rules_names.csv
+"Hospital HM Universitario Sanchinarro, CIOCC",data/reviews/2026-12-16/dictionary_check.txt
+Hospital Hm Nou Delfos,data/annotations/site_gold_standard.csv
+Hospital Infanta Cristina ( Site 0355),data/annotations/site_gold_standard.csv
+Hospital Infanta Cristina (Hospital Universitario de Badajoz),data/reviews/human-01/draft2/campus_rules_names.csv
+Hospital Infanta Cristina (Parla),data/reviews/human-01/draft2/campus_rules_names.csv
+Hospital Infanta Cristina - Unidad de Fase I,data/annotations/site_gold_standard.csv
+Hospital Infanta Cristina de Badajoz,data/reviews/human-01/draft2/campus_rules_names.csv
+Hospital Infanta Cristina de Parla,data/reviews/human-01/draft2/campus_rules_names.csv
+Hospital Infanta Sofia,data/annotations/site_gold_standard.csv
+Hospital Infanta Sofía,data/annotations/site_gold_standard.csv
+Hospital Josep Trueta ( Site 0321),data/sample/studies.jsonl
+Hospital Juan Canalejo,data/reviews/human-01/draft2/campus_rules_names.csv
+Hospital Juan Canalejo.,data/reviews/human-01/draft2/campus_rules_names.csv
+Hospital Juan Ramon Jimenez ( Site 1602),data/annotations/site_gold_standard.csv
+Hospital Juan Ramon Jimenez;Servicio de Oncologia,data/annotations/site_gold_standard.csv
+Hospital Juan Ramón Jimenez,data/annotations/site_gold_standard.csv
+Hospital Juan Ramón Jiménez,data/annotations/site_gold_standard.csv
+Hospital La Paz Madrid,tests/entity_resolution/test_blocking.py
+"Hospital La Paz, Servicio de Oncologia Médica",data/annotations/site_gold_standard.csv
+"Hospital La Paz, Site #966",data/annotations/site_gold_standard.csv
+Hospital La Princesa,data/annotations/site_gold_standard.csv
+Hospital La Princesa ( Site 0862),data/annotations/site_gold_standard.csv
+Hospital Lucus Augusti; Servicio de Hematologia,data/annotations/site_gold_standard.csv
+Hospital Lucus Augusti; Servicio de Oncologia,data/annotations/site_gold_standard.csv
+Hospital Madrid Norte Sanchinarro- CIOCC,data/reviews/2026-12-16/dictionary_check.txt
+"Hospital Madrid Norte- Sanchinarro, Centro Integral Oncológico Clara Campal (CIOCC)",data/reviews/2026-12-16/dictionary_check.txt
+Hospital Madrid Sanchinarro (CIOCC),data/reviews/2026-12-16/dictionary_check.txt
+Hospital Madrid Universitario Sanchinarro,data/reviews/2026-12-16/dictionary_check.txt
+Hospital Madrid Universitario Sanchinarro (Centro Integral Oncologico Clara Campal),data/reviews/2026-12-16/dictionary_check.txt
+Hospital Marques de Valdecilla,data/sample/studies.jsonl
+Hospital Marqués de Valdecilla,data/sample/studies.jsonl
+Hospital Materno Infantil Vall d'Hebron,reports/entrega-04/mockup_data.json
+Hospital Morales Messeguer,data/reviews/2026-12-16/phase310/eye_checks.txt
+Hospital Mutua de Terrassa,data/annotations/site_gold_standard.csv
+Hospital Nuestra Senora de Sonsoles /ID# 232367,data/annotations/site_gold_standard.csv
+Hospital Nuestra Señora de Sonsoles,data/annotations/site_gold_standard.csv
+Hospital Nuestra Señora de Sonsoles; servicio de Oncologia,data/annotations/site_gold_standard.csv
+Hospital Parc Tauli,data/annotations/site_gold_standard.csv
+Hospital Parc Tauli - Barcelona,data/reviews/2026-12-16/phase310/eye_checks.txt
+Hospital Parc Taulí,data/annotations/site_gold_standard.csv
+Hospital Parc de Salut del Mar /ID# 135110,data/annotations/site_gold_standard.csv
+Hospital Parc de Salut del Mar /ID# 159690,data/annotations/site_gold_standard.csv
+Hospital Parc de Salut del Mar /ID# 220913,data/annotations/site_gold_standard.csv
+Hospital Parc de Salut del Mar /ID# 228106,data/annotations/site_gold_standard.csv
+Hospital Provincial,data/annotations/site_gold_standard.csv
+Hospital Provincial San Pedro de Alcantara ( Site 1607),data/reviews/human-01/lookup_former_names.txt
+Hospital Provincial de Castellon,data/annotations/site_gold_standard.csv
+Hospital Provincial de Castellon (Farmacia),data/annotations/site_gold_standard.csv
+Hospital Provincial de Castellon - Servicio de Oncologia,data/annotations/site_gold_standard.csv
+Hospital Provincial de Castellon; Servicio de Oncologia,data/annotations/site_gold_standard.csv
+Hospital Provincial de Zamora (Complejo Asistencial de Zamora),data/sample/studies.jsonl
+Hospital Puerta De Hierro,data/annotations/site_gold_standard.csv
+Hospital Puerta de Hierro ( Site 0702),data/annotations/site_gold_standard.csv
+Hospital Puerta de Hierro- Majadahonda,data/annotations/site_gold_standard.csv
+Hospital Quiron,data/annotations/site_gold_standard.csv
+Hospital Quiron Barcelona,data/reviews/2026-12-16/phase315/cooperative_group_check.txt
+Hospital Quiron Barcelona ( Site 1326),data/reviews/2026-12-16/phase315/cooperative_group_check.txt
+Hospital Quiron Barcelona; Servicio de Oncologia,data/reviews/2026-12-16/phase315/cooperative_group_check.txt
+Hospital Quiron Madrid,data/annotations/site_gold_standard.csv
+Hospital Quiron Madrid ( Site 0325),data/annotations/site_gold_standard.csv
+Hospital Quiron Madrid ( Site 1277),data/annotations/site_gold_standard.csv
+Hospital Quironsalud,data/annotations/site_gold_standard.csv
+Hospital Quironsalud Barcelona,data/reviews/2026-12-16/expert/decisions.txt
+Hospital Quironsalud Sagrado Corazón,data/annotations/site_gold_standard.csv
+Hospital Quirón,data/annotations/site_gold_standard.csv
+Hospital Quirón Barcelona,data/reviews/2026-12-16/phase315/cooperative_group_check.txt
+Hospital Quirónsalud Barcelona,data/reviews/2026-12-16/expert/decisions.txt
+Hospital Ramon Y Cajal,data/annotations/site_gold_standard.csv
+Hospital Ramon y Cajal ( Site 0593),data/annotations/site_gold_standard.csv
+Hospital Ramon y Cajal ( Site 0673),data/annotations/site_gold_standard.csv
+Hospital Ramon y Cajal ( Site 0702),data/annotations/site_gold_standard.csv
+Hospital Ramon y Cajal ( Site 0703),data/annotations/site_gold_standard.csv
+Hospital Ramon y Cajal ( Site 0705),data/annotations/site_gold_standard.csv
+Hospital Ramon y Cajal ( Site 1101),data/annotations/site_gold_standard.csv
+Hospital Ramon y Cajal ( Site 1253),data/annotations/site_gold_standard.csv
+Hospital Ramon y Cajal; Servicio de Hematologia,data/annotations/site_gold_standard.csv
+Hospital Ramón Y Cajal,data/annotations/site_gold_standard.csv
+Hospital Ramón y Cajal. Madrid,data/reviews/2026-12-16/phase310/eye_checks.txt
+Hospital Regional Carlos Haya,data/reviews/human-01/draft2/campus_rules_names.csv
+Hospital Regional Universitario,data/annotations/site_gold_standard.csv
+Hospital Regional Universitario Carlos Haya ( Site 0431),data/annotations/site_gold_standard.csv
+Hospital Regional Universitario Carlos Haya - Hospital Materno Infantil,data/reviews/human-01/draft2/campus_rules_names.csv
+Hospital Regional Universitario Carlos Haya Malaga Instituto de Neurociencias Clinicas,data/reviews/human-01/draft2/campus_rules_names.csv
+Hospital Regional Universitario Carlos Haya Medical Oncology Department,data/reviews/human-01/draft2/campus_rules_names.csv
+Hospital Regional Universitario Carlos Haya de Malaga,data/reviews/human-01/draft2/campus_rules_names.csv
+Hospital Regional Universitario Carlos Haya; Servicio de Oncologia,data/annotations/site_gold_standard.csv
+"Hospital Regional Universitario Carlos Haya; hospital Materno Infantil, servicio de Farmacia",data/reviews/human-01/draft2/campus_rules_names.csv
+Hospital Regional Universitario De Malaga,data/annotations/site_gold_standard.csv
+Hospital Regional Universitario HRU Carlos Haya Malaga,data/reviews/human-01/draft2/campus_rules_names.csv
+Hospital Regional Universitario de Malaga - Oncology Dept,data/annotations/site_gold_standard.csv
+Hospital Regional Universitario de Malaga - Servicio de Oncología,data/annotations/site_gold_standard.csv
+Hospital Regional Universitario de Malaga /ID# 216081,data/annotations/site_gold_standard.csv
+Hospital Regional Universitario de Malaga /ID# 230858,data/annotations/site_gold_standard.csv
+Hospital Regional Universitario de Malaga Carlos Haya,data/reviews/human-01/draft2/campus_rules_names.csv
+"Hospital Regional Universitario de Malaga,Oncology Dept",data/annotations/site_gold_standard.csv
+Hospital Regional de Malaga,data/reviews/human-01/draft2/campus_rules_names.csv
+Hospital Regional de Malaga /ID# 143902,data/reviews/human-01/draft2/campus_rules_names.csv
+Hospital Regional de Malaga /ID# 164371,data/reviews/human-01/draft2/campus_rules_names.csv
+Hospital Regional de Málaga,data/reviews/human-01/draft2/campus_rules_names.csv
+Hospital Regional de Málaga (H. Carlos Haya),data/reviews/human-01/draft2/campus_rules_names.csv
+Hospital Reina Sofia; Servicio de dermatología,data/annotations/site_gold_standard.csv
+Hospital Reina Sofía,data/annotations/site_gold_standard.csv
+"Hospital Reina Sofía, Servicio de Hematología",data/annotations/site_gold_standard.csv
+Hospital Ruber Internacional - Servicio de Oncologia,data/annotations/site_gold_standard.csv
+Hospital Ruber Internacional;Servicio de Oncologia,data/annotations/site_gold_standard.csv
+Hospital San Pedro,data/annotations/site_gold_standard.csv
+Hospital San Pedro De Alcantara,data/annotations/site_gold_standard.csv
+Hospital San Pedro De Alcantara | Oncologia,data/reviews/human-01/lookup_former_names.txt
+Hospital San Pedro De Alcantara; Servicio de Hematologia,data/annotations/site_gold_standard.csv
+Hospital San Pedro De Alcantara; Servicio de Oncologia,data/annotations/site_gold_standard.csv
+Hospital San Pedro De Alcántara,data/annotations/site_gold_standard.csv
+Hospital San Pedro de Alcantara ( Site 0326),data/annotations/site_gold_standard.csv
+Hospital San Pedro de Alcantara ( Site 0654),data/annotations/site_gold_standard.csv
+Hospital San Pedro de Alcantara ( Site 0697),data/annotations/site_gold_standard.csv
+Hospital San Pedro de Alcantara ( Site 1208),data/annotations/site_gold_standard.csv
+Hospital San Pedro de Alcantara - Servicio de Oncologia,data/annotations/site_gold_standard.csv
+Hospital San Pedro de Alcantara /ID# 248845,data/annotations/site_gold_standard.csv
+Hospital San Pedro de Alcantara /ID# 260502,data/annotations/site_gold_standard.csv
+Hospital San Pedro de Alcantara /ID# 269320,data/annotations/site_gold_standard.csv
+Hospital San Pedro de Alcantara; Servicio de Hematología,data/annotations/site_gold_standard.csv
+Hospital San Pedro de Alcántara - Oncología,data/reviews/human-01/lookup_former_names.txt
+Hospital San Pedro de Alcántara de Cáceres,data/reviews/human-01/lookup_former_names.txt
+"Hospital San Pedro de Alcántara,",data/annotations/site_gold_standard.csv
+Hospital Sanchinarro,data/reviews/2026-12-16/dictionary_check.txt
+Hospital Sant Joan,data/annotations/site_gold_standard.csv
+Hospital Sant Joan De Deu,data/annotations/site_gold_standard.csv
+Hospital Sant Joan de Deu /ID# 240719,data/annotations/site_gold_standard.csv
+"Hospital Sant Joan de Deu, Department de Oncologia",data/annotations/site_gold_standard.csv
+Hospital Sant Joan de Déu,data/annotations/site_gold_standard.csv
+Hospital Sant Joan de Reus,data/reviews/2026-12-16/phase310/eye_checks.txt
+Hospital Sant Pau,data/annotations/site_gold_standard.csv
+Hospital Santa Creu I Sant Pau,data/annotations/site_gold_standard.csv
+"Hospital Santa Creu I Sant Pau,",data/annotations/site_gold_standard.csv
+Hospital Santa Creu i Sant Pau ( Site 1501),data/annotations/site_gold_standard.csv
+Hospital Santa Creu i Sant Pau /ID# 1116-0535,data/annotations/site_gold_standard.csv
+Hospital Santa Creu i Sant Pau /ID# 1142-0535,data/annotations/site_gold_standard.csv
+Hospital Santa Creu i Sant Pau /ID# 143900,data/annotations/site_gold_standard.csv
+Hospital Santa Creu i Sant Pau /ID# 145400,data/annotations/site_gold_standard.csv
+Hospital Santa Creu i Sant Pau /ID# 151230,data/annotations/site_gold_standard.csv
+Hospital Santa Creu i Sant Pau /ID# 153193,data/annotations/site_gold_standard.csv
+Hospital Santa Creu i Sant Pau /ID# 159028,data/annotations/site_gold_standard.csv
+Hospital Santa Creu i Sant Pau /ID# 214714,data/annotations/site_gold_standard.csv
+Hospital Santa Creu i Sant Pau /ID# 229369,data/annotations/site_gold_standard.csv
+Hospital Santa Creu i Sant Pau /ID# 229859,data/annotations/site_gold_standard.csv
+Hospital Santa Creu i Sant Pau /ID# 238501,data/annotations/site_gold_standard.csv
+Hospital Santa Creu i Sant Pau /ID# 240397,data/annotations/site_gold_standard.csv
+Hospital Santa Creu i Sant Pau /ID# 257294,data/annotations/site_gold_standard.csv
+Hospital Santa Creu i Sant Pau /ID# 260498,data/annotations/site_gold_standard.csv
+Hospital Santa Creu i Sant Pau /ID# 97418,data/annotations/site_gold_standard.csv
+Hospital Severo Ochoa,data/annotations/site_gold_standard.csv
+Hospital Severo Ochoa; Servicio de Hematologia,data/annotations/site_gold_standard.csv
+Hospital Son ESPASES,data/annotations/site_gold_standard.csv
+Hospital Son Espases (Son Dureta),data/reviews/human-01/draft2/campus_rules_names.csv
+Hospital Son Llatzer ( Site 1105),data/annotations/site_gold_standard.csv
+"Hospital Son Llatzer, Servicio de Oncologia",data/annotations/site_gold_standard.csv
+Hospital Son Llatzer; Servicio de Hematologia,data/annotations/site_gold_standard.csv
+Hospital Son Llatzer; Servicio de Oncologia,data/annotations/site_gold_standard.csv
+Hospital Son Llàtzer,data/annotations/site_gold_standard.csv
+Hospital Son Llàtzer Palma de Mallorca,data/reviews/2026-12-16/phase310/eye_checks.txt
+Hospital Son Llátzer,data/annotations/site_gold_standard.csv
+Hospital South Texas Accelerated Research Therapeutics (START) Madrid - CIOCC,data/reviews/2026-12-16/dictionary_check.txt
+Hospital Teresa Herrera,data/annotations/site_gold_standard.csv
+Hospital Teresa Herrera (CHUAC),data/annotations/site_gold_standard.csv
+Hospital Teresa Herrera - CHUAC /ID# 164368,data/annotations/site_gold_standard.csv
+Hospital Teresa Herrera - Chuac ( Site 0357),data/annotations/site_gold_standard.csv
+Hospital Teresa Herrera-CHUAC,data/annotations/site_gold_standard.csv
+Hospital Teresa Herrera-Chuac,data/annotations/site_gold_standard.csv
+Hospital UNiversitario La Paz,data/annotations/campus_dictionary.csv
+Hospital Uni. Reina Sofía - Hospital Provincial Departamento de Oncología Médica,data/annotations/site_gold_standard.csv
+Hospital Uniersitario Vall d'Hebron,reports/entrega-04/mockup_data.json
+Hospital Univ 12 de Octubre,data/annotations/site_gold_standard.csv
+Hospital Univ Germans Trias i Pujol,data/annotations/error_review.csv
+Hospital Univ La Paz,data/annotations/campus_dictionary.csv
+Hospital Univ Ramon y Cajal /ID# 150799,data/annotations/site_gold_standard.csv
+Hospital Univ Vall d'Hebron /ID# 137297,PYPI.md
+Hospital Univ Vall dHebron,PYPI.md
+Hospital Univ Virgen Macarena,data/annotations/site_gold_standard.csv
+Hospital Univ de Salamanca,data/annotations/site_gold_standard.csv
+Hospital Univ. 12 de Octubre,data/annotations/site_gold_standard.csv
+Hospital Univ. 12 de Octubre; Servicio de Hematologia,data/annotations/site_gold_standard.csv
+Hospital Univ. Central de Asturias; Servicio de Dermatologia,data/annotations/site_gold_standard.csv
+Hospital Univ. Central de Asturias; Servicio de Oncologia,data/annotations/site_gold_standard.csv
+Hospital Univ. Central de Asturias; servicio de Hematologia,data/annotations/site_gold_standard.csv
+Hospital Univ. Infanta Leonor,data/annotations/site_gold_standard.csv
+Hospital Univ. Virgen de la Victoria,data/annotations/site_gold_standard.csv
+Hospital Univ. de Guadalajara,data/annotations/site_gold_standard.csv
+Hospital Univ. de Jerez de la Frontera,data/annotations/site_gold_standard.csv
+Hospital Univeristari Vall d'Hebron,reports/entrega-04/mockup_data.json
+"Hospital Universitari ""La Fe""",data/annotations/site_gold_standard.csv
+Hospital Universitari Arnau De Vilanova,data/annotations/site_gold_standard.csv
+Hospital Universitari Arnau De Vilanova De Lleida,data/annotations/site_gold_standard.csv
+Hospital Universitari Arnau de Vilanova de Lleida; Servicio de Hematologia,data/annotations/site_gold_standard.csv
+Hospital Universitari Arnau de Vilanova de Lleida; Servicio de Oncologia,data/annotations/site_gold_standard.csv
+Hospital Universitari Arnau de Vilanova de València,data/sample/studies.jsonl
+Hospital Universitari Dexeus (USP Institut Universitari Dexeus/Hospital Universitari Quiron Dexeus),data/reviews/2026-12-16/phase310/eye_checks.txt
+Hospital Universitari Dexeus - Grupo Quironsalud,data/reviews/2026-12-16/phase315/cooperative_group_check.txt
+Hospital Universitari Dexeus - Grupo Quironsalud; Servicio de Oncologia Medica,data/reviews/2026-12-16/phase315/cooperative_group_check.txt
+Hospital Universitari Dexeus - Grupo Quirónsalud,data/reviews/2026-12-16/phase315/cooperative_group_check.txt
+Hospital Universitari Dexeus - Servicio de Oncologia Medica,data/reviews/2026-12-16/phase310/eye_checks.txt
+Hospital Universitari Dexeus Grupo Quironsalud,data/reviews/2026-12-16/phase315/cooperative_group_check.txt
+"Hospital Universitari Dexeus,Servicio de Oncologia Medica",data/reviews/2026-12-16/phase310/eye_checks.txt
+Hospital Universitari General de Catalunya,data/annotations/site_gold_standard.csv
+Hospital Universitari Germans Trias i Pujol (ICO Badalona),data/annotations/error_review.csv
+Hospital Universitari Germans Trias i Pujol ICO,data/annotations/error_review.csv
+Hospital Universitari Germans Trias i Pujol ICO Badalona,data/annotations/error_review.csv
+"Hospital Universitari Germans Trias i Pujol, Site #512",data/annotations/error_review.csv
+Hospital Universitari Germans Trias i Pujol-ICO,data/annotations/error_review.csv
+Hospital Universitari Germans Trias i Pujol/ICO Badalona,data/annotations/error_review.csv
+Hospital Universitari Germans Trias i Pujol; Servicio de Hematologia,data/annotations/error_review.csv
+Hospital Universitari I Politècnic La Fe,data/annotations/site_gold_standard.csv
+Hospital Universitari Joan XXIII,data/annotations/site_gold_standard.csv
+Hospital Universitari Joan XXIII De Tarragona,data/annotations/site_gold_standard.csv
+Hospital Universitari Joan XXIII de Tarragona,data/annotations/site_gold_standard.csv
+Hospital Universitari La Fe,data/annotations/site_gold_standard.csv
+Hospital Universitari Quiron Dexeus,data/reviews/2026-12-15/domain_expert.txt
+Hospital Universitari Quiron Dexeus - Servicio de Oncologia Medica,data/reviews/2026-12-15/domain_expert.txt
+Hospital Universitari Quiron Dexeus Barcelona,data/reviews/2026-12-15/domain_expert.txt
+Hospital Universitari Quirón Dexeus,data/reviews/2026-12-15/domain_expert.txt
+Hospital Universitari Sant Joan,data/annotations/site_gold_standard.csv
+Hospital Universitari Sant Joan De Reus,data/annotations/site_gold_standard.csv
+Hospital Universitari Sant Joan de Reus; Servicio de Oncologia,data/sample/studies.jsonl
+Hospital Universitari Son Dureta,data/reviews/human-01/draft2/campus_rules_names.csv
+Hospital Universitari Son Espases - Servicio de Oncologia Medica,data/annotations/site_gold_standard.csv
+Hospital Universitari Son Espases /ID# 222889,data/annotations/site_gold_standard.csv
+"Hospital Universitari Son Espases,",data/annotations/site_gold_standard.csv
+"Hospital Universitari Son Espases, Site #553",data/annotations/site_gold_standard.csv
+Hospital Universitari Son Llatzer,data/sample/studies.jsonl
+Hospital Universitari Son Llàtzer,data/sample/studies.jsonl
+Hospital Universitari VHIO - Vall d'Hebron Departamento de Oncologia,data/reviews/2026-12-16/dictionary_check.txt
+Hospital Universitari Vall D Hebron,PYPI.md
+Hospital Universitari Vall D Hebron | Oncologia,docs/mockup/centro.html
+Hospital Universitari Vall D Hebron | Oncologia Medica,tests/fixtures/er_cases.json
+Hospital Universitari Vall D' Hebron,PYPI.md
+"Hospital Universitari Vall D'Hebron, Servicio de Oncología Médica",PYPI.md
+Hospital Universitari Vall D'hebron - Vall D'hebron Institut D'oncologia (VHIO),data/reviews/2026-12-16/dictionary_check.txt
+Hospital Universitari Vall DHebron,data/annotations/site_gold_standard.csv
+Hospital Universitari Vall Hebron,data/sample/studies.jsonl
+Hospital Universitari Vall Hebrón,data/sample/studies.jsonl
+Hospital Universitari Vall d Hebron ( Site 0062),PYPI.md
+Hospital Universitari Vall d Hebron ( Site 0121),PYPI.md
+Hospital Universitari Vall d Hebron ( Site 0264),PYPI.md
+Hospital Universitari Vall d Hebron ( Site 0389),PYPI.md
+Hospital Universitari Vall d Hebron ( Site 0508),PYPI.md
+Hospital Universitari Vall d Hebron ( Site 0674),PYPI.md
+Hospital Universitari Vall d Hebron ( Site 0701),PYPI.md
+Hospital Universitari Vall d Hebron ( Site 0702),PYPI.md
+Hospital Universitari Vall d Hebron ( Site 0900),PYPI.md
+Hospital Universitari Vall d Hebron ( Site 0951),PYPI.md
+Hospital Universitari Vall d Hebron ( Site 1004),PYPI.md
+Hospital Universitari Vall d Hebron ( Site 1101),PYPI.md
+Hospital Universitari Vall d Hebron ( Site 1106),PYPI.md
+Hospital Universitari Vall d Hebron ( Site 1211),PYPI.md
+Hospital Universitari Vall d Hebron ( Site 1250),PYPI.md
+Hospital Universitari Vall d Hebron ( Site 1300),PYPI.md
+Hospital Universitari Vall d Hebron ( Site 1350),PYPI.md
+Hospital Universitari Vall d Hebron ( Site 3300),PYPI.md
+Hospital Universitari Vall d' Hebron,PYPI.md
+Hospital Universitari Vall d' Hebrón,PYPI.md
+Hospital Universitari Vall d'Hebron ( Site 1201),PYPI.md
+Hospital Universitari Vall d'Hebron ( Site 1803),PYPI.md
+Hospital Universitari Vall d'Hebron ( Site 2005),PYPI.md
+Hospital Universitari Vall d'Hebron ( Site 2501),PYPI.md
+Hospital Universitari Vall d'Hebron - Dept of Oncology,PYPI.md
+Hospital Universitari Vall d'Hebron - Institut Oncologia,reports/entrega-04/mockup_data.json
+Hospital Universitari Vall d'Hebron - Oncology Dept.,PYPI.md
+Hospital Universitari Vall d'Hebron - VHIO,data/reviews/human-01/campus_rules_names.csv
+Hospital Universitari Vall d'Hebron - VHIR,reports/entrega-04/mockup_data.json
+Hospital Universitari Vall d'Hebron - Vall d'Hebron Institut d'Oncologia (VHIO),data/reviews/2026-12-16/dictionary_check.txt
+Hospital Universitari Vall d'Hebron /ID# 265290,PYPI.md
+Hospital Universitari Vall d'Hebron /ID# 269406,PYPI.md
+Hospital Universitari Vall d'Hebron Vall d' Hebron Institute of Oncology (VHIO),data/reviews/2026-12-16/dictionary_check.txt
+Hospital Universitari Vall d'Hebron de Barcelona,tests/fixtures/er_cases.json
+Hospital Universitari Vall d'Hebron pediatrics,reports/entrega-04/mockup_data.json
+"Hospital Universitari Vall d'Hebron, Institute of Oncology",data/reviews/2026-12-16/dictionary_check.txt
+Hospital Universitari Vall d'Hebron-Departamento de Oncologia- VHIO ( Site 0201),PYPI.md
+Hospital Universitari Vall d'Hebron-Departamento de Oncologia- VHIO ( Site 0661),PYPI.md
+Hospital Universitari Vall d'Hebron-Departamento de Oncologia- VHIO ( Site 1101),PYPI.md
+Hospital Universitari Vall d'Hebron-Departamento de Oncologia- VHIO ( Site 1507),PYPI.md
+Hospital Universitari Vall d'Hebron-Departamento de Oncologia- VHIO ( Site 2100),PYPI.md
+Hospital Universitari Vall d'Hebron-Departamento de Oncologia- VHIO ( Site 2702),PYPI.md
+Hospital Universitari Vall d'Hebron-Departamento de Oncologia- VHIO ( Site 2803),PYPI.md
+Hospital Universitari Vall d'Hebron-Oncology ( Site 1204),reports/entrega-04/mockup_data.json
+Hospital Universitari Vall d'Hebron-Oncology ( Site 2400),reports/entrega-04/mockup_data.json
+Hospital Universitari Vall d'Hebron-Oncology ( Site 2401),reports/entrega-04/mockup_data.json
+Hospital Universitari Vall d'Hebron. Universitat Autonoma de Barcelona,tests/fixtures/er_cases.json
+Hospital Universitari Vall d'Hebron/Vall Hebron Institute of Oncology (VHIO),data/reviews/2026-12-16/dictionary_check.txt
+Hospital Universitari Vall d'Hebron; Oncology,reports/entrega-04/mockup_data.json
+Hospital Universitari Vall d'Hebron; Servicio de Hepatologia,PYPI.md
+Hospital Universitari Vall d'Hebron;Hematology,tests/fixtures/er_cases.json
+Hospital Universitari Vall d'Hebrón Research Institute,reports/entrega-04/mockup_data.json
+"Hospital Universitari Vall d'Hebrón Servicio de Oncología, Sala coordinación UITM Site#243",PYPI.md
+Hospital Universitari Vall d'hebron,PYPI.md
+Hospital Universitari Vall dHebron,PYPI.md
+Hospital Universitari Vall dHebron; Oncology,reports/entrega-04/mockup_data.json
+Hospital Universitari Vall d´Hebron,PYPI.md
+Hospital Universitari Vall d´Hebrón,PYPI.md
+Hospital Universitari de Bellvitge,tests/entity_resolution/test_normalize_v3.py
+Hospital Universitari de la Vall D'Hebron Edificio General. Planta Baja. UITM. Servicio de Oncologia,tests/fixtures/er_cases.json
+Hospital Universitari i Politecnic La Fe - Oncology Department,data/reviews/2026-12-16/phase310/eye_checks.txt
+Hospital Universitari i Politecnic La Fe - Servicio de Oncologia Medica,data/reviews/2026-12-16/phase310/eye_checks.txt
+Hospital Universitari i Politecnic La Fé de Valencia,data/annotations/site_gold_standard.csv
+Hospital Universitari i Politecnic la Fe,data/annotations/site_gold_standard.csv
+"Hospital Universitari i Politècnic La Fe,",data/annotations/site_gold_standard.csv
+Hospital Universitari i Politècnic la Fe,data/annotations/site_gold_standard.csv
+Hospital Universitari i Politécnic La Fe,data/annotations/site_gold_standard.csv
+Hospital Universitari i Politécnic La Fe.,data/annotations/site_gold_standard.csv
+"Hospital Universitari, Vall d'Hebron",PYPI.md
+Hospital Universitario,PYPI.md
+"Hospital Universitario ""Virgen de la Arrixaca""",data/annotations/site_gold_standard.csv
+Hospital Universitario 12 De Octubre -Hematology and Hemotherapy Service,data/annotations/site_gold_standard.csv
+Hospital Universitario 12 de Octobre,data/reviews/2026-12-15/domain_expert.txt
+Hospital Universitario 12 de Octubre ( Site 0042),data/annotations/site_gold_standard.csv
+Hospital Universitario 12 de Octubre ( Site 0901),data/annotations/site_gold_standard.csv
+Hospital Universitario 12 de Octubre ( Site 1006),data/annotations/site_gold_standard.csv
+Hospital Universitario 12 de Octubre ( Site 1103),data/annotations/site_gold_standard.csv
+Hospital Universitario 12 de Octubre ( Site 1505),data/annotations/site_gold_standard.csv
+Hospital Universitario 12 de Octubre ( Site 1716),data/annotations/site_gold_standard.csv
+Hospital Universitario 12 de Octubre ( Site 2702),data/annotations/site_gold_standard.csv
+Hospital Universitario 12 de Octubre (Madrid),data/reviews/2026-12-16/phase310/eye_checks.txt
+Hospital Universitario 12 de Octubre - Servicio de Oncologia,data/annotations/site_gold_standard.csv
+Hospital Universitario 12 de Octubre /ID# 1128-0864,data/annotations/site_gold_standard.csv
+Hospital Universitario 12 de Octubre /ID# 1142-0864,data/annotations/site_gold_standard.csv
+Hospital Universitario 12 de Octubre /ID# 140878,data/annotations/site_gold_standard.csv
+Hospital Universitario 12 de Octubre /ID# 143930,data/annotations/site_gold_standard.csv
+Hospital Universitario 12 de Octubre /ID# 148981,data/annotations/site_gold_standard.csv
+Hospital Universitario 12 de Octubre /ID# 153258,data/annotations/site_gold_standard.csv
+Hospital Universitario 12 de Octubre /ID# 171288,data/annotations/site_gold_standard.csv
+Hospital Universitario 12 de Octubre /ID# 214198,data/annotations/site_gold_standard.csv
+Hospital Universitario 12 de Octubre /ID# 214710,data/annotations/site_gold_standard.csv
+Hospital Universitario 12 de Octubre /ID# 214789,data/annotations/site_gold_standard.csv
+Hospital Universitario 12 de Octubre /ID# 221272,data/annotations/site_gold_standard.csv
+Hospital Universitario 12 de Octubre /ID# 228109,data/annotations/site_gold_standard.csv
+Hospital Universitario 12 de Octubre /ID# 229355,data/annotations/site_gold_standard.csv
+Hospital Universitario 12 de Octubre /ID# 229691,data/annotations/site_gold_standard.csv
+Hospital Universitario 12 de Octubre /ID# 230102,data/annotations/site_gold_standard.csv
+Hospital Universitario 12 de Octubre /ID# 239999,data/annotations/site_gold_standard.csv
+Hospital Universitario 12 de Octubre /ID# 242975,data/annotations/site_gold_standard.csv
+Hospital Universitario 12 de Octubre /ID# 243262,data/annotations/site_gold_standard.csv
+Hospital Universitario 12 de Octubre /ID# 246538,data/annotations/site_gold_standard.csv
+Hospital Universitario 12 de Octubre /ID# 248417,data/annotations/site_gold_standard.csv
+Hospital Universitario 12 de Octubre /ID# 258658,data/annotations/site_gold_standard.csv
+Hospital Universitario 12 de Octubre /ID# 262112,data/annotations/site_gold_standard.csv
+Hospital Universitario 12 de Octubre /ID# 268936,data/annotations/site_gold_standard.csv
+Hospital Universitario 12 de Octubre /ID# 269321,data/annotations/site_gold_standard.csv
+Hospital Universitario 12 de Octubre Servicio de Farmacia,data/annotations/site_gold_standard.csv
+Hospital Universitario 12 de Octubre Site#710,data/annotations/site_gold_standard.csv
+"Hospital Universitario 12 de Octubre,",data/annotations/site_gold_standard.csv
+"Hospital Universitario 12 de Octubre, Servicio de Hematologia",data/annotations/site_gold_standard.csv
+"Hospital Universitario 12 de Octubre, Servicio de oncologia",data/annotations/site_gold_standard.csv
+"Hospital Universitario 12 de Octubre, Site #537",data/annotations/site_gold_standard.csv
+Hospital Universitario 12 de Octubre-Medical Oncology ( Site 1104),data/reviews/2026-12-15/domain_expert.txt
+Hospital Universitario 12 de Octubre-Medical Oncology ( Site 1508),data/reviews/2026-12-15/domain_expert.txt
+Hospital Universitario 12 de Octubre-Medical Oncology ( Site 2102),data/reviews/2026-12-15/domain_expert.txt
+Hospital Universitario 12 de Octubre-Medical Oncology ( Site 2708),data/reviews/2026-12-15/domain_expert.txt
+Hospital Universitario 12 de octubre,data/annotations/site_gold_standard.csv
+Hospital Universitario A Coruna,data/annotations/site_gold_standard.csv
+Hospital Universitario Araba,data/annotations/site_gold_standard.csv
+Hospital Universitario Arnau de Vilanova,data/annotations/site_gold_standard.csv
+Hospital Universitario Arnau de Vilanova de Lleida /ID# 120979,data/annotations/site_gold_standard.csv
+Hospital Universitario Arnau de Vilanova de Lleida /ID# 268939,data/annotations/site_gold_standard.csv
+Hospital Universitario Arnau de Vilanova de Valencia,data/sample/studies.jsonl
+Hospital Universitario Basurto,data/sample/studies.jsonl
+Hospital Universitario Carlos Haya,data/reviews/human-01/draft2/campus_rules_names.csv
+Hospital Universitario Carlos Haya ( Site 0186),data/reviews/human-01/draft2/campus_rules_names.csv
+Hospital Universitario Carlos Haya ( Site 1255),data/reviews/human-01/draft2/campus_rules_names.csv
+Hospital Universitario Central De Asturias,data/annotations/site_gold_standard.csv
+Hospital Universitario Central de Asturias ( Site 0654),data/annotations/site_gold_standard.csv
+Hospital Universitario Central de Asturias ( Site 0704),data/annotations/site_gold_standard.csv
+Hospital Universitario Central de Asturias ( Site 0708),data/annotations/site_gold_standard.csv
+Hospital Universitario Central de Asturias ( Site 1153),data/annotations/site_gold_standard.csv
+Hospital Universitario Central de Asturias ( Site 1402),data/annotations/site_gold_standard.csv
+"Hospital Universitario Central de Asturias, Site #535",data/annotations/site_gold_standard.csv
+Hospital Universitario Clinica Puerta de Hierro,data/reviews/human-01/lookup_former_names.txt
+Hospital Universitario Clinico San Carlos - Servicio de Oncologia,data/annotations/site_gold_standard.csv
+Hospital Universitario Clinico San Cecilio,data/sample/studies.jsonl
+"Hospital Universitario Clinico Valencia, INCLIVA",data/reviews/human-01/draft2/campus_rules_names.csv
+Hospital Universitario Clínico San Carlos.,data/annotations/site_gold_standard.csv
+Hospital Universitario Clínico San Carlos; Servicio de Hematología,data/annotations/site_gold_standard.csv
+Hospital Universitario Clínico San Cecilio,data/sample/studies.jsonl
+Hospital Universitario Cruces,data/annotations/campus_dictionary.csv
+Hospital Universitario DE Donostia,data/reviews/2026-12-16/phase310/eye_checks.txt
+Hospital Universitario De Canarias,data/annotations/site_gold_standard.csv
+Hospital Universitario De Fuenlabrada,data/annotations/site_gold_standard.csv
+Hospital Universitario De Jaén,data/annotations/error_review.csv
+Hospital Universitario De Salamanca,data/annotations/site_gold_standard.csv
+Hospital Universitario De Salamanca-Department of Hematology of the Salamanca University Care Complex,data/annotations/site_gold_standard.csv
+Hospital Universitario Del Sureste,data/annotations/site_gold_standard.csv
+Hospital Universitario Dexeus,data/reviews/2026-12-16/phase310/eye_checks.txt
+Hospital Universitario Dexeus - Grupo Quironsalud /ID# 132876,data/reviews/2026-12-16/phase315/cooperative_group_check.txt
+Hospital Universitario Dexeus - Grupo Quironsalud /ID# 232368,data/reviews/2026-12-16/phase315/cooperative_group_check.txt
+Hospital Universitario Dexeus - Grupo Quirónsalud,data/reviews/2026-12-16/phase315/cooperative_group_check.txt
+Hospital Universitario Dexeus Site#241,data/reviews/2026-12-16/phase310/eye_checks.txt
+Hospital Universitario Doctor,data/annotations/site_gold_standard.csv
+Hospital Universitario Donostia - Arantzazu,data/reviews/2026-12-16/phase310/eye_checks.txt
+Hospital Universitario Donostia- Donostia Unibertsitate Ospitalea,data/reviews/2026-12-16/phase310/eye_checks.txt
+Hospital Universitario Fundacion ALcorcon,data/annotations/site_gold_standard.csv
+Hospital Universitario Fundacion Alcorcon,data/annotations/site_gold_standard.csv
+Hospital Universitario Fundacion Alcorcon /ID# 132909,data/annotations/site_gold_standard.csv
+Hospital Universitario Fundacion Alcorcon /ID# 232361,data/annotations/site_gold_standard.csv
+Hospital Universitario Fundacion Alcorcon /ID# 244505,data/annotations/site_gold_standard.csv
+Hospital Universitario Fundacion Alcorcón,data/annotations/site_gold_standard.csv
+Hospital Universitario Fundacion Jimenez,data/annotations/site_gold_standard.csv
+Hospital Universitario Fundacion Jimenez Diaz ( Site 0041),data/annotations/site_gold_standard.csv
+Hospital Universitario Fundacion Jimenez Diaz ( Site 0224),data/annotations/site_gold_standard.csv
+Hospital Universitario Fundacion Jimenez Diaz ( Site 0954),data/annotations/site_gold_standard.csv
+Hospital Universitario Fundacion Jimenez Diaz ( Site 1005),data/annotations/site_gold_standard.csv
+Hospital Universitario Fundacion Jimenez Diaz - START Madrid FJD - Oncology Phase I,data/reviews/human-01/campus_rules_names.csv
+Hospital Universitario Fundacion Jimenez Diaz - Servicio de Oncologia,data/annotations/site_gold_standard.csv
+Hospital Universitario Fundacion Jimenez Diaz /ID# 159693,data/annotations/site_gold_standard.csv
+Hospital Universitario Fundacion Jimenez Diaz /ID# 163862,data/annotations/site_gold_standard.csv
+Hospital Universitario Fundacion Jimenez Diaz /ID# 165164,data/annotations/site_gold_standard.csv
+Hospital Universitario Fundacion Jimenez Diaz /ID# 171304,data/annotations/site_gold_standard.csv
+Hospital Universitario Fundacion Jimenez Diaz /ID# 200106,data/annotations/site_gold_standard.csv
+Hospital Universitario Fundacion Jimenez Diaz /ID# 200128,data/annotations/site_gold_standard.csv
+Hospital Universitario Fundacion Jimenez Diaz /ID# 200187,data/annotations/site_gold_standard.csv
+Hospital Universitario Fundacion Jimenez Diaz /ID# 211500,data/annotations/site_gold_standard.csv
+Hospital Universitario Fundacion Jimenez Diaz /ID# 214672,data/annotations/site_gold_standard.csv
+Hospital Universitario Fundacion Jimenez Diaz /ID# 214933,data/annotations/site_gold_standard.csv
+Hospital Universitario Fundacion Jimenez Diaz /ID# 215110,data/annotations/site_gold_standard.csv
+Hospital Universitario Fundacion Jimenez Diaz /ID# 220928,data/annotations/site_gold_standard.csv
+Hospital Universitario Fundacion Jimenez Diaz /ID# 225476,data/annotations/site_gold_standard.csv
+Hospital Universitario Fundacion Jimenez Diaz /ID# 225975,data/annotations/site_gold_standard.csv
+Hospital Universitario Fundacion Jimenez Diaz /ID# 227771,data/annotations/site_gold_standard.csv
+Hospital Universitario Fundacion Jimenez Diaz /ID# 228110,data/annotations/site_gold_standard.csv
+Hospital Universitario Fundacion Jimenez Diaz /ID# 231464,data/annotations/site_gold_standard.csv
+Hospital Universitario Fundacion Jimenez Diaz /ID# 239997,data/annotations/site_gold_standard.csv
+Hospital Universitario Fundacion Jimenez Diaz /ID# 243264,data/annotations/site_gold_standard.csv
+Hospital Universitario Fundacion Jimenez Diaz /ID# 253654,data/annotations/site_gold_standard.csv
+Hospital Universitario Fundacion Jimenez Diaz /ID# 257295,data/annotations/site_gold_standard.csv
+Hospital Universitario Fundacion Jimenez Diaz /ID# 265198,data/annotations/site_gold_standard.csv
+Hospital Universitario Fundacion Jimenez Diaz /ID# 272718,data/annotations/site_gold_standard.csv
+Hospital Universitario Fundacion Jimenez Diaz START Madrid-FJD- Unidad de Ensayos Fase I,data/reviews/human-01/campus_rules_names.csv
+Hospital Universitario Fundacion Jimenez Diaz.,data/annotations/site_gold_standard.csv
+Hospital Universitario Fundacion Jimenez Díaz,data/annotations/site_gold_standard.csv
+Hospital Universitario Fundacion Jiménez Díaz,data/annotations/site_gold_standard.csv
+Hospital Universitario Fundación Jimenez Diaz,data/annotations/site_gold_standard.csv
+Hospital Universitario Fundación Jimenez Díaz,data/annotations/site_gold_standard.csv
+Hospital Universitario Fundación Jiménez,data/annotations/site_gold_standard.csv
+Hospital Universitario Fundación Jiménez Díaz - START Madrid,data/reviews/human-01/campus_rules_names.csv
+Hospital Universitario Fundación Jiménez Díaz /ID# 268938,data/annotations/site_gold_standard.csv
+Hospital Universitario Fundación Jiménez Díaz Unidad de Limfomas Servicio de Hematologia,data/annotations/site_gold_standard.csv
+Hospital Universitario Fundación Jiménez Díaz- START MADRID,data/reviews/human-01/campus_rules_names.csv
+Hospital Universitario Germans Trias I Pujol,data/annotations/error_review.csv
+Hospital Universitario Germans Trias i Pujol (ICO - Badalona),data/annotations/error_review.csv
+Hospital Universitario Germans Trias i Pujol /ID# 135112,data/annotations/error_review.csv
+Hospital Universitario Germans Trias i Pujol /ID# 200959,data/annotations/error_review.csv
+Hospital Universitario Germans Trias i Pujol /ID# 214704,data/annotations/error_review.csv
+Hospital Universitario Germans Trias i Pujol /ID# 221274,data/annotations/error_review.csv
+Hospital Universitario Germans Trias i Pujol /ID# 229936,data/annotations/error_review.csv
+Hospital Universitario Gregorio,data/annotations/site_gold_standard.csv
+Hospital Universitario Gregorio Maranon ( Site 0327),data/annotations/site_gold_standard.csv
+Hospital Universitario Gregorio Maranon ( Site 0352),data/annotations/site_gold_standard.csv
+Hospital Universitario Gregorio Maranon ( Site 0701),data/annotations/site_gold_standard.csv
+Hospital Universitario Gregorio Maranon ( Site 1152),data/annotations/site_gold_standard.csv
+Hospital Universitario Gregorio Maranon ( Site 1801),data/annotations/site_gold_standard.csv
+Hospital Universitario Gregorio Marañon,data/annotations/site_gold_standard.csv
+Hospital Universitario HM Sanchinarro ( Site 0322),data/annotations/site_gold_standard.csv
+Hospital Universitario HM Sanchinarro ( Site 0356),data/annotations/site_gold_standard.csv
+Hospital Universitario HM Sanchinarro ( Site 0435),data/annotations/site_gold_standard.csv
+Hospital Universitario HM Sanchinarro - CIOCC,data/reviews/2026-12-16/dictionary_check.txt
+Hospital Universitario HM Sanchinarro - CIOCC Clara Campal,data/reviews/2026-12-16/dictionary_check.txt
+Hospital Universitario HM Sanchinarro - Centro Integral Oncologico Clara Campal (CIOCC),data/reviews/2026-12-16/dictionary_check.txt
+Hospital Universitario HM Sanchinarro /ID# 1116-0537,data/annotations/site_gold_standard.csv
+Hospital Universitario HM Sanchinarro /ID# 124960,data/annotations/site_gold_standard.csv
+Hospital Universitario HM Sanchinarro /ID# 125162,data/annotations/site_gold_standard.csv
+Hospital Universitario HM Sanchinarro /ID# 132869,data/annotations/site_gold_standard.csv
+Hospital Universitario HM Sanchinarro /ID# 143496,data/annotations/site_gold_standard.csv
+Hospital Universitario HM Sanchinarro /ID# 159024,data/annotations/site_gold_standard.csv
+Hospital Universitario HM Sanchinarro /ID# 163861,data/annotations/site_gold_standard.csv
+Hospital Universitario HM Sanchinarro /ID# 165136,data/annotations/site_gold_standard.csv
+Hospital Universitario HM Sanchinarro /ID# 200127,data/annotations/site_gold_standard.csv
+Hospital Universitario HM Sanchinarro /ID# 200190,data/annotations/site_gold_standard.csv
+Hospital Universitario HM Sanchinarro /ID# 203913,data/annotations/site_gold_standard.csv
+Hospital Universitario HM Sanchinarro /ID# 214110,data/annotations/site_gold_standard.csv
+Hospital Universitario HM Sanchinarro /ID# 215102,data/annotations/site_gold_standard.csv
+Hospital Universitario HM Sanchinarro /ID# 244721,data/annotations/site_gold_standard.csv
+Hospital Universitario HM Sanchinarro /ID# 253655,data/annotations/site_gold_standard.csv
+Hospital Universitario HM Sanchinarro /ID# 258657,data/annotations/site_gold_standard.csv
+Hospital Universitario HM Sanchinarro /ID# 265294,data/annotations/site_gold_standard.csv
+Hospital Universitario HM Sanchinarro /ID# 268932,data/annotations/site_gold_standard.csv
+Hospital Universitario HM Sanchinarro /ID# 269891,data/annotations/site_gold_standard.csv
+Hospital Universitario HM Sanchinarro /ID# 271345,data/annotations/site_gold_standard.csv
+Hospital Universitario HM Sanchinarro /ID# 272719,data/annotations/site_gold_standard.csv
+Hospital Universitario HM Sanchinarro /ID# 97416,data/annotations/site_gold_standard.csv
+Hospital Universitario HM Sanchinarro ? CIOCC,data/reviews/2026-12-16/dictionary_check.txt
+Hospital Universitario HM Sanchinarro CIOCC,data/reviews/2026-12-16/dictionary_check.txt
+Hospital Universitario HM Sanchinarro Edificio CIOCC,data/reviews/2026-12-16/dictionary_check.txt
+"Hospital Universitario HM Sanchinarro, CIOCC",data/reviews/2026-12-16/dictionary_check.txt
+"Hospital Universitario HM Sanchinarro, Centro Integral Oncologico Clara Campal (CIOCC)",data/reviews/2026-12-16/dictionary_check.txt
+Hospital Universitario HM Sanchinarro-CIOCC,data/reviews/2026-12-16/dictionary_check.txt
+Hospital Universitario HM Sanchinarro-CIOCC; Oncología Médica,data/reviews/2026-12-16/dictionary_check.txt
+Hospital Universitario HM Sanchinarro-START MADRID-CIOCC,data/reviews/2026-12-16/dictionary_check.txt
+Hospital Universitario HM Sanchinarro. START Madrid - Centro Integral Oncológico Clara Campal (CIOCC),data/reviews/2026-12-16/dictionary_check.txt
+Hospital Universitario HM Sanchinarro_CIOCC,data/reviews/2026-12-16/dictionary_check.txt
+Hospital Universitario Hm Sanchinarro,data/annotations/site_gold_standard.csv
+Hospital Universitario I Politècnic La Fe,data/reviews/2026-12-16/phase310/eye_checks.txt
+Hospital Universitario Infanta Cristina ( Site 1805),data/annotations/site_gold_standard.csv
+Hospital Universitario Infanta Cristina; Servicio de Oncologia,data/annotations/site_gold_standard.csv
+Hospital Universitario Infanta Leonor ( Site 0028),data/annotations/site_gold_standard.csv
+Hospital Universitario Infanta Leonor /ID# 214843,data/annotations/site_gold_standard.csv
+Hospital Universitario Insular De Gran Canaria,data/annotations/site_gold_standard.csv
+Hospital Universitario Insular de Gran Canaria ( Site 0189),data/annotations/site_gold_standard.csv
+Hospital Universitario Insular de Gran Canaria ( Site 0383),data/annotations/site_gold_standard.csv
+Hospital Universitario Insular de Gran Canaria ( Site 0657),data/annotations/site_gold_standard.csv
+Hospital Universitario Insular de Gran Canaria ( Site 0700),data/annotations/site_gold_standard.csv
+Hospital Universitario Insular de Gran Canaria ( Site 0952),data/annotations/site_gold_standard.csv
+Hospital Universitario Insular de Gran Canaria ( Site 1011),data/annotations/site_gold_standard.csv
+Hospital Universitario Insular de Gran Canaria ( Site 1203),data/annotations/site_gold_standard.csv
+Hospital Universitario Insular de Gran canaria,data/annotations/site_gold_standard.csv
+Hospital Universitario Juan Ramon Jimenez,data/annotations/site_gold_standard.csv
+Hospital Universitario Juan Ramon Jimenez ( Site 2453),data/annotations/site_gold_standard.csv
+Hospital Universitario Juan Ramón Jimenez,data/annotations/site_gold_standard.csv
+Hospital Universitario La Fe ( Site 1603),data/annotations/site_gold_standard.csv
+Hospital Universitario La Fe - Servicio de Hematología - Torre F - Planta 7,data/annotations/site_gold_standard.csv
+"Hospital Universitario La Fe, Servicio de Oncologia",data/annotations/site_gold_standard.csv
+Hospital Universitario La Fe; Servicio de Farmacia,data/annotations/site_gold_standard.csv
+Hospital Universitario La Fé,data/annotations/site_gold_standard.csv
+"Hospital Universitario La Fé, Servicio de Hematología",data/annotations/site_gold_standard.csv
+Hospital Universitario La Paz ( Site 0184),data/annotations/campus_dictionary.csv
+Hospital Universitario La Paz ( Site 0263),data/annotations/campus_dictionary.csv
+Hospital Universitario La Paz ( Site 0510),data/annotations/campus_dictionary.csv
+Hospital Universitario La Paz ( Site 0661),data/annotations/campus_dictionary.csv
+Hospital Universitario La Paz ( Site 0677),data/annotations/campus_dictionary.csv
+Hospital Universitario La Paz ( Site 0700),data/annotations/campus_dictionary.csv
+Hospital Universitario La Paz ( Site 1201),data/annotations/campus_dictionary.csv
+Hospital Universitario La Paz ( Site 1601),data/annotations/campus_dictionary.csv
+Hospital Universitario La Paz ( Site 2706),data/annotations/campus_dictionary.csv
+Hospital Universitario La Paz - Oncology Department,data/annotations/campus_dictionary.csv
+Hospital Universitario La Paz - PPDS,data/annotations/campus_dictionary.csv
+Hospital Universitario La Paz /ID# 1128-0921,data/annotations/campus_dictionary.csv
+Hospital Universitario La Paz /ID# 132870,data/annotations/campus_dictionary.csv
+Hospital Universitario La Paz /ID# 159692,data/annotations/campus_dictionary.csv
+Hospital Universitario La Paz /ID# 218103,data/annotations/campus_dictionary.csv
+Hospital Universitario La Paz /ID# 218107,data/annotations/campus_dictionary.csv
+Hospital Universitario La Paz /ID# 268987,data/annotations/campus_dictionary.csv
+Hospital Universitario La Paz /ID# 269302,data/annotations/campus_dictionary.csv
+Hospital Universitario La Paz /ID# 269407,data/annotations/campus_dictionary.csv
+Hospital Universitario La Paz /ID# 269890,data/annotations/campus_dictionary.csv
+Hospital Universitario La Paz Madrid,data/reviews/2026-12-16/phase310/eye_checks.txt
+Hospital Universitario La Paz Servicio de Oncología Médica,data/annotations/campus_dictionary.csv
+"Hospital Universitario La Paz,",data/annotations/campus_dictionary.csv
+"Hospital Universitario La Paz, Servicio de Oncologia",data/annotations/campus_dictionary.csv
+"Hospital Universitario La Paz, Servicio de Oncología",data/annotations/campus_dictionary.csv
+"Hospital Universitario La Paz, Unidad Enfermedad Intestinal",data/annotations/campus_dictionary.csv
+Hospital Universitario La Paz: Servicio de Farmacia,data/annotations/campus_dictionary.csv
+"Hospital Universitario La Princesa, Site #555",data/annotations/site_gold_standard.csv
+Hospital Universitario Lucus Augusti ( Site 1603),data/annotations/site_gold_standard.csv
+Hospital Universitario Lucus Augusti ( Site 1609),data/annotations/site_gold_standard.csv
+Hospital Universitario Lucus Augusti.,data/annotations/site_gold_standard.csv
+Hospital Universitario Madrid /ID# 165163,data/annotations/site_gold_standard.csv
+Hospital Universitario Madrid Norte Sanchinarro,data/reviews/human-01/campus_rules_names.csv
+Hospital Universitario Madrid Sanchinarro (CIOCC),data/reviews/2026-12-16/dictionary_check.txt
+Hospital Universitario Madrid Sanchinarro (START Madrid),data/reviews/human-01/campus_rules_names.csv
+Hospital Universitario Madrid Sanchinarro - Centro Integral Oncologico Clara Campal (CIOCC),data/reviews/2026-12-16/dictionary_check.txt
+Hospital Universitario Madrid Sanchinarro - Centro Integral Oncológico Clara Campal (CIOCC),data/reviews/2026-12-16/dictionary_check.txt
+Hospital Universitario Madrid Sanchinarro CIOCC,data/reviews/2026-12-16/dictionary_check.txt
+Hospital Universitario Madrid Sanchinarro Centro Integral Oncologico Clara Campal (CIOCC),data/reviews/2026-12-16/dictionary_check.txt
+"Hospital Universitario Madrid Sanchinarro, Centro Integral Oncologico Clara Campal",data/reviews/2026-12-16/dictionary_check.txt
+Hospital Universitario Marques De Valdecilla,data/annotations/site_gold_standard.csv
+Hospital Universitario Marques De Valdecilla -Hematology and Hemotherapy Service,data/annotations/site_gold_standard.csv
+Hospital Universitario Marques de Valdecilla ( Site 0181),data/annotations/site_gold_standard.csv
+Hospital Universitario Marques de Valdecilla ( Site 0336),data/annotations/site_gold_standard.csv
+Hospital Universitario Marques de Valdecilla ( Site 1003),data/annotations/site_gold_standard.csv
+Hospital Universitario Marques de Valdecilla ( Site 1256),data/annotations/site_gold_standard.csv
+Hospital Universitario Marques de Valdecilla ( Site 1405),data/annotations/site_gold_standard.csv
+Hospital Universitario Marques de Valdecilla ( Site 1501),data/annotations/site_gold_standard.csv
+Hospital Universitario Marques de Valdecilla ( Site 1602),data/annotations/site_gold_standard.csv
+Hospital Universitario Marques de Valdecilla ( Site 1804),data/annotations/site_gold_standard.csv
+Hospital Universitario Marques de Valdecilla /ID# 228984,data/annotations/site_gold_standard.csv
+Hospital Universitario Marques de Valdecilla /ID# 253059,data/annotations/site_gold_standard.csv
+Hospital Universitario Marques de Valdecilla /ID# 255769,data/annotations/site_gold_standard.csv
+Hospital Universitario Marques de Valdecilla /ID# 260497,data/annotations/site_gold_standard.csv
+Hospital Universitario Marques de Valdecilla /ID# 262826,data/annotations/site_gold_standard.csv
+Hospital Universitario Marques de Valdecilla; Servicio de Hematologia,data/annotations/site_gold_standard.csv
+Hospital Universitario Marques de Valdecilla; Servicio de Oncologia,data/annotations/site_gold_standard.csv
+Hospital Universitario Marqués De Valdecilla,data/annotations/site_gold_standard.csv
+Hospital Universitario Marqués de Valdecilla ( Site 0221),data/annotations/site_gold_standard.csv
+Hospital Universitario Marqués de Valdecilla ( Site 1201),data/annotations/site_gold_standard.csv
+Hospital Universitario Marqués de Valdecilla ( Site 1202),data/annotations/site_gold_standard.csv
+Hospital Universitario Marqués de Valdecilla ( Site 1805),data/annotations/site_gold_standard.csv
+Hospital Universitario Marqués de Valdecilla Site#711,data/annotations/site_gold_standard.csv
+Hospital Universitario Miguel Servet /ID# 119195,data/annotations/site_gold_standard.csv
+Hospital Universitario Miguel Servet /ID# 230139,data/annotations/site_gold_standard.csv
+Hospital Universitario Miguel Servet /ID# 244456,data/annotations/site_gold_standard.csv
+Hospital Universitario Miguel Servet /ID# 253071,data/annotations/site_gold_standard.csv
+Hospital Universitario Miguel Servet /ID# 255774,data/annotations/site_gold_standard.csv
+Hospital Universitario Miguel Servet Servicio de Oncología,data/annotations/site_gold_standard.csv
+Hospital Universitario Miguel Servet; Servicio Dermatologia,data/annotations/site_gold_standard.csv
+Hospital Universitario Miguel Servet; Servicio Hematologia,data/annotations/site_gold_standard.csv
+Hospital Universitario Miguel Servet; Servicio de Oncologia Medica,data/annotations/site_gold_standard.csv
+Hospital Universitario Nuestra Señora de la Candelaria,data/sample/studies.jsonl
+Hospital Universitario Puerta De Hierro,data/annotations/site_gold_standard.csv
+Hospital Universitario Puerta De Hierro De Majadahonda,data/annotations/site_gold_standard.csv
+Hospital Universitario Puerta De Hierro Majadahonda,data/annotations/site_gold_standard.csv
+Hospital Universitario Puerta Del Mar,data/annotations/site_gold_standard.csv
+Hospital Universitario Puerta de Hierro ( Site 0513),data/annotations/site_gold_standard.csv
+Hospital Universitario Puerta de Hierro ( Site 0596),data/annotations/site_gold_standard.csv
+Hospital Universitario Puerta de Hierro ( Site 0678),data/annotations/site_gold_standard.csv
+Hospital Universitario Puerta de Hierro ( Site 1007),data/annotations/site_gold_standard.csv
+Hospital Universitario Puerta de Hierro - Majadahonda /ID# 1116-0536,data/annotations/site_gold_standard.csv
+Hospital Universitario Puerta de Hierro - Majadahonda /ID# 200129,data/annotations/site_gold_standard.csv
+Hospital Universitario Puerta de Hierro - Majadahonda /ID# 226096,data/annotations/site_gold_standard.csv
+Hospital Universitario Puerta de Hierro - Majadahonda /ID# 253078,data/annotations/site_gold_standard.csv
+Hospital Universitario Puerta de Hierro - Majadahonda /ID# 255778,data/annotations/site_gold_standard.csv
+Hospital Universitario Puerta de Hierro - Majadahonda /ID# 260196,data/annotations/site_gold_standard.csv
+Hospital Universitario Puerta de Hierro Majadahonda /ID# 125160,data/annotations/site_gold_standard.csv
+"Hospital Universitario Puerta de Hierro Majadahonda Servicio de Oncología Médica Consultas externas, 2ª planta",data/annotations/site_gold_standard.csv
+"Hospital Universitario Puerta de Hierro, Gastroenterology & Hepatology Dept",data/annotations/site_gold_standard.csv
+"Hospital Universitario Puerta de Hierro, Majadahonda /ID# 1142-0536",data/annotations/site_gold_standard.csv
+"Hospital Universitario Puerta de Hierro, Majadahonda /ID# 206973",data/annotations/site_gold_standard.csv
+Hospital Universitario Puerta de Hierro-Majadahonda,data/annotations/site_gold_standard.csv
+Hospital Universitario Puerta de Hierro; Servicio de Oncologia,data/annotations/site_gold_standard.csv
+Hospital Universitario Puerta del Mar; Servicio de Hematologia,data/annotations/site_gold_standard.csv
+Hospital Universitario Puerta del Mar; Servicio de Oncologia,data/annotations/site_gold_standard.csv
+Hospital Universitario Quiron Dexeus,data/reviews/2026-12-15/domain_expert.txt
+Hospital Universitario Quiron Madrid,data/reviews/2026-12-15/domain_expert.txt
+Hospital Universitario Quiron Madrid ( Site 0043),data/reviews/2026-12-15/domain_expert.txt
+Hospital Universitario Quiron Madrid ( Site 0091),data/reviews/2026-12-15/domain_expert.txt
+Hospital Universitario Quiron Madrid ( Site 0657),data/reviews/2026-12-15/domain_expert.txt
+Hospital Universitario Quiron Madrid ( Site 0694),data/reviews/2026-12-15/domain_expert.txt
+Hospital Universitario Quiron Madrid ( Site 1012),data/reviews/2026-12-15/domain_expert.txt
+Hospital Universitario Quiron Madrid ( Site 1352),data/reviews/2026-12-15/domain_expert.txt
+Hospital Universitario Quiron Madrid ( Site 1407),data/reviews/2026-12-15/domain_expert.txt
+Hospital Universitario Quiron Madrid ( Site 1601),data/reviews/2026-12-15/domain_expert.txt
+Hospital Universitario Quiron Madrid ( Site 1701),data/reviews/2026-12-15/domain_expert.txt
+Hospital Universitario Quiron Madrid - Unidad Integral de Oncologia,data/reviews/2026-12-15/domain_expert.txt
+Hospital Universitario QuironSalud,data/annotations/site_gold_standard.csv
+Hospital Universitario Quironsalud,data/annotations/site_gold_standard.csv
+Hospital Universitario Quironsalud Madrid /ID# 221275,data/annotations/site_gold_standard.csv
+Hospital Universitario Quironsalud Madrid-Oncology Service,data/annotations/site_gold_standard.csv
+Hospital Universitario Quironsalud Madrid. Servico de Hematologica y Hemoterapia,data/annotations/site_gold_standard.csv
+Hospital Universitario Quiròn Dexeus,data/reviews/2026-12-15/domain_expert.txt
+Hospital Universitario Quirón,data/reviews/2026-12-15/domain_expert.txt
+Hospital Universitario Quirón Dexeus,data/reviews/2026-12-15/domain_expert.txt
+Hospital Universitario Quirón Madrid,data/reviews/2026-12-15/domain_expert.txt
+Hospital Universitario Quirón-Dexeus Servicio de Oncologia Médica,data/reviews/2026-12-15/domain_expert.txt
+Hospital Universitario QuirónSalud Madrid,data/annotations/site_gold_standard.csv
+Hospital Universitario Quirónsalud Madrid,data/annotations/site_gold_standard.csv
+Hospital Universitario Ramon y Cajal ( Site 0115),data/annotations/site_gold_standard.csv
+Hospital Universitario Ramon y Cajal ( Site 0183),data/annotations/site_gold_standard.csv
+Hospital Universitario Ramon y Cajal ( Site 0328),data/annotations/site_gold_standard.csv
+Hospital Universitario Ramon y Cajal ( Site 0514),data/annotations/site_gold_standard.csv
+Hospital Universitario Ramon y Cajal ( Site 0660),data/annotations/site_gold_standard.csv
+Hospital Universitario Ramon y Cajal ( Site 0753),data/annotations/site_gold_standard.csv
+Hospital Universitario Ramon y Cajal ( Site 1055),data/annotations/site_gold_standard.csv
+Hospital Universitario Ramon y Cajal ( Site 1251),data/annotations/site_gold_standard.csv
+Hospital Universitario Ramon y Cajal ( Site 1300),data/annotations/site_gold_standard.csv
+Hospital Universitario Ramon y Cajal ( Site 1301),data/annotations/site_gold_standard.csv
+Hospital Universitario Ramon y Cajal ( Site 1400),data/annotations/site_gold_standard.csv
+Hospital Universitario Ramon y Cajal ( Site 1800),data/annotations/site_gold_standard.csv
+Hospital Universitario Ramon y Cajal ( Site 3301),data/annotations/site_gold_standard.csv
+Hospital Universitario Ramon y Cajal - Servicio de Oncologia,data/annotations/site_gold_standard.csv
+Hospital Universitario Ramon y Cajal /ID# 1128-0874,data/annotations/site_gold_standard.csv
+Hospital Universitario Ramon y Cajal /ID# 1142-0874,data/annotations/site_gold_standard.csv
+Hospital Universitario Ramon y Cajal /ID# 135113,data/annotations/site_gold_standard.csv
+Hospital Universitario Ramon y Cajal /ID# 201729,data/annotations/site_gold_standard.csv
+Hospital Universitario Ramon y Cajal /ID# 203922,data/annotations/site_gold_standard.csv
+Hospital Universitario Ramon y Cajal /ID# 214684,data/annotations/site_gold_standard.csv
+Hospital Universitario Ramon y Cajal /ID# 218102,data/annotations/site_gold_standard.csv
+Hospital Universitario Ramon y Cajal /ID# 220877,data/annotations/site_gold_standard.csv
+Hospital Universitario Ramon y Cajal /ID# 228113,data/annotations/site_gold_standard.csv
+Hospital Universitario Ramon y Cajal /ID# 246540,data/annotations/site_gold_standard.csv
+Hospital Universitario Ramon y Cajal /ID# 257291,data/annotations/site_gold_standard.csv
+Hospital Universitario Ramon y Cajal /ID# 260450,data/annotations/site_gold_standard.csv
+Hospital Universitario Ramon y Cajal /ID# 269318,data/annotations/site_gold_standard.csv
+Hospital Universitario Ramon y Cajal Servicio de Oncologia,data/annotations/site_gold_standard.csv
+"Hospital Universitario Ramon y Cajal, Servicio de Oncologia Médica",data/annotations/site_gold_standard.csv
+Hospital Universitario Ramón y Cajal,data/annotations/site_gold_standard.csv
+Hospital Universitario Ramón Y Cajal,data/annotations/site_gold_standard.csv
+Hospital Universitario Ramón y Cajal ( Site 2802),data/annotations/site_gold_standard.csv
+Hospital Universitario Ramón y Cajal ( Site 4802),data/annotations/site_gold_standard.csv
+Hospital Universitario Ramón y Cajal /ID# 265298,data/annotations/site_gold_standard.csv
+Hospital Universitario Ramón y Cajal /ID# 268992,data/annotations/site_gold_standard.csv
+"Hospital Universitario Ramón y Cajal, Servicio de Oncologia Médica",data/annotations/site_gold_standard.csv
+Hospital Universitario Ramón y Cajal.,data/annotations/site_gold_standard.csv
+Hospital Universitario Regional de Málaga,data/annotations/site_gold_standard.csv
+Hospital Universitario Reina Sofia ( Site 0705),data/annotations/site_gold_standard.csv
+Hospital Universitario Reina Sofia ( Site 0706),data/annotations/site_gold_standard.csv
+Hospital Universitario Reina Sofia ( Site 1207),data/annotations/site_gold_standard.csv
+Hospital Universitario Reina Sofia ( Site 1304),data/annotations/site_gold_standard.csv
+Hospital Universitario Reina Sofia - Dept of Oncology,data/annotations/site_gold_standard.csv
+Hospital Universitario Reina Sofia /ID# 221273,data/annotations/site_gold_standard.csv
+Hospital Universitario Reina Sofia /ID# 228122,data/annotations/site_gold_standard.csv
+Hospital Universitario Reina Sofia /ID# 229388,data/annotations/site_gold_standard.csv
+Hospital Universitario Reina Sofia /ID# 253083,data/annotations/site_gold_standard.csv
+Hospital Universitario Reina Sofia /ID# 255779,data/annotations/site_gold_standard.csv
+Hospital Universitario Reina Sofia /ID# 269656,data/annotations/site_gold_standard.csv
+Hospital Universitario Reina Sofia /ID# 269657,data/annotations/site_gold_standard.csv
+Hospital Universitario Reina Sofia /ID# 269892,data/annotations/site_gold_standard.csv
+Hospital Universitario Reina Sofia /ID# 270296,data/annotations/site_gold_standard.csv
+Hospital Universitario Reina Sofia; Servicio de Hematologia,data/annotations/site_gold_standard.csv
+Hospital Universitario Reina Sofía- Córdoba,data/reviews/2026-12-16/phase310/eye_checks.txt
+Hospital Universitario San Pedro de Alcántara,data/reviews/human-01/lookup_former_names.txt
+Hospital Universitario Sanchinarro,data/reviews/human-01/campus_rules_names.csv
+Hospital Universitario Sant Joan de Reus,data/sample/studies.jsonl
+"Hospital Universitario Son Espases, Servicio de Oncología",data/annotations/site_gold_standard.csv
+Hospital Universitario Son Espases; Servicio de Oncologia,data/annotations/site_gold_standard.csv
+Hospital Universitario Son Llatzer,data/sample/studies.jsonl
+Hospital Universitario Son Llàtzer,data/sample/studies.jsonl
+Hospital Universitario Val d'Hebròn,reports/entrega-04/mockup_data.json
+Hospital Universitario Vall D Hebron,PYPI.md
+Hospital Universitario Vall D hebron,PYPI.md
+Hospital Universitario Vall D'Hebrón,PYPI.md
+Hospital Universitario Vall D'hebron,PYPI.md
+Hospital Universitario Vall D´Hebron,PYPI.md
+Hospital Universitario Vall Hebron,data/sample/studies.jsonl
+Hospital Universitario Vall Hebrón,data/sample/studies.jsonl
+Hospital Universitario Vall d Hebron,PYPI.md
+Hospital Universitario Vall d',PYPI.md
+Hospital Universitario Vall d' Hebron/VHIO Hematology Department,PYPI.md
+Hospital Universitario Vall d'Hebron (VHIR),reports/entrega-04/mockup_data.json
+Hospital Universitario Vall d'Hebron - Oncología Médica,tests/fixtures/er_cases.json
+Hospital Universitario Vall d'Hebron /ID# 1116-0534,PYPI.md
+Hospital Universitario Vall d'Hebron /ID# 1128-0534,PYPI.md
+Hospital Universitario Vall d'Hebron /ID# 125159,PYPI.md
+Hospital Universitario Vall d'Hebron /ID# 132871,PYPI.md
+Hospital Universitario Vall d'Hebron /ID# 159708,PYPI.md
+Hospital Universitario Vall d'Hebron /ID# 170809,PYPI.md
+Hospital Universitario Vall d'Hebron /ID# 200186,PYPI.md
+Hospital Universitario Vall d'Hebron /ID# 200967,PYPI.md
+Hospital Universitario Vall d'Hebron /ID# 214690,PYPI.md
+Hospital Universitario Vall d'Hebron /ID# 221323,PYPI.md
+Hospital Universitario Vall d'Hebron /ID# 222415,PYPI.md
+Hospital Universitario Vall d'Hebron /ID# 225976,PYPI.md
+Hospital Universitario Vall d'Hebron /ID# 229690,PYPI.md
+Hospital Universitario Vall d'Hebron /ID# 230226,PYPI.md
+Hospital Universitario Vall d'Hebron /ID# 240715,PYPI.md
+Hospital Universitario Vall d'Hebron /ID# 269889,PYPI.md
+Hospital Universitario Vall d'Hebron /ID# 97415,PYPI.md
+"Hospital Universitario Vall d'Hebron, Barcelona, Spain",tests/fixtures/er_cases.json
+Hospital Universitario Vall d'Hebron; Servicio de Neumologia,PYPI.md
+Hospital Universitario Vall d'Hebrón - PPDS,PYPI.md
+Hospital Universitario Vall d'hebron,PYPI.md
+Hospital Universitario Vall dHebron,PYPI.md
+Hospital Universitario Vall de Hebron /ID# 206997,tests/fixtures/er_cases.json
+Hospital Universitario Vall de Hebron /ID# 215729,tests/fixtures/er_cases.json
+Hospital Universitario Vall de Hebron /ID# 218106,tests/fixtures/er_cases.json
+Hospital Universitario Vall de Hebron /ID# 242976,tests/fixtures/er_cases.json
+Hospital Universitario Vall de Hebron /ID# 243260,tests/fixtures/er_cases.json
+Hospital Universitario Vall de Hebron /ID# 245475,tests/fixtures/er_cases.json
+Hospital Universitario Vall de Hebron /ID# 249809,tests/fixtures/er_cases.json
+Hospital Universitario Vall de Hebron /ID# 253063,tests/fixtures/er_cases.json
+Hospital Universitario Vall de Hebron /ID# 255771,tests/fixtures/er_cases.json
+Hospital Universitario Vall de Hebron /ID# 258659,tests/fixtures/er_cases.json
+Hospital Universitario Vall de Hebron /ID# 260447,tests/fixtures/er_cases.json
+Hospital Universitario Vall de Hebron /ID# 260490,tests/fixtures/er_cases.json
+Hospital Universitario Vall de Hebron /ID# 262113,tests/fixtures/er_cases.json
+Hospital Universitario Vall de Hebron /ID# 268926,tests/fixtures/er_cases.json
+Hospital Universitario Vall de Hebron /ID# 268986,tests/fixtures/er_cases.json
+Hospital Universitario Vall de Hebron /ID# 269315,tests/fixtures/er_cases.json
+Hospital Universitario Vall de Hebron /ID# 270889,tests/fixtures/er_cases.json
+Hospital Universitario Vall d´Hebron,PYPI.md
+Hospital Universitario Vall d´Hebron Institute of Oncology (VHIO),data/reviews/2026-12-16/dictionary_check.txt
+Hospital Universitario Vall d´Hebrón,PYPI.md
+Hospital Universitario Vall d´Hebrón Hematology Department,tests/fixtures/er_cases.json
+Hospital Universitario Valle Hebron,tests/fixtures/er_cases.json
+Hospital Universitario Valle de Hebrón,tests/fixtures/er_cases.json
+Hospital Universitario Virgen,data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen De La Arrixaca,data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen De La Victoria,data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen De La Victoria Malaga,data/sample/studies.jsonl
+Hospital Universitario Virgen De Valme,data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen Del Rocío,data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen Macarena ( Site 0455),data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen Macarena ( Site 0906),data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen Macarena ( Site 1103),data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen Macarena ( Site 1104),data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen Macarena ( Site 1274),data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen Macarena ( Site 1712),data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen Macarena ( Site 2455),data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen Macarena - Oncology Service,data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen Macarena - Servicio de Oncologia,data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen Macarena /ID# 230998,data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen Macarena /ID# 245213,data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen Macarena Servicio Oncologia Medica,data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen Macarena-Unidad de Investigación Oncológica ( Site 1103),data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen Macarena-Unidad de Investigación Oncológica ( Site 1205),data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen Macarena-Unidad de Investigación Oncológica ( Site 2103),data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen de Arrixaca,data/sample_v3/studies.jsonl
+Hospital Universitario Virgen de Arrixaca; Servicio de Hematologia,data/sample_v3/studies.jsonl
+Hospital Universitario Virgen de Arrixaca; Servicio de Oncologia,data/sample_v3/studies.jsonl
+Hospital Universitario Virgen de La Arrixaca,data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen de La Arrixaca; Servicio De Oncologia,data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen de La Macarena,data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen de La Victoria,data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen de Valme-Departamento de Oncologia ( Site 1207),data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen de Valme-Departamento de Oncologia ( Site 2103),data/annotations/site_gold_standard.csv
+"Hospital Universitario Virgen de la Arrixaca, Servicio de Oncologia",data/annotations/site_gold_standard.csv
+"Hospital Universitario Virgen de la Arrixaca. Servicio de Oncología Ctra. Madrid-Cartagena, s/n",data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen de la Victoria ( Site 0043),data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen de la Victoria ( Site 0114),data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen de la Victoria ( Site 0337),data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen de la Victoria ( Site 1056),data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen de la Victoria ( Site 1808),data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen de la Victoria /ID# 124961,data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen de la Victoria /ID# 153257,data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen de la Victoria /ID# 214109,data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen de la Victoria /ID# 214709,data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen de la Victoria /ID# 214713,data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen de la Victoria /ID# 214756,data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen de la Victoria /ID# 220878,data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen de la Victoria /ID# 225978,data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen de la Victoria /ID# 227770,data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen de la Victoria /ID# 269413,data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen de la Victoria /ID# 97976,data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen de las Nieves /ID# 1142-1196,data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen de las Nieves; Servicio de Hematologia,data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen de las Nieves; Servicio de Oncologia,data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen del Rocio ( Site 0509),data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen del Rocio ( Site 0670),data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen del Rocio ( Site 1200),data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen del Rocio ( Site 1206),data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen del Rocio ( Site 1314),data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen del Rocio ( Site 1604),data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen del Rocio - Oncology Service,data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen del Rocio - PPDS,data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen del Rocio - Servicio de Oncologia,data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen del Rocio /ID# 1128-0863,data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen del Rocio /ID# 125207,data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen del Rocio /ID# 135114,data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen del Rocio /ID# 171286,data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen del Rocio /ID# 215463,data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen del Rocio /ID# 216058,data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen del Rocio /ID# 221276,data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen del Rocio /ID# 228118,data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen del Rocio /ID# 242974,data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen del Rocio /ID# 243267,data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen del Rocio /ID# 253074,data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen del Rocio /ID# 255776,data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen del Rocio /ID# 256940,data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen del Rocio /ID# 269894,data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen del Rocio /ID# 270617,data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen del Rocio; Servicio de Hematologia,data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen del Rocío,data/annotations/site_gold_standard.csv
+"Hospital Universitario Virgen del Rocío,",data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen del Rocío.,data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen del Rocío; Servicio de Neuropediatra,data/annotations/site_gold_standard.csv
+Hospital Universitario Virgen del Rocío;Unidad Onco-Hematología Pediátrica,data/annotations/site_gold_standard.csv
+Hospital Universitario Vírgen del Rocío,data/annotations/site_gold_standard.csv
+Hospital Universitario Y Politecnico La Fe,data/annotations/site_gold_standard.csv
+Hospital Universitario Y Politécnico La Fe,data/annotations/site_gold_standard.csv
+Hospital Universitario a Coruna,data/annotations/site_gold_standard.csv
+Hospital Universitario de Alava,data/reviews/human-01/draft2/campus_rules_names.csv
+"Hospital Universitario de Burgos, Servicio de Hematología",data/annotations/site_gold_standard.csv
+Hospital Universitario de Bádajoz,data/annotations/site_gold_standard.csv
+Hospital Universitario de Canarias;servicio de Hematologia,data/annotations/site_gold_standard.csv
+Hospital Universitario de Canarias;servicio de Oncologia,data/annotations/site_gold_standard.csv
+Hospital Universitario de Donostia,data/reviews/2026-12-16/phase310/eye_checks.txt
+Hospital Universitario de Donostia ( Site 0671),data/reviews/2026-12-16/phase310/eye_checks.txt
+Hospital Universitario de Donostia ( Site 1602),data/reviews/2026-12-16/phase310/eye_checks.txt
+Hospital Universitario de Fuenlabrada /ID# 214263,data/annotations/site_gold_standard.csv
+"Hospital Universitario de Fuenlabrada, Servicio de oncologia",data/annotations/site_gold_standard.csv
+Hospital Universitario de Fuenlabrada. Servicio de Oncología,data/annotations/site_gold_standard.csv
+Hospital Universitario de Fuenlabrada. Unidad de Farmacia,data/annotations/site_gold_standard.csv
+Hospital Universitario de Fuenlabrada; Servicio de Hematologia,data/annotations/site_gold_standard.csv
+Hospital Universitario de Fuenlabrada; Servicio de Oncologia,data/annotations/site_gold_standard.csv
+Hospital Universitario de Getafe,data/reviews/2026-12-16/expert/decisions.txt
+Hospital Universitario de Jaen,data/annotations/error_review.csv
+Hospital Universitario de Jaen /ID# 249201,data/annotations/error_review.csv
+Hospital Universitario de Jaen /ID# 269319,data/annotations/error_review.csv
+Hospital Universitario de Jaén /ID# 269895,data/annotations/error_review.csv
+Hospital Universitario de Jerez de la Frontera,data/annotations/site_gold_standard.csv
+Hospital Universitario de Jeréz De La Frontera,data/annotations/site_gold_standard.csv
+Hospital Universitario de Navarra /ID# 153254,data/annotations/site_gold_standard.csv
+Hospital Universitario de Salamanca /ID# 171294,data/annotations/site_gold_standard.csv
+Hospital Universitario de Salamanca /ID# 201728,data/annotations/site_gold_standard.csv
+Hospital Universitario de Salamanca /ID# 221297,data/annotations/site_gold_standard.csv
+Hospital Universitario de Salamanca /ID# 228117,data/annotations/site_gold_standard.csv
+Hospital Universitario de Salamanca /ID# 243368,data/annotations/site_gold_standard.csv
+Hospital Universitario de Salamanca /ID# 253656,data/annotations/site_gold_standard.csv
+Hospital Universitario de Salamanca /ID# 260491,data/annotations/site_gold_standard.csv
+Hospital Universitario de Salamanca /ID# 262218,data/annotations/site_gold_standard.csv
+Hospital Universitario de Salamanca Servicio de Hematologia,data/annotations/site_gold_standard.csv
+"Hospital Universitario de Salamanca, Site #965",data/annotations/site_gold_standard.csv
+Hospital Universitario de Santiago,docs/plan/decisions.md
+Hospital Universitario de Toledo,data/annotations/site_gold_standard.csv
+Hospital Universitario de la Princesa /ID# 140881,data/annotations/site_gold_standard.csv
+Hospital Universitario de la Princesa /ID# 148980,data/annotations/site_gold_standard.csv
+Hospital Universitario de la Princesa /ID# 153256,data/annotations/site_gold_standard.csv
+Hospital Universitario de la Princesa; Servicio de Hematologia,data/annotations/site_gold_standard.csv
+Hospital Universitario de la Princesa; Servicio de Oncologia,data/annotations/site_gold_standard.csv
+Hospital Universitario del Sureste; Servicio de Dermatologia,data/annotations/site_gold_standard.csv
+Hospital Universitario del Vall d' Hebron,tests/fixtures/er_cases.json
+Hospital Universitario i Politècnic La Fe,data/reviews/2026-12-16/phase310/eye_checks.txt
+Hospital Universitario la Fe,data/annotations/site_gold_standard.csv
+Hospital Universitario la Fe; Servicio de Hematologia,data/annotations/site_gold_standard.csv
+Hospital Universitario la Fe; Servicio de Oncologia,data/annotations/site_gold_standard.csv
+Hospital Universitario la Paz,data/annotations/campus_dictionary.csv
+Hospital Universitario la Paz ( Site 0690),data/annotations/campus_dictionary.csv
+Hospital Universitario la Paz; Servicio de Hematologia,data/annotations/campus_dictionary.csv
+Hospital Universitario la Princesa,data/annotations/site_gold_standard.csv
+Hospital Universitario y Politecnico La Fe,data/annotations/site_gold_standard.csv
+Hospital Universitario y Politecnico La Fe /ID# 153259,data/annotations/site_gold_standard.csv
+Hospital Universitario y Politecnico La Fe /ID# 161181,data/annotations/site_gold_standard.csv
+Hospital Universitario y Politecnico La Fe /ID# 200975,data/annotations/site_gold_standard.csv
+Hospital Universitario y Politecnico La Fe /ID# 202318,data/annotations/site_gold_standard.csv
+Hospital Universitario y Politecnico La Fe /ID# 203862,data/annotations/site_gold_standard.csv
+Hospital Universitario y Politecnico La Fe /ID# 221270,data/annotations/site_gold_standard.csv
+Hospital Universitario y Politecnico La Fe /ID# 234019,data/annotations/site_gold_standard.csv
+Hospital Universitario y Politecnico La Fe /ID# 261625,data/annotations/site_gold_standard.csv
+Hospital Universitario y Politecnico La Fe /ID# 269278,data/annotations/site_gold_standard.csv
+Hospital Universitario y Politecnico La Fe /ID# 269295,data/annotations/site_gold_standard.csv
+Hospital Universitario y Politecnico La Fe /ID# 269325,data/annotations/site_gold_standard.csv
+Hospital Universitario y Politécnico La FE,data/annotations/site_gold_standard.csv
+Hospital Universitario y Politécnico la Fe,data/annotations/site_gold_standard.csv
+Hospital Universitarsi Vall d'Hebron,docs/plan/phase-70-er-similarity.md
+Hospital University Vall d'Hebron,reports/entrega-04/mockup_data.json
+Hospital Universitário de Salamanca,data/annotations/site_gold_standard.csv
+Hospital Univesitari Vall d'Hebron,reports/entrega-04/mockup_data.json
+Hospital Unversitario Vall D'hebron,reports/entrega-04/mockup_data.json
+Hospital Unviersitario Gregorio Marañon - Servicio de Oncología Médica,data/annotations/site_gold_standard.csv
+Hospital Val d'Hebron,reports/entrega-04/mockup_data.json
+Hospital Vall D Hebron,README.md
+Hospital Vall D Hebron ( Site 0750),README.md
+Hospital Vall D Hebron ( Site 1151),README.md
+Hospital Vall D Hebron ( Site 1200),README.md
+Hospital Vall D'Hebrón,README.md
+Hospital Vall D'hebron,README.md
+Hospital Vall Dhebron Edificio Principal Planta Baja,tests/fixtures/er_cases.json
+Hospital Vall D´Hebron,README.md
+Hospital Vall D´Hebrón,README.md
+Hospital Vall Hebron,data/reviews/2026-12-15/domain_expert.txt
+Hospital Vall Hebrón,data/reviews/2026-12-15/domain_expert.txt
+"Hospital Vall Hebrón, Unidad de Investigación en Terapia Molecular (UITM)",data/reviews/2026-12-15/domain_expert.txt
+Hospital Vall d Hebron,README.md
+Hospital Vall d' Hebron,README.md
+"Hospital Vall d'Hebron, VHIO",data/reviews/2026-12-16/dictionary_check.txt
+Hospital Vall d'Hebrón,README.md
+Hospital Vall d'hebron,README.md
+Hospital Vall dHebron,README.md
+Hospital Vall de Hebron,tests/fixtures/er_cases.json
+Hospital Vall d´Hebron,README.md
+Hospital Vall d´Hebrón,README.md
+Hospital Valle Hebrón,tests/fixtures/er_cases.json
+Hospital Valle de Hebrón,tests/fixtures/er_cases.json
+"Hospital Valle de Hebrón, Servicio de Oncología",tests/fixtures/er_cases.json
+Hospital Virgen De La Salud,data/annotations/site_gold_standard.csv
+Hospital Virgen Del Rocio,data/annotations/site_gold_standard.csv
+Hospital Virgen Del Rocío,data/annotations/site_gold_standard.csv
+Hospital Virgen de La Salud,data/annotations/site_gold_standard.csv
+Hospital Virgen de La Victoria,data/annotations/site_gold_standard.csv
+Hospital Virgen de Valme,data/annotations/site_gold_standard.csv
+Hospital Virgen de la Salud (Complejo Hospitalario de Toledo),data/reviews/human-01/draft2/campus_rules_names.csv
+Hospital Virgen de la Salud de Toledo,data/reviews/human-01/draft2/campus_rules_names.csv
+Hospital Virgen de la Victoria ( Site 0702),data/annotations/site_gold_standard.csv
+Hospital Virgen del Camino,data/reviews/human-01/draft2/campus_rules_names.csv
+Hospital Virgen del Rocio ( Site 0329),data/annotations/site_gold_standard.csv
+Hospital Virgen del Rocio ( Site 0387),data/annotations/site_gold_standard.csv
+Hospital Virgen del Rocio ( Site 0591),data/annotations/site_gold_standard.csv
+Hospital Virgen del Rocio ( Site 0659),data/annotations/site_gold_standard.csv
+Hospital Virgen del Rocio ( Site 1503),data/annotations/site_gold_standard.csv
+Hospital Virgen del Rocio ( Site 1606),data/annotations/site_gold_standard.csv
+Hospital Virgen del Rocio Servicio de Hematologia,data/annotations/site_gold_standard.csv
+Hospital Vithas Valencia 9 de Octubre,data/reviews/2026-12-16/phase310/eye_checks.txt
+Hospital Xeral Cies,data/reviews/human-01/lookup_former_names.txt
+Hospital Xeral Cies de Vigo,data/reviews/human-01/lookup_former_names.txt
+Hospital Xeral Cíes; Servicio de Oncologia,data/reviews/human-01/lookup_former_names.txt
+Hospital clínico San Carlos,data/annotations/site_gold_standard.csv
+Hospital de Basurto; Servicio de Hematologia,data/annotations/site_gold_standard.csv
+Hospital de Basurto; Servicio de Oncologia,data/annotations/site_gold_standard.csv
+Hospital de Bellvitge,data/annotations/site_gold_standard.csv
+Hospital de Cruces,data/reviews/2026-12-16/dictionary_check.txt
+Hospital de Cruces; Servicio de Hematologia,data/reviews/2026-12-16/dictionary_check.txt
+Hospital de Cruces; Servicio de Oncologia,data/reviews/2026-12-16/dictionary_check.txt
+Hospital de Cruces; Servicio de Oncología Médica,data/reviews/2026-12-16/dictionary_check.txt
+Hospital de Donostia; Servicio de Hematologia,data/annotations/site_gold_standard.csv
+Hospital de Donostia; Servicio de Oncologia,data/annotations/site_gold_standard.csv
+Hospital de Donostia; Servicio de Oncologia Medica,data/annotations/site_gold_standard.csv
+Hospital de Fuenlabrada,data/annotations/site_gold_standard.csv
+Hospital de Leon /ID# 233878,data/annotations/site_gold_standard.csv
+Hospital de Leon /ID# 261624,data/annotations/site_gold_standard.csv
+Hospital de Madrid Norte Sanchinarro,data/annotations/site_gold_standard.csv
+Hospital de Madrid Norte Sanchinarro- Centro Integral Oncologico Clara Campal,data/annotations/site_gold_standard.csv
+Hospital de Madrid Norte- Sanchinarro,data/annotations/site_gold_standard.csv
+Hospital de Madrid Norte-Sanchinarro,data/annotations/site_gold_standard.csv
+Hospital de Madrid Norte-Sanchinarro.,data/annotations/site_gold_standard.csv
+Hospital de Mataro,data/annotations/site_gold_standard.csv
+Hospital de Mataro - Servicio de Oncologia Medica,data/annotations/site_gold_standard.csv
+"Hospital de Navarra, Oncology",data/reviews/human-01/draft2/campus_rules_names.csv
+"Hospital de Navarra, Servicio de Hematología",data/annotations/site_gold_standard.csv
+Hospital de Navarra; Servicio de Oncologia,data/annotations/site_gold_standard.csv
+Hospital de Sabadell,data/curation/campus_rules_v3.csv
+Hospital de Sabadell (Parc Taulí),data/reviews/human-01/draft2/campus_rules_names.csv
+Hospital de Sagunto,data/annotations/site_gold_standard.csv
+Hospital de San Chinarro-Clara Campal,data/reviews/2026-12-16/dictionary_check.txt
+Hospital de Sanata Creus i Sant Pau,data/sample_v3/studies.jsonl
+Hospital de Sant Pau,data/annotations/site_gold_standard.csv
+Hospital de Terrassa,data/annotations/site_gold_standard.csv
+Hospital de Terrassa ( Site 1606),data/annotations/site_gold_standard.csv
+Hospital de Terrassa - Consorci Sanitari de Terrassa,data/sample/studies.jsonl
+Hospital de Vall D'Hebron,reports/entrega-04/mockup_data.json
+Hospital de Vall d'Hebron,reports/entrega-04/mockup_data.json
+Hospital de la Santa Creu I Sant Pau,data/annotations/site_gold_standard.csv
+Hospital de la Santa Creu I de Sant Pau,data/reviews/2026-12-16/phase310/eye_checks.txt
+Hospital de la Santa Creu Sant Pau,data/annotations/site_gold_standard.csv
+Hospital de la Santa Creu i Sant Pau ( Site 0385),data/annotations/site_gold_standard.csv
+Hospital de la Santa Creu i Sant Pau ( Site 1102),data/annotations/site_gold_standard.csv
+Hospital de la Santa Creu i Sant Pau ( Site 1807),data/annotations/site_gold_standard.csv
+Hospital de la Santa Creu i Sant Pau - Dept of Oncology,data/annotations/site_gold_standard.csv
+Hospital de la Santa Creu i Sant Pau- Pharmacy,data/annotations/site_gold_standard.csv
+Hospital de la Santa Creu i Sant Pau.,data/annotations/site_gold_standard.csv
+Hospital de la Santa Creu i Sant Pau; Servicio de Dermatologia,data/annotations/site_gold_standard.csv
+Hospital de la Santa Creu i Sant Pau; Servicio de Hematologia,data/annotations/site_gold_standard.csv
+Hospital de la Santa Creu i Sant Pau; Servicio de Oncologia,data/annotations/site_gold_standard.csv
+Hospital de la Santa Creu i de Sant Pau,data/reviews/2026-12-16/phase310/eye_checks.txt
+Hospital de la Santa Creu i. Sant Pau,data/annotations/site_gold_standard.csv
+Hospital de la Santa Creu; i Sant Pau,data/annotations/site_gold_standard.csv
+Hospital de la Santa creu i Sant Pau,data/annotations/site_gold_standard.csv
+Hospital de la Vall d'Hebron,reports/entrega-04/mockup_data.json
+Hospital del Mar ( Site 0333),data/annotations/site_gold_standard.csv
+Hospital del Mar ( Site 0653),data/annotations/site_gold_standard.csv
+Hospital del Mar ( Site 0698),data/annotations/site_gold_standard.csv
+Hospital del Mar ( Site 0956),data/annotations/site_gold_standard.csv
+Hospital del Mar ( Site 1306),data/annotations/site_gold_standard.csv
+Hospital del Mar ( Site 1702),data/annotations/site_gold_standard.csv
+Hospital del Mar - Servicio de Oncologia,data/annotations/site_gold_standard.csv
+Hospital del Mar Barcelona,tests/entity_resolution/test_blocking.py
+Hospital del Mar Site #704,data/annotations/site_gold_standard.csv
+Hospital del Mar; Servicio de Hematologia,data/annotations/site_gold_standard.csv
+Hospital general de Alicante,data/annotations/site_gold_standard.csv
+Hospital la Fe,data/annotations/site_gold_standard.csv
+Hospital la Fe de Valencia,data/annotations/site_gold_standard.csv
+Hospital la Paz,data/annotations/site_gold_standard.csv
+Hospital marques de Valdecilla,data/sample/studies.jsonl
+Hospital universitari Basurto,data/sample/studies.jsonl
+Hospital universitari Germans trias i Pujol,data/annotations/error_review.csv
+Hospital universitario Virgen Macarena,data/annotations/site_gold_standard.csv
+Hospital universitario Virgen de la Victoria,data/annotations/site_gold_standard.csv
+Hospital universitario Virgen del Rocio,data/annotations/site_gold_standard.csv
+Hospital universitario de Salamanca,data/annotations/site_gold_standard.csv
+Hospital universitario la paz,data/annotations/campus_dictionary.csv
+Hospital Álvaro Cunqueiro,data/annotations/site_gold_standard.csv
+Hospitalario Universitario A Coruña,data/annotations/error_review.csv
+Hospitalario Universitario de Ourense,data/annotations/error_review.csv
+Hospitalario de Navarra,data/annotations/site_gold_standard.csv
+Hospitales HM Sanchinarro-CIOCC,data/reviews/2026-12-16/dictionary_check.txt
+Hospitals Vall D'Hebron,reports/entrega-04/mockup_data.json
+Hospìtal Universitario de la Princesa,data/annotations/site_gold_standard.csv
+ICO,data/annotations/error_review.csv
+ICO - Girona,data/annotations/site_gold_standard.csv
+ICO - Hospital Germans Trias I Pujol,data/sample_v3/studies.jsonl
+ICO Badalona - H. U. Germans Trias i Pujol,data/sample/studies.jsonl
+ICO Badalona - Hospital Universitari Germans Trias i Pujol,data/sample/studies.jsonl
+ICO Badalona - Hospital Universitari Germans Trias i Pujol - Servicio de Oncologia Medica,data/sample/studies.jsonl
+"ICO Badalona - Hospital Universitari Germans Trias i Pujol,Servicio de Oncologia Medica",data/sample/studies.jsonl
+ICO Badalona - Hospital Universitario Germans Trias i Pujol,data/sample/studies.jsonl
+ICO Badalona / Hospital Universitari Germans Trias i Pujol,data/sample/studies.jsonl
+ICO Badalona- Hospital Universitari Germans Trias i Pujol,data/sample/studies.jsonl
+ICO Badalona-H.U. Germans Trias i Pujol,data/sample/studies.jsonl
+ICO Badalona-Hospital Universitari Germans Trias I Pujol,data/sample/studies.jsonl
+ICO Badalona-Hospital Universitari Germans Trias i Pujol,data/sample/studies.jsonl
+ICO Girona,data/annotations/site_gold_standard.csv
+ICO Hospital Germans Trias I Pujol,data/sample_v3/studies.jsonl
+ICO Hospital Germans Trias i Pujol,data/sample_v3/studies.jsonl
+ICO L Hospitalet ( Site 0090),data/annotations/site_gold_standard.csv
+ICO L Hospitalet ( Site 0361),data/annotations/site_gold_standard.csv
+ICO L Hospitalet ( Site 1208),data/annotations/site_gold_standard.csv
+ICO L Hospitalet ( Site 1305),data/annotations/site_gold_standard.csv
+ICO L'Hospitalet,data/annotations/site_gold_standard.csv
+ICO L'Hospitalet (Hospital Duran i Reynals),data/annotations/site_gold_standard.csv
+ICO L'Hospitalet - Hospital Duran i Reynals,data/annotations/site_gold_standard.csv
+ICO L'Hospitalet; Servicio de oncologia medica,data/annotations/site_gold_standard.csv
+ICO L´Hospitalet,data/annotations/site_gold_standard.csv
+ICO L´Hospitalet - Hospital Duran i Reynals,data/annotations/site_gold_standard.csv
+ICO de Girona - Hospital Josep Trueta,data/sample/studies.jsonl
+ICO l Hospitalet,data/annotations/site_gold_standard.csv
+ICO l'Hospitalet,data/annotations/site_gold_standard.csv
+ICO l'Hospitalet - Hospital Duran I Reynals,data/annotations/site_gold_standard.csv
+ICO l'Hospitalet - Hospital Duran i Reynals - Servicio de Oncologia,data/annotations/site_gold_standard.csv
+ICO l'Hospitalet- Hospital Duran i Reynals,data/annotations/site_gold_standard.csv
+ICO l'Hospitalet-Hospital Duran i Reynals,data/annotations/site_gold_standard.csv
+ICO l?Hospitalet ? Hospital Duran i Reynals,data/annotations/site_gold_standard.csv
+ICO l´Hospitalet - Hospital Duran i Reynals,data/annotations/site_gold_standard.csv
+ICO l´Hospitalet - Hospital Duran i Reynals - Servicio de Oncologia,data/annotations/site_gold_standard.csv
+ICO-Badalona,data/annotations/error_review.csv
+ICO-Hospital Germans Trias i Pujol,data/sample_v3/studies.jsonl
+ICO-Hospitalet,data/annotations/site_gold_standard.csv
+"IInstituto Oncologico de San Sebastian, Oncologikoa; Servicio de Oncologia",data/annotations/site_gold_standard.csv
+IMDEA Food,data/reviews/human-01/person_name_candidates.txt
+IMIBIC,data/reviews/human-01/lookup_former_names.txt
+IMQ Zorrotzaurre,data/annotations/site_gold_standard.csv
+INCLIVA Foundation,data/reviews/human-01/draft2/campus_rules_names.csv
+INCLIVA Hospital Clínico Universitario de Valencia,data/reviews/human-01/draft2/campus_rules_names.csv
+IOB Ruber Internacional,data/reviews/human-01/person_name_candidates.txt
+IVO (Instituto Valenciano de Oncología),data/annotations/error_review.csv
+IVO - Fundacion Instituto Valenciano de Oncologia,data/annotations/site_gold_standard.csv
+IVO - Instituto Valenciano de Oncologia,data/annotations/error_review.csv
+IVO Instituto Valenciano de Oncologia,data/annotations/error_review.csv
+IVO Instituto Valenciano de Oncología,data/annotations/error_review.csv
+Ico Badalona,data/annotations/error_review.csv
+Ico Girona,data/annotations/site_gold_standard.csv
+Ico Hospital Germans Trias I Pujol,data/sample_v3/studies.jsonl
+Ico L'Hospitalet,data/annotations/site_gold_standard.csv
+Ico L'Hospitalet - Hospital Duran I Reynals,data/annotations/site_gold_standard.csv
+Ico Lhospitalet - Hospital Duran i Reynals,data/annotations/site_gold_standard.csv
+Ico Lhospitalet Hospital Duran I Reynals,data/annotations/site_gold_standard.csv
+Ico-Badalona,data/annotations/error_review.csv
+Ico-Hospital Germans Trias I Pujol,data/sample_v3/studies.jsonl
+Incliva - Instituto de Investigacion Sanitaria,data/reviews/human-01/draft2/campus_rules_names.csv
+Incliva Biomedical Research Institute - Hospital Clinico Universitario Valencia,data/reviews/human-01/draft2/campus_rules_names.csv
+Infanta Cristina Hospital,data/annotations/site_gold_standard.csv
+Insituto Catalán de Oncologia (ICO),data/sample_v3/studies.jsonl
+Institut Catala D Oncologia,data/annotations/README.md
+Institut Catala D'Oncologia - Hospital Duran I Reynals,data/annotations/site_gold_standard.csv
+Institut Catala D'oncologia,data/annotations/README.md
+Institut Catala Doncologia,tests/entity_resolution/test_normalize_v3.py
+Institut Catala d Oncologia,data/annotations/README.md
+Institut Catala d Oncologia (ICO),data/annotations/site_gold_standard.csv
+Institut Catala d Oncologia L Hospitalet,data/annotations/site_gold_standard.csv
+Institut Catala d'Oncologia (ICO),data/annotations/site_gold_standard.csv
+Institut Catala d'Oncologia (ICO) - L'Hospitalet,data/annotations/site_gold_standard.csv
+Institut Catala d'Oncologia (ICO) L'Hospitalet,data/annotations/site_gold_standard.csv
+Institut Catala d'Oncologia - L'Hospitalet,data/annotations/site_gold_standard.csv
+Institut Catala d'Oncologia Hospital,data/annotations/site_gold_standard.csv
+Institut Catala d'Oncologia L'Hospitalet,data/annotations/site_gold_standard.csv
+Institut Catala d'Oncologia L'hospitalet,data/annotations/site_gold_standard.csv
+"Institut Catala d'Oncologia, Hospital Duran i Reynals",data/annotations/site_gold_standard.csv
+Institut Catala d'Oncologia- L'Hospitalet,data/annotations/site_gold_standard.csv
+Institut Catala d'Oncologia-Hospital Duran i Reynals,data/annotations/site_gold_standard.csv
+Institut Catala d'Oncologia-L'Hospitalet,data/annotations/site_gold_standard.csv
+Institut Catala dOncologia,data/annotations/README.md
+Institut CatalÃ d'Oncologia,data/annotations/README.md
+"Institut CatalÃ d'Oncologia, Hospital Duran i Reynals",data/annotations/site_gold_standard.csv
+Institut Català D'Oncologia,data/annotations/README.md
+Institut Català D'Oncologia (ICO),data/annotations/site_gold_standard.csv
+Institut Català D'Oncologia - Hospital Duran I Reynals,data/annotations/site_gold_standard.csv
+Institut Català D'Oncologia Hospital Duran I Reynals,data/annotations/site_gold_standard.csv
+Institut Català D'Oncologia L'Hospitalet,data/annotations/site_gold_standard.csv
+"Institut Català D'Oncologia, Hospital Duran i Reynals",data/annotations/site_gold_standard.csv
+Institut Català D'Oncologia-Hospital Duran I Reynals,data/annotations/site_gold_standard.csv
+Institut Català D'oncologia,data/annotations/README.md
+Institut Català D´Oncologia- Hospital Duran i Reynals,data/annotations/site_gold_standard.csv
+Institut Català d Oncologia - Hospital Duran i Reynals,data/annotations/site_gold_standard.csv
+Institut Català d'Oncologia (ICO L'Hospitalet),data/annotations/site_gold_standard.csv
+Institut Català d'Oncologia (ICO),data/annotations/site_gold_standard.csv
+Institut Català d'Oncologia (ICO) - Girona,data/annotations/site_gold_standard.csv
+Institut Català d'Oncologia (ICO) Girona,data/annotations/site_gold_standard.csv
+Institut Català d'Oncologia (ICO) L'Hospitalet,data/annotations/site_gold_standard.csv
+Institut Català d'Oncologia - Hospital Duran i Reynals,data/annotations/site_gold_standard.csv
+Institut Català d'Oncologia - Hospital Duran i Reynals (ICO L'Hospitalet),data/annotations/site_gold_standard.csv
+Institut Català d'Oncologia Bellvitge,data/annotations/README.md
+Institut Català d'Oncologia L'Hospitalet,data/annotations/site_gold_standard.csv
+Institut Català d'Oncologia l'Hospitalet,data/annotations/site_gold_standard.csv
+"Institut Català d'Oncologia, Hospital Duran",data/annotations/site_gold_standard.csv
+"Institut Català d'Oncologia, Hospital Duran i Reynals",data/annotations/site_gold_standard.csv
+Institut Català d'Oncologia- Hospital Duran I Reynals,data/annotations/site_gold_standard.csv
+Institut Català d'Oncologia-Hospital Duran i Reynals,data/annotations/site_gold_standard.csv
+Institut Català d'Oncología (ICO) Girona,data/annotations/site_gold_standard.csv
+Institut Català d'Oncología (ICO) L'Hospitalet,data/annotations/site_gold_standard.csv
+Institut Català d'Oncología L'Hospitalet,data/annotations/site_gold_standard.csv
+Institut Català d'oncologia - Hospital Duran I Reynals,data/annotations/site_gold_standard.csv
+Institut Català d´Oncologia L´Hospitalet,data/annotations/site_gold_standard.csv
+Institut Català d´Oncología (ICO),data/annotations/site_gold_standard.csv
+Institut Catalá d'Oncologia L'Hospitalet,data/annotations/site_gold_standard.csv
+"Institut Catalá d'Oncologia, Hospital Duran i Reynals",data/annotations/site_gold_standard.csv
+Institut Catalá d'Oncología,data/annotations/README.md
+Institut Catalá d'Oncología - Hospital Duran i Reynals,data/annotations/site_gold_standard.csv
+Institut Universitari Dexeus,data/reviews/2026-12-16/phase310/eye_checks.txt
+Institut Valenciano de Oncologia,data/annotations/error_review.csv
+Institute for Health Research IdiPAZ,data/reviews/2026-12-16/dictionary_check.txt
+Instituto Catalan de Oncologia,tests/fixtures/er_cases.json
+Instituto Catalan de Oncologia - ICO ( Site 0044),tests/fixtures/er_cases.json
+Instituto Catalan de Oncologia - ICO ( Site 0330),tests/fixtures/er_cases.json
+Instituto Catalan de Oncologia - ICO ( Site 0388),tests/fixtures/er_cases.json
+Instituto Catalan de Oncologia - ICO ( Site 1251),tests/fixtures/er_cases.json
+Instituto Catalan de Oncologia - ICO ( Site 1502),tests/fixtures/er_cases.json
+Instituto Catalan de Oncología,tests/fixtures/er_cases.json
+Instituto Catalán de Oncologia,tests/fixtures/er_cases.json
+Instituto Catalán de Oncología,tests/fixtures/er_cases.json
+Instituto Catalán de Oncología; Servicio de Farmacia,tests/fixtures/er_cases.json
+Instituto Oncologico Baselga.Hospital Quiron. ( Site 0707),tests/fixtures/er_cases.json
+Instituto Oncologico Baselga.Hospital Quiron. ( Site 1312),tests/fixtures/er_cases.json
+Instituto Oncológico,data/reviews/2026-12-15/code_security.txt
+Instituto Universitario Dexeus; Servicio de Oncología,data/reviews/2026-12-16/phase310/eye_checks.txt
+Instituto Valenciano De Oncologia,data/annotations/error_review.csv
+Instituto Valenciano De Oncologia (IVO),data/annotations/error_review.csv
+Instituto Valenciano De Oncología,data/annotations/error_review.csv
+Instituto Valenciano Oncologia,data/annotations/error_review.csv
+Instituto Valenciano de Oncologia ( Site 1601),data/annotations/error_review.csv
+Instituto Valenciano de Oncologia ( Site 1804),data/annotations/error_review.csv
+Instituto Valenciano de Oncologia - IVO ( Site 0662),data/annotations/error_review.csv
+Instituto Valenciano de Oncologia - IVO ( Site 0679),data/annotations/error_review.csv
+Instituto Valenciano de Oncologia - IVO ( Site 1205),data/annotations/error_review.csv
+Instituto Valenciano de Oncologia - IVO ( Site 1254),data/annotations/error_review.csv
+Instituto Valenciano de Oncologia IVO,data/annotations/error_review.csv
+"Instituto Valenciano de Oncologia IVO,Servicio de Oncologia Medica",data/annotations/error_review.csv
+Instituto Valenciano de Oncologià,data/annotations/error_review.csv
+Instituto Valenciano de Oncología,data/annotations/error_review.csv
+Instituto Valenciano de Oncología (IVO),data/annotations/error_review.csv
+Instituto Valenciano de Oncología - IVO,data/annotations/error_review.csv
+Instituto Valenciano de Oncología IVO,data/annotations/error_review.csv
+"Instituto Valenciano de Oncología,",data/annotations/error_review.csv
+Instituto catalan de Oncología,tests/fixtures/er_cases.json
+Instituto de Investigacion Oncologica Vall d'Hebron (VHIO) - EPON,data/reviews/2026-12-16/dictionary_check.txt
+Instituto de Investigacion Oncologica Vall dHebron (VHIO) - EPON,data/reviews/2026-12-16/dictionary_check.txt
+Instituto de Investigacion Sanitaria,data/reviews/human-01/draft2/campus_rules_names.csv
+Instituto de Investigación Sanitaria,data/reviews/human-01/draft2/campus_rules_names.csv
+"Instituto de Investigación Sanitaria INCLIVA - Hospital Clínico Universitario de Valencia. Av. Blasco Ibáñez, 17 CP 46010 Valencia, Spain",data/reviews/human-01/draft2/campus_rules_names.csv
+"Instituto de Investigación Sanitaria INCLIVA, Hospital Clínico de Valencia",data/reviews/human-01/draft2/campus_rules_names.csv
+Jimenez Diaz Foundation,data/reviews/human-01/person_name_candidates.txt
+Jordi Gol Gurina Foundation,data/reviews/human-01/person_name_candidates.txt
+L Hospitalet de Llobregat,data/annotations/site_gold_standard.csv
+La Paz,data/annotations/campus_dictionary.csv
+M.D Anderson Center Madrid,data/annotations/site_gold_standard.csv
+M.D. Anderson,data/annotations/site_gold_standard.csv
+MD Anderson,data/annotations/site_gold_standard.csv
+MD Anderson Cancer Center - Madrid,data/annotations/site_gold_standard.csv
+MD Anderson Cancer Center Madrid ( Site 0332),data/annotations/site_gold_standard.csv
+MD Anderson Cancer Center Madrid ( Site 1273),data/annotations/site_gold_standard.csv
+"MD Anderson Cancer Center, Oncology service",data/annotations/site_gold_standard.csv
+MD Anderson Cancer Center- Madrid,data/annotations/site_gold_standard.csv
+MD Anderson International Espana,data/reviews/human-01/person_name_candidates.txt
+MD Anderson Madrid,data/annotations/site_gold_standard.csv
+MD Anderson Madrid /ID# 132905,data/annotations/site_gold_standard.csv
+MD Anderson Madrid /ID# 214477,data/annotations/site_gold_standard.csv
+MD Anderson Madrid /ID# 229860,data/annotations/site_gold_standard.csv
+MD Anderson Madrid /ID# 260500,data/annotations/site_gold_standard.csv
+MD Anderson cáncer center,data/annotations/site_gold_standard.csv
+Madrid,README.md
+Madrid - FJD,data/curation/campus_rules_v3.csv
+Madrid CIOCC - HM Universitario Sanchinnarro,data/reviews/2026-12-16/dictionary_check.txt
+Madrid FJD,data/curation/campus_rules_v3.csv
+Marques de Valdecilla de Santander,data/reviews/human-01/person_name_candidates.txt
+Md Anderson Cancer Center,data/annotations/site_gold_standard.csv
+"Medical Oncology Department, Vall d´Hebron University Hospital",docs/mockup/centro.html
+"Medical Oncology, Hospital Vall d'Hebron",reports/entrega-04/mockup_data.json
+Miguel Servet,data/annotations/site_gold_standard.csv
+Miguel Servet Hospital,data/annotations/site_gold_standard.csv
+Mutua de Terrassa,data/annotations/site_gold_standard.csv
+NEXT Madrid,data/reviews/2026-12-15/domain_expert.txt
+NEXT Oncology,data/annotations/test_v3_guide.md
+NEXT Oncology Madrid,data/reviews/2026-12-16/expert/decisions.txt
+"OSI Araba, Hospital Universitario de Alava, Hospital Txagorritxu",data/reviews/human-01/draft2/campus_rules_names.csv
+Oncologia,PYPI.md
+Oviedo,data/annotations/site_gold_standard.csv
+Parc Taulí,data/annotations/site_gold_standard.csv
+Parc de Salut Mar ( Site 1200),data/annotations/site_gold_standard.csv
+Passeig de la Vall d'Hebron 119-129,tests/fixtures/er_cases.json
+Physiotherapy in women´s health research group. University of Alcalà,data/reviews/2026-12-16/phase315/cooperative_group_check.txt
+Primary care research unit of Bizkaia,data/annotations/site_gold_standard.csv
+Puerta de Hierro,data/annotations/site_gold_standard.csv
+Puerta de Hierro Hospital,data/annotations/site_gold_standard.csv
+Puigvert Foundation,data/reviews/human-01/person_name_candidates.txt
+Quirón Dexeus,data/annotations/site_gold_standard.csv
+Ramon Y Cajal,data/annotations/site_gold_standard.csv
+Ramon Y Cajal Hospital,data/annotations/site_gold_standard.csv
+Ramón y Cajal Hospital,data/annotations/site_gold_standard.csv
+Regional Universitario Carlos Haya,data/annotations/site_gold_standard.csv
+START,.env.example
+START (Fundacion Jimenez Diaz),data/reviews/human-01/campus_rules_names.csv
+START - Fundación Jiménez Díaz - Phase I Unit,data/reviews/human-01/campus_rules_names.csv
+START - Hospital Universitario HM Sanchinarro - Phase I Unit,data/reviews/2026-12-16/dictionary_check.txt
+START - Hospital Universitario Madrid Sanchinarrio,data/reviews/human-01/campus_rules_names.csv
+START - Phase I Unit - HN San Chinarro,.env.example
+START Barcelona - HM Nou Delfos,data/reviews/2026-12-16/expert/decisions.txt
+START Barcelona HM Nou Delfos,data/reviews/2026-12-16/expert/decisions.txt
+START Barcelona Hospital HM Nou Delfos,data/reviews/human-01/campus_rules_names.csv
+START Barcelona-HM CIOCC Early Phase Program,data/reviews/2026-12-16/dictionary_check.txt
+START Barcelona-Hospital HM Nou Delfos,data/reviews/human-01/campus_rules_names.csv
+START Barcelone HM Nou Delfos,data/reviews/human-01/campus_rules_names.csv
+START CIOCC Hospital HM Sanchinarro,data/reviews/2026-12-16/dictionary_check.txt
+START CIOCC Hospital Universitario HM,data/reviews/2026-12-16/dictionary_check.txt
+START Centro Integral Oncologico Calra Campal,data/reviews/2026-12-16/dictionary_check.txt
+START MADRID - FJD Hospital Universitario Fundacion Jimenez Diaz,data/reviews/human-01/campus_rules_names.csv
+START MADRID Hospital Unviersitario Fundacion Jimenez Diaz,data/reviews/human-01/campus_rules_names.csv
+"START MADRID, Hospital Fundacion Jimenez Diaz",data/reviews/2026-12-15/domain_expert.txt
+"START MADRID, Hospital Universitario Madrid Norte Sanchinarro",data/reviews/human-01/campus_rules_names.csv
+"START MADRID-FJD, Hospital Fundación Jiménez Díaz",data/reviews/human-01/campus_rules_names.csv
+START MADRID_Hospital Universiario Fundacion Jimenez Diaz,data/reviews/human-01/campus_rules_names.csv
+START MADRID_Hospital Universitario Fundacion Jimenez Diaz,data/reviews/human-01/campus_rules_names.csv
+START MADRID_Hospital Universitario HM Sanchinarro - CIOCC,data/reviews/2026-12-16/dictionary_check.txt
+START MADRID_Hospital Universitario HM Sanchinarro - CIOCC - EDOS,data/reviews/human-01/campus_rules_names.csv
+START Madrid,data/curation/campus_rules_v3.csv
+START Madrid (Hospital Universitario Fundación Jiménez Díaz),data/reviews/human-01/campus_rules_names.csv
+START Madrid - CIOCC,data/curation/campus_rules_v3.csv
+START Madrid - CIOCC - HM Sanchinarro,data/reviews/2026-12-16/dictionary_check.txt
+START Madrid - CIOCC - Hospital Universitario HM Sanchinarro,data/reviews/human-01/campus_rules_names.csv
+START Madrid - CIOCC Hospital HM Sanchinarro,data/reviews/2026-12-16/dictionary_check.txt
+"START Madrid - CIOCC, Unidad de fases 1 planta 3, Hospital Universitario HM Sanchinarro",data/reviews/human-01/campus_rules_names.csv
+START Madrid - CIOCC. Grupo Hospital de Madrid (HM) - Centro Integral Oncologico Clara Campal (CIOCC),data/reviews/2026-12-16/dictionary_check.txt
+"START Madrid - Centro Integral Oncológico Clara Campal, HM CIOCC Hospital Universitario HM Sanchinarro, 28050 Madrid. Spain",data/reviews/2026-12-16/dictionary_check.txt
+"START Madrid - FJD, Hospital Fundación Jiménez Diaz",data/reviews/human-01/campus_rules_names.csv
+START Madrid - HM CIOCC,data/reviews/2026-12-16/dictionary_check.txt
+START Madrid - Hospital Fundacion Jimenez Diaz,data/reviews/2026-12-15/domain_expert.txt
+START Madrid - Hospital Universitario Fundacion Jimenez Diaz,data/reviews/human-01/campus_rules_names.csv
+START Madrid - Hospital Universitario Fundación Jiménez Díaz,data/reviews/human-01/campus_rules_names.csv
+START Madrid - Hospital Universitario HM Sanchinarro,data/reviews/2026-12-16/dictionary_check.txt
+START Madrid CIOCC,data/curation/campus_rules_v3.csv
+START Madrid CIOCC Hospital Universitario HM Sanchinarro,data/reviews/human-01/campus_rules_names.csv
+"START Madrid FJD, Hospital Universitario Fundacion Jimenez Diaz",data/reviews/human-01/campus_rules_names.csv
+START Madrid Fundacion Jimenez Diaz,data/reviews/human-01/campus_rules_names.csv
+START Madrid HU Fundacion Jimenez Diaz,data/reviews/human-01/campus_rules_names.csv
+START Madrid HU HM Sanchinarro,data/reviews/human-01/campus_rules_names.csv
+START Madrid Unidad de Ensayos Fase I,data/curation/campus_rules_v3.csv
+"START Madrid, Fundacion Jimenez Diaz",data/reviews/human-01/campus_rules_names.csv
+"START Madrid, H.U. Sanchinarro",data/reviews/human-01/campus_rules_names.csv
+"START Madrid, Hospital Universitario HM Sanchinarro",data/reviews/2026-12-16/dictionary_check.txt
+START Madrid-CIOCC,data/curation/campus_rules_v3.csv
+"START Madrid-CIOCC, Centro Integral Oncológico Clara Campal",data/reviews/2026-12-16/dictionary_check.txt
+"START Madrid-CIOCC, Hospital HM Sanchinarro",data/reviews/2026-12-16/dictionary_check.txt
+START Madrid-CIOCC_Hospital HM Sanchinarro,data/reviews/2026-12-16/dictionary_check.txt
+START Madrid-FJD,data/reviews/human-01/campus_rules_names.csv
+START Madrid-FJD Fundacion Jiminez Diaz,data/reviews/human-01/campus_rules_names.csv
+START Madrid-FJD Hospital Universitario Fundacion Jimenez Diaz,data/reviews/human-01/campus_rules_names.csv
+"START Madrid-FJD, Hospital Fundacion Jimenez Diaz",data/reviews/human-01/campus_rules_names.csv
+"START Madrid-FJD, Hospital Fundación Jiménez Diaz Avda. Reyes Católicos 2. 28040, Madrid, Spain",data/reviews/human-01/campus_rules_names.csv
+"START Madrid-FJD, Hospital Fundación Jiménez Díaz",data/reviews/human-01/campus_rules_names.csv
+START Madrid-HM - Centro Integral Oncológico Clara Campal (CIOCC),data/reviews/2026-12-16/dictionary_check.txt
+START Madrid-HM CIOCC,data/reviews/2026-12-16/dictionary_check.txt
+START Madrid-HM CIOCC Hospital Universitario HM Sanchinarro,data/reviews/2026-12-16/dictionary_check.txt
+START Madrid-Hospital Universitario HM Sanchinarro,data/reviews/2026-12-16/dictionary_check.txt
+START Madrid. Centro Integral Oncologico Clara Campal,data/reviews/2026-12-16/dictionary_check.txt
+START Madrid. Centro Integral Oncologico Clara Campal; CIOCC,data/reviews/2026-12-16/dictionary_check.txt
+START Madrid. Fundacion Jimenez Diaz,data/reviews/human-01/campus_rules_names.csv
+START Madrid. Fundacion Jimenez Diaz- Oncologia-Fase I,data/reviews/human-01/campus_rules_names.csv
+START Madrid. Hospital Fundación Jimenez Diaz,data/reviews/2026-12-15/domain_expert.txt
+START Madrid. Oncology Phase I,data/reviews/human-01/campus_rules_names.csv
+START Madrid_Hospital Universitario HM Sanchinarro_CIOCC,data/reviews/2026-12-16/dictionary_check.txt
+"START, Centro Integral Oncologico Clara Campal",data/reviews/2026-12-16/dictionary_check.txt
+START- Madrid,data/curation/campus_rules_v3.csv
+START-Madrid-CIOCC,data/curation/campus_rules_v3.csv
+START-Madrid-FJD,data/reviews/human-01/campus_rules_names.csv
+START-Madrid: Centro Integral Oncologico Clara Campal,data/reviews/2026-12-16/dictionary_check.txt
+START-Madrid: Fundacion Jimenez Diaz,data/reviews/human-01/campus_rules_names.csv
+Salamanca,data/annotations/site_gold_standard.csv
+San Pedro de Alcántara,data/annotations/site_gold_standard.csv
+Sant Joan de Deu,data/annotations/site_gold_standard.csv
+Sant Joan de Reus,data/annotations/site_gold_standard.csv
+Santa Lucia,data/reference/ine_municipalities_2026.csv
+Servicio de Oncologia,PYPI.md
+Shelter San Juan de Dios,data/reviews/human-01/person_name_candidates.txt
+Shelter el Pinar,data/reviews/human-01/person_name_candidates.txt
+"Site 63 - South Texas Accelerated Research Therapeutics, CIOCC, Hospital Madrid Norte-Sanchinarro",data/reviews/2026-12-16/dictionary_check.txt
+Site 68 -Hospital Universitario Vall d'Hebron,reports/entrega-04/mockup_data.json
+Sociedad Española de Hematología y Oncología Pediátricas,data/sample_v3/studies.jsonl
+Sofia,data/annotations/site_gold_standard.csv
+Son Espases,data/annotations/site_gold_standard.csv
+Son Llatzer,data/annotations/site_gold_standard.csv
+South Texas Accelerated Research Therapeutics (START),data/reviews/2026-12-16/dictionary_check.txt
+South Texas Accelerated Research Therapeutics (START) - FJD,data/reviews/human-01/campus_rules_names.csv
+South Texas Accelerated Research Therapeutics (START) Barcelona- HM Nou Delfos,data/reviews/human-01/campus_rules_names.csv
+South Texas Accelerated Research Therapeutics (START) Madrid - CIOCC,data/reviews/2026-12-16/dictionary_check.txt
+South Texas Accelerated Research Therapeutics (START) Madrid - Hospital Fundacion Jimenez Diaz,data/reviews/human-01/campus_rules_names.csv
+South Texas Accelerated Research Therapeutics (START) Madrid - Hospital Fundacion Jiminez Diaz,data/reviews/human-01/campus_rules_names.csv
+Specialist,data/reviews/2026-12-16/phase305/independent/registry/NCT05849792.json
+Start - Unidad Fase I - Fundacion Jimenez Diaz,data/reviews/human-01/campus_rules_names.csv
+Start Madrid - Ciocc,data/curation/campus_rules_v3.csv
+Start Madrid Centro Integral Oncologico Clara Campal CIOCC,data/reviews/2026-12-16/dictionary_check.txt
+Start Madrid Ciocc Hm Sanchinarro,data/reviews/2026-12-16/dictionary_check.txt
+Start Madrid Fundacion Jimenez Diaz,data/reviews/human-01/campus_rules_names.csv
+Start Madrid Group - Hm Ciocc,data/reviews/2026-12-16/dictionary_check.txt
+"Start Madrid-FJD, Fundación Jimѐnez Díaz",data/reviews/human-01/campus_rules_names.csv
+"Start Madrid-FJD, Hospital Fundacion Jimenez Diaz",data/reviews/human-01/campus_rules_names.csv
+"Start Madrid-FJD, Hospital Universitario Fundacion Jimenez Diaz-Servicio de Oncologia",data/reviews/human-01/campus_rules_names.csv
+Tigers Running Club,data/reviews/human-01/person_name_candidates.txt
+USP Institut Universitari Dexeus,data/reviews/2026-12-16/phase310/eye_checks.txt
+Univ De Navarra,data/annotations/site_gold_standard.csv
+Universidad de Burgos,data/sample_v3/studies.jsonl
+Universidad de Navarra,data/annotations/site_gold_standard.csv
+Universitario Germans Trias i Pujol,data/annotations/error_review.csv
+Universitario Gregorio Marañon,data/annotations/site_gold_standard.csv
+Universitario Quironsalud,data/annotations/site_gold_standard.csv
+Universitario Virgen del Rocio,data/annotations/site_gold_standard.csv
+University General Hospital Gregorio Marañon,data/annotations/site_gold_standard.csv
+University Hospital Barcelona Vall d' Hebron,tests/fixtures/er_cases.json
+University Hospital Vall D'Hebron Institute of Oncology (VHIO),data/reviews/2026-12-16/dictionary_check.txt
+University Hospital Vall d'Hebron,data/reviews/2026-12-16/dictionary_check.txt
+University Hospital Vall d'Hebron (HUVH),reports/entrega-04/mockup_data.json
+"University Hospital Vall d'Hebron (HUVH), Department of Hematology",reports/entrega-04/mockup_data.json
+"University Hospital Vall d'Hebron, Department of Medical Oncology",data/reviews/2026-12-16/dictionary_check.txt
+University Hospital Vall dHebron,data/reviews/2026-12-16/dictionary_check.txt
+University Hospital Vall d´Hebron,data/reviews/2026-12-16/dictionary_check.txt
+University Hospital Virgen del Rocio,data/annotations/site_gold_standard.csv
+"University Hospital Virgen del Rocio (HUVR), Department of Hematology",data/annotations/site_gold_standard.csv
+"University Hospital Virgen del Rocio, Servicio de Oncologia",data/annotations/site_gold_standard.csv
+University Hospital of Barcelona,docs/mockup/centro.html
+University Hospital of Salamanca,data/sample_v3/studies.jsonl
+University Hospital of Vall d'Hebron,reports/entrega-04/mockup_data.json
+University Medical Center Vall d'Hebron University Hospital - Autonoma Universitat Barcelona,reports/entrega-04/mockup_data.json
+University of Valencia,data/reviews/2026-12-16/phase305/independent/registry/NCT06080542.json
+Usp Instituto Universitario Dexeus /ID# 268931,data/reviews/2026-12-16/phase310/eye_checks.txt
+Usp Instituto Universitario Dexeus /ID# 269322,data/reviews/2026-12-16/phase310/eye_checks.txt
+VHIO,data/annotations/README.md
+VHIO - Hospital Vall d'Hebron,data/reviews/2026-12-16/dictionary_check.txt
+VHIO - Vall d'Hebron Institut d'Oncologia,data/reviews/2026-12-16/dictionary_check.txt
+VHIO Vall d'Hebron Institute of Oncology,data/curation/campus_rules_v3.csv
+VHIO Valle de Hebron Instituto de Oncologia,data/reviews/2026-12-16/dictionary_check.txt
+Val D'Hebron,reports/entrega-04/mockup_data.json
+Val D'Hebron University Hospital,reports/entrega-04/mockup_data.json
+Valencia,data/annotations/error_review.csv
+Valencia-Hospital General,data/annotations/error_review.csv
+Vall D Hebron - Hospital Universitari Vall d'Hebron,data/annotations/site_gold_standard.csv
+Vall D Hebron Institute of Oncology Vhio,data/annotations/site_gold_standard.csv
+Vall D Hebron Univ,tests/fixtures/er_cases.json
+"Vall D' Hebron Institute of Oncology (Vhio), University Hospital",data/reviews/2026-12-16/dictionary_check.txt
+Vall D'Hebron Institute of Oncology,data/annotations/site_gold_standard.csv
+Vall D'Hebron Medical Center,tests/fixtures/er_cases.json
+Vall D'Hebron University Hospital,PYPI.md
+Vall Hebron Hospital,tests/entity_resolution/test_similarity.py
+Vall Hebron Institute of Oncology,data/reviews/2026-12-16/dictionary_check.txt
+Vall Hebron University Hospital,tests/fixtures/er_cases.json
+Vall d Hebron Hospital,data/annotations/site_gold_standard.csv
+Vall d&#39;Hebron Institute of Oncology,data/annotations/site_gold_standard.csv
+Vall d' Hebron,PYPI.md
+Vall d' Hebron Institute of Oncology (VHIO),data/annotations/site_gold_standard.csv
+Vall d' Hebron Institute of Oncology (VHIO) Hospital Vall d'Hebron,data/reviews/2026-12-16/dictionary_check.txt
+Vall d' Hebron University Hospital,PYPI.md
+Vall d'Heborn University Hospital - VHIO,data/reviews/2026-12-16/dictionary_check.txt
+Vall d'Hebron,PYPI.md
+Vall d'Hebron (VHIO),data/annotations/site_gold_standard.csv
+Vall d'Hebron Barcelona Hospital,data/reviews/2026-12-15/code_security.txt
+Vall d'Hebron Barcelona Hospital Campus,data/reviews/2026-12-16/expert/report.txt
+Vall d'Hebron Hospital,data/annotations/site_gold_standard.csv
+Vall d'Hebron Institut D' Oncologia,data/reviews/2026-12-16/dictionary_check.txt
+Vall d'Hebron Institut Oncologia,reports/entrega-04/mockup_data.json
+Vall d'Hebron Institut d'Oncologia,data/reviews/2026-12-16/dictionary_check.txt
+Vall d'Hebron Institut d'Oncologia (VHIO),data/reviews/2026-12-16/dictionary_check.txt
+Vall d'Hebron Institute of Oncology (VHIO),data/annotations/site_gold_standard.csv
+"Vall d'Hebron Institute of Oncology (VHIO), Barcelona",data/annotations/site_gold_standard.csv
+"Vall d'Hebron Institute of Oncology (VHIO), Vall d'Hebron University Hospital",data/reviews/2026-12-16/dictionary_check.txt
+Vall d'Hebron Instituto de Oncología (VHIO),data/reviews/2026-12-16/dictionary_check.txt
+Vall d'Hebron Instiute of Oncology,reports/entrega-04/mockup_data.json
+Vall d'Hebron Universitary Hospital,reports/entrega-04/mockup_data.json
+Vall d'Hebron University Hospital and Vall d'Hebron Institute of Oncology (VHIO),data/reviews/2026-12-16/dictionary_check.txt
+"Vall d'Hebron University Hospital, Oncology Department",PYPI.md
+Vall d'Hebron University Hospital/VHIO,data/reviews/2026-12-16/dictionary_check.txt
+Vall d'Hebron Unversity Hospital,reports/entrega-04/mockup_data.json
+Vall d'Hebron institute of oncology (VHIO),data/annotations/site_gold_standard.csv
+Vall d'Hebrón University Hospital,PYPI.md
+Vall d´Hebron Institute of Oncology (VHIO),data/annotations/site_gold_standard.csv
+"Vall d´Hebron Institute of Oncology (VHIO), Barcelona",data/annotations/site_gold_standard.csv
+Vall d´Hebron University Hospital,PYPI.md
+Vall d´Hebrón University Hospital,PYPI.md
+Vall d´hebron University Hospital,PYPI.md
+Virgen De La Victoria,data/annotations/site_gold_standard.csv
+Virgen del Rocio,data/annotations/README.md
+Virgen del Rocio University Hospital,data/annotations/site_gold_standard.csv
+Virgen del Rocío,data/annotations/README.md
+Viviana loria-Kohen,data/reviews/human-01/person_name_candidates.txt
+sha256:0bed4bb583e735c47bba5260ad0131767681c3d3386539e505425867c2371780,data/reviews/human-01/person_name_candidates.txt
+sha256:0c8b1dafcdd6fe399e9c6386fadd66a0ec5e4d5164a4e2e2d58e4abb156f6c4e,data/reviews/human-01/person_name_candidates.txt
+sha256:110ca3f79abd429832a85caa00b7ebb407e493b48d6afb4078c5962016ac3473,data/annotations/site_gold_standard.csv
+sha256:121c45a32d6e4f8cba34ab80a3bdc11e4838382172123581b5a0803207246b5a,data/reviews/human-01/person_name_candidates.txt
+sha256:1c7ab118ae42cb659e5b6199ac01a74c0c4bf4dc596cc2ff6e3fe10acde0b2d2,data/sample/studies.jsonl
+sha256:1c7ab118ae42cb659e5b6199ac01a74c0c4bf4dc596cc2ff6e3fe10acde0b2d2,data/sample/studies.jsonl
+sha256:1c7ab118ae42cb659e5b6199ac01a74c0c4bf4dc596cc2ff6e3fe10acde0b2d2,data/sample/studies.jsonl
+sha256:1c7ab118ae42cb659e5b6199ac01a74c0c4bf4dc596cc2ff6e3fe10acde0b2d2,data/sample/studies.jsonl
+sha256:1d88b3e76f1bd988f33ec592e56d4b71127d78257f7054307231096b4daee5cd,data/reviews/human-01/person_name_candidates.txt
+sha256:23e3bc90c55fd7724d7a848020cf862472d8a47a9e1ab49209f6e3599138ecb7,data/reviews/human-01/person_name_candidates.txt
+sha256:261f92c1c63f024202ca4dce4bf0a1edd9865ccbf8248abf858d07b0650588a9,data/reviews/human-01/person_name_candidates.txt
+sha256:384c108db1985a9063a0815183e1444cc5fc9ee6db915bcd3fdeef36e58cd042,data/reviews/human-01/person_name_candidates.txt
+sha256:386672d87a07acadbcd3d74e8ee03cf4c9dabb4089d5c90da0cf11894447760e,data/reviews/human-01/person_name_candidates.txt
+sha256:4d3680519bce4679e6bb2cc6d86a4bb81f3979ff45025256f7cff3f0b62cb3b2,data/annotations/site_gold_standard.csv
+sha256:4ef7ccd1215f9537a118c70a17cce5c4b3db3b543fe3c4b267350c9806e2b48f,data/annotations/site_gold_standard.csv
+sha256:50ea7fce17c51d0d674c8a192ae725122d32097ed1f7d02a4f9cf040667d02eb,data/reviews/human-01/person_name_candidates.txt
+sha256:5104e90f2525fedbc78fb23dccd2e58574e514aac0af0998a77985a0266b977a,data/reviews/human-01/person_name_candidates.txt
+sha256:59e8e384e154fe0e63fce17a5dc1c5833f869db2804aad0388680c4ea512e849,data/reviews/human-01/person_name_candidates.txt
+sha256:5d17a17a9406a571590f8fe793823f1a7cd7cb5d722c5219f132d85126dbae4c,data/reviews/human-01/person_name_candidates.txt
+sha256:5e033149e56296d8938138e8c228f03f3768ead10008b2d1d09ba1c52260e92c,data/reviews/human-01/person_name_candidates.txt
+sha256:692e6c47ac875cd865303fb7cdc7e6a5274d7f6ed4505cc7d78076b622932beb,data/reviews/human-01/person_name_candidates.txt
+sha256:69f6409c553b42ca22d0592e164956db8b40233ba46405540749e249d7d311e0,data/reviews/human-01/person_name_candidates.txt
+sha256:6ac9c84182f3316b29b28b8c100fdb43cd73f0120cdceff279da592b861f80f1,data/annotations/site_gold_standard.csv
+sha256:7f0e466df3a153080f186bc1a3bb4e51bcf1c735b79faa465c6fc977e5747c33,data/reviews/human-01/person_name_candidates.txt
+sha256:81072b23b3ffab218db309eded5d583ffc69c92b5273c2e0fb3e2730ef41ebf0,data/reviews/human-01/person_name_candidates.txt
+sha256:92ec61b3156b5ecddce6269d8032bdcf7fdabbd99b4032392399f5d1a2bd86a8,data/reviews/human-01/person_name_candidates.txt
+sha256:92f1ecb893129cc6a40fa1a379e604809353502c4d27a82072caf3dd540cf254,data/reviews/human-01/person_name_candidates.txt
+sha256:a7e5b234a730cc3ba448f19ecc66a0d7e5791e05f7f8fe97df5caecaa4adb8cf,data/reviews/human-01/person_name_candidates.txt
+sha256:a8a760fa8bc3274a672183739b344d52324c8fc10629ada9015062f4cdbc5b5d,data/reviews/human-01/person_name_candidates.txt
+sha256:ae92d5ff24737820cba3c786eda4c8131d3848c3983760240744109f7834c7ac,data/reviews/human-01/person_name_candidates.txt
+sha256:b0aee956ebbdecc27bda5a60fb3588ee2846d25b357744e116a7aad515046f07,data/reviews/human-01/person_name_candidates.txt
+sha256:b1a85adc8cd2d77490c59606c9131d68435ab1edf76b3f1480668617a18dc0b6,data/reviews/human-01/person_name_candidates.txt
+sha256:ba5959c4cdd542c0a71144b15266014e6b7f6ddddf10aef87593594acbfa49cc,data/reviews/human-01/person_name_candidates.txt
+sha256:bab59a6b1c4ce973e29a3cc0571a82fcf5e3557872ab20bb648e0e7cc5a3baa3,data/reviews/2026-12-15/domain_expert.txt
+sha256:c1b5b8189b722590811dca44d99439371be2e60acd4d3d2681c29a6038958fd5,data/reviews/2026-12-16/phase310/eye_checks.txt
+sha256:c4c468a4dca0a183f803ad3ddadf4866511c71c5051c611422b4cedc69c2c606,data/reviews/human-01/person_name_candidates.txt
+sha256:d590632ba51ba5750de7115d520005fb151e66ea198e0437c3cec7766faa571e,data/reviews/human-01/person_name_candidates.txt
+sha256:d7afaabda8deb2fdba9b6585dcfb479cee12dffedf0f96826bc0c143d16fed8d,data/reviews/human-01/person_name_candidates.txt
+sha256:d7c211cd6a99150a42d06035385b44c24d714540d6b2587fdc07187ef267fff7,data/reviews/human-01/person_name_candidates.txt
+sha256:d7d65f11364564c6bb4356187da7bd7dec7bac12e2139068078399d1ba45276e,data/annotations/site_gold_standard.csv
+sha256:e5ddb82ae37f9522b05ead6fb7d4d024984780c0482c9a688c5c7f9d1d6c1739,data/reviews/human-01/person_name_candidates.txt
+sha256:e81fb4ee7265b3e0d7acdbf1c6891ad16e184ecb73da7e213ee03f82f8b127f9,data/annotations/site_gold_standard.csv
+sha256:ea754d45e82d5d231cf3ad14c07f5f36afd88677eb86597957d0d85ad40219c6,data/reviews/human-01/person_name_candidates.txt
+sha256:ea754d45e82d5d231cf3ad14c07f5f36afd88677eb86597957d0d85ad40219c6,data/reviews/human-01/person_name_candidates.txt
+sha256:eeb5c8810179b9faf322c2e0c222a79a6217af97ae9dd2d45fd660eb34e6fd23,tests/datasets/test_experience.py
+sha256:eeb5c8810179b9faf322c2e0c222a79a6217af97ae9dd2d45fd660eb34e6fd23,tests/datasets/test_experience.py
