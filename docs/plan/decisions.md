@@ -2435,3 +2435,8 @@ to correct them in a third version, evaluated on names that no version was built
 - *The rule of choice* is point 4's, unchanged.
 - *What follows.* No candidate is added from now on. One thought of later is reported as an
   analysis and never chosen.
+
+**Amended 2026-12-17 — readings fixed before the choice runs.** Where this ADR leaves a reading
+open, phase 320 fixes it before the run (`phase-320-version-3-choice.md`, amended 2026-12-17).
+This covers the development counts, folds and pooling, the vetoes, key C3, campus targets and
+signals, the pairs listed, point 5 on development data, and the registry.
