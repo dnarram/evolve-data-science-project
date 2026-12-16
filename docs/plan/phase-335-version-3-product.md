@@ -71,3 +71,9 @@ every record of versions 1 and 2                   → reproduces
   `data/manifests/v3/` and `models/v3/`.
 - **Drift.** Version 3 writes its own drift baseline.
 - **The image** is built from `data/sample_v3/` and the weights table.
+
+## Amended 2026-12-17 — batch scoring
+
+- **Batch scoring** is this phase's to move: `scripts/predict_pairs.py` reads version 2's store
+  and stays on version 2 until this phase decides how it moves to version 3's store
+  (ADR-017, amended 2026-12-17).

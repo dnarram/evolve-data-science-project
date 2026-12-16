@@ -155,12 +155,16 @@ choice runs.
   - *Version 3 without its campus rules* is the chosen system with no dictionary.
   - *The dictionary's effect:* the chosen system with version 3's rules, with version 2's
     file (whole clusters, as version 2 applies it) and with none.
-- **The registry** (ADR-017).
-  - Version 3 is registered in the local MLflow store, as the next version of
-    `siteforge-pair-classifier`, through `PairModelV3`. That model normalizes as the chosen
-    system does and scores with its classifier.
-  - `models/v3/registry.json` is its snapshot.
-  - Open before T320.3: two programs read the store's live `champion` alias.
-    `scripts/promote_model.py` decides on it and compares the store with
-    `models/registry.json`; `scripts/predict_pairs.py` scores with it. How version 3 becomes
-    the champion without changing what they read is decided before the registration runs.
+- **The registry** (ADR-017, amended 2026-12-17).
+  - Version 3's registry is a second local MLflow store, `mlflow_v3.db`.
+    `scripts/register_version_3.py --record` seeds it once from version 2's store, reading
+    that store without writing to it. It refuses if either `models/v3/registry.json` or the
+    store exists, or if version 2's store is not the one `models/registry.json` records.
+  - Version 3 is `PairModelV3`, which normalizes as the chosen system does and scores with
+    its classifier. It is registered there as version 3 of `siteforge-pair-classifier`, with
+    its artifacts in `mlartifacts_v3/`. It is tagged as version 2's versions are, plus the
+    system and the normalization, and becomes the champion of that store only.
+  - `models/v3/registry.json` is the store's snapshot, with the selection record's SHA-256.
+    Its versions 1 and 2 must equal `models/registry.json`'s.
+  - Version 2's store, `mlflow.db`, is never written again. `scripts/promote_model.py` and
+    `scripts/predict_pairs.py`, which read it, stay on version 2.
