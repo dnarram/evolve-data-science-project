@@ -540,7 +540,7 @@ Four readings of that table, none of them comfortable:
 
 - **Version 2 corrects the failure.** It is right in six of every seven pairs it joins, where version 1 was right in one of every twenty.
 - **Clustering costs recall and gives no precision.** End to end, version 2 has practically the same precision as the pairwise classifier and less recall: 0.495 against 0.628. The difference in F1 between the two has an interval from −0.095 to 0.251, which includes zero.
-- **Version 2's end-to-end F1, 0.627, is that of B3 by pairs, 0.628.** It was not measured what the same clustering would give if fed by B3 instead of the classifier, so this work does not show how much the trained model adds to the whole system. It is the most important comparison still to be made.
+- **Version 2's end-to-end F1, 0.627, is that of B3 by pairs, 0.628.** The same clustering was then measured fed by B3 instead of the classifier. With 64 test sites, the whole system with the trained model cannot be told apart from the same system fed by baseline B3 (difference 0.049, interval from −0.036 to 0.134): what the model adds to the whole system is not shown. It is a post-evaluation analysis on test data already seen. Fed by B3, the clustering is right more often in what it joins (precision of 0.932 against 0.857) and joins less (recall of 0.419 against 0.495).
 - **The training figures were optimistic.** Precision goes from 0.991 in training to 0.857 on test, and F1 from 0.767 to 0.627.
 
 By stratum, version 2's F1 is 0.664 in the frequent one, 0.549 in the middle and 0.632 in the tail.
@@ -755,7 +755,7 @@ The data are public and are used under the registry's terms, with their attribut
 
 ### 9.3 Future work
 
-- **Isolate the model's contribution**: measure the average-linkage clustering fed by B3, and a B3 with its threshold chosen with data.
+- **Isolate the model's contribution** with more test sites: fed by B3, the clustering has been measured and cannot be told apart with 64. A B3 with its threshold chosen with data remains.
 - **Improve recall.** Use the city as a signal for the classifier, once cleaned, and extend the dictionary of acronyms and institutes, which are the errors the reading identified.
 - **A clean evaluation of the clustering.** Annotate a new, unseen set of sites to measure version 2 without the reservation it carries today.
 - **A second annotator**, to measure agreement and the quality of the labels.

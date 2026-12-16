@@ -325,6 +325,7 @@ RECORDS_LIVE = tuple(
         "reports/er_post_evaluation.json",
         "data/manifests/resolution_bronze.json",
         "reports/drift.json",
+        "reports/baseline_clustering.json",
     )
 )
 
@@ -796,7 +797,7 @@ def test_the_thesis_declares_what_it_must() -> None:
     text = THESIS.read_text(encoding="utf-8")
     for statement in (
         "La revisión de la propuesta inicial pidió una sola decisión",
-        "No se midió qué daría la misma agrupación alimentada por B3",
+        "lo que el modelo aporta al sistema completo no está demostrado",
         "Además, quien anotó es quien diseñó la normalización",
         "La revisó una sola persona",
         "se evaluó una sola vez",
@@ -889,7 +890,7 @@ def test_the_presentation_has_its_slides_and_every_slide_its_notes() -> None:
     said = " ".join(slides)
     for statement in (
         "no es una segunda evaluación",
-        "No medí cuánto aporta el modelo al sistema completo",
+        "Alimentada por B3, la misma agrupación no se distingue",
         "Un solo anotador",
         "Nadie ha usado todavía el producto",
         "tráfico simulado",

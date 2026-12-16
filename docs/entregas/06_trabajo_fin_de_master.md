@@ -538,7 +538,7 @@ Cuatro lecturas de esa tabla, ninguna cómoda:
 
 - **La versión 2 corrige el fallo.** Acierta en seis de cada siete pares que une, cuando la versión 1 acertaba en uno de cada veinte.
 - **Agrupar cuesta exhaustividad y no da precisión.** De extremo a extremo, la versión 2 tiene prácticamente la misma precisión que el clasificador por pares y menos exhaustividad: 0,495 frente a 0,628. La diferencia de F1 entre ambos tiene un intervalo de −0,095 a 0,251, que incluye el cero.
-- **El F1 de extremo a extremo de la versión 2, 0,627, es el de B3 por pares, 0,628.** No se midió qué daría la misma agrupación alimentada por B3 en lugar del clasificador, así que este trabajo no demuestra cuánto aporta el modelo entrenado al sistema completo. Es la comparación pendiente más importante.
+- **El F1 de extremo a extremo de la versión 2, 0,627, es el de B3 por pares, 0,628.** Después se midió la misma agrupación alimentada por B3 en lugar del clasificador. Con 64 centros de prueba, el sistema completo con el modelo entrenado no se distingue del mismo sistema alimentado por la línea base B3 (diferencia 0,049, intervalo de −0,036 a 0,134): lo que el modelo aporta al sistema completo no está demostrado. Es un análisis posterior sobre datos de prueba ya vistos. Alimentada por B3, la agrupación acierta más en lo que une (precisión de 0,932 frente a 0,857) y une menos (exhaustividad de 0,419 frente a 0,495).
 - **Las cifras de entrenamiento eran optimistas.** La precisión pasa de 0,991 en entrenamiento a 0,857 en prueba, y el F1, de 0,767 a 0,627.
 
 Por estrato, el F1 de la versión 2 es de 0,664 en el frecuente, 0,549 en el medio y 0,632 en la cola.
@@ -753,7 +753,7 @@ Los datos son públicos y se usan según las condiciones del registro, con su at
 
 ### 9.3 Trabajo futuro
 
-- **Aislar la aportación del modelo**: medir la agrupación por enlace promedio alimentada por B3, y un B3 con el umbral elegido con datos.
+- **Aislar la aportación del modelo** con más centros de prueba: alimentada por B3, la agrupación ya se midió y no se distingue con 64. Falta un B3 con el umbral elegido con datos.
 - **Mejorar la exhaustividad.** Usar la ciudad como señal del clasificador, una vez limpiada, y ampliar el diccionario de siglas e institutos, que son los errores que la lectura identificó.
 - **Una evaluación limpia de la agrupación.** Anotar un conjunto nuevo de centros, no visto, para medir la versión 2 sin la reserva que hoy tiene.
 - **Un segundo anotador**, para medir el acuerdo y la calidad de las etiquetas.
