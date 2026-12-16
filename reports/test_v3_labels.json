@@ -1,0 +1,36 @@
+{
+  "adjudicated": 16,
+  "agreement": {
+    "exact": 0.9573,
+    "kind_kappa": 0.9561,
+    "name_agreement": 0.9573,
+    "names": 375,
+    "pair_agreement": 0.9904,
+    "same_site_pairs": {
+      "both": 1030,
+      "either": 1040
+    }
+  },
+  "disagreements": 16,
+  "new_sites": 44,
+  "proposal_by_kind": {
+    "head": {
+      "AMBIGUOUS": 0,
+      "MASKED": 0,
+      "development": 4,
+      "new": 1
+    },
+    "mid": {
+      "AMBIGUOUS": 4,
+      "MASKED": 0,
+      "development": 108,
+      "new": 26
+    },
+    "tail": {
+      "AMBIGUOUS": 8,
+      "MASKED": 0,
+      "development": 176,
+      "new": 48
+    }
+  }
+}

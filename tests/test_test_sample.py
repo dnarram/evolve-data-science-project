@@ -212,3 +212,20 @@ def test_the_annotated_copy_is_checked_against_the_template() -> None:
     problems = annotation_problems(annotated, template)
     assert any("line 4" in p and "slug" in p for p in problems)
     assert any("line 5" in p and "edited" in p for p in problems)
+
+
+def test_agreement_counts_sites_whatever_their_slugs_are_called() -> None:
+    from siteforge.test_sample import disagreements, label_agreement, label_kind
+
+    development = {"la-paz"}
+    first = ["la-paz", "la-paz", "new-a", "new-a", "MASKED", "AMBIGUOUS", "x"]
+    second = ["la-paz", "la-paz", "other-a", "other-a", "MASKED", "MASKED", "y"]
+    assert label_kind("la-paz", development) == "development"
+    assert label_kind("other-a", development) == "new"
+    assert disagreements(first, second) == [5]  # the slugs differ but the sites are the same
+    agreement = label_agreement(first, second, development)
+    assert agreement["same_site_pairs"] == {"both": 2, "either": 2}
+    assert agreement["pair_agreement"] == 1.0 and agreement["name_agreement"] == round(6 / 7, 4)
+    assert agreement["exact"] == round(3 / 7, 4)
+    split = ["la-paz", "la-paz", "new-a", "new-b", "MASKED", "AMBIGUOUS", "x"]
+    assert disagreements(first, split) == [2, 3]

@@ -12,6 +12,21 @@ You decide, for each facility name drawn from version 3's extract, **which physi
 refers to**. These labels are the ground truth of version 3's single evaluation (phase 330).
 Nothing proposes a label: the template holds only what the registry gives.
 
+## Reviewing the proposal (the author)
+
+1. Copy the proposal once, without overwriting an existing copy:
+
+   ```bash
+   cp -n data/annotations/test_v3_proposal.csv data/annotations/test_v3_annotated.csv
+   ```
+
+2. Read every row. The `note` says where each label came from: `agreed:` when both annotators
+   gave it, `adjudicated:` when the third chose it, with the source. Keep the label, or write
+   the right one in `site_id`, following the rules below. You may edit `note`.
+3. Check the copy, and see your corrections so far, with
+   `uv run python scripts/review_test_labels.py`. When every row is read, record the count once
+   with `--record`.
+
 ## Before you start
 
 - **Blind.** Do not look at any output of version 2 or version 3 on these names: no product
