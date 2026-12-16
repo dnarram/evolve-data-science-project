@@ -1,0 +1,20 @@
+{
+  "files": {
+    "studies.jsonl": {
+      "records": 25,
+      "sha256": "b7e59c90f9167997c10dcfe51df0c1c58db4a941ce1fbfbc968dafbc4c0b0d8e"
+    }
+  },
+  "filters": {
+    "country": "Spain",
+    "enrollment_type": "ACTUAL",
+    "fields": "NCTId,BriefTitle,OverallStatus,StartDate,PrimaryCompletionDate,StudyType,Phase,EnrollmentInfo,ConditionBrowseModule,LocationFacility,LocationStatus,LocationCity,LocationState,LocationZip,LocationCountry,LocationGeoPoint,protocolSection.designModule.designInfo.primaryPurpose,protocolSection.conditionsModule.conditions,protocolSection.conditionsModule.keywords",
+    "mesh_term": "Neoplasms",
+    "start_date_min": "2010-01-01",
+    "study_type": "INTERVENTIONAL"
+  },
+  "fingerprint": "b7e59c90f9167997c10dcfe51df0c1c58db4a941ce1fbfbc968dafbc4c0b0d8e",
+  "n_trials": 25,
+  "seed": 42,
+  "snapshot_id": "2026-12-15T10:00:05"
+}

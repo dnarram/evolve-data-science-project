@@ -1,0 +1,85 @@
+{
+  "coverage": {
+    "BriefTitle": 3717,
+    "ConditionBrowseModule": 3247,
+    "EnrollmentInfo": 3717,
+    "LocationCity": 3717,
+    "LocationCountry": 3717,
+    "LocationFacility": 3544,
+    "LocationGeoPoint": 3713,
+    "LocationState": 3240,
+    "LocationStatus": 0,
+    "LocationZip": 3440,
+    "NCTId": 3717,
+    "OverallStatus": 3717,
+    "Phase": 3717,
+    "PrimaryCompletionDate": 3717,
+    "StartDate": 3717,
+    "StudyType": 3717,
+    "protocolSection.conditionsModule.conditions": 3717,
+    "protocolSection.conditionsModule.keywords": 2585,
+    "protocolSection.designModule.designInfo.primaryPurpose": 3708
+  },
+  "extracted_at": "2026-12-16T10:08:32Z",
+  "filters": {
+    "country": "Spain",
+    "enrollment_type": "ACTUAL",
+    "fields": "NCTId,BriefTitle,OverallStatus,StartDate,PrimaryCompletionDate,StudyType,Phase,EnrollmentInfo,ConditionBrowseModule,LocationFacility,LocationStatus,LocationCity,LocationState,LocationZip,LocationCountry,LocationGeoPoint,protocolSection.designModule.designInfo.primaryPurpose,protocolSection.conditionsModule.conditions,protocolSection.conditionsModule.keywords",
+    "mesh_term": "Neoplasms",
+    "start_date_min": "2010-01-01",
+    "study_type": "INTERVENTIONAL"
+  },
+  "fingerprint": "41b1f3ac038db2b95d01d79d8192f75cb74ae5dbdac4f51bf00f5bf9068e8cb7",
+  "funnel": [
+    {
+      "remaining": 21477,
+      "step": "fetched"
+    },
+    {
+      "remaining": 6186,
+      "step": "with_route_and_country"
+    },
+    {
+      "remaining": 6186,
+      "step": "plus_study_type"
+    },
+    {
+      "remaining": 4460,
+      "step": "plus_enrollment_type"
+    },
+    {
+      "remaining": 3718,
+      "step": "plus_start_date"
+    },
+    {
+      "remaining": 3717,
+      "step": "plus_primary_completion_date"
+    }
+  ],
+  "lists": {
+    "extra_descriptors": {
+      "entries": 16,
+      "path": "/Users/davidnaranjoramirez/proyectos/siteforge/data/curation/oncology_extra_descriptors.csv",
+      "sha256": "8b705daf6783ca27aac036816bfe2328e15fb2e792f381d197adec1f79ce675d"
+    },
+    "oncology_words": {
+      "entries": 102,
+      "path": "/Users/davidnaranjoramirez/proyectos/siteforge/data/curation/oncology_words.csv",
+      "sha256": "1521f81927445570010facd3ae46023a58d8e07a930639e50f0d70518ce99b3f"
+    }
+  },
+  "records": 3717,
+  "routes": {
+    "E": 58,
+    "N": 3189,
+    "T": 470
+  },
+  "search": "AREA[LocationCountry]\"Spain\" AND AREA[StudyType]INTERVENTIONAL",
+  "siteforge_version": "0.1.0",
+  "snapshot_id": "2026-12-15T10:00:05",
+  "source": {
+    "api_base_url": "https://clinicaltrials.gov/api/v2",
+    "api_version": "2.0.5"
+  },
+  "version": 3
+}
