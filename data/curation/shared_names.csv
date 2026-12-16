@@ -1,0 +1,41 @@
+normalization,name,province,rows,unit
+v2,catalan institute of oncology,08,8,yes
+v2,catalan institute of oncology,17,2,yes
+v2,clinica universidad de navarra,28,43,yes
+v2,clinica universidad de navarra,31,153,yes
+v2,clinica universidad navarra,28,2,yes
+v2,clinica universidad navarra,31,11,yes
+v2,clinica universitario de navarra,28,12,yes
+v2,clinica universitario de navarra,31,128,yes
+v2,hospital arnau de vilanova,25,14,yes
+v2,hospital arnau de vilanova,46,26,yes
+v2,hospital clinico universitario,15,2,yes
+v2,hospital clinico universitario,46,5,yes
+v2,hospital infanta cristina,06,16,yes
+v2,hospital infanta cristina,28,2,yes
+v2,hospital universitario de canarias,35,2,no
+v2,hospital universitario de canarias,38,89,yes
+v2,hospital universitario infanta cristina,06,10,yes
+v2,hospital universitario infanta cristina,28,4,yes
+v2,instituto catala d'oncologia,08,48,yes
+v2,instituto catala d'oncologia,17,8,yes
+v3,catalan institute of oncology,08,8,yes
+v3,catalan institute of oncology,17,2,yes
+v3,clinica universidad de navarra,28,43,yes
+v3,clinica universidad de navarra,31,153,yes
+v3,clinica universidad navarra,28,2,yes
+v3,clinica universidad navarra,31,11,yes
+v3,clinica universitario de navarra,28,12,yes
+v3,clinica universitario de navarra,31,128,yes
+v3,hospital arnau de vilanova,25,14,yes
+v3,hospital arnau de vilanova,46,26,yes
+v3,hospital clinico universitario,15,2,yes
+v3,hospital clinico universitario,46,5,yes
+v3,hospital infanta cristina,06,16,yes
+v3,hospital infanta cristina,28,2,yes
+v3,hospital universitario de canarias,35,2,no
+v3,hospital universitario de canarias,38,89,yes
+v3,hospital universitario infanta cristina,06,10,yes
+v3,hospital universitario infanta cristina,28,4,yes
+v3,instituto catala d oncologia,08,51,yes
+v3,instituto catala d oncologia,17,8,yes
