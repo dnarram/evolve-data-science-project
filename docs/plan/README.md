@@ -100,14 +100,15 @@ demo of `future/phase-170-ui.md` is superseded and is not executed.
 | 35 | `phase-195-thesis.md` | What the professor asked for on 2026-12-15: a Master's thesis in Spanish and English with its PDF, a presentation, the script of a video, and the README's index of the delivery | Written and audited: the thesis in both languages with its PDFs, the presentation, the video's script and the index. The video is the author's to record; the close waits for the author's order |
 | 36 | `phase-200-baseline-clustering.md` | What the trained model adds to the whole system: key C2 fed by baseline B3 beside key C2 fed by the champion; read as ADR-013 fixed before the run | Run once on 2026-12-16 and reproduced: not distinguished, F1 0.627 against 0.579 (difference 0.049, interval from −0.036 to 0.134); [record](../../reports/baseline_clustering.md). The README, the model card, the summary 05 and the thesis quote it |
 | 37 | `phase-300-version-3.md` | Version 3 (ADR-021): the order of its phases, the author's gates, and what every phase keeps true | Decided; nothing is built or run |
-| 38 | `phase-305-mesh-rules.md` | The MeSH reference table; trials that reach Neoplasms only through the paraneoplastic syndromes; the first screen offers diseases | Decided |
-| 39 | `phase-310-province.md` | The province of each facility row: the postal code, then the INE's register of municipalities | Decided |
-| 40 | `phase-315-new-test-sample.md` | The names seen during design, the size checked on development data, and the draw of the new test sample; then the author's annotation (HUMAN-03) | Decided |
-| 41 | `phase-320-version-3-choice.md` | Version 3's candidates, and the choice among them out of fold on the 476 development names | Decided |
-| 42 | `phase-325-head-of-lists.md` | The top 15 rows of five indications, and the case of Vall d'Hebron, for versions 2 and 3, without labels | Decided |
-| 43 | `phase-330-version-3-evaluation.md` | The evaluation of version 3 on the new names, once | Decided |
-| 44 | `phase-335-version-3-product.md` | The product on version 3, its interface and every document with the new figures | Decided |
-| 45 | `phase-340-final-audit.md` | A final audit by reviewers who have not seen the earlier ones, on a candidate tag | Decided |
+| 38 | `phase-302-version-3-extract.md` | Version 3's extract: the broad search, routes N, E and T, and three more fields (ADR-002, ADR-014, ADR-015, amended 2026-12-16) | Decided |
+| 39 | `phase-305-mesh-rules.md` | The MeSH reference table; trials that reach Neoplasms only through the paraneoplastic syndromes; the first screen offers diseases | Decided |
+| 40 | `phase-310-province.md` | The province of each facility row: the postal code, then the INE's register of municipalities | Decided |
+| 41 | `phase-315-new-test-sample.md` | The names seen during design, the size checked on development data, and the draw of the new test sample; then the author's annotation (HUMAN-03) | Decided |
+| 42 | `phase-320-version-3-choice.md` | Version 3's candidates, and the choice among them out of fold on the 476 development names | Decided |
+| 43 | `phase-325-head-of-lists.md` | The top 15 rows of five indications, and the case of Vall d'Hebron, for versions 2 and 3, without labels | Decided |
+| 44 | `phase-330-version-3-evaluation.md` | The evaluation of version 3 on the new names, once | Decided |
+| 45 | `phase-335-version-3-product.md` | The product on version 3, its interface and every document with the new figures | Decided |
+| 46 | `phase-340-final-audit.md` | A final audit by reviewers who have not seen the earlier ones, on a candidate tag | Decided |
 
 Orders 1 to 11 are the data and the labels, and close Deliverable 2. Orders 12 to 23 are
 the model, its evaluation and the product's output, and close Deliverable 3. Orders 24 to 26
@@ -117,7 +118,7 @@ thesis, the presentation and the video's script. Orders 29 to 34 are
 the final project (ADR-013 as amended for it, ADR-019 and ADR-020); its forecast against
 the course's rubric is [`rubric-checklist.md`](rubric-checklist.md).
 
-**Version 3** (orders 37 to 45, ADR-021) corrects what a domain review found at the head of
+**Version 3** (orders 37 to 46, ADR-021) corrects what a domain review found at the head of
 the product's lists on 2026-12-15, and is evaluated on names that no version was built on:
 the 476 annotated names become development data, and a new sample is drawn for its test.
 Versions 1 and 2, their records and Deliverables 1 to 4 stay as they are. Phase 300 gives

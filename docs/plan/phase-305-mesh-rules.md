@@ -62,3 +62,25 @@ uv run python scripts/mesh_rules.py --record                 → writes the reco
 uv run python scripts/mesh_rules.py                          → Reproduced
 every record of versions 1 and 2                             → reproduces
 ```
+
+## Amended 2026-12-16 — on version 3's extract, with the corrected rules
+
+- **On the new extract.** Everything here runs on phase 302's extract.
+- **The reference table** also holds the descriptors that its supplementary concepts map to,
+  with their tree numbers.
+- **The rules** are those of ADR-002 and ADR-018, amended 2026-12-16:
+  - the corrected oncology rule;
+  - the first screen without organising headings, listed in
+    `data/curation/organising_headings.csv`;
+  - a catalogue that offers oncology terms only;
+  - supplementary concepts read through their mapped descriptor.
+- **The condition-text table** (`data/curation/condition_text.csv`) is built, then validated
+  on the indexed trials and by the pharma expert's transfer check, both with the thresholds
+  ADR-002 fixes. If it fails, the fallback is declared.
+- **Flags R1 and R2** run after the oncology rule. Every flagged trial reaches the author with
+  its evidence (`data/curation/excluded_trials.csv`), and a flagged trial without a decision
+  stops the record.
+- **The pharma expert reads** the oncology rule's output, the exclusion list, the table and the
+  organising headings before they are recorded.
+- **The record** gives each route's count; the trials the rule and the list leave out, with
+  their reasons; the table's checks; and the first screen.

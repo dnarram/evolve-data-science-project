@@ -69,3 +69,17 @@ uv run python scripts/select_version_3.py --record        → writes the record 
 uv run python scripts/select_version_3.py                 → Reproduced
 every record of versions 1 and 2                          → reproduces
 ```
+
+## Amended 2026-12-16 — fixed inputs and version 3's paths
+
+- **Fixed inputs of every version 3 system:**
+  - the campus rules;
+  - the split of shared names, with its own veto;
+  - V1's definition;
+  - normalization v3 with the elided article.
+- **The rarity weights** are read from `data/reference/token_document_frequency_v3.csv`, built
+  from the new extract without the tokens of titled names.
+- **Version 3's registry** is `models/v3/registry.json`. `models/registry.json` is never
+  written.
+- **The record** gives the two analyses of ADR-021's point 5 on development data as well,
+  and the dictionary's effect: version 3's rules, version 2's file, and none.

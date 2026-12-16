@@ -44,3 +44,9 @@ uv run pytest tests/test_head_of_lists.py -q          → passes
 uv run python scripts/head_of_lists.py --record       → writes the record once
 uv run python scripts/head_of_lists.py                → Reproduced
 ```
+
+## Amended 2026-12-16 — a line by municipality
+
+The record adds, for each top row, the municipalities its located rows come from, as an
+illustration: the province cannot separate hospitals of one province. The documents show
+all of it only as an illustration.

@@ -87,3 +87,20 @@ uv run python scripts/draw_test_sample.py                 → Reproduced (same n
 no drawn name is annotated, a placeholder, or in the seen list
 the template holds no site_id, note, score or suggestion
 ```
+
+## Amended 2026-12-16 — the new frame, the seen list and the draw record
+
+- **The frame** is the product's cohort on version 3's extract, with every purpose tier.
+- **The head.** New head names are drawn in full, and their number is recorded first.
+- **The seen list** scans:
+  - every tracked text file;
+  - both samples;
+  - the reviews of 2026-12-15 and 2026-12-16;
+  - HUMAN-01's notes.
+
+  The shared names leave the pool as well.
+- **The draw record** holds the digests of ADR-006 (amended 2026-12-16).
+- **The size simulation** runs on the new extract.
+- **The guide** marks shared names and network names AMBIGUOUS unless the name or its city
+  identifies the site.
+- **HUMAN-01 comes before the draw** (phase 300, amended 2026-12-16).

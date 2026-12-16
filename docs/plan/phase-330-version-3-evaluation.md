@@ -51,3 +51,18 @@ uv run pytest tests/test_version_3_evaluation.py -q      → passes
 uv run python scripts/run_er_evaluation_v3.py --record   → writes the record once
 uv run python scripts/run_er_evaluation_v3.py --verify   → Reproduced
 ```
+
+## Amended 2026-12-16 — the same pairs for every system, and two analyses
+
+- **Before it runs**, the script compares every digest of the draw record, and refuses on any
+  difference.
+- **"Version 2" runs every part of its own** on the new extract's names: registry version 2,
+  normalization v2, key C2 and version 2's dictionary. First, a check shows that this path
+  reproduces `resolution_bronze.json` on the extract of 2026-12-09.
+- **The same pairs.** Every system is scored on the same pairs. The development names that
+  two sites share leave every pair.
+- **Two analyses are reported**, and decide nothing:
+  - version 2's recipe trained on all 476 names;
+  - version 3 without its campus rules.
+- **The known sites** are given in two groups: version 2's training side, and the sites that
+  only version 3 knows.
