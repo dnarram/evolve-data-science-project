@@ -849,6 +849,38 @@ drawn for its test** (ADR-021).
     so the figures are more likely too wide than too narrow.
   - *The size.* Only the author changes it (the gate of phase 315).
 
+**Amended 2026-12-16, after the draw — HUMAN-03 by automated proposal, reviewed by the author**
+(the author's decision).
+
+- **The decision.** The author decided that the new test sample's labels are an automated
+  proposal that he reviews, as the development labels were. He was told first that this
+  makes the test weaker than the blind annotation by hand this ADR had decided: the
+  evaluation measures version 3 against labels that automated annotators proposed.
+- **How the proposal is made.**
+  - *Two annotators.* Two automated annotators label every drawn name. They are independent
+    of each other and of the review that built version 3.
+  - *What they read.* The template, the guide, the list of the development's site identifiers,
+    and public sources: the registry's trial pages, the Catálogo Nacional de Hospitales and the
+    hospitals' own pages.
+  - *What they never read.* The repository's code, lists or records, any output of versions 2
+    and 3, or the project's public pages.
+  - *Their agreement* is measured twice: on the label itself, and on which names each puts in
+    one site.
+  - *A third annotator* resolves each disagreement, with both proposals and their sources
+    before it, and gives one identifier to each new site.
+- **The author's review.**
+  - The proposal is kept in `data/annotations/test_v3_proposal.csv`.
+  - The author reads every label and accepts or corrects it in
+    `data/annotations/test_v3_annotated.csv`.
+  - His corrections are counted.
+- **What the evaluation says.** Phase 330 reports, beside its figures, how the labels were
+  made, the annotators' agreement and the author's corrections. It never presents them as
+  labels made by hand without proposals.
+- **What no longer applies.** That nothing proposes a label, and the timing of the first 30
+  names.
+- **What stays.** The draw, the template, the pairs, the strata, the intervals and the single
+  evaluation.
+
 ---
 
 ## ADR-007 — Test fixtures are a documented exception to the no-versioned-data rule
