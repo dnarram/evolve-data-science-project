@@ -434,6 +434,55 @@ work, ADR-013).
 - **What a province cannot do.** It separates hospitals of different provinces only.
   Hospitals of one province, such as Alicante, Elche and Elda, are left to their names.
 
+**Amended 2026-12-16, at the domain gate of phase 310 — province names, former names and
+registry errors.** An automated domain review read the province record and the names two sites
+share before they were recorded.
+
+- **A province's name gives that province.** The city is also matched against the INE's
+  names of the 52 provinces (`data/reference/ine_provinces.csv`, from
+  https://www.ine.es/daco/daco42/codmun/cod_provincia.htm), with their co-official and article
+  forms. "Rioja" alone is no such form: the INE writes "Rioja, La", which gives "La Rioja".
+- **A city that gives two provinces is ambiguous**, also when one of them comes from a
+  province's name. It places no row by itself; with a postal code, it only checks it.
+  - On the INE's lists of 2026, one form is both a province's name and a municipality of
+    another province: "Castelló". The register's "Castelló", in Valencia, is the name that
+    Decreto 112/2020 gave Villanueva de Castellón
+    (https://www.boe.es/diario_boe/txt.php?id=BOE-A-2020-12460). The Valencian high court
+    annulled that decree in March 2025, because the name was confused with Castelló de la
+    Plana.
+  - Before this amendment, the Hospital Provincial de Castellón's rows written "Castelló"
+    were placed in Valencia, and two of its names counted as names two sites share.
+- **The short table also holds former official names** of a province or a municipality,
+  provided the folded name is no current municipality's. The act that changed each one is
+  its source: Baleares (Ley 13/1997), Guipúzcoa and Vizcaya (Ley 19/2011), Palma de Mallorca
+  (Ley 15/2016, https://www.boe.es/diario_boe/txt.php?id=BOE-A-2016-12492). The province
+  names the INE writes now are read from its own list, no longer from the short table.
+- **A unit that is a registry error.** The domain review may judge that one province's rows
+  of a shared name are a registry error, not a second site.
+  - Such a unit is listed in `data/curation/registry_error_units.csv`, with its reason, a
+    source and who read it.
+  - Its rows go into no unit, as those of a province with fewer than two rows do.
+  - On the extract of 2026-12-15 there is one: "hospital universitario de canarias" in Las
+    Palmas (35). The hospital is in San Cristóbal de La Laguna (38), and one of the two rows
+    carries the postal code of a hospital in Gran Canaria.
+- **Which rows of a shared name are in no unit**, made exact:
+  - rows in a province with only one row of that name, such as the Salamanca and Barcelona
+    rows of "hospital clínico universitario";
+  - rows whose province is unknown, such as the rows of Hospital Arnau de Vilanova and of
+    Clínica Universidad de Navarra whose postal code and city disagree;
+  - rows of a unit judged a registry error.
+
+  Such rows take no part in clustering: they join no unit and cannot link two units. They are
+  counted.
+- **What the review found in the shared names.**
+  - Clínica Universidad de Navarra is one institution with two campuses, Pamplona and Madrid.
+  - Hospital Arnau de Vilanova and Hospital Infanta Cristina are two hospitals each.
+  - "Hospital clínico universitario" is a type of hospital that four hospitals' rows use.
+  - The Institut Català d'Oncologia is a network. Its Barcelona unit holds two campuses that
+    no province can separate, as ADR-021 declares.
+- **On the extract of 2026-12-15**, the province is known for 99.4 % of the facility rows and
+  99.5 % of the named ones (`reports/v3/province.md`).
+
 ---
 
 ## ADR-005 — Schema enum literals are uppercase
@@ -854,6 +903,10 @@ in full: the detail listed 25 trials of any indication and 20 of 170 spellings.
     reuse are read, and quoted in phase 310, before the table is committed.
 - **Why committed.** The image and CI build without reaching these sites, and both tables
   are small.
+- **Read in phase 310** (2026-12-16). The INE's conditions of reuse allow it, and
+  `data/README.md` quotes them; the table's first line gives the credit the INE asks for. The
+  INE's names of the 52 provinces, which its spreadsheet of municipalities does not hold, are
+  transcribed beside it from its list of province codes, with the same credit.
 
 **Amended 2026-12-16 — version 3's files** (ADR-021, as amended on 2026-12-16).
 
@@ -1575,6 +1628,14 @@ match is a miss, reported by stratum in phase 90.
 placeholder pattern found on the new extract goes into version 3's list,
 `data/curation/placeholder_patterns_v3.csv`, and is checked before the draw.
 `siteforge.datasets.masked` stays as version 2's.
+
+**Amended 2026-12-16, at phase 310 — version 3's list begins.** Two patterns go into it. Both
+were found among the names that two provinces share: the bare word "Site", and a sponsor's
+"contracted research facility". The whole list is checked before the draw, in phase 315. That
+check also reads two kinds of name that no pattern catches yet; phase 310's reading found one
+row of each:
+- a cooperative group registered in place of a site;
+- a person's name with no title (ADR-015).
 
 ---
 

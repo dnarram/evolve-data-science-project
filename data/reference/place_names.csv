@@ -1,0 +1,9 @@
+name,province,kind,source
+Seville,41,english_name,https://www.spain.info/en/destination/seville/
+Navarre,31,english_name,https://www.spain.info/en/region/navarre/
+Gran Canaria,35,island_name,https://www.ine.es/daco/daco42/codmun/cod_islas.htm
+Mallorca,07,island_name,https://www.ine.es/daco/daco42/codmun/cod_islas.htm
+Baleares,07,former_province_name,https://www.boe.es/diario_boe/txt.php?id=BOE-A-1997-9019
+Guipúzcoa,20,former_province_name,https://www.boe.es/eli/es/l/2011/07/05/19
+Vizcaya,48,former_province_name,https://www.boe.es/eli/es/l/2011/07/05/19
+Palma de Mallorca,07,former_municipality_name,https://www.boe.es/diario_boe/txt.php?id=BOE-A-2016-12492

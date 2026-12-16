@@ -1,0 +1,3 @@
+pattern,example,found_by
+^site$,Site,"phase 310: the bare word, in rows of three provinces"
+\bcontracted research facility\b,Glycotope-contracted Research Facility,"phase 310: a sponsor's facility, in rows of two provinces"

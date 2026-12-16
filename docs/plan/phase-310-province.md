@@ -70,3 +70,45 @@ every record of versions 1 and 2                              → reproduces
   placeholders and under the tie-break, under both normalizations, v2 and v3. The list is
   frozen in `data/curation/shared_names.csv`, and the pharma expert reads it before the
   draw. A test asserts that each system's split equals it.
+
+## Amended 2026-12-16, at the end of the phase — what was built
+
+- **Files**, in place of the list above:
+
+  ```
+  scripts/build_ine_reference.py               (builds or compares the municipality table)
+  data/manifests/ine.json                      (the source file's address, dates and SHA-256)
+  data/reference/ine_municipalities_2026.csv   (versioned: province code, code, name)
+  data/reference/ine_provinces.csv             (versioned: the INE's 52 province names)
+  data/reference/place_names.csv               (the short table, a source per line)
+  data/curation/placeholder_patterns_v3.csv    (the patterns version 3 adds, ADR-016)
+  data/curation/registry_error_units.csv       (units judged a registry error, ADR-004)
+  data/curation/shared_names.csv               (frozen once by scripts/province.py)
+  src/siteforge/datasets/province.py           (folding, the steps, shared names, the record)
+  src/siteforge/datasets/masked_v3.py          (version 3's name status)
+  src/siteforge/entity_resolution/normalize_v3.py (normalization v3, ADR-021)
+  scripts/province.py                          (records coverage and freezes the list)
+  reports/v3/province.{json,md}                (generated once, committed)
+  tests/datasets/test_province.py, test_masked_v3.py
+  tests/entity_resolution/test_normalize_v3.py
+  ```
+
+- **Acceptance criteria**, in place of those above:
+
+  ```
+  uv run pytest tests/datasets/test_province.py -q             → passes
+  uv run python scripts/build_ine_reference.py                 → Reproduced
+  uv run python scripts/province.py --record                   → writes the record and the list once
+  uv run python scripts/province.py                            → Reproduced
+  uv run pytest -m data tests/datasets/test_province.py        → the frozen list is the extract's
+  every record of versions 1 and 2                             → reproduces
+  ```
+
+- **`openpyxl`** enters the development dependencies: only the build script reads the INE's
+  spreadsheet.
+- **The domain gate's decisions** are in ADR-004, ADR-007 and ADR-016, amended at this phase.
+- **Found in passing, for phase 315:**
+  - a cooperative group registered as a facility;
+  - a facility row whose name is a person's name with no title;
+  - 11 rows whose names carry a broken encoding;
+  - 21 rows with the city "Madrid" and a Barcelona postal code, 18 of them placeholders.

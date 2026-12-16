@@ -1,0 +1,533 @@
+{
+  "ambiguous_cities": [
+    {
+      "city": "Castelló",
+      "named_rows": 9,
+      "rows": 9
+    },
+    {
+      "city": "Castèllo",
+      "named_rows": 1,
+      "rows": 1
+    }
+  ],
+  "by_step": {
+    "all": {
+      "ambiguous_city": 10,
+      "city": 4557,
+      "disagreement": 78,
+      "postal_code": 19850,
+      "province_name": 33,
+      "short_table": 339,
+      "unknown": 61
+    },
+    "named": {
+      "ambiguous_city": 10,
+      "city": 3629,
+      "disagreement": 47,
+      "postal_code": 13531,
+      "province_name": 27,
+      "short_table": 258,
+      "unknown": 31
+    }
+  },
+  "disagreements": [
+    {
+      "city": "Madrid",
+      "city_provinces": "28",
+      "named_rows": 3,
+      "postal_province": "08",
+      "rows": 21
+    },
+    {
+      "city": "Valencia",
+      "city_provinces": "46",
+      "named_rows": 4,
+      "postal_province": "41",
+      "rows": 6
+    },
+    {
+      "city": "Córdoba",
+      "city_provinces": "14",
+      "named_rows": 3,
+      "postal_province": "28",
+      "rows": 3
+    },
+    {
+      "city": "Málaga",
+      "city_provinces": "29",
+      "named_rows": 2,
+      "postal_province": "20",
+      "rows": 3
+    },
+    {
+      "city": "Girona",
+      "city_provinces": "17",
+      "named_rows": 1,
+      "postal_province": "08",
+      "rows": 2
+    },
+    {
+      "city": "Madrid",
+      "city_provinces": "28",
+      "named_rows": 2,
+      "postal_province": "20",
+      "rows": 2
+    },
+    {
+      "city": "Madrid",
+      "city_provinces": "28",
+      "named_rows": 2,
+      "postal_province": "25",
+      "rows": 2
+    },
+    {
+      "city": "Madrid",
+      "city_provinces": "28",
+      "named_rows": 0,
+      "postal_province": "31",
+      "rows": 2
+    },
+    {
+      "city": "Madrid",
+      "city_provinces": "28",
+      "named_rows": 1,
+      "postal_province": "37",
+      "rows": 2
+    },
+    {
+      "city": "Seville",
+      "city_provinces": "41",
+      "named_rows": 1,
+      "postal_province": "46",
+      "rows": 2
+    },
+    {
+      "city": "A Coruña",
+      "city_provinces": "15",
+      "named_rows": 1,
+      "postal_province": "08",
+      "rows": 1
+    },
+    {
+      "city": "Alicante",
+      "city_provinces": "03",
+      "named_rows": 1,
+      "postal_province": "28",
+      "rows": 1
+    },
+    {
+      "city": "Badalona",
+      "city_provinces": "08",
+      "named_rows": 1,
+      "postal_province": "41",
+      "rows": 1
+    },
+    {
+      "city": "Barcelona",
+      "city_provinces": "08",
+      "named_rows": 0,
+      "postal_province": "17",
+      "rows": 1
+    },
+    {
+      "city": "Barcelona",
+      "city_provinces": "08",
+      "named_rows": 1,
+      "postal_province": "28",
+      "rows": 1
+    },
+    {
+      "city": "Barcelona",
+      "city_provinces": "08",
+      "named_rows": 1,
+      "postal_province": "46",
+      "rows": 1
+    },
+    {
+      "city": "Castellon",
+      "city_provinces": "12",
+      "named_rows": 1,
+      "postal_province": "46",
+      "rows": 1
+    },
+    {
+      "city": "Castellon",
+      "city_provinces": "12",
+      "named_rows": 1,
+      "postal_province": "50",
+      "rows": 1
+    },
+    {
+      "city": "Donostia / San Sebastian",
+      "city_provinces": "20",
+      "named_rows": 1,
+      "postal_province": "28",
+      "rows": 1
+    },
+    {
+      "city": "Lleida",
+      "city_provinces": "25",
+      "named_rows": 1,
+      "postal_province": "21",
+      "rows": 1
+    },
+    {
+      "city": "Madrid",
+      "city_provinces": "28",
+      "named_rows": 1,
+      "postal_province": "24",
+      "rows": 1
+    },
+    {
+      "city": "Madrid",
+      "city_provinces": "28",
+      "named_rows": 1,
+      "postal_province": "30",
+      "rows": 1
+    },
+    {
+      "city": "Madrid",
+      "city_provinces": "28",
+      "named_rows": 1,
+      "postal_province": "41",
+      "rows": 1
+    },
+    {
+      "city": "Madroñera",
+      "city_provinces": "10",
+      "named_rows": 1,
+      "postal_province": "28",
+      "rows": 1
+    },
+    {
+      "city": "Murcia",
+      "city_provinces": "30",
+      "named_rows": 0,
+      "postal_province": "14",
+      "rows": 1
+    },
+    {
+      "city": "Málaga",
+      "city_provinces": "29",
+      "named_rows": 0,
+      "postal_province": "41",
+      "rows": 1
+    },
+    {
+      "city": "Ourense",
+      "city_provinces": "32",
+      "named_rows": 1,
+      "postal_province": "10",
+      "rows": 1
+    },
+    {
+      "city": "Palma de Mallorca",
+      "city_provinces": "07",
+      "named_rows": 1,
+      "postal_province": "08",
+      "rows": 1
+    },
+    {
+      "city": "Pamplona",
+      "city_provinces": "31",
+      "named_rows": 1,
+      "postal_province": "28",
+      "rows": 1
+    },
+    {
+      "city": "Pamplona",
+      "city_provinces": "31",
+      "named_rows": 1,
+      "postal_province": "37",
+      "rows": 1
+    },
+    {
+      "city": "Salamanca",
+      "city_provinces": "37",
+      "named_rows": 1,
+      "postal_province": "32",
+      "rows": 1
+    },
+    {
+      "city": "Sant Cugat del Vallès",
+      "city_provinces": "08",
+      "named_rows": 1,
+      "postal_province": "28",
+      "rows": 1
+    },
+    {
+      "city": "Seville",
+      "city_provinces": "41",
+      "named_rows": 1,
+      "postal_province": "14",
+      "rows": 1
+    },
+    {
+      "city": "Seville",
+      "city_provinces": "41",
+      "named_rows": 0,
+      "postal_province": "28",
+      "rows": 1
+    },
+    {
+      "city": "Seville",
+      "city_provinces": "41",
+      "named_rows": 0,
+      "postal_province": "31",
+      "rows": 1
+    },
+    {
+      "city": "Toledo",
+      "city_provinces": "45",
+      "named_rows": 1,
+      "postal_province": "16",
+      "rows": 1
+    },
+    {
+      "city": "Valencia de Alcántara",
+      "city_provinces": "10",
+      "named_rows": 1,
+      "postal_province": "46",
+      "rows": 1
+    },
+    {
+      "city": "Valencia",
+      "city_provinces": "46",
+      "named_rows": 1,
+      "postal_province": "04",
+      "rows": 1
+    },
+    {
+      "city": "Valencia",
+      "city_provinces": "46",
+      "named_rows": 1,
+      "postal_province": "15",
+      "rows": 1
+    },
+    {
+      "city": "Valencia",
+      "city_provinces": "46",
+      "named_rows": 1,
+      "postal_province": "25",
+      "rows": 1
+    },
+    {
+      "city": "Valencia",
+      "city_provinces": "46",
+      "named_rows": 1,
+      "postal_province": "26",
+      "rows": 1
+    },
+    {
+      "city": "Valencia",
+      "city_provinces": "46",
+      "named_rows": 1,
+      "postal_province": "28",
+      "rows": 1
+    },
+    {
+      "city": "Vigo",
+      "city_provinces": "36",
+      "named_rows": 1,
+      "postal_province": "31",
+      "rows": 1
+    }
+  ],
+  "facility_rows": {
+    "all": 24928,
+    "named": 17533
+  },
+  "placed": {
+    "all": 24779,
+    "named": 17445
+  },
+  "postal_codes_unread": 536,
+  "shared_names": {
+    "v2": 10,
+    "v3": 10
+  },
+  "short_table_lines": 8,
+  "unknown_cities": [
+    {
+      "city": "El Palmar",
+      "named_rows": 7,
+      "rows": 8
+    },
+    {
+      "city": "Badalona (Barcelona)",
+      "named_rows": 1,
+      "rows": 5
+    },
+    {
+      "city": "Navarro",
+      "named_rows": 4,
+      "rows": 4
+    },
+    {
+      "city": "Hospitalet Del Llobregat",
+      "named_rows": 3,
+      "rows": 3
+    },
+    {
+      "city": "Hospitalet Llobregat- Barcelona",
+      "named_rows": 1,
+      "rows": 3
+    },
+    {
+      "city": "Santiago",
+      "named_rows": 3,
+      "rows": 3
+    },
+    {
+      "city": "Bellvitge",
+      "named_rows": 2,
+      "rows": 2
+    },
+    {
+      "city": "Cataluna",
+      "named_rows": 0,
+      "rows": 2
+    },
+    {
+      "city": "LHospitalet de Llobregat",
+      "named_rows": 2,
+      "rows": 2
+    },
+    {
+      "city": "Majadahonda-Madrid",
+      "named_rows": 1,
+      "rows": 2
+    },
+    {
+      "city": "Sabadell - Barcelona",
+      "named_rows": 0,
+      "rows": 2
+    },
+    {
+      "city": "A Coruña, Barcelona",
+      "named_rows": 0,
+      "rows": 1
+    },
+    {
+      "city": "All Participating Sites",
+      "named_rows": 1,
+      "rows": 1
+    },
+    {
+      "city": "Andalucía",
+      "named_rows": 0,
+      "rows": 1
+    },
+    {
+      "city": "Badalona, Barcelona",
+      "named_rows": 0,
+      "rows": 1
+    },
+    {
+      "city": "Barcleona",
+      "named_rows": 0,
+      "rows": 1
+    },
+    {
+      "city": "CÃ³rdoba",
+      "named_rows": 0,
+      "rows": 1
+    },
+    {
+      "city": "Elche- Alicante",
+      "named_rows": 0,
+      "rows": 1
+    },
+    {
+      "city": "Elche-Alicante",
+      "named_rows": 0,
+      "rows": 1
+    },
+    {
+      "city": "Haddon Heights",
+      "named_rows": 0,
+      "rows": 1
+    },
+    {
+      "city": "Hospitalet",
+      "named_rows": 1,
+      "rows": 1
+    },
+    {
+      "city": "Hospitalet de Llobregat(Barcel",
+      "named_rows": 0,
+      "rows": 1
+    },
+    {
+      "city": "Hospitalet deLlobregat(Barcelo",
+      "named_rows": 1,
+      "rows": 1
+    },
+    {
+      "city": "La Laguna (Santa Cruz de Tenerife)",
+      "named_rows": 0,
+      "rows": 1
+    },
+    {
+      "city": "La Paz",
+      "named_rows": 1,
+      "rows": 1
+    },
+    {
+      "city": "Llobregat",
+      "named_rows": 0,
+      "rows": 1
+    },
+    {
+      "city": "Oviedo (Asturias)",
+      "named_rows": 0,
+      "rows": 1
+    },
+    {
+      "city": "Palma Mallorca",
+      "named_rows": 1,
+      "rows": 1
+    },
+    {
+      "city": "Palma de Gran Canaria",
+      "named_rows": 1,
+      "rows": 1
+    },
+    {
+      "city": "Pamplona Madrid",
+      "named_rows": 0,
+      "rows": 1
+    },
+    {
+      "city": "Pozuelo de Alarcon, Madrid",
+      "named_rows": 0,
+      "rows": 1
+    },
+    {
+      "city": "Pozuelo de Alarcón, Madrid",
+      "named_rows": 0,
+      "rows": 1
+    },
+    {
+      "city": "Sabadell, Barcelone",
+      "named_rows": 0,
+      "rows": 1
+    },
+    {
+      "city": "Sótano",
+      "named_rows": 0,
+      "rows": 1
+    },
+    {
+      "city": "Torrejón",
+      "named_rows": 1,
+      "rows": 1
+    },
+    {
+      "city": "Vitoria-Gasteiz, Álava",
+      "named_rows": 0,
+      "rows": 1
+    }
+  ]
+}
