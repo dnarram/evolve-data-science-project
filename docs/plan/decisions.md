@@ -342,6 +342,16 @@ hand in `data/annotations/campus_dictionary.csv` (HUMAN-01), which clustering ap
   version 3, as counts by province. The pharma expert reads it.
 - **The signals.** Version 3's signals are written for names that move alone; version 2's
   assume whole clusters.
+- **As built** (2026-12-16, for HUMAN-01). The file's columns are `rule`, `target`,
+  `target_province`, `match`, `unless`, `province`, `postal`, `anchor_phrases`,
+  `anchor_municipalities`, `anchor_postal`, `network`, `migrates`, `source`, `read_on`,
+  `approved_by` and `approved_on`.
+  - `rule` names the row.
+  - `migrates` names the version 2 token that the row bounds, so that the migration record
+    can show what version 2's row reached.
+  - Phrases are written as normalization v3 writes a name.
+  - A draft may be read unapproved, for the author's decision; it is never recorded.
+  - A name that two sites share counts as one unit per province (ADR-004).
 
 ---
 

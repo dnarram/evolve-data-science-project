@@ -104,3 +104,18 @@ the template holds no site_id, note, score or suggestion
 - **The guide** marks shared names and network names AMBIGUOUS unless the name or its city
   identifies the site.
 - **HUMAN-01 comes before the draw** (phase 300, amended 2026-12-16).
+
+## Amended 2026-12-16 — HUMAN-01's tools and notes
+
+- **The rules** are `data/curation/campus_rules_v3.csv`, read and checked by
+  `siteforge.entity_resolution.campus_v3` (ADR-003, amended 2026-12-16).
+- **The lookup.** `uv run python scripts/campus_lookup.py "phrase"` prints the raw names of
+  version 3's extract that hold a phrase, with how they are written, their cities, postal
+  codes and provinces.
+- **The notes.** Every name the lookup shows is appended to HUMAN-01's notes,
+  `data/reviews/human-01/names_seen.txt`. The folder is not versioned, and the seen list
+  scans it.
+- **The migration record.** `uv run python scripts/campus_rules_v3.py --record` writes
+  `reports/v3/campus_rules.{json,md}` once, from the approved rules, with counts only.
+  - Before approval, `--rules DRAFT.csv --names-to FOLDER` shows what a draft moves, with the
+    names, in a folder outside the repository, for the author and the domain review.
