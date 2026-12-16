@@ -30,7 +30,9 @@ tests/ingestion/test_extraction_v3.py    (new: synthetic records)
   `designModule.designInfo.primaryPurpose`, `conditionsModule.conditions` and
   `conditionsModule.keywords`.
   - A test asserts that the difference is exactly these three.
-  - The extraction refuses if a requested field appears in no record.
+  - The extraction refuses if one of the three new fields is carried by no cohort record.
+    `LocationStatus`, requested since version 1, comes back in no record (ADR-015, amended
+    2026-12-16); its coverage, like every field's, is in the manifest.
 - **Route T** keeps the trials with no condition MeSH term and an oncology word in the title,
   conditions or keywords. The condition-text table of phase 305 decides which of them are
   admitted.

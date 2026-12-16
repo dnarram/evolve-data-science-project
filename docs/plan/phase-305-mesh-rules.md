@@ -77,6 +77,10 @@ every record of versions 1 and 2                             → reproduces
 - **The condition-text table** (`data/curation/condition_text.csv`) is built, then validated
   on the indexed trials and by the pharma expert's transfer check, both with the thresholds
   ADR-002 fixes. If it fails, the fallback is declared.
+  - It reads the title, the conditions and the keywords, as route T does.
+  - It has entries for the acronyms route T's words admit: NSCLC, SCLC, GIST, AML, CLL/SLL,
+    Richter, mCRPC, the ALL forms, Ph-/BCR-ABL, HCC, RCC, CML, DLBCL, MDS, MPN.
+  - Basket wording maps to Neoplasms only.
 - **Flags R1 and R2** run after the oncology rule. Every flagged trial reaches the author with
   its evidence (`data/curation/excluded_trials.csv`), and a flagged trial without a decision
   stops the record.

@@ -242,6 +242,14 @@ amended on 2026-12-16).
 - **Where the rules act.** Resolution covers every trial the search admits, whatever its
   route, status, purpose or exclusion, so no list ever changes a cluster. The rules act
   when experience is built, as the rule on withdrawn trials does.
+- **Measured while writing phase 302: what route T and the table read.**
+  - The pharma expert verified route T's word list on the registry's trials with no MeSH
+    term. The list now catches all 446 no-MeSH oncology trials of the earlier measurement,
+    and the version of 2026-12-15 missed 14 of them.
+  - In two of those trials the disease is named only in the title. So the condition-text
+    table reads what route T reads: the title, the conditions and the keywords. It is
+    validated on the same fields of the indexed trials.
+  - It needs entries for the acronyms that now bring candidates in.
 
 ---
 
@@ -1477,6 +1485,12 @@ any other source, and reviewed before any sample is committed (ADR-007).
 - **Tests.**
   - Version 3's field list differs from version 2's by exactly these three.
   - The extraction refuses if a requested field appears in no record.
+- **Measured while writing phase 302: the refusal covers the three new fields only.**
+  - `LocationStatus` has been requested since version 1, but no record of the extract of
+    2026-12-09 carries it (0 of 3,185). A refusal over every field would always stop the
+    extraction.
+  - So the extraction refuses when one of the three new fields is carried by no record of
+    the cohort. The manifest records how many records carry each requested field.
 
 ---
 

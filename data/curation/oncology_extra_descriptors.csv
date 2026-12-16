@@ -1,0 +1,17 @@
+mesh_id,name,group,source
+D009190,Myelodysplastic Syndromes,Myelodysplastic neoplasms,https://pmc.ncbi.nlm.nih.gov/articles/PMC9252913/
+D000753,"Anemia, Refractory",Myelodysplastic neoplasms,https://pmc.ncbi.nlm.nih.gov/articles/PMC9252913/
+D000754,"Anemia, Refractory, with Excess of Blasts",Myelodysplastic neoplasms,https://pmc.ncbi.nlm.nih.gov/articles/PMC9252913/
+D009196,Myeloproliferative Disorders,Myeloproliferative neoplasms,https://pmc.ncbi.nlm.nih.gov/articles/PMC9252913/
+D055728,Primary Myelofibrosis,Myeloproliferative neoplasms,https://pmc.ncbi.nlm.nih.gov/articles/PMC9252913/
+D013920,"Thrombocythemia, Essential",Myeloproliferative neoplasms,https://pmc.ncbi.nlm.nih.gov/articles/PMC9252913/
+D015467,"Leukemia, Neutrophilic, Chronic",Myeloproliferative neoplasms,https://pmc.ncbi.nlm.nih.gov/articles/PMC9252913/
+D054437,Myelodysplastic-Myeloproliferative Diseases,Myelodysplastic/myeloproliferative neoplasms,https://pmc.ncbi.nlm.nih.gov/articles/PMC9252913/
+D006646,"Histiocytosis, Langerhans-Cell",Dendritic cell and histiocytic neoplasms (Langerhans cell neoplasms),https://pmc.ncbi.nlm.nih.gov/articles/PMC9252913/
+D004803,Eosinophilic Granuloma,Dendritic cell and histiocytic neoplasms (Langerhans cell neoplasms),https://pmc.ncbi.nlm.nih.gov/articles/PMC9252913/
+D031249,Erdheim-Chester Disease,Dendritic cell and histiocytic neoplasms (histiocytic neoplasms),https://pmc.ncbi.nlm.nih.gov/articles/PMC9252913/
+D015618,"Histiocytosis, Sinus",Dendritic cell and histiocytic neoplasms (histiocytic neoplasms),https://pmc.ncbi.nlm.nih.gov/articles/PMC9252913/
+D014972,"Xanthogranuloma, Juvenile",Dendritic cell and histiocytic neoplasms (histiocytic neoplasms),https://pmc.ncbi.nlm.nih.gov/articles/PMC9252913/
+D007119,Immunoblastic Lymphadenopathy,Nodal T-follicular helper (TFH) cell lymphoma (angioimmunoblastic-type),https://pmc.ncbi.nlm.nih.gov/articles/PMC9214472/
+D006362,Heavy Chain Disease,Plasma cell neoplasms and other diseases with paraproteins (heavy chain diseases),https://pmc.ncbi.nlm.nih.gov/articles/PMC9214472/
+D016878,POEMS Syndrome,Plasma cell neoplasms and other diseases with paraproteins (plasma cell neoplasms with associated paraneoplastic syndrome),https://pmc.ncbi.nlm.nih.gov/articles/PMC9214472/
