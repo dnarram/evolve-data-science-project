@@ -155,6 +155,8 @@ El proyecto se diagnostica con la rúbrica de madurez MLOps del curso: un ítem 
 
 **Cómo se eligió la agrupación.** La regla que la eligió se fijó conociendo ya los resultados de la Entrega 3, así que no es un prerregistro. Sus cifras sobre los datos de prueba son un análisis posterior a la evaluación y no una segunda evaluación.
 
+**Lo que el modelo entrenado aporta al sistema completo no está demostrado.** Con 64 centros de prueba, el sistema completo con el modelo entrenado no se distingue del mismo sistema alimentado por la línea base B3 (diferencia 0,049, intervalo de −0,036 a 0,134): lo que el modelo aporta al sistema completo no está demostrado. Es un análisis posterior sobre datos de prueba ya vistos. Alimentada por B3, la misma agrupación acierta más en lo que une (precisión de 0,932 frente a 0,857) y une menos (exhaustividad de 0,419 frente a 0,495).
+
 **La marca △ separa poco.** Con las etiquetas de entrenamiento, la precisión de los pares es de 0,987 dentro de los centros marcados y de 0,995 fuera de ellos. La marca dice dónde mirar, no que haya un error.
 
 **Un solo anotador.** Las etiquetas son del autor, sin una segunda persona que mida el acuerdo.

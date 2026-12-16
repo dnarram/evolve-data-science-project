@@ -106,9 +106,9 @@ El primero debe responder con `"dataset":"cohort"`. El segundo, con `"same_site"
 
 ### Bloque 7. Límites y cierre (45 segundos)
 
-> Los límites: el producto mide experiencia, no rendimiento; las etiquetas son de una sola persona; hay pocos centros de prueba, y por eso los intervalos son anchos.
+> Los límites: el producto mide experiencia, no rendimiento; las etiquetas parten de una propuesta que revisó una sola persona; hay pocos centros de prueba, y por eso los intervalos son anchos.
 >
-> Lo que deja el trabajo: que evaluar los pares no es evaluar el sistema, y que escribir las reglas antes de medir cuesta, pero hace que cada cifra signifique lo que dice. El siguiente paso es medir cuánto aporta el modelo al sistema completo.
+> Lo que deja el trabajo: que evaluar los pares no es evaluar el sistema, y que escribir las reglas antes de medir cuesta, pero hace que cada cifra signifique lo que dice. Y lo que el modelo aporta al sistema completo, medido después contra la línea base, no está demostrado con 64 centros de prueba.
 >
 > El repositorio es público y la demostración se arranca con dos comandos. Gracias.
 

@@ -155,6 +155,8 @@ The project is diagnosed with the course's MLOps maturity rubric: an item counts
 
 **How the clustering was chosen.** The rule that chose it was fixed already knowing Deliverable 3's results, so it is not a pre-registration. Its figures on the test data are a post-evaluation analysis and not a second evaluation.
 
+**What the trained model adds to the whole system is not shown.** With 64 test sites, the whole system with the trained model cannot be told apart from the same system fed by baseline B3 (difference 0.049, interval from −0.036 to 0.134): what the model adds to the whole system is not shown. It is a post-evaluation analysis on test data already seen. Fed by B3, the same clustering is right more often in what it joins (precision of 0.932 against 0.857) and joins less (recall of 0.419 against 0.495).
+
 **The mark △ separates little.** With the training labels, the precision of the pairs is 0.987 inside flagged sites and 0.995 outside them. The mark says where to look, not that there is an error.
 
 **One annotator.** The labels are the author's, with no second person to measure agreement.
