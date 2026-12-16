@@ -113,13 +113,15 @@ committed (ADR-015), and it is reported to be listed by its digest.
 
 ## Checking your copy
 
-Save as CSV in UTF-8, then run:
+Save as CSV in UTF-8 (commas or semicolons are both read, and sorting the rows is harmless),
+then run:
 
 ```bash
-uv run python -c "import pandas as pd; from siteforge.test_sample import annotation_problems; r = lambda p: pd.read_csv(p, dtype=str, keep_default_na=False, encoding='utf-8-sig'); a = r('data/annotations/test_v3_annotated.csv'); print('\n'.join(annotation_problems(a, r('data/annotations/test_v3_template.csv'))) or 'No problem'); print(a['site_id'].ne('').groupby(a['stratum']).sum())"
+uv run python scripts/review_test_labels.py
 ```
 
-It lists every problem with its line number, then the names annotated in each stratum.
+It lists every problem with its line number, or shows how many labels were kept and changed in
+each stratum.
 
 ## Source and terms
 

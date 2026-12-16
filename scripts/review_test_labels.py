@@ -15,19 +15,12 @@ import argparse
 import sys
 from pathlib import Path
 
-import pandas as pd
-
 from siteforge.entity_resolution.records import canonical, differences, read_record, write_record
-from siteforge.test_sample import STRATA, annotation_problems
+from siteforge.test_sample import STRATA, align_to_template, annotation_problems, read_annotation
 
 ROOT = Path(__file__).resolve().parents[1]
 ANNOTATIONS = ROOT / "data" / "annotations"
 RECORD = ROOT / "reports" / "test_v3_review.json"
-
-
-def _read(path: Path) -> pd.DataFrame:
-    """Read a CSV file, every cell as text."""
-    return pd.read_csv(path, dtype=str, keep_default_na=False, encoding="utf-8-sig")
 
 
 def main() -> None:
@@ -37,12 +30,21 @@ def main() -> None:
     args = parser.parse_args()
     if args.record and RECORD.exists():
         sys.exit(f"Refused: {RECORD} exists; a record is written once (ADR-017)")
-    template = _read(ANNOTATIONS / "test_v3_template.csv")
-    proposal = _read(ANNOTATIONS / "test_v3_proposal.csv")
-    annotated = _read(ANNOTATIONS / "test_v3_annotated.csv")
+    template = read_annotation(ANNOTATIONS / "test_v3_template.csv")
+    proposal = read_annotation(ANNOTATIONS / "test_v3_proposal.csv")
+    copy = ANNOTATIONS / "test_v3_annotated.csv"
+    if not copy.exists():
+        sys.exit(f"Blocked: {copy} does not exist; copy the proposal first (see the guide)")
+    try:
+        annotated = read_annotation(copy)
+    except ValueError as error:
+        sys.exit(f"Refused: {error}")
     problems = annotation_problems(annotated, template)
     if problems:
         sys.exit("Refused: the copy has problems:\n" + "\n".join(problems))
+    aligned = align_to_template(annotated, template)
+    assert aligned is not None
+    annotated = aligned.assign(site_id=aligned["site_id"].str.strip())
     empty = int((annotated["site_id"] == "").sum())
     if args.record and empty:
         sys.exit(f"Refused: {empty} names are not annotated yet")

@@ -588,11 +588,15 @@ def annotation_problems(annotated: pd.DataFrame, template: pd.DataFrame) -> list
     """
     if list(annotated.columns) != list(TEMPLATE_COLUMNS):
         return [f"the columns must be {list(TEMPLATE_COLUMNS)}"]
-    if list(annotated["name"]) != list(template["name"]):
-        return ["the names or their order differ from the template: start again from a copy"]
+    aligned = align_to_template(annotated, template)
+    if aligned is None:
+        return ["rows were added, deleted or renamed: start again from a copy"]
+    annotated = aligned
     problems = []
-    fixed = [c for c in TEMPLATE_COLUMNS if c not in ("site_id", "note")]
-    changed = (annotated[fixed] != template[fixed]).any(axis=1)
+    fixed = [c for c in TEMPLATE_COLUMNS if c not in ("name", "site_id", "note")]
+    left = annotated[fixed].apply(lambda column: column.str.strip())
+    right = template[fixed].reset_index(drop=True).apply(lambda column: column.str.strip())
+    changed = (left != right).any(axis=1)
     problems += [
         f"line {i + 2}: a column other than site_id or note was edited"
         for i in changed[changed].index
@@ -695,3 +699,51 @@ def label_agreement(
         "pair_agreement": round(len(pairs_a & pairs_b) / len(union), 4) if union else 1.0,
         "name_agreement": round(1 - len(disagreements(first, second)) / n, 4),
     }
+
+
+def read_annotation(path: Path) -> pd.DataFrame:
+    """Read a copy of the template as a spreadsheet application saves it, every cell as text.
+
+    A spreadsheet set to Spanish saves with semicolons; both separators are read.
+
+    Args:
+        path: ``test_v3_annotated.csv``, or the template or the proposal.
+
+    Returns:
+        The table.
+
+    Raises:
+        ValueError: if the file is not UTF-8, with the way to save it.
+    """
+    try:
+        header = path.read_text(encoding="utf-8-sig").split("\n", 1)[0]
+    except UnicodeDecodeError as error:
+        raise ValueError(
+            f"{path} is not UTF-8: save it again as 'CSV UTF-8' (Excel) or with the encoding "
+            "'Unicode (UTF-8)' (Numbers)"
+        ) from error
+    separator = ";" if header.count(";") > header.count(",") else ","
+    return pd.read_csv(path, sep=separator, dtype=str, keep_default_na=False, encoding="utf-8-sig")
+
+
+def align_to_template(annotated: pd.DataFrame, template: pd.DataFrame) -> pd.DataFrame | None:
+    """Return the copy with its rows in the template's order, or ``None`` if rows differ.
+
+    Sorting the rows in a spreadsheet is harmless; adding, deleting or renaming one is not.
+    Names are compared without surrounding spaces, which some spreadsheets drop.
+
+    Args:
+        annotated: The author's copy.
+        template: The template.
+
+    Returns:
+        The copy, one row per template row and in its order, or ``None``.
+    """
+    if "name" not in annotated.columns or len(annotated) != len(template):
+        return None
+    keys = annotated["name"].str.strip()
+    wanted = template["name"].str.strip()
+    if keys.duplicated().any() or set(keys) != set(wanted):
+        return None
+    position = {key: i for i, key in enumerate(keys)}
+    return annotated.iloc[[position[key] for key in wanted]].reset_index(drop=True)
