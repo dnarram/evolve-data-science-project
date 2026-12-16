@@ -163,6 +163,86 @@ distribution that the gold-standard sampling is stratified on.
 - **What stays.** The extract, its search and its manifests. Versions 1 and 2 count these
   trials, as their records do.
 
+**Amended 2026-12-16 — version 3's cohort, and the corrected oncology rule** (ADR-021, as
+amended on 2026-12-16).
+
+- **Corrections to the amendment of 2026-12-15.**
+  - The four neuromyelitis optica trials enter through Myelitis, Transverse (C04.588.614.550.550
+    and C04.730.856.543).
+  - One of the two hypercortisolism trials treats cortisol-secreting adrenal adenomas, which
+    are ACTH-independent. "Ectopic ACTH" is the registry's indexing, not the trial's disease.
+  - "By the registry's own vocabulary these trials are not cancer trials" is backwards. MeSH
+    files them under Neoplasms; by clinical practice they are not cancer trials.
+- **The search.** Version 3 reads a new extract (ADR-014, amended 2026-12-16). One broad
+  fetch: trials with a location in Spain, interventional. The other filters of this ADR
+  stand. A trial enters by one of three routes, applied in code and recorded per trial:
+  - **N**: Neoplasms among its own MeSH terms or their ancestors, as in versions 1 and 2.
+  - **E**: an own term among 16 descriptors that MeSH files outside the Neoplasms branch
+    and the WHO classification of haematolymphoid tumours (5th edition) counts as
+    neoplasms. They cover the myelodysplastic, myeloproliferative,
+    myelodysplastic/myeloproliferative and histiocytic neoplasms, angioimmunoblastic T-cell
+    lymphoma, heavy chain disease and POEMS. They match as own terms only: as ancestors they
+    would bring in non-neoplastic children such as paroxysmal nocturnal haemoglobinuria. The
+    identifiers are listed once, in `data/curation/oncology_extra_descriptors.csv`, which the
+    extraction and the oncology rule both read.
+  - **T**: no condition MeSH term at all, admitted by the condition-text table.
+- **The condition-text table** (`data/curation/condition_text.csv`).
+  - *What it holds.* One row per phrase of condition text, mapped to one descriptor, with who
+    approved it and when. Basket wording, such as "advanced solid tumours", maps to
+    Neoplasms only. A single-word acronym needs explicit approval, and the known traps (ALL,
+    MEN, PD, MPE, MCD) are never mapped.
+  - *Where it applies.* Only to trials with no MeSH term. Indexed trials keep the registry's
+    own terms.
+  - *Validation, before the draw.* It is validated on the extract's indexed trials (routes N
+    and E, without the excluded trials). A phrase is kept when at least 95 % of at least 20
+    trials carry its descriptor, or a descendant of it, among their own terms. A rarer phrase
+    falls back to a broader validated phrase, or to the root.
+  - *Transfer check.* The pharma expert reads 40 admitted trials, drawn with seed 42 and
+    shown with their title, conditions and assigned terms but no location. 38 correct or
+    more passes.
+  - *Fallback.* If either check fails, route T's trials are counted and listed but never
+    admitted, and the documents give the shortfall by indication, labelled an estimate.
+  - *In the product.* Admitted trials carry `source = condition_text`, and the product says
+    that their indication was inferred from the condition text.
+  - The thresholds above are fixed here.
+- **The oncology rule** replaces the amendment of 2026-12-15's. A descriptor qualifies when:
+  1. it has a tree number in C04 outside eight subtrees, and no tree number under C04.730
+     (Paraneoplastic Syndromes). The eight subtrees are Cysts (C04.182), Hamartoma
+     (C04.445), Neoplasms, Multiple Primary (C04.651), Neoplasms, Second Primary (C04.692),
+     Neoplastic Processes (C04.697), Neoplastic Syndromes, Hereditary (C04.700), Precancerous
+     Conditions (C04.834) and Pregnancy Complications, Neoplastic (C04.850). Three
+     descriptors qualify all the same: Neoplasms, Unknown Primary (D009382), Smoldering
+     Multiple Myeloma (D000075122) and Preleukemia (D011289); or
+  2. it is one of route E's 16 descriptors;
+
+  and it is not one of seven benign tumours that oncology does not treat: Leiomyoma,
+  Hemangioma, Hemangioma, Capillary, Dupuytren Contracture, Fibroma, Osteochondroma and
+  Exostoses, Multiple Hereditary.
+
+  A supplementary concept counts through the descriptor NLM maps it to. A trial is oncology
+  when one of its own terms qualifies. On the extract of 2026-12-09, the domain expert
+  measured that the rule removes 37 trials more than the amendment of 2026-12-15: 29 benign
+  or cystic, and 8 precancerous.
+- **Mis-indexed trials: a reviewed exclusion list** (`data/curation/excluded_trials.csv`).
+  Sometimes the registry indexes a trial under a real oncology descriptor that is not its
+  disease. For example, it reads the condition "Pediatric ALL" in a study of vaccine
+  hesitancy as the leukaemia. Such a trial is excluded only by a row the author approves.
+  - *What a row records.* The identifier, title, conditions, own terms, the term that
+    qualified the trial, the reason, and the decision (exclude or keep) with who took it,
+    when, and on which snapshot. Rows decided "keep" stay in the file.
+  - *What chooses the trials to read.* Two flags:
+    - R1: every qualifying term of the trial is in a versioned list of known-mismapped
+      descriptors, and its title has no oncology word;
+    - R2: no oncology word in the title, the conditions or the keywords.
+
+    Both lists are versioned beside the file. A flagged trial without a decision stops the
+    phase that records the cohort.
+  - *Measured on the extract of 2026-12-09.* The domain expert found 24 mis-indexed trials.
+    The two flags together pick about 54 trials, 1.7 % of the cohort.
+- **Where the rules act.** Resolution covers every trial the search admits, whatever its
+  route, status, purpose or exclusion, so no list ever changes a cluster. The rules act
+  when experience is built, as the rule on withdrawn trials does.
+
 ---
 
 ## ADR-003 — A hospital and its campus institutes are one entity
@@ -183,6 +263,55 @@ underlying reason: a campus shares investigators and patients, so the trials run
 its names are one site's experience. The annotation follows it — an institute and its
 hospital carry the same `site_id`. The institutes and their parent hospitals are listed by
 hand in `data/annotations/campus_dictionary.csv` (HUMAN-01), which clustering applies.
+
+**Amended 2026-12-16 — version 3's campus rules** (ADR-021, as amended on 2026-12-16).
+
+- **Version 2's file stays.** Version 2's records pin the digest of
+  `data/annotations/campus_dictionary.csv`, so the file is never edited.
+- **Version 3's file.** Version 3 reads `data/curation/campus_rules_v3.csv`. The author writes
+  or approves each row (HUMAN-01), with its source and the date it was read. Its columns:
+
+  | Column | Meaning |
+  |---|---|
+  | `target`, `target_province` | A phrase that names the hospital, and its province |
+  | `match` | Phrases, at least one of which must occur; a trailing `*` matches a prefix |
+  | `unless` | Phrases that block the row |
+  | `province` | The province the name's rows must be in |
+  | `postal` | Optional postal codes |
+  | Anchors | A name phrase, an INE municipality code or a postal code |
+  | `network` | The network's name, when the matching word names a network |
+  | Provenance | The source, the date it was read, who approved the row and when |
+
+- **A row applies to a name, never to the name's cluster**, when all of these hold:
+  - a `match` phrase occurs and no `unless` phrase does;
+  - every row of the name with a known province is in the row's province, read under
+    ADR-004's tie-break;
+  - every postal code that agrees with its row's city is one the row allows;
+  - for a network row, an anchor holds.
+- **The target** is the site whose main province is the row's and which holds most names
+  containing the target phrase. If there is no such site, the moved names form a site of
+  their own.
+- **The safety net.** Nothing moves if the target site's main province is not the row's. If
+  two rows give one name different targets, nothing moves and the case is reported.
+- **Networks.** A network is a research institute or unit with members in several hospitals:
+  IdiPAZ, Biobizkaia, HM CIOCC, the Institut Català d'Oncologia, START and NEXT Oncology. A
+  network name moves only when the name, its municipality or its postal code identifies the
+  member hospital, from an official source. Otherwise it stays where clustering puts it. The
+  loader refuses a network row without an anchor.
+- **Version 2's five rows become bounded rows**, each with its source. The author decides each
+  one, and any new row, such as "START Barcelona" to HM Nou Delfos.
+  - **vhio:** Barcelona province, and the VHIO phrases.
+  - **idipaz:** postal code 28046 or "La Paz"; a name saying "Getafe" goes to that hospital.
+  - **biocruces and biobizkaia:** Barakaldo, or "Cruces" or "Gurutzeta"; a name of another
+    member hospital goes to that hospital.
+  - **campal and ciocc:** Madrid province, with no other HM hospital named, and postal code
+    28050 when the name carries a postal code that agrees with its city.
+- **HUMAN-01 comes before the draw**, and works from raw names and cities, never from version
+  2's pages. Any name it looks up joins the names seen during design.
+- **The migration record** gives, for each row, the names it moves under version 2 and under
+  version 3, as counts by province. The pharma expert reads it.
+- **The signals.** Version 3's signals are written for names that move alone; version 2's
+  assume whole clusters.
 
 ---
 
@@ -241,6 +370,39 @@ work, ADR-013).
   code. Steps 1 and 2 alone placed 98.3 % of the facility rows.
 - **The cost is measured before the veto is adopted:** the development pairs it would keep
   apart though labelled one site, listed for the author to read (ADR-021, point 4).
+
+**Amended 2026-12-16 — the tie-break, the names two sites share, and what a province can do**
+(ADR-021, as amended on 2026-12-16).
+
+- **The tie-break replaces "the postal code holds".** When a row's postal code and its city
+  give different provinces, the row's province is unknown. On the extract of 2026-12-09, the
+  domain expert found, among named rows: the city right in 27, the postal code right in 7,
+  and 3 that could not be told. A city whose folded name matches municipalities in two
+  provinces gives an unknown province too.
+- **The official basis of step 1**, which the amendment of 2026-12-15 did not find, is
+  article 2 of the Orden de 23 de enero de 1984 (BOE-A-1984-3487). Its original text reads:
+  "Los dos primeros identifican la provincia según el Código Geográfico Nacional." The
+  Orden de 27 de septiembre de 1995 (BOE-A-1995-21835) modified that paragraph, and its
+  text has not been read. The measured agreement remains the evidence.
+- **A province counts for a name only from two of its rows**, so that one bad row cannot
+  veto.
+- **Names that two sites share.** Some normalized names have two or more rows in each of two
+  provinces, counting placeholders out and reading provinces under the tie-break.
+  - *The rule.* Such a name is divided into one unit per province. The units are never
+    merged, and each joins sites only through name scores, as any name does. Rows of that
+    name with no province, or in a province with fewer than two of its rows, go into no unit
+    and are counted.
+  - *The list.* The list of such names is frozen on the extract and read by the pharma
+    expert before the draw.
+  - *On the extract of 2026-12-09*, it holds names of four institutions: Clínica
+    Universidad de Navarra (Pamplona and Madrid), Hospital Arnau de Vilanova (Lleida and
+    Valencia), Hospital Infanta Cristina (Badajoz and Parla) and the Institut Català
+    d'Oncologia (Barcelona and Girona).
+- **What geography may do, made exact.** It never proves identity: it never joins two names
+  and never raises a score. It may keep names apart, and it may divide one name's rows into
+  units that are never merged. It never places a name in a site.
+- **What a province cannot do.** It separates hospitals of different provinces only.
+  Hospitals of one province, such as Alicante, Elche and Elda, are left to their names.
 
 ---
 
@@ -514,6 +676,36 @@ drawn for its test** (ADR-021).
 - **Uncertainty, and once.** Sites are resampled 1,000 times, seed 42, as above. The
   evaluation runs once; reproduction and a corrected label follow the rules above.
 
+**Amended 2026-12-16 — version 3's test, on the new extract** (ADR-021, as amended on
+2026-12-16).
+
+- **The frame** is the product's cohort on version 3's extract (ADR-002, amended
+  2026-12-16): trials of every purpose tier, without the withdrawn, non-oncology or excluded
+  ones. Strata are counted in that frame, for the test names and for both names of a test
+  pair. Development names keep their recorded strata, which fix the folds.
+- **The head.** Names in the new frame's head that are not among the 476 are drawn in full,
+  as the head was in 2026-12. Their number is recorded before the draw. The middle and the
+  tail stay as decided: 138 and 232 names.
+- **The pool also leaves out:**
+  - the names that two sites share (ADR-004, amended 2026-12-16). Their development names also
+    leave every pair, development or test, for every system;
+  - names seen anywhere during design: in every tracked text file, in both samples, in the
+    reviews of 2026-12-15 and 2026-12-16, and in HUMAN-01's notes. Committed records also
+    show version 2's sites with their spellings, the mockup's data among them.
+- **The draw record** pins the SHA-256 of these inputs, and phase 330 refuses if any differs:
+  - the extract;
+  - the list of 16 descriptors and the word list;
+  - the condition-text table and the exclusion list;
+  - the code of the oncology rule and of the province rule;
+  - the placeholder list, the seen list and the shared-name list;
+  - the campus rules.
+- **The size simulation** runs on the new extract.
+- **A corrected development label** goes into an overlay file,
+  `data/annotations/label_corrections_v3.csv`, which only version 3 reads.
+  `site_gold_standard.csv` is never edited, because versions 1 and 2 pin its digest.
+- **The guide of HUMAN-03** marks a shared name, or a network name, AMBIGUOUS unless the name
+  or its city identifies the site.
+
 ---
 
 ## ADR-007 — Test fixtures are a documented exception to the no-versioned-data rule
@@ -632,6 +824,29 @@ in full: the detail listed 25 trials of any indication and 20 of 170 spellings.
     reuse are read, and quoted in phase 310, before the table is committed.
 - **Why committed.** The image and CI build without reaching these sites, and both tables
   are small.
+
+**Amended 2026-12-16 — version 3's files** (ADR-021, as amended on 2026-12-16).
+
+- **`data/curation/`** holds the lists the author approves and the system reads, versioned so
+  that anyone can audit them:
+  - the 16 descriptors and the known-mismapped descriptors;
+  - the oncology words;
+  - the condition-text table and the exclusion list;
+  - the campus rules and the shared names;
+  - version 3's placeholder patterns;
+  - the first screen's organising headings.
+
+  It sits outside `data/annotations/`, which holds the labels only.
+- **Version 3 beside version 2.** Nothing of version 2's is overwritten:
+  - `data/v3/`, local and not versioned;
+  - `data/manifests/v3/` and `models/v3/`;
+  - `data/sample_v3/`, a sample of the new extract drawn as `data/sample/` was.
+- **`data/reference/token_document_frequency_v3.csv`** holds the document frequency of each
+  token of the cohort's normalized names, and the number of names it was counted over. It is
+  built from the new extract without the tokens of titled names (ADR-015), so that the image
+  can build classifier v3 with no cohort data.
+- **The MeSH reference table** is built on the new extract, with the descriptors its
+  supplementary concepts map to.
 
 ---
 
@@ -1133,6 +1348,22 @@ abandoning before the run: once run, the result is published.
   across the cohort; their share among the annotated names is reported beside it.
 - The pair classifier is the model that later phases track, register and serve.
 
+**Amended 2026-12-16 — what counts as experience: the purpose tiers** (ADR-021, as amended
+on 2026-12-16).
+
+Version 3 reads each trial's primary purpose (ADR-015, amended 2026-12-16), in three tiers
+that the pharma expert chose:
+
+| Tier | Purposes | How it is used |
+|---|---|---|
+| Counted by default | Treatment, basic science, other, and none stated | Counts as experience in the indication. In this cohort the last three are mostly drug studies in patients |
+| Counted when the user selects them | Supportive care, prevention, diagnostic | Shown, and counted only on selection |
+| Never counted | Screening, health services research, device feasibility, educational/counselling/training | Shown on a site's detail only |
+
+- Every view says how many trials fall outside the count, by tier, with their identifiers.
+- Resolution never reads the purpose, and the evaluation's frame holds every tier.
+- An unknown purpose value stops the build.
+
 ---
 
 ## ADR-014 — Data layers, extraction and snapshot pinning
@@ -1194,6 +1425,21 @@ the data keep ClinicalTrials.gov's terms. A frozen Bronze extract may be publish
 git on the same conditions, labelled as a dated snapshot and pointing to the live registry
 and to the command that refreshes it, since a frozen copy cannot itself stay current.
 
+**Amended 2026-12-16 — version 3's extract** (ADR-021, as amended on 2026-12-16).
+
+- **Where it is written.** Version 3 is built on a new extract, written once to
+  `data/v3/bronze/studies.jsonl`. Its manifest, `data/manifests/v3/bronze.json`, records:
+  - the broad search, and the records fetched;
+  - the routes of ADR-002 (amended 2026-12-16), with their counts;
+  - the fields requested, and how many records carry each;
+  - the digests of the lists the routes read.
+- **The extract of 2026-12-09** stays for versions 1 and 2, with its release. The final
+  release attaches the new extract with its SHA-256.
+- **The sample.** `data/sample_v3/` is drawn from the new extract with the same function and
+  seed. `data/sample/` stays for versions 1 and 2.
+- **Drift.** Version 3 writes its own baseline on its own extract. Version 2's baseline is not
+  compared with it, because the cohort changed.
+
 ---
 
 ## ADR-015 — Personal data is never extracted
@@ -1216,6 +1462,21 @@ When reading AACT (ADR-002), the same rule is a table allowlist: `ctgov.studies`
 **Consequences.** Some facility names contain a physician's name, as published in a public
 registry. They are kept as they appear, counted in the data-quality report, never linked to
 any other source, and reviewed before any sample is committed (ADR-007).
+
+**Amended 2026-12-16 — three more fields, for version 3** (ADR-021, as amended on
+2026-12-16).
+
+- **The fields**, requested by their leaf paths:
+  - `protocolSection.designModule.designInfo.primaryPurpose`;
+  - `protocolSection.conditionsModule.conditions`;
+  - `protocolSection.conditionsModule.keywords`.
+- **Personal data.** None of the three names a person by design, but all are free text. Any
+  committed file that quotes them is read by eye and passed through the titled-name check,
+  as facility names are.
+- **Use.** The product never shows them, except the purpose tier, and never logs them.
+- **Tests.**
+  - Version 3's field list differs from version 2's by exactly these three.
+  - The extraction refuses if a requested field appears in no record.
 
 ---
 
@@ -1273,6 +1534,11 @@ method that uses the registry alone; this is a ceiling for the experience profil
 wherever coverage is. A placeholder of a rare shape may still escape the list. The
 annotation measures it: a sampled name the annotator marks `MASKED` that the list does not
 match is a miss, reported by stratum in phase 90.
+
+**Amended 2026-12-16 — version 3's placeholders** (ADR-021, as amended on 2026-12-16). A
+placeholder pattern found on the new extract goes into version 3's list,
+`data/curation/placeholder_patterns_v3.csv`, and is checked before the draw.
+`siteforge.datasets.masked` stays as version 2's.
 
 ---
 
@@ -1435,6 +1701,11 @@ on 2026-12-14, replaces "run 2" above.
 - **Rule 5** above, "evaluated on a test side that has already been seen", does not apply
   to version 3, which has a test side of its own (ADR-006, amended 2026-12-15).
 
+**Amended 2026-12-16 — version 3's registry** (ADR-021, as amended on 2026-12-16). Version
+3's registry snapshot is `models/v3/registry.json`. Every check of version 2 reads
+`models/registry.json`, so it keeps version 2 as the champion. Where the amendment of
+2026-12-15 says that the champion moves, it moves in version 3's registry.
+
 ---
 
 ## ADR-018 — The front end: the rules that bind its code
@@ -1524,6 +1795,29 @@ shows starts here.
     trials: the titles of 63 of them name PD-1, PD-L1 or a drug against them.
 - **The search** still finds every term. A term the rule leaves out says so on its page;
   the wording is the interface's, after version 3's evaluation (ADR-021).
+
+**Amended 2026-12-16 — the first screen, the catalogue and the purpose control** (ADR-021,
+as amended on 2026-12-16).
+
+- **The first screen** offers the eight terms that most trials carry as their own, among
+  descriptors that qualify as oncology (ADR-002, amended 2026-12-16) and are not organising
+  headings. The organising headings are C04, C04.588, C04.557 and the 45 headings listed in
+  `data/curation/organising_headings.csv`, which the pharma expert read. A supplementary
+  concept is never offered first.
+  - *Measured by the domain expert on the extract of 2026-12-09.* 242 terms qualify, and the
+    first eight do not change. Myelodysplastic syndromes, myeloproliferative disorders,
+    primary myelofibrosis, Langerhans-cell histiocytosis and cancer of unknown primary come
+    in.
+- **The catalogue** offers only terms that qualify as oncology, so the registry's mapping
+  errors leave it. One of them: "Parkinson Disease 4, Autosomal Dominant Lewy Body" on PD-1
+  trials. By the domain expert's list of drugs, 69 of its 71 titles name PD-1, PD-L1 or a
+  drug against them, not 63. A supplementary concept is found through its mapped
+  descriptor: a search for oesophageal cancer finds the trials indexed only as
+  "Adenocarcinoma Of Esophagus".
+- **The purpose control** (ADR-013, amended 2026-12-16).
+  - The pages, the CSV and the API accept the selectable purposes and refuse any other.
+  - Every answer lists the trials outside the count.
+  - The CSV gains each trial's purpose, and whether it was counted.
 
 ---
 
@@ -1832,3 +2126,62 @@ to correct them in a third version, evaluated on names that no version was built
   - a hospital renamed or translated without a row in the dictionary;
   - two hospitals of one province whose names share every distinctive word;
   - a row whose names carry neither a postal code nor a city the register knows.
+
+**Amended 2026-12-16 — the domain review, and four decisions.**
+
+- **How they were taken.**
+  - A domain review of this plan, on 2026-12-16, found errors in its rules that had to be
+    fixed before anything was recorded.
+  - The author delegated four decisions under one rule. The pharma and clinical-trials
+    expert's criterion prevails. A data-science and programming expert serves it: how to
+    implement each choice, its risks, and what would invalidate the evaluation.
+  - The author keeps both reviews outside the repository.
+- **The decisions.**
+  1. **The cohort: a new, pinned extract** (ADR-002, ADR-014 and ADR-015, amended 2026-12-16).
+     - *Pharma.* The extract of 2026-12-09 misses the myelodysplastic and
+       myeloproliferative neoplasms, and every trial the registry indexes with no MeSH term.
+       Both gaps are systematic by indication, and a declaration cannot repair a site list.
+     - *Data science.* It is feasible before the draw, in its own tree, with versions 1 and 2
+       untouched.
+  2. **A reviewed exclusion list of mis-indexed trials**, approved by the author one by one
+     (ADR-002).
+     - *Pharma.* Wrong evidence under a real indication costs credibility.
+     - *Data science.* A versioned list outside `data/annotations/`, with flags to repeat it,
+       closed before the draw.
+  3. **Campus rules bounded to the name and its place, applied to the name, never to its
+     cluster** (ADR-003).
+     - *Pharma.* A row is a sourced fact about a name, and a network institute must name its
+       member hospital.
+     - *Data science.* A new file beside version 2's frozen one. The rules are a fixed input of
+       every version 3 system, not a candidate switch.
+  4. **Names two sites share, split by province** (ADR-004).
+     - *Pharma.* These are attribution errors at the head of the lists.
+     - *Data science.* It is consistent with ADR-004 if every version 3 system keeps the units
+       apart and the evaluation leaves those names out of every pair.
+- **The candidates** stay 36, and their definitions are fixed now.
+  - *V1.* Two components are kept apart when their province sets share no province. A
+    province counts for a name only from two of its rows, and provinces are read under
+    ADR-004's tie-break.
+  - *Normalization v3* also restores an elided article that was written without its apostrophe
+    and joined to a capitalised word in the raw name: `dHebron` becomes `d Hebron`, and
+    `lHospitalet` becomes `l Hospitalet`. Nothing else is added.
+  - *The split of shared names*, with its own veto, is in every version 3 system, version 2's
+    recipe included.
+  - *Version 3's campus rules* are a fixed input of every version 3 system. The evaluated
+    version 2 keeps version 2's dictionary.
+- **Point 5 adds** two analyses, reported, which decide nothing:
+  - version 2's recipe trained on all 476 names, which separates the effect of more labels
+    from that of the changes;
+  - version 3 without its campus rules.
+
+  The known sites are also given in two groups: those on version 2's training side, and
+  those that only version 3 knows (version 2's old test side).
+- **Point 6 adds** a line by municipality, as an illustration. The province cannot separate
+  hospitals of one province, such as Alicante, Elche and Elda.
+- **What version 3 cannot correct** also includes:
+  - merges within one province;
+  - the Barcelona unit of the Institut Català d'Oncologia, which covers two campuses;
+  - rows of a shared name in a province with fewer than two rows, or with none known;
+  - trials with no MeSH term that the condition-text table cannot map.
+- **The order of phases** is phase 300's, amended on 2026-12-16. The extract (phase 302) comes
+  first, and HUMAN-01 comes before the draw.

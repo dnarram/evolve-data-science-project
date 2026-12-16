@@ -76,7 +76,7 @@ submitted documents they are not edited; this paragraph corrects them (2026-12-1
 |---|---|
 | Core decision | Identify and profile the sites with relevant experience for a protocol ([ADR-013](docs/plan/decisions.md)) |
 | Data source | The official ClinicalTrials.gov API v2, which needs no account. Extraction is pinned to the registry's data timestamp and fingerprinted |
-| Cohort | Interventional oncology trials with sites in Spain, started 2010 onwards, with actual reported enrollment. "Oncology" is the registry's MeSH tree *Neoplasms*, which also holds a few benign tumours |
+| Cohort | Interventional oncology trials with sites in Spain, started 2010 onwards, with actual reported enrollment. "Oncology" is the registry's MeSH tree *Neoplasms*. That tree also holds benign tumours, cysts and non-cancer syndromes, and leaves out myelodysplastic and myeloproliferative neoplasms; trials the registry indexes with no MeSH term never enter. Version 3 corrects all three ([ADR-002](docs/plan/decisions.md)) |
 | Verified volume | 3,185 trials · 21,511 facility rows · 5,735 distinct facility names (data of 2026-12-09; [data-quality report](reports/eda_data_quality.md)) |
 | Model | A supervised pair classifier — "are these two names the same site?" — trained on an annotation that is split by site, so no site is seen in both training and test |
 | How it is measured | Pairwise precision, recall and F1 on the test side, by stratum, against three baselines: exact name, normalization only, and untrained similarity. Plus the share of facility rows that can be given an identity at all |

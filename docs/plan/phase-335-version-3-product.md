@@ -60,3 +60,14 @@ uv run siteforge serve --check                     → serves version 3
 docker build, and the image's first-screen links   → each answers
 every record of versions 1 and 2                   → reproduces
 ```
+
+## Amended 2026-12-16 — tiers, paths, drift and the image
+
+- **The purpose tiers** (ADR-013 and ADR-018, amended 2026-12-16):
+  - `site_experience` gains each trial's purpose and tier;
+  - the pages, the CSV and the API gain the control and its caution;
+  - every view gives the trials outside the count.
+- **Version 3's paths.** The application serves version 3 by configuration, from
+  `data/manifests/v3/` and `models/v3/`.
+- **Drift.** Version 3 writes its own drift baseline.
+- **The image** is built from `data/sample_v3/` and the weights table.
