@@ -148,3 +148,17 @@ the template holds no site_id, note, score or suggestion
   uv run python scripts/draw_test_sample.py                  → Reproduced (same names, same order)
   every record of versions 1 and 2, and of phases 305 and 310 → reproduces
   ```
+
+## Amended 2026-12-16 — HUMAN-03 by automated proposal
+
+After the draw, HUMAN-03 changed from the author's annotation without proposals to an
+automated proposal that the author reviews (ADR-006, amended after the draw; the guide's
+status note).
+
+- `scripts/propose_test_labels.py` assembles the proposal from two independent annotators
+  and a third who settles their disagreements.
+- `scripts/review_test_labels.py` prepares the author's copy and counts his corrections, once.
+  The author reviewed all 375 labels and changed none
+  ([review](../../reports/test_v3_review.md)).
+- The seen list's script no longer reads the proposal or the author's copy. They hold the drawn
+  names because they label them, not because the names were seen during design.
