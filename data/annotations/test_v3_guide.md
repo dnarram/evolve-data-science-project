@@ -1,8 +1,12 @@
 # Annotation guide for version 3's test sample (HUMAN-03)
 
-> **Status: waiting for the draw.** The author orders the draw; then
-> `scripts/draw_test_sample.py --record` writes `test_v3_template.csv` once. This guide is
-> written before it, as ADR-006 (amended 2026-12-15 and 2026-12-16) orders.
+> **Status: drawn 2026-12-16; labelled by automated proposal, reviewed by the author.** On
+> 2026-12-16, after the draw, the author decided that the labels are an automated proposal
+> that he reviews (ADR-006, amended after the draw). Two independent automated annotators
+> follow this guide; a third resolves their disagreements. The result is
+> `test_v3_proposal.csv`. The author then accepts or corrects every label in
+> `test_v3_annotated.csv`. The sections below on working without proposals and on timing
+> describe the design that this decision replaced.
 
 You decide, for each facility name drawn from version 3's extract, **which physical site it
 refers to**. These labels are the ground truth of version 3's single evaluation (phase 330).
@@ -24,6 +28,7 @@ Nothing proposes a label: the template holds only what the registry gives.
 | `test_v3_template.csv` | The drawn names, shuffled, written once by the draw | The script. Never edit it |
 | `test_v3_annotated.csv` | Your copy of the template, with your labels | You |
 | `test_v3_seen.csv` | The names left out of the draw because they were seen during design | The script |
+| `test_v3_proposal.csv` | The automated proposal, with each label's source | The annotators, once |
 | `site_gold_standard.csv` | The 476 development names, whose `site_id` values you reuse | Nobody: it is frozen |
 
 Create your copy once, without overwriting an existing one:
