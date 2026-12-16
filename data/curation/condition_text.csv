@@ -1,0 +1,241 @@
+phrase,mesh_id,basket,broader,approved_by,approved_on,note
+solid tumor,D009369,yes,,automated domain review,2026-12-16,basket wording
+solid cancer,D009369,yes,,automated domain review,2026-12-16,basket wording
+solid malignancy,D009369,yes,,automated domain review,2026-12-16,basket wording
+advanced solid,D009369,yes,,automated domain review,2026-12-16,basket wording (Advanced Solid and Hematological ...)
+advanced cancer,D009369,yes,,automated domain review,2026-12-16,basket wording
+advanced tumor,D009369,yes,,automated domain review,2026-12-16,basket wording
+malignancy,D009369,yes,,automated domain review,2026-12-16,basket wording; does not match malignant hyperthermia
+malignant neoplasm,D009369,yes,,automated domain review,2026-12-16,basket wording
+malignant tumor,D009369,yes,,automated domain review,2026-12-16,basket wording
+neoplasm,D009369,yes,,automated domain review,2026-12-16,basket wording; neoplasia (intraepithelial) is deliberately absent
+pan tumor,D009369,yes,,automated domain review,2026-12-16,basket wording
+non cns tumor,D009369,yes,,automated domain review,2026-12-16,basket wording; longer than cns tumor so it wins
+metastasis,D009369,yes,,automated domain review,2026-12-16,basket wording; metastases fold to metastasis
+cancer patients,D009369,yes,,automated domain review,2026-12-16,basket wording; the bare word cancer is absent (it matches non-cancer pain)
+early detection of cancer,D009369,yes,,automated domain review,2026-12-16,cancer screening
+chemotherapy induced,D009369,yes,,automated domain review,2026-12-16,supportive care in patients on chemotherapy
+kirsten rat sarcoma,D009369,yes,,automated domain review,2026-12-16,the KRAS gene name; longer than sarcoma so no sarcoma is assigned
+anaplastic lymphoma kinase,D009369,yes,,automated domain review,2026-12-16,the ALK gene name; longer than lymphoma so no lymphoma is assigned
+leukaemia inhibitory factor,D009369,yes,,automated domain review,2026-12-16,"the LIF protein, British spelling"
+b cell lymphoma 2,D009369,yes,,automated domain review,2026-12-16,the BCL-2 protein; longer than b cell lymphoma
+breast cancer gene,D009369,yes,,automated domain review,2026-12-16,the BRCA genes; longer than breast cancer
+breast cancer susceptibility gene,D009369,yes,,automated domain review,2026-12-16,the BRCA genes; longer than breast cancer
+carcinoma,D002277,no,,automated domain review,2026-12-16,
+adenocarcinoma,D000230,no,carcinoma,automated domain review,2026-12-16,
+squamous cell carcinoma,D002294,no,carcinoma,automated domain review,2026-12-16,
+lung cancer,D008175,no,,automated domain review,2026-12-16,
+lung carcinoma,D008175,no,lung cancer,automated domain review,2026-12-16,
+non small cell lung cancer,D002289,no,lung cancer,automated domain review,2026-12-16,"precision 0.94, just under the threshold; falls back to lung cancer"
+non small cell lung carcinoma,D002289,no,lung cancer,automated domain review,2026-12-16,
+non small cell lung,D002289,no,lung cancer,automated domain review,2026-12-16,Non-Small-Cell Lung without a noun
+nsclc,D002289,no,non small cell lung cancer,automated domain review,2026-12-16,
+non squamous lung cancer,D002289,no,lung cancer,automated domain review,2026-12-16,
+squamous cell lung cancer,D002289,no,lung cancer,automated domain review,2026-12-16,
+small cell lung cancer,D055752,no,lung cancer,automated domain review,2026-12-16,
+small cell lung carcinoma,D055752,no,lung cancer,automated domain review,2026-12-16,
+small cell lung,D055752,no,lung cancer,automated domain review,2026-12-16,
+sclc,D055752,no,small cell lung cancer,automated domain review,2026-12-16,
+lung adenocarcinoma,D000077192,no,lung cancer,automated domain review,2026-12-16,
+breast cancer,D001943,no,,automated domain review,2026-12-16,
+breast carcinoma,D001943,no,breast cancer,automated domain review,2026-12-16,
+carcinoma of breast,D001943,no,breast cancer,automated domain review,2026-12-16,
+neoplasm of breast,D001943,no,breast cancer,automated domain review,2026-12-16,
+breast screening,D001943,no,breast cancer,automated domain review,2026-12-16,breast cancer screening
+triple negative breast cancer,D064726,no,breast cancer,automated domain review,2026-12-16,
+tnbc,D064726,no,triple negative breast cancer,automated domain review,2026-12-16,
+colorectal cancer,D015179,no,,automated domain review,2026-12-16,
+colorectal carcinoma,D015179,no,colorectal cancer,automated domain review,2026-12-16,
+crc,D015179,no,colorectal cancer,automated domain review,2026-12-16,the word list admits CRC and mCRC
+mcrc,D015179,no,colorectal cancer,automated domain review,2026-12-16,
+colon cancer,D003110,no,colorectal cancer,automated domain review,2026-12-16,
+rectal cancer,D012004,no,colorectal cancer,automated domain review,2026-12-16,
+anal carcinoma,D001005,no,,automated domain review,2026-12-16,
+carcinoma of the anal canal,D001005,no,anal carcinoma,automated domain review,2026-12-16,
+carcinoma of anal canal,D001005,no,anal carcinoma,automated domain review,2026-12-16,
+gastric cancer,D013274,no,,automated domain review,2026-12-16,
+gastric adenocarcinoma,D013274,no,gastric cancer,automated domain review,2026-12-16,
+adenocarcinoma of the stomach,D013274,no,gastric cancer,automated domain review,2026-12-16,
+cancer of the stomach,D013274,no,gastric cancer,automated domain review,2026-12-16,
+adenocarcinoma gastric,D013274,no,gastric cancer,automated domain review,2026-12-16,
+stomach cancer,D013274,no,gastric cancer,automated domain review,2026-12-16,
+gastroesophageal junction adenocarcinoma,D013274,no,gastric cancer,automated domain review,2026-12-16,junction alone also appears in reflux trials
+gastroesophageal junction cancer,D013274,no,gastric cancer,automated domain review,2026-12-16,
+gastroesophageal junction carcinoma,D013274,no,gastric cancer,automated domain review,2026-12-16,
+esophagogastric junction adenocarcinoma,D013274,no,gastric cancer,automated domain review,2026-12-16,
+esophagogastric junction cancer,D013274,no,gastric cancer,automated domain review,2026-12-16,
+esophageal cancer,D004938,no,,automated domain review,2026-12-16,
+oesophageal cancer,D004938,no,esophageal cancer,automated domain review,2026-12-16,
+sophageal cancer,D004938,no,esophageal cancer,automated domain review,2026-12-16,the fold drops the ligature in œsophageal; remove once the fold maps œ to oe
+esophageal squamous cell carcinoma,D000077277,no,esophageal cancer,automated domain review,2026-12-16,
+pancreatic cancer,D010190,no,,automated domain review,2026-12-16,
+pancreatic carcinoma,D010190,no,pancreatic cancer,automated domain review,2026-12-16,
+pancreatic adenocarcinoma,D010190,no,pancreatic cancer,automated domain review,2026-12-16,
+pancreas adenocarcinoma,D010190,no,pancreatic cancer,automated domain review,2026-12-16,
+adenocarcinoma of the pancreas,D010190,no,pancreatic cancer,automated domain review,2026-12-16,
+pancreatic tumor,D010190,no,pancreatic cancer,automated domain review,2026-12-16,
+pancreatic ductal adenocarcinoma,D021441,no,pancreatic cancer,automated domain review,2026-12-16,"indexers seldom use Carcinoma, Pancreatic Ductal (precision 0.05); falls back to pancreatic cancer"
+pdac,D021441,no,pancreatic ductal adenocarcinoma,automated domain review,2026-12-16,
+mpdac,D021441,no,pancreatic ductal adenocarcinoma,automated domain review,2026-12-16,
+hepatocellular carcinoma,D006528,no,liver cancer,automated domain review,2026-12-16,
+hepatocarcinoma,D006528,no,hepatocellular carcinoma,automated domain review,2026-12-16,
+hcc,D006528,no,hepatocellular carcinoma,automated domain review,2026-12-16,
+liver cancer,D008113,no,,automated domain review,2026-12-16,
+liver metastasis,D008113,no,,automated domain review,2026-12-16,"falls back to the root, not to primary liver cancer"
+cholangiocarcinoma,D018281,no,,automated domain review,2026-12-16,
+biliary tract cancer,D001661,no,,automated domain review,2026-12-16,
+peritoneal metastasis,D010534,no,,automated domain review,2026-12-16,
+peritoneal cancer,D010534,no,,automated domain review,2026-12-16,primary peritoneal cancer is not a metastasis; indexers file these ovarian-type trials under Ovarian Neoplasms (precision 0.13)
+peritoneal carcinomatosis,D010534,no,peritoneal metastasis,automated domain review,2026-12-16,
+prostate cancer,D011471,no,,automated domain review,2026-12-16,
+prostate carcinoma,D011471,no,prostate cancer,automated domain review,2026-12-16,
+castration resistant prostate cancer,D064129,no,prostate cancer,automated domain review,2026-12-16,indexers seldom use the castration-resistant descriptor (precision 0.11); falls back to prostate cancer
+castrate resistant prostate cancer,D064129,no,prostate cancer,automated domain review,2026-12-16,
+hormone refractory prostate cancer,D064129,no,prostate cancer,automated domain review,2026-12-16,
+crpc,D064129,no,castration resistant prostate cancer,automated domain review,2026-12-16,
+mcrpc,D064129,no,castration resistant prostate cancer,automated domain review,2026-12-16,
+bladder cancer,D001749,no,,automated domain review,2026-12-16,
+bladder carcinoma,D001749,no,bladder cancer,automated domain review,2026-12-16,
+urothelial cancer,D002295,no,bladder cancer,automated domain review,2026-12-16,"indexers split urothelial trials between Carcinoma, Transitional Cell and Urinary Bladder Neoplasms; falls back to bladder cancer, where most urothelial carcinomas arise"
+urothelial carcinoma,D002295,no,urothelial cancer,automated domain review,2026-12-16,
+transitional cell carcinoma,D002295,no,urothelial cancer,automated domain review,2026-12-16,
+transitional cell cancer,D002295,no,urothelial cancer,automated domain review,2026-12-16,
+upper tract urothelial,D014571,no,,automated domain review,2026-12-16,"renal pelvis and ureter, not bladder: Urologic Neoplasms, no bladder fallback"
+upper tract urothelial cancer,D014571,no,upper tract urothelial,automated domain review,2026-12-16,longer than urothelial cancer so no bladder is assigned
+upper tract urothelial carcinoma,D014571,no,upper tract urothelial,automated domain review,2026-12-16,longer than urothelial carcinoma so no bladder is assigned
+utuc,D014571,no,upper tract urothelial,automated domain review,2026-12-16,
+transitional cell cancer of renal pelvis,D014571,no,upper tract urothelial,automated domain review,2026-12-16,NCI wording Transitional Cell Cancer of (the) Renal Pelvis and Ureter
+transitional cell cancer of the renal pelvis,D014571,no,upper tract urothelial,automated domain review,2026-12-16,
+renal cell carcinoma,D002292,no,,automated domain review,2026-12-16,
+renal cell cancer,D002292,no,renal cell carcinoma,automated domain review,2026-12-16,
+rcc,D002292,no,renal cell carcinoma,automated domain review,2026-12-16,
+kidney cancer,D007680,no,,automated domain review,2026-12-16,
+penile squamous cell carcinoma,D010412,no,penile carcinoma,automated domain review,2026-12-16,
+penile carcinoma,D010412,no,,automated domain review,2026-12-16,
+ovarian cancer,D010051,no,,automated domain review,2026-12-16,
+ovarian carcinoma,D010051,no,ovarian cancer,automated domain review,2026-12-16,
+epithelial ovarian cancer,D000077216,no,ovarian cancer,automated domain review,2026-12-16,
+ovarian epithelial cancer,D000077216,no,ovarian cancer,automated domain review,2026-12-16,
+fallopian tube cancer,D005185,no,gynecological cancer,automated domain review,2026-12-16,"MeSH files it under Genital Neoplasms, Female, beside the ovary"
+endometrial cancer,D016889,no,,automated domain review,2026-12-16,
+endometrial carcinoma,D016889,no,endometrial cancer,automated domain review,2026-12-16,
+endometrial adenocarcinoma,D016889,no,endometrial cancer,automated domain review,2026-12-16,
+uterine serous carcinoma,D016889,no,endometrial cancer,automated domain review,2026-12-16,
+cervical cancer,D002583,no,,automated domain review,2026-12-16,
+gynecological cancer,D005833,no,,automated domain review,2026-12-16,
+gynecologic cancer,D005833,no,gynecological cancer,automated domain review,2026-12-16,
+melanoma,D008545,no,,automated domain review,2026-12-16,
+uveal melanoma,D000098943,no,melanoma,automated domain review,2026-12-16,
+cutaneous squamous cell carcinoma,D002294,no,squamous cell carcinoma,automated domain review,2026-12-16,"no cSCC descriptor; indexers use Carcinoma, Squamous Cell more than Skin Neoplasms (0.67 against 0.33, 6 trials)"
+cscc,D002294,no,cutaneous squamous cell carcinoma,automated domain review,2026-12-16,
+basal cell carcinoma,D002280,no,carcinoma,automated domain review,2026-12-16,
+merkel cell carcinoma,D015266,no,carcinoma,automated domain review,2026-12-16,
+head and neck cancer,D006258,no,,automated domain review,2026-12-16,
+carcinoma of the head and neck,D006258,no,head and neck cancer,automated domain review,2026-12-16,
+head and neck squamous cell carcinoma,D000077195,no,head and neck cancer,automated domain review,2026-12-16,
+squamous cell carcinoma of the head and neck,D000077195,no,head and neck cancer,automated domain review,2026-12-16,
+hnscc,D000077195,no,head and neck squamous cell carcinoma,automated domain review,2026-12-16,
+scchn,D000077195,no,head and neck squamous cell carcinoma,automated domain review,2026-12-16,
+nasopharyngeal carcinoma,D000077274,no,head and neck cancer,automated domain review,2026-12-16,
+thyroid cancer,D013964,no,,automated domain review,2026-12-16,
+brain tumor,D001932,no,,automated domain review,2026-12-16,
+brain metastasis,D001932,no,brain tumor,automated domain review,2026-12-16,
+glioblastoma,D005909,no,brain tumor,automated domain review,2026-12-16,
+low grade glioma,D005910,no,brain tumor,automated domain review,2026-12-16,the bare word glioma is absent (Leucine-Rich Glioma Inactivated 1)
+high grade glioma,D005910,no,brain tumor,automated domain review,2026-12-16,
+malignant glioma,D005910,no,brain tumor,automated domain review,2026-12-16,
+idh mutant glioma,D005910,no,brain tumor,automated domain review,2026-12-16,
+idh1 mutant glioma,D005910,no,brain tumor,automated domain review,2026-12-16,
+idh2 mutant glioma,D005910,no,brain tumor,automated domain review,2026-12-16,
+brainstem glioma,D005910,no,brain tumor,automated domain review,2026-12-16,
+diffuse intrinsic pontine glioma,D000080443,no,brain tumor,automated domain review,2026-12-16,
+meningioma,D008577,no,,automated domain review,2026-12-16,"Meningeal Neoplasms: the reference table holds no Meningioma descriptor; meninges are not brain, so no brain-tumour fallback"
+medulloblastoma,D008527,no,brain tumor,automated domain review,2026-12-16,
+neuroblastoma,D009447,no,,automated domain review,2026-12-16,
+sarcoma,D012509,no,,automated domain review,2026-12-16,
+soft tissue sarcoma,D012509,no,sarcoma,automated domain review,2026-12-16,
+osteosarcoma,D012516,no,sarcoma,automated domain review,2026-12-16,
+ewing sarcoma,D012512,no,sarcoma,automated domain review,2026-12-16,
+rhabdomyosarcoma,D012208,no,sarcoma,automated domain review,2026-12-16,
+leiomyosarcoma,D007890,no,sarcoma,automated domain review,2026-12-16,
+chondrosarcoma,D002813,no,sarcoma,automated domain review,2026-12-16,
+gastrointestinal stromal tumor,D046152,no,,automated domain review,2026-12-16,"MeSH files GIST outside Sarcoma, so no sarcoma fallback"
+gist,D046152,no,gastrointestinal stromal tumor,automated domain review,2026-12-16,
+mesothelioma,D008654,no,,automated domain review,2026-12-16,
+malignant pleural mesothelioma,D000086002,no,mesothelioma,automated domain review,2026-12-16,
+pleural mesothelioma,D000086002,no,mesothelioma,automated domain review,2026-12-16,
+mpm,D000086002,no,mesothelioma,automated domain review,2026-12-16,
+neuroendocrine tumor,D018358,no,,automated domain review,2026-12-16,the bare word neuroendocrine is absent (neuroendocrine biomarkers)
+neuroendocrine neoplasm,D018358,no,neuroendocrine tumor,automated domain review,2026-12-16,
+neuroendocrine carcinoma,D018278,no,neuroendocrine tumor,automated domain review,2026-12-16,
+unknown primary,D009382,no,,automated domain review,2026-12-16,
+leukemia,D007938,no,,automated domain review,2026-12-16,
+leukaemia,D007938,no,leukemia,automated domain review,2026-12-16,
+acute leukemia,D007938,no,leukemia,automated domain review,2026-12-16,
+acute myeloid leukemia,D015470,no,leukemia,automated domain review,2026-12-16,
+acute myeloid leukaemia,D015470,no,acute myeloid leukemia,automated domain review,2026-12-16,the fold does not turn leukaemia into leukemia
+aml,D015470,no,acute myeloid leukemia,automated domain review,2026-12-16,
+acute lymphoblastic leukemia,D054198,no,lymphoid leukemia,automated domain review,2026-12-16,
+acute lymphoblastic leukaemia,D054198,no,acute lymphoblastic leukemia,automated domain review,2026-12-16,
+acute lymphocytic leukemia,D054198,no,acute lymphoblastic leukemia,automated domain review,2026-12-16,
+lymphoblastic leukemia,D054198,no,lymphoid leukemia,automated domain review,2026-12-16,
+lymphoblastic lymphoma,D054198,no,lymphoid leukemia,automated domain review,2026-12-16,MeSH files lymphoblastic lymphoma with the leukaemia
+b all,D054198,no,acute lymphoblastic leukemia,automated domain review,2026-12-16,"ALL never alone: only B-ALL, T-ALL and their cell forms"
+t all,D054198,no,acute lymphoblastic leukemia,automated domain review,2026-12-16,
+b cell all,D054198,no,acute lymphoblastic leukemia,automated domain review,2026-12-16,
+t cell all,D054198,no,acute lymphoblastic leukemia,automated domain review,2026-12-16,
+philadelphia chromosome,D007938,no,leukemia,automated domain review,2026-12-16,"Ph is found in CML and in ALL, so Leukemia"
+bcr abl,D007938,no,leukemia,automated domain review,2026-12-16,"BCR-ABL is found in CML and in ALL, so Leukemia"
+bcr abl1,D007938,no,leukemia,automated domain review,2026-12-16,
+cd19 positive all,D054198,no,acute lymphoblastic leukemia,automated domain review,2026-12-16,ALL never alone; here with CD19-positive
+lymphoid leukemia,D007945,no,leukemia,automated domain review,2026-12-16,
+chronic lymphocytic leukemia,D015451,no,lymphoid leukemia,automated domain review,2026-12-16,
+chronic lymphocytic leukaemia,D015451,no,chronic lymphocytic leukemia,automated domain review,2026-12-16,
+small lymphocytic lymphoma,D015451,no,chronic lymphocytic leukemia,automated domain review,2026-12-16,CLL and SLL are one disease (WHO-HAEM5)
+sll,D015451,no,chronic lymphocytic leukemia,automated domain review,2026-12-16,
+cll,D015451,no,chronic lymphocytic leukemia,automated domain review,2026-12-16,
+chronic myeloid leukemia,D015464,no,leukemia,automated domain review,2026-12-16,
+chronic myeloid leukaemia,D015464,no,chronic myeloid leukemia,automated domain review,2026-12-16,
+chronic myelogenous leukemia,D015464,no,chronic myeloid leukemia,automated domain review,2026-12-16,
+chronic myeloblastic leukaemia,D015464,no,chronic myeloid leukemia,automated domain review,2026-12-16,
+cml,D015464,no,chronic myeloid leukemia,automated domain review,2026-12-16,
+cmml,D015477,no,leukemia,automated domain review,2026-12-16,chronic myelomonocytic leukaemia
+lymphoma,D008223,no,,automated domain review,2026-12-16,precision 0.89; lymphoma subtypes fall back through their own chains
+non hodgkin lymphoma,D008228,no,lymphoma,automated domain review,2026-12-16,
+non hodgkin s lymphoma,D008228,no,non hodgkin lymphoma,automated domain review,2026-12-16,
+non hodgkin s disease,D008228,no,non hodgkin lymphoma,automated domain review,2026-12-16,
+nhl,D008228,no,non hodgkin lymphoma,automated domain review,2026-12-16,
+hodgkin lymphoma,D006689,no,lymphoma,automated domain review,2026-12-16,shorter than non hodgkin lymphoma so it never wins inside it
+hodgkin s lymphoma,D006689,no,hodgkin lymphoma,automated domain review,2026-12-16,
+classical hodgkin,D006689,no,hodgkin lymphoma,automated domain review,2026-12-16,
+b cell lymphoma,D016393,no,non hodgkin lymphoma,automated domain review,2026-12-16,
+large b cell lymphoma,D016403,no,b cell lymphoma,automated domain review,2026-12-16,
+diffuse large b cell lymphoma,D016403,no,large b cell lymphoma,automated domain review,2026-12-16,
+diffuse b cell lymphoma,D016403,no,b cell lymphoma,automated domain review,2026-12-16,
+dlbcl,D016403,no,diffuse large b cell lymphoma,automated domain review,2026-12-16,
+follicular lymphoma,D008224,no,non hodgkin lymphoma,automated domain review,2026-12-16,"MeSH files it under Lymphoma, Non-Hodgkin, not under Lymphoma, B-Cell"
+mantle cell lymphoma,D020522,no,non hodgkin lymphoma,automated domain review,2026-12-16,
+marginal zone lymphoma,D018442,no,b cell lymphoma,automated domain review,2026-12-16,
+t cell lymphoma,D016399,no,non hodgkin lymphoma,automated domain review,2026-12-16,
+ptcl,D016411,no,t cell lymphoma,automated domain review,2026-12-16,"peripheral T-cell lymphoma; the full name is left to t cell lymphoma, which it contains"
+ctcl,D016410,no,t cell lymphoma,automated domain review,2026-12-16,cutaneous T-cell lymphoma; the full name is left to t cell lymphoma
+blastic plasmacytoid dendritic cell neoplasm,D000099067,no,,automated domain review,2026-12-16,
+bpdcn,D000099067,no,blastic plasmacytoid dendritic cell neoplasm,automated domain review,2026-12-16,
+richter s transformation,D016403,no,b cell lymphoma,automated domain review,2026-12-16,Richter transformation of CLL; Richter alone is also a company name
+richter transformation,D016403,no,b cell lymphoma,automated domain review,2026-12-16,
+richter s syndrome,D016403,no,b cell lymphoma,automated domain review,2026-12-16,
+richter syndrome,D016403,no,b cell lymphoma,automated domain review,2026-12-16,
+b cell malignancy,D016393,no,malignancy,automated domain review,2026-12-16,
+hematologic malignancy,D019337,no,malignancy,automated domain review,2026-12-16,
+hematological malignancy,D019337,no,malignancy,automated domain review,2026-12-16,
+haematological malignancy,D019337,no,malignancy,automated domain review,2026-12-16,
+multiple myeloma,D009101,no,,automated domain review,2026-12-16,
+myeloma,D009101,no,multiple myeloma,automated domain review,2026-12-16,
+smoldering multiple myeloma,D000075122,no,multiple myeloma,automated domain review,2026-12-16,a myeloma stage clinically (IMWG); MeSH files it under Precancerous Conditions
+myelodysplastic,D009190,no,,automated domain review,2026-12-16,"the plural syndromes is not folded, so the adjective alone"
+mds,D009190,no,myelodysplastic,automated domain review,2026-12-16,the word list already skips MDS-UPDRS
+myelofibrosis,D055728,no,,automated domain review,2026-12-16,precision 0.95 not reached (35 of 37); falls back to the root
+myeloproliferative,D009196,no,,automated domain review,2026-12-16,
+mpn,D009196,no,myeloproliferative,automated domain review,2026-12-16,
+al amyloidosis,D000075363,no,,automated domain review,2026-12-16,
+light chain amyloidosis,D000075363,no,al amyloidosis,automated domain review,2026-12-16,

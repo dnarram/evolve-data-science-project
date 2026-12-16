@@ -88,3 +88,39 @@ every record of versions 1 and 2                             → reproduces
   organising headings before they are recorded.
 - **The record** gives each route's count; the trials the rule and the list leave out, with
   their reasons; the table's checks; and the first screen.
+
+## Amended 2026-12-16, at the end of the phase — what was built
+
+- **Files**, in place of the list above:
+
+  ```
+  scripts/build_mesh_reference.py          (builds or compares the reference table)
+  data/manifests/mesh.json                 (the source files' address, year and SHA-256)
+  data/reference/mesh_2025_trees.csv       (versioned: identifier, name, kind, tree numbers,
+                                            mapped descriptors)
+  src/siteforge/datasets/mesh.py           (reads the source and the table)
+  src/siteforge/datasets/oncology.py       (the oncology rule, for the cohort and for the
+                                            indications; the first screen; the catalogue)
+  src/siteforge/datasets/exclusions.py     (flags R1 and R2; the exclusion list's reader)
+  src/siteforge/datasets/condition_text.py (the table: matching, validation, assignment)
+  src/siteforge/datasets/cohort_v3.py      (the record)
+  scripts/cohort_v3.py                     (writes the record once, or compares)
+  reports/v3/cohort.{json,md}              (generated once, committed)
+  data/curation/organising_headings.csv, known_mismapped_descriptors.csv, not_offered.csv,
+    condition_text.csv, condition_text_transfer_check.csv, excluded_trials.csv
+  tests/datasets/test_{mesh,oncology,exclusions,condition_text,cohort_v3}.py
+  ```
+
+- **Acceptance criteria**, in place of those above:
+
+  ```
+  uv run pytest tests/datasets -q                       → passes
+  uv run python scripts/build_mesh_reference.py         → Reproduced
+  uv run python scripts/cohort_v3.py --record           → writes the record once
+  uv run python scripts/cohort_v3.py                    → Reproduced
+  every record of versions 1 and 2                      → reproduces
+  ```
+
+- **The domain gate's decisions** are in ADR-002 and ADR-018, amended at this phase. The
+  cohort counts the neoplastic processes; the first screen and the catalogue leave out the
+  terms of `not_offered.csv`; the record refuses a transfer check marked on another sample.

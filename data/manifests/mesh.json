@@ -1,0 +1,20 @@
+{
+  "files": {
+    "descriptors": {
+      "bytes": 16840289,
+      "name": "desc2025.gz",
+      "sha256": "99285a75544779de23747f062830b8e36746bdfc5fc44a25ece5855172439c8f",
+      "url": "https://nlmpubs.nlm.nih.gov/projects/mesh/2025/xmlmesh/desc2025.gz"
+    },
+    "supplementary": {
+      "bytes": 47283949,
+      "name": "supp2025.gz",
+      "sha256": "211de9e7f4b4bf8b927ae3b68aa580ae8439afd40ed26a4346c9c322651662fe",
+      "url": "https://nlmpubs.nlm.nih.gov/projects/mesh/2025/xmlmesh/supp2025.gz"
+    }
+  },
+  "read_on": "2026-12-16",
+  "source": "Medical Subject Headings, U.S. National Library of Medicine",
+  "terms": "https://www.nlm.nih.gov/databases/download/terms_and_conditions_mesh.html",
+  "year": 2025
+}
