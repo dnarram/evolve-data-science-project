@@ -246,7 +246,7 @@ writes no versioned file:
 uv run python scripts/select_model.py --pairs data/sample_run/gold/name_pairs.parquet --annotation-final
 uv run python scripts/train_pair_classifier.py --pairs data/sample_run/gold/name_pairs.parquet --annotation-final
 uv run python scripts/promote_model.py --promote   # the champion, by ADR-017's rule
-uv run python scripts/predict_pairs.py --input tests/fixtures/pair_requests.csv --out predictions.csv
+uv run python scripts/predict_pairs.py --version 3 --input tests/fixtures/pair_requests.csv --out predictions.csv
 uv run python scripts/run_er_evaluation.py --verify   # the evaluation's pairwise part, reproduced
 ```
 
@@ -282,12 +282,18 @@ it and reads its health endpoint.
 
 ### The application
 
-After the steps above, two commands serve the committed sample of 25 trials:
+After the steps above, three commands serve version 3 on its committed sample: 25 trials of
+the registry, 24 of them in the product's cohort.
 
 ```bash
-uv run python scripts/build_experience_profile.py --source sample   # resolve the sample's sites
-SITEFORGE_DATASET=sample SITEFORGE_DATA_DIR=data/sample_run uv run siteforge serve
+uv run python scripts/register_version_3.py --save-model models/v3/pair_classifier.joblib
+uv run python scripts/build_experience_profile.py --version 3 --source sample
+SITEFORGE_VERSION=3 SITEFORGE_DATASET=sample SITEFORGE_DATA_DIR=data/sample_v3_run uv run siteforge serve
 ```
+
+The first trains version 3's classifier from the committed files and saves it only if it is
+registry version 3. Without `SITEFORGE_VERSION=3`, the same commands without `--version 3`
+serve version 2, as before.
 
 Open http://127.0.0.1:8000. With no setting, `uv run siteforge serve` serves the full
 cohort from the tables under `data/`, once [it is prepared](#the-full-cohort); until then
@@ -297,8 +303,9 @@ Before it serves anything, the application checks every table against the commit
 manifests and the model against the registry snapshot. If one does not match, it does not
 start. Its pages and its health endpoint say which data it serves: the full cohort or the
 sample, with the date of the data and the manifest's fingerprint. It is configured by
-`SITEFORGE_DATASET`, `SITEFORGE_DATA_DIR`, `SITEFORGE_MANIFESTS_DIR`, `SITEFORGE_MODELS_DIR`,
-`SITEFORGE_HOST` and `SITEFORGE_PORT`.
+`SITEFORGE_VERSION` (2 by default, 3 in the image), `SITEFORGE_DATASET`, `SITEFORGE_DATA_DIR`,
+`SITEFORGE_MANIFESTS_DIR`, `SITEFORGE_MODELS_DIR`, `SITEFORGE_CURATION_DIR`, `SITEFORGE_HOST` and
+`SITEFORGE_PORT`.
 
 | Route | Method | Input | Output |
 |---|---|---|---|
@@ -384,8 +391,11 @@ uv run python scripts/prepare_cohort.py studies.jsonl.gz   # check, build, train
 uv run siteforge serve                                     # now "dataset": "cohort"
 ```
 
-With Docker, mount the prepared tables instead, read-only (`docker-compose.cohort.yml`
-mounts `data/silver`, `data/gold` and `data/resolved`, and nothing else):
+Version 3's full cohort is built from version 3's extract in `data/v3/bronze`:
+`uv run python scripts/build_experience_profile.py --version 3`, then
+`SITEFORGE_VERSION=3 SITEFORGE_DATA_DIR=data/v3 uv run siteforge serve`. With Docker, mount its
+tables instead, read-only (`docker-compose.cohort.yml` mounts `data/v3/silver`, `data/v3/gold`
+and `data/v3/resolved`, and nothing else):
 
 ```bash
 docker compose -f docker-compose.yml -f docker-compose.cohort.yml up

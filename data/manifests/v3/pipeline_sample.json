@@ -1,0 +1,27 @@
+{
+  "condition_text_trials": 2,
+  "coverage": 0.516393,
+  "facility_rows": 122,
+  "named_rows": 63,
+  "product_trials": 24,
+  "source": {
+    "content_fingerprint": "b7e59c90f9167997c10dcfe51df0c1c58db4a941ce1fbfbc968dafbc4c0b0d8e",
+    "file": "studies.jsonl",
+    "snapshot_id": "2026-12-15T10:00:05"
+  },
+  "tables": {
+    "gold/site_names": {
+      "fingerprint": "1192b54cd7a01ee13b152da8b57b93b00a7b2eba0831d43a13177f0a65133fc3",
+      "rows": 71
+    },
+    "gold/trial_conditions": {
+      "fingerprint": "5a0e36ef5b7844bd2d35ee58defb3ea3f627892b56120292dc3b5d46437bc393",
+      "rows": 108
+    },
+    "silver/trials": {
+      "fingerprint": "4c26f53308d13e60a4b91b5773129088ce1fb223e5a9d5d77b6beb1f7c3a22fc",
+      "rows": 24
+    }
+  },
+  "version": 3
+}

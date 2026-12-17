@@ -3,8 +3,9 @@
 from datetime import date
 from functools import lru_cache
 from pathlib import Path
-from typing import Literal
+from typing import Annotated, Literal
 
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -31,6 +32,12 @@ class Settings(BaseSettings):
     models_dir: Path = Path("models")
     host: str = "127.0.0.1"
     port: int = 8000
+    # Which version is served (ADR-017, amended; phase 335). Version 3 reads its manifests
+    # under ``manifests_dir/v3`` and its model under ``models_dir/v3``, and masks names with
+    # the lists under ``curation_dir``. The default stays version 2's; the image, Compose and
+    # the README's commands set 3.
+    version: Annotated[int, Field(ge=2, le=3)] = 2
+    curation_dir: Path = Path("data/curation")
 
     # extra="ignore": a .env written for an earlier configuration (for example an unused
     # SITEFORGE_DATABASE_URL) must not stop the package from loading.

@@ -214,7 +214,9 @@ def create_app(store: Store) -> FastAPI:
         """Return every indication a search can ask for, with its number of trials."""
         return catalogue
 
-    @app.get("/api/sites", response_model=schemas.Sites)
+    # exclude_unset: version 3's fields appear only when its store has them, so version 2's
+    # answers keep their shape.
+    @app.get("/api/sites", response_model=schemas.Sites, response_model_exclude_unset=True)
     def sites(
         indication: Annotated[str, Query(min_length=1, max_length=200)],
         phase: schemas.Phase | None = None,
@@ -222,7 +224,7 @@ def create_app(store: Store) -> FastAPI:
         """Return the sites with experience in an indication, with their evidence."""
         return views.site_rows(tables, indication, phase, key)
 
-    @app.get("/api/sites/{site_id}", response_model=schemas.Site)
+    @app.get("/api/sites/{site_id}", response_model=schemas.Site, response_model_exclude_unset=True)
     def site(
         site_id: SiteId, indication: Term = None, phase: schemas.Phase | None = None
     ) -> dict[str, Any]:
@@ -233,7 +235,10 @@ def create_app(store: Store) -> FastAPI:
     def pair(request: schemas.PairRequest) -> dict[str, Any]:
         """Return the champion's score and decision for two facility names."""
         asked = pd.DataFrame([{"name_a": request.name_a, "name_b": request.name_b}], dtype="string")
-        scored = score_pairs(asked, store.champion, store.champion.version).iloc[0]
+        champion = store.champion
+        scored = score_pairs(
+            asked, champion, champion.version, champion.normalize, champion.masked
+        ).iloc[0]
         answered = scored["status"] == "scored"
         probability = float(scored["probability"]) if answered else None
         same_site = bool(scored["same_site"]) if answered else None

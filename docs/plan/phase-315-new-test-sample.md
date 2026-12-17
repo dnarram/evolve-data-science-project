@@ -162,3 +162,10 @@ status note).
   ([review](../../reports/test_v3_review.md)).
 - The seen list's script no longer reads the proposal or the author's copy. They hold the drawn
   names because they label them, not because the names were seen during design.
+
+## Amended 2026-12-17 — the seen list's texts
+
+The seen list's script also leaves out the records written after the draw that quote names:
+phase 320's development pairs and phase 325's canonical names. Read as texts, they made 39
+frame names look seen, and the committed list stopped reproducing. The committed list is
+unchanged, and it reproduces again.

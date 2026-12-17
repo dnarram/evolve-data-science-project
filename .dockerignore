@@ -10,13 +10,20 @@
 !src
 !scripts
 !data/sample
+!data/sample_v3
+!data/curation
+!data/reference
 !data/annotations
 !data/manifests
 !models/registry.json
+!models/v3/registry.json
 !reports/model_selection.json
 !reports/training.json
 !reports/er_evaluation.json
 !reports/clustering_selection.json
+!reports/version_3_selection.json
+!reports/er_evaluation_v3.json
+!reports/v3/cohort.json
 !tests/fixtures/er_cases.json
 
 # Never, whatever is allowed above.

@@ -45,6 +45,7 @@ from siteforge.datasets.province import (
     read_municipalities,
     read_place_names,
     read_provinces,
+    read_shared_names,
     row_province,
 )
 from siteforge.datasets.province import fold as fold_city
@@ -53,11 +54,22 @@ from siteforge.entity_resolution.annotation import (
     MASKED,
     SITE_ID_PATTERN,
     annotation_status,
+    load_gold_standard,
+    read_split,
 )
 from siteforge.entity_resolution.blocking import candidate_pairs
 from siteforge.entity_resolution.campus_v3 import CampusRule, NameRow, campus_moves
-from siteforge.entity_resolution.classifier import FOLDS, TRAIN
-from siteforge.entity_resolution.classifier_v3 import FeatureModel, train_features
+from siteforge.entity_resolution.classifier import (
+    FOLDS,
+    TRAIN,
+    PairClassifier,
+    training_fingerprint,
+)
+from siteforge.entity_resolution.classifier_v3 import (
+    FeatureModel,
+    as_pair_classifier,
+    train_features,
+)
 from siteforge.entity_resolution.cluster import C2, Scorer, resolve, score_candidates
 from siteforge.entity_resolution.cluster_v3 import (
     NO_VETO,
@@ -79,9 +91,10 @@ from siteforge.entity_resolution.similarity_v3 import (
     TokenRarity,
     add_features_v3,
     document_frequencies,
+    read_token_table,
 )
 from siteforge.ingestion.bronze import read_jsonl
-from siteforge.ingestion.manifest import verify_pinned
+from siteforge.ingestion.manifest import file_sha256, verify_pinned
 from siteforge.ingestion.quality import PERSON_NAME_PLACEHOLDER
 from siteforge.ingestion.report import markdown_table
 from siteforge.test_sample import is_withheld, name_digest, read_digests
@@ -121,6 +134,7 @@ class Cohort:
         named: The rows version 3 clusters: named, and not only a person's name.
         placed: Each named row's province, postal code and municipalities.
         persons: Digests of the names that are only a person's name.
+        patterns: Version 3's placeholder patterns, both files.
     """
 
     snapshot_id: str
@@ -129,6 +143,7 @@ class Cohort:
     named: pd.DataFrame
     placed: list[NameRow]
     persons: frozenset[str]
+    patterns: tuple[str, ...] = ()
 
 
 def load_cohort(root: Path) -> Cohort:
@@ -150,8 +165,31 @@ def load_cohort(root: Path) -> Cohort:
     records = read_jsonl(extract)
     manifest = read_record(root / "data" / "manifests" / "v3" / "bronze.json")
     verify_pinned(records, manifest)
-    product = set(load_product_trials(root, records))
-    rows = facility_rows([record for record in records if nct(record) in product], "Spain")
+    return cohort_of(
+        root, records, str(manifest["snapshot_id"]), load_product_trials(root, records)
+    )
+
+
+def cohort_of(
+    root: Path, records: Sequence[Mapping[str, Any]], snapshot_id: str, product: Collection[str]
+) -> Cohort:
+    """Return the cohort of some records of version 3's extract, with the shared inputs.
+
+    Args:
+        root: The repository's root.
+        records: Records of version 3's extract, already checked against their manifest.
+        snapshot_id: Their data timestamp.
+        product: The product's trials among them.
+
+    Returns:
+        The cohort.
+
+    Raises:
+        FileNotFoundError: if an input is missing.
+        ValueError: if an input is malformed.
+    """
+    chosen = set(product)
+    rows = facility_rows([record for record in records if nct(record) in chosen], "Spain")
     curation, reference = root / "data" / "curation", root / "data" / "reference"
     patterns = patterns_v3(
         read_pattern_files(
@@ -169,12 +207,13 @@ def load_cohort(root: Path) -> Cohort:
     places = read_place_names(reference / "place_names.csv", register, province_names)
     placed = place_rows(named, register, province_names, places, municipality_codes(municipalities))
     return Cohort(
-        snapshot_id=str(manifest["snapshot_id"]),
-        product_trials=len(product),
+        snapshot_id=snapshot_id,
+        product_trials=len(chosen),
         rows=rows,
         named=named,
         placed=placed,
         persons=persons,
+        patterns=patterns,
     )
 
 
@@ -1427,3 +1466,83 @@ def render_selection(record: Mapping[str, Any]) -> str:
         "",
     ]
     return "\n".join(lines)
+
+
+# The files version 3's training reads, whose digests the model keeps (phase 320, T320.3).
+FROZEN_V3: Final[tuple[str, ...]] = (
+    "data/annotations/site_gold_standard.csv",
+    "data/annotations/site_split.csv",
+    "data/annotations/label_corrections_v3.csv",
+    "data/curation/campus_rules_v3.csv",
+    "data/curation/shared_names.csv",
+    "data/reference/token_document_frequency_v3.csv",
+)
+
+
+@dataclass(frozen=True)
+class TrainedV3:
+    """The chosen system's classifier, trained on the pairs of every development name.
+
+    Attributes:
+        classifier: The classifier, its threshold chosen out of fold by version 2's rule.
+        counts: The development ``names``, ``sites``, ``positive_pairs`` and
+            ``negative_pairs`` it was trained on.
+    """
+
+    classifier: PairClassifier
+    counts: dict[str, int]
+
+
+def train_version_3(root: Path, chosen: System) -> TrainedV3:
+    """Train the chosen system's classifier on every development name, from committed files.
+
+    It reads only committed files: the annotation, its split and corrections, the shared
+    names and the token table. So an image can train it as the registration did, and
+    compare it with registry version 3.
+
+    Args:
+        root: The repository's root.
+        chosen: The system phase 320 chose.
+
+    Returns:
+        The classifier and what it was trained on.
+
+    Raises:
+        ValueError: if an input is malformed.
+    """
+    annotations = root / "data" / "annotations"
+    rarity = read_token_table(root / "data" / "reference" / "token_document_frequency_v3.csv")[
+        chosen.normalization_label
+    ]
+    shared = read_shared_names(root / "data" / "curation" / "shared_names.csv")
+    development = development_names(
+        load_gold_standard(annotations / "site_gold_standard.csv"),
+        read_split(annotations / "site_split.csv"),
+        read_corrections(annotations / "label_corrections_v3.csv"),
+        is_shared_name(shared),
+    )
+    folds = development_folds(
+        dict(zip(development["site_id"], development["site_stratum"], strict=True))
+    )
+    pairs = development_pairs(development, folds, NORMALIZATIONS[chosen.normalization_label])
+    model = train_features(
+        add_features_v3(pairs, "name_a_normalized", "name_b_normalized", rarity),
+        chosen.feature_names,
+        SEED,
+    )
+    frozen = {
+        Path(path).name: file_sha256(root / path) if (root / path).exists() else "absent"
+        for path in FROZEN_V3
+    }
+    classifier = as_pair_classifier(
+        model, training_fingerprint(pairs), frozen, rarity if chosen.classifier else None
+    )
+    return TrainedV3(
+        classifier=classifier,
+        counts={
+            "names": len(development),
+            "sites": int(development["site_id"].nunique()),
+            "positive_pairs": int(pairs["same_site"].sum()),
+            "negative_pairs": int((~pairs["same_site"]).sum()),
+        },
+    )

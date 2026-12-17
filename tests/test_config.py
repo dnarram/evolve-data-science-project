@@ -30,3 +30,15 @@ def test_api_base_url_defaults_to_the_public_api() -> None:
 def test_unknown_variables_are_ignored(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("SITEFORGE_DATABASE_URL", "postgresql://unused")
     assert get_settings().country
+
+
+def test_the_version_served_is_version_2_unless_set(monkeypatch: pytest.MonkeyPatch) -> None:
+    from pydantic import ValidationError
+
+    monkeypatch.delenv("SITEFORGE_VERSION", raising=False)
+    assert Settings(_env_file=None).version == 2
+    monkeypatch.setenv("SITEFORGE_VERSION", "3")
+    assert Settings(_env_file=None).version == 3
+    monkeypatch.setenv("SITEFORGE_VERSION", "4")
+    with pytest.raises(ValidationError):
+        Settings(_env_file=None)

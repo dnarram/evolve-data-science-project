@@ -192,3 +192,38 @@ def test_each_product_trial_carries_the_terms_the_catalogue_counts() -> None:
     for screen in recorded["first_screen"]:
         carrying = sum(screen["mesh_id"] in carried for carried in terms.values())
         assert carrying >= screen["own_trials"]  # own terms, plus ancestors and assignments
+
+
+def test_the_recorded_checks_are_read_for_the_table_they_checked() -> None:
+    from siteforge.datasets.cohort_v3 import recorded_checks
+
+    entries = [
+        {
+            "phrase": " ".join(p.tokens),
+            "mesh_id": p.mesh_id,
+            "trials": 30,
+            "right": 29,
+            "kept": True,
+        }
+        for p in PHRASES
+    ]
+    checks = recorded_checks(entries, PHRASES)
+    assert set(checks) == {p.tokens for p in PHRASES}
+    assert all(check.kept and check.trials == 30 for check in checks.values())
+    with pytest.raises(ValueError, match="not the one phase 305's record checked"):
+        recorded_checks(entries[1:], PHRASES)
+    changed = [{**entries[0], "mesh_id": "D999999"}, *entries[1:]]
+    with pytest.raises(ValueError, match="changed its descriptor"):
+        recorded_checks(changed, PHRASES)
+
+
+@pytest.mark.data
+def test_the_recorded_rules_give_the_records_product_on_the_whole_extract() -> None:
+    from pathlib import Path
+
+    from siteforge.datasets.cohort_v3 import load_product_trials, recorded_product_parts
+    from siteforge.ingestion.bronze import read_jsonl
+
+    root = Path(__file__).resolve().parents[2]
+    records = read_jsonl(root / "data" / "v3" / "bronze" / "studies.jsonl")
+    assert recorded_product_parts(root, records).product == load_product_trials(root, records)

@@ -33,6 +33,22 @@ class Query(BaseModel):
     phase: Phase | None
 
 
+class Municipality(BaseModel):
+    """A municipality a site's rows were registered in, with their number (version 3)."""
+
+    name: str
+    rows: int
+
+
+class RegistryName(BaseModel):
+    """A name the registry gives a site, withheld when it carries a title (version 3)."""
+
+    name: str | None
+    municipality: str | None
+    trials: int
+    rows: int
+
+
 class SiteRow(BaseModel):
     """One site of a search, with the trials behind its count and its uncertainty."""
 
@@ -47,6 +63,8 @@ class SiteRow(BaseModel):
     placeholder: bool
     possible_mixture: bool
     unmerged_variants: int
+    municipalities: list[Municipality] | None = None
+    rows_without_municipality: int | None = None
 
 
 class Sites(BaseModel):
@@ -83,6 +101,7 @@ class Variant(BaseModel):
     n_links: int
     n_trials: int
     n_trials_in_search: int | None
+    municipality: str | None = None
 
 
 class Trial(BaseModel):
@@ -93,6 +112,9 @@ class Trial(BaseModel):
     phase: str
     start_year: int | None
     status: str | None
+    purpose: str | None = None
+    tier: str | None = None
+    names: list[str | None] | None = None
 
 
 class Search(BaseModel):
@@ -121,6 +143,10 @@ class Site(BaseModel):
     search: Search | None
     variants: list[Variant]
     trials: list[Trial]
+    municipalities: list[Municipality] | None = None
+    rows_without_municipality: int | None = None
+    registry_names: list[RegistryName] | None = None
+    n_registry_names: int | None = None
 
 
 class PairRequest(BaseModel):

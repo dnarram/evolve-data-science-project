@@ -4,6 +4,7 @@ Usage:
     uv run python scripts/build_experience_profile.py            # compare with the manifest
     uv run python scripts/build_experience_profile.py --record   # write the manifest, once
     uv run python scripts/build_experience_profile.py --source sample   # the committed sample
+    uv run python scripts/build_experience_profile.py --version 3 [--source sample] [--record]
 
 It runs after the single evaluation: the cohort holds the names of the test side, so a table
 of resolved sites is model output on those names (ADR-006). The sites are resolved with the
@@ -22,6 +23,14 @@ built from the 25 committed trials, into ``data/sample_run/resolved/``, against
 ``data/manifests/resolution_sample.json``. That is what an image serves by itself
 (ADR-019); it writes no example report. All logic lives in
 ``siteforge.datasets.experience``.
+
+With ``--version 3`` it builds version 3's product instead (phase 335), from version 3's
+extract (``data/v3/bronze``) or its committed sample (``data/sample_v3``): the product's
+cohort of phase 305, resolved by the system phase 320 chose with registry version 3's
+classifier. It writes its tables under ``data/v3`` or ``data/sample_v3_run``, and its two
+manifests under ``data/manifests/v3``: ``pipeline_<source>.json`` and
+``resolution_<source>.json``, once with ``--record``. Version 2's tables and manifests are
+never touched. All logic lives in ``siteforge.product_v3``.
 """
 
 import argparse
@@ -30,6 +39,7 @@ import sys
 from pathlib import Path
 
 from siteforge.config import get_settings
+from siteforge.datasets.cohort_v3 import recorded_product_parts
 from siteforge.datasets.contracts import read_valid_table, validate
 from siteforge.datasets.experience import (
     build_resolution,
@@ -43,10 +53,14 @@ from siteforge.datasets.experience import (
 from siteforge.datasets.io import table_fingerprint, write_table
 from siteforge.entity_resolution.annotation import frozen_inputs
 from siteforge.entity_resolution.campus_aliases import load_campus_dictionary
+from siteforge.entity_resolution.classifier import PairClassifier
 from siteforge.entity_resolution.cluster import C0
 from siteforge.entity_resolution.clustering_selection import champion_scorer
 from siteforge.entity_resolution.records import canonical, differences, read_record, write_record
+from siteforge.ingestion.bronze import read_jsonl
+from siteforge.ingestion.manifest import verify_pinned
 from siteforge.pipeline import TABLE_KEYS
+from siteforge.product_v3 import build_product, chosen_system
 
 # The evaluation's record: nothing is resolved on the cohort before it exists.
 RECORD = Path("reports/er_evaluation.json")
@@ -66,6 +80,106 @@ SOURCES = {
 }
 # The record of the choice of the product's site key (phase 117).
 SELECTION = "clustering_selection.json"
+# Version 3 (phase 335): each source's records, their manifest and where its tables go.
+ROOT = Path(__file__).resolve().parents[1]
+SOURCES_V3 = {
+    "bronze": (
+        Path("data/v3/bronze/studies.jsonl"),
+        Path("data/manifests/v3/bronze.json"),
+        Path("data/v3"),
+    ),
+    "sample": (
+        Path("data/sample_v3/studies.jsonl"),
+        Path("data/manifests/v3/sample.json"),
+        Path("data/sample_v3_run"),
+    ),
+}
+MANIFESTS_V3 = Path("data/manifests/v3")
+EVALUATION_V3 = Path("reports/er_evaluation_v3.json")
+SELECTION_V3 = Path("reports/version_3_selection.json")
+SNAPSHOT_V3 = Path("models/v3/registry.json")
+MODEL_V3 = Path("models/v3/pair_classifier.joblib")
+COHORT_V3 = Path("reports/v3/cohort.json")
+
+
+def _main_v3(args: argparse.Namespace) -> None:
+    """Build version 3's product, and record its two manifests once or compare with them."""
+    records_path, source_manifest, default_out = SOURCES_V3[args.source]
+    out = args.data or ROOT / default_out
+    written = {
+        "pipeline": ROOT / MANIFESTS_V3 / f"pipeline_{args.source}.json",
+        "resolution": ROOT / MANIFESTS_V3 / f"resolution_{args.source}.json",
+    }
+    if not (ROOT / EVALUATION_V3).exists():
+        sys.exit(
+            f"Refused: {EVALUATION_V3} not found. The sites of version 3 are resolved after "
+            "its single evaluation, never before (ADR-006)."
+        )
+    if args.record and any(path.exists() for path in written.values()):
+        sys.exit("Refused: version 3's manifests exist; a record is written once (ADR-017)")
+    for path, remedy in (
+        (records_path, "extract version 3 first (phase 302)"),
+        (source_manifest, "it is committed with the extract"),
+        (SELECTION_V3, "phase 320's choice comes first"),
+        (SNAPSHOT_V3, "register version 3 first (phase 320)"),
+        (MODEL_V3, "register version 3, or save its model: register_version_3.py --save-model"),
+    ):
+        if not (ROOT / path).exists():
+            sys.exit(f"Blocked: {path} not found; {remedy}")
+    try:
+        records = read_jsonl(ROOT / records_path)
+        pinned = read_record(ROOT / source_manifest)
+        fingerprint = verify_pinned(records, pinned)
+        snapshot = read_record(ROOT / SNAPSHOT_V3)
+        system = chosen_system(snapshot, read_record(ROOT / SELECTION_V3))
+        _, classifier = champion_scorer(snapshot, ROOT / MODEL_V3)
+        if not isinstance(classifier, PairClassifier):
+            raise ValueError("registry version 3's champion is not a trained classifier")
+        parts = recorded_product_parts(ROOT, records)
+        if args.source == "bronze":
+            recorded = int(read_record(ROOT / COHORT_V3)["product_trials"])
+            if len(parts.product) != recorded:
+                raise ValueError(
+                    f"{len(parts.product)} product trials, but {COHORT_V3} holds {recorded}"
+                )
+        source = {
+            "file": records_path.name,
+            "snapshot_id": str(pinned["snapshot_id"]),
+            "content_fingerprint": fingerprint,
+        }
+        product = build_product(
+            ROOT, records, source, parts, get_settings(), snapshot, system, classifier
+        )
+    except ValueError as error:
+        sys.exit(f"Refused: {error}")
+    for name, frame in product.tables.items():
+        path = out / f"{name}.parquet" if "/" in name else out / "resolved" / f"{name}.parquet"
+        print(f"Wrote {write_table(frame, path)}")
+    manifests = {
+        "pipeline": canonical(product.pipeline_manifest),
+        "resolution": canonical(product.resolution_manifest),
+    }
+    resolution = manifests["resolution"]
+    print(
+        f"Version 3, {system.label}: {resolution['site_keys']:,} names and units resolve to "
+        f"{resolution['sites']:,} sites; the largest gathers "
+        f"{resolution['largest_site_variants']:,} names; "
+        f"{manifests['pipeline']['product_trials']:,} trials."
+    )
+    if args.record:
+        for kind, path in written.items():
+            print(f"Wrote {write_record(manifests[kind], path)}")
+        return
+    found = []
+    for kind, path in written.items():
+        if not path.exists():
+            print(f"No manifest at {path} to compare with; nothing written.")
+            return
+        found += differences(read_record(path), manifests[kind])
+    if found:
+        lines = "\n".join(f"  {line}" for line in found)
+        sys.exit(f"Not reproduced; no manifest written:\n{lines}")
+    print(f"Reproduced {', '.join(str(path.relative_to(ROOT)) for path in written.values())}.")
 
 
 def main() -> None:
@@ -86,7 +200,17 @@ def main() -> None:
     parser.add_argument("--reports", type=Path, default=Path("reports"))
     parser.add_argument("--top", type=int, default=10)
     parser.add_argument("--record", action="store_true", help="write the manifest; only once")
+    parser.add_argument(
+        "--version",
+        type=int,
+        choices=(2, 3),
+        default=2,
+        help="the version whose product is built; 3 builds version 3's (phase 335)",
+    )
     args = parser.parse_args()
+    if args.version == 3:
+        _main_v3(args)
+        return
     data, pipeline_manifest, manifest = SOURCES[args.source]
     args.data = args.data or data
     args.pipeline_manifest = args.pipeline_manifest or pipeline_manifest

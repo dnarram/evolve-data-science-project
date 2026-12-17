@@ -207,3 +207,17 @@ def test_the_script_says_how_to_get_a_model(tmp_path: Path) -> None:
     result = _run(f"sqlite:///{tmp_path / 'none.db'}", EXAMPLE, out)
     assert result.returncode == 1 and "train_pair_classifier.py" in result.stderr
     assert not out.exists() and not (tmp_path / "none.db").exists()
+
+
+def test_the_normalization_and_the_masking_can_be_a_versions_own() -> None:
+    model = _B3()
+    requests = _requests(("Hospital del Mar", "Hospital Norte"), ("Hospital del Mar", "Grupo X"))
+    out = inf.score_pairs(
+        requests,
+        model,
+        version=3,
+        normalize=lambda name: name.upper(),
+        masked=lambda name: name.startswith("Grupo"),
+    )
+    assert out["name_a_normalized"].iloc[0] == "HOSPITAL DEL MAR"
+    assert out["status"].tolist() == ["scored", "masked"]

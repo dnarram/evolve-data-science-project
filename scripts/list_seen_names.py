@@ -47,6 +47,11 @@ NOT_READ = {
     "reports/test_v3_draw.md",
     "data/annotations/test_v3_proposal.csv",
     "data/annotations/test_v3_annotated.csv",
+    # Records written after the draw, which quote names: phase 320's development pairs and
+    # phase 325's canonical names (2026-12-17).
+    "reports/version_3_selection.md",
+    "reports/head_of_lists.json",
+    "reports/head_of_lists.md",
 }
 
 
