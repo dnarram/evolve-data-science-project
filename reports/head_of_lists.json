@@ -1,0 +1,3248 @@
+{
+  "counts": {
+    "facility_rows": 24481,
+    "named_rows_v3": 17195,
+    "product_trials": 3602,
+    "vall_d_hebron_names": 27,
+    "withdrawn": 46
+  },
+  "indications": [
+    {
+      "mesh_id": "D002289",
+      "name": "Carcinoma, Non-Small-Cell Lung",
+      "own_trials": 462
+    },
+    {
+      "mesh_id": "D001943",
+      "name": "Breast Neoplasms",
+      "own_trials": 402
+    },
+    {
+      "mesh_id": "D015179",
+      "name": "Colorectal Neoplasms",
+      "own_trials": 222
+    },
+    {
+      "mesh_id": "D008545",
+      "name": "Melanoma",
+      "own_trials": 181
+    },
+    {
+      "mesh_id": "D009101",
+      "name": "Multiple Myeloma",
+      "own_trials": 178
+    }
+  ],
+  "inputs": {
+    "data/annotations/campus_dictionary.csv": "f2ef434bdbdc9e9d15011bf387436cda0495dcfcdc495b80ac1fc93d3eba3d21",
+    "data/annotations/site_gold_standard.csv": "97888e8adf33cdfe12d2e9a6cb00fe7195c94d905283a030106ca16a4096b8e3",
+    "data/annotations/test_v3_template.csv": "c0d763e7a14da137ed09d2f552a78ecc34ff3318b3bf642b9786045ae26bfef2",
+    "data/curation/campus_rules_v3.csv": "bc4a41232dcda8bc06e237f0ed9c3c24b2c6efdcb798351d6ee20e37fb6a1a12",
+    "data/curation/person_names_v3.csv": "b5abf0f6ceeec7252ec7253006c2cd0a4fff6d4fb78a864bf4e3dd21af66cdb2",
+    "data/curation/placeholder_patterns_v3.csv": "1e4e75ab3fba58995f25e1447f4f924241884376be689d76876b12f7d4f01fe9",
+    "data/curation/placeholder_patterns_v3_draw.csv": "2e9cd33cc5dc156741de1a19609fbc8615b5cad2bdd1a55afb7a53f4f864c010",
+    "data/curation/shared_names.csv": "b20fb8d7e5da24b0ad63f61699579ddcbe4d3333cdfcca52431f870c392396d9",
+    "data/reference/token_document_frequency_v3.csv": "df99a715c6033c5e359c8079d8e6702da2d33f9eec662dc936063efa649f37a3",
+    "data/v3/bronze/studies.jsonl": "41b1f3ac038db2b95d01d79d8192f75cb74ae5dbdac4f51bf00f5bf9068e8cb7",
+    "models/registry.json": "f6d9ef42c7bd7ba590c7f0ad8cc44a5dc901abbc6f190cede69616c956401853",
+    "models/v3/registry.json": "a7da446b0cab0360369d9e99ce5ab9d5f8c610c16ccfb273def4675755abd29a",
+    "reports/v3/cohort.json": "67f0d51eaa8a1d34709fe140fd7b2e061d4c7225f83c2d8f2e31ca92767ee235",
+    "reports/version_3_selection.json": "7dab125cfb1d369a220245bba0737bff0c8e579ed1361365f35fdf7fe7815b37"
+  },
+  "note": "An illustration: no figure in this record is a metric of version 3, and it decides nothing (ADR-021, points 6 and 7).",
+  "snapshot_id": "2026-12-15T10:00:05",
+  "versions": {
+    "v2": {
+      "counts": {
+        "drawn_names_not_shown": 0,
+        "rows": 75,
+        "several_provinces": 8,
+        "withheld": 0
+      },
+      "indications": [
+        {
+          "links": [
+            {
+              "max_score": 0.853,
+              "n_links": 12,
+              "province": "Sevilla",
+              "site_a": "hospital universitario virgen del rocio",
+              "site_b": "hospital universitario virgen macarena"
+            },
+            {
+              "max_score": 0.78,
+              "n_links": 8,
+              "province": "Madrid",
+              "site_a": "hospital universitario fundacion jimenez diaz",
+              "site_b": "hospital universitario hm sanchinarro"
+            },
+            {
+              "max_score": 0.881,
+              "n_links": 5,
+              "province": "Madrid",
+              "site_a": "hospital universitario 12 de octubre",
+              "site_b": "hospital universitario la paz"
+            },
+            {
+              "max_score": 0.87,
+              "n_links": 3,
+              "province": "Madrid",
+              "site_a": "hospital universitario hm sanchinarro",
+              "site_b": "hospital universitario la paz"
+            },
+            {
+              "max_score": 0.813,
+              "n_links": 2,
+              "province": "Madrid",
+              "site_a": "hospital universitario 12 de octubre",
+              "site_b": "hospital universitario hm sanchinarro"
+            }
+          ],
+          "mesh_id": "D002289",
+          "name": "Carcinoma, Non-Small-Cell Lung",
+          "rows": [
+            {
+              "located": 1212,
+              "main_province": "Barcelona",
+              "municipalities": {
+                "Barcelona": 1197,
+                "Madrid": 2,
+                "Sant Andreu de la Barca": 13
+              },
+              "outside": 1,
+              "outside_share": 0.000825,
+              "position": 1,
+              "provinces": {
+                "Barcelona": 1211,
+                "Madrid": 1
+              },
+              "several_provinces": false,
+              "site": "hospital universitario vall d'hebron",
+              "trials": 171
+            },
+            {
+              "located": 739,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Alacant/Alicante": 1,
+                "Barcelona": 1,
+                "Córdoba": 2,
+                "Madrid": 740
+              },
+              "outside": 1,
+              "outside_share": 0.001353,
+              "position": 2,
+              "provinces": {
+                "Barcelona": 1,
+                "Madrid": 738
+              },
+              "several_provinces": false,
+              "site": "hospital universitario 12 de octubre",
+              "trials": 97
+            },
+            {
+              "located": 502,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Barcelona": 2,
+                "Boadilla del Monte": 1,
+                "Madrid": 498
+              },
+              "outside": 2,
+              "outside_share": 0.003984,
+              "position": 3,
+              "provinces": {
+                "Barcelona": 2,
+                "Madrid": 500
+              },
+              "several_provinces": false,
+              "site": "hospital universitario hm sanchinarro",
+              "trials": 75
+            },
+            {
+              "located": 273,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Alcorcón": 1,
+                "Madrid": 272
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 4,
+              "provinces": {
+                "Madrid": 273
+              },
+              "several_provinces": false,
+              "site": "hospital universitario fundacion jimenez diaz",
+              "trials": 64
+            },
+            {
+              "located": 478,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Madrid": 476,
+                "Valdemoro": 1
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 5,
+              "provinces": {
+                "Madrid": 478
+              },
+              "several_provinces": false,
+              "site": "hospital universitario la paz",
+              "trials": 56
+            },
+            {
+              "located": 459,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Madrid": 460
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 6,
+              "provinces": {
+                "Madrid": 459
+              },
+              "several_provinces": false,
+              "site": "hospital general universitario gregorio maranon",
+              "trials": 55
+            },
+            {
+              "located": 512,
+              "main_province": "Sevilla",
+              "municipalities": {
+                "Barcelona": 1,
+                "Madrid": 1,
+                "Málaga": 1,
+                "Salamanca": 1
+              },
+              "outside": 3,
+              "outside_share": 0.005859,
+              "position": 7,
+              "provinces": {
+                "Barcelona": 1,
+                "Málaga": 1,
+                "Salamanca": 1,
+                "Sevilla": 509
+              },
+              "several_provinces": false,
+              "site": "hospital universitario virgen del rocio",
+              "trials": 55
+            },
+            {
+              "located": 381,
+              "main_province": "Barcelona",
+              "municipalities": {
+                "Barcelona": 381
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 8,
+              "provinces": {
+                "Barcelona": 381
+              },
+              "several_provinces": false,
+              "site": "hospital santa creu i sant pau",
+              "trials": 53
+            },
+            {
+              "located": 548,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Madrid": 548,
+                "Pozuelo de Alarcón": 1
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 9,
+              "provinces": {
+                "Madrid": 548
+              },
+              "several_provinces": false,
+              "site": "hospital universitario ramon y cajal",
+              "trials": 51
+            },
+            {
+              "located": 241,
+              "main_province": "Málaga",
+              "municipalities": {
+                "Badajoz": 15,
+                "Granada": 56,
+                "Madrid": 2,
+                "Málaga": 129,
+                "Palmas de Gran Canaria, Las": 1,
+                "Rincón de la Victoria": 2,
+                "Torrejón de Ardoz": 5
+              },
+              "outside": 110,
+              "outside_share": 0.456432,
+              "position": 10,
+              "provinces": {
+                "Badajoz": 15,
+                "Granada": 56,
+                "Madrid": 7,
+                "Málaga": 131,
+                "Palmas, Las": 1,
+                "Sevilla": 31
+              },
+              "several_provinces": true,
+              "site": "hospital regional universitario de malaga",
+              "trials": 46
+            },
+            {
+              "located": 209,
+              "main_province": "Sevilla",
+              "municipalities": {},
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 11,
+              "provinces": {
+                "Sevilla": 209
+              },
+              "several_provinces": false,
+              "site": "hospital universitario virgen macarena",
+              "trials": 40
+            },
+            {
+              "located": 171,
+              "main_province": "Coruña, A",
+              "municipalities": {
+                "Coruña, A": 165,
+                "Ourense": 1,
+                "Santiago de Compostela": 1,
+                "Vigo": 1
+              },
+              "outside": 2,
+              "outside_share": 0.011696,
+              "position": 12,
+              "provinces": {
+                "Coruña, A": 169,
+                "Ourense": 1,
+                "Pontevedra": 1
+              },
+              "several_provinces": false,
+              "site": "complejo hospitalario universitario a coruna",
+              "trials": 39
+            },
+            {
+              "located": 335,
+              "main_province": "Valencia/València",
+              "municipalities": {
+                "Barcelona": 1,
+                "Girona": 1,
+                "València": 333
+              },
+              "outside": 1,
+              "outside_share": 0.002985,
+              "position": 13,
+              "provinces": {
+                "Girona": 1,
+                "Valencia/València": 334
+              },
+              "several_provinces": false,
+              "site": "hospital clinico universitario de valencia",
+              "trials": 38
+            },
+            {
+              "located": 87,
+              "main_province": "Barcelona",
+              "municipalities": {
+                "Barcelona": 87
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 14,
+              "provinces": {
+                "Barcelona": 87
+              },
+              "several_provinces": false,
+              "site": "hospital universitario quiron dexeus",
+              "trials": 37
+            },
+            {
+              "located": 379,
+              "main_province": "Barcelona",
+              "municipalities": {
+                "Badalona": 2,
+                "Barcelona": 377
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 15,
+              "provinces": {
+                "Barcelona": 379
+              },
+              "several_provinces": false,
+              "site": "hospital clinic de barcelona",
+              "trials": 36
+            }
+          ],
+          "trials": 462
+        },
+        {
+          "links": [
+            {
+              "max_score": 0.853,
+              "n_links": 12,
+              "province": "Sevilla",
+              "site_a": "hospital universitario virgen del rocio",
+              "site_b": "hospital universitario virgen macarena"
+            },
+            {
+              "max_score": 0.813,
+              "n_links": 2,
+              "province": "Madrid",
+              "site_a": "hospital universitario 12 de octubre",
+              "site_b": "hospital universitario hm sanchinarro"
+            }
+          ],
+          "mesh_id": "D001943",
+          "name": "Breast Neoplasms",
+          "rows": [
+            {
+              "located": 1212,
+              "main_province": "Barcelona",
+              "municipalities": {
+                "Barcelona": 1197,
+                "Madrid": 2,
+                "Sant Andreu de la Barca": 13
+              },
+              "outside": 1,
+              "outside_share": 0.000825,
+              "position": 1,
+              "provinces": {
+                "Barcelona": 1211,
+                "Madrid": 1
+              },
+              "several_provinces": false,
+              "site": "hospital universitario vall d'hebron",
+              "trials": 162
+            },
+            {
+              "located": 548,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Madrid": 548,
+                "Pozuelo de Alarcón": 1
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 2,
+              "provinces": {
+                "Madrid": 548
+              },
+              "several_provinces": false,
+              "site": "hospital universitario ramon y cajal",
+              "trials": 101
+            },
+            {
+              "located": 335,
+              "main_province": "Valencia/València",
+              "municipalities": {
+                "Barcelona": 1,
+                "Girona": 1,
+                "València": 333
+              },
+              "outside": 1,
+              "outside_share": 0.002985,
+              "position": 3,
+              "provinces": {
+                "Girona": 1,
+                "Valencia/València": 334
+              },
+              "several_provinces": false,
+              "site": "hospital clinico universitario de valencia",
+              "trials": 96
+            },
+            {
+              "located": 512,
+              "main_province": "Sevilla",
+              "municipalities": {
+                "Barcelona": 1,
+                "Madrid": 1,
+                "Málaga": 1,
+                "Salamanca": 1
+              },
+              "outside": 3,
+              "outside_share": 0.005859,
+              "position": 4,
+              "provinces": {
+                "Barcelona": 1,
+                "Málaga": 1,
+                "Salamanca": 1,
+                "Sevilla": 509
+              },
+              "several_provinces": false,
+              "site": "hospital universitario virgen del rocio",
+              "trials": 95
+            },
+            {
+              "located": 502,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Barcelona": 2,
+                "Boadilla del Monte": 1,
+                "Madrid": 498
+              },
+              "outside": 2,
+              "outside_share": 0.003984,
+              "position": 5,
+              "provinces": {
+                "Barcelona": 2,
+                "Madrid": 500
+              },
+              "several_provinces": false,
+              "site": "hospital universitario hm sanchinarro",
+              "trials": 94
+            },
+            {
+              "located": 739,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Alacant/Alicante": 1,
+                "Barcelona": 1,
+                "Córdoba": 2,
+                "Madrid": 740
+              },
+              "outside": 1,
+              "outside_share": 0.001353,
+              "position": 6,
+              "provinces": {
+                "Barcelona": 1,
+                "Madrid": 738
+              },
+              "several_provinces": false,
+              "site": "hospital universitario 12 de octubre",
+              "trials": 87
+            },
+            {
+              "located": 459,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Madrid": 460
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 7,
+              "provinces": {
+                "Madrid": 459
+              },
+              "several_provinces": false,
+              "site": "hospital general universitario gregorio maranon",
+              "trials": 81
+            },
+            {
+              "located": 146,
+              "main_province": "Lleida",
+              "municipalities": {
+                "Lleida": 117,
+                "València": 31
+              },
+              "outside": 30,
+              "outside_share": 0.205479,
+              "position": 8,
+              "provinces": {
+                "Lleida": 116,
+                "Valencia/València": 30
+              },
+              "several_provinces": true,
+              "site": "hospital universitario arnau de vilanova de lleida",
+              "trials": 80
+            },
+            {
+              "located": 232,
+              "main_province": "Málaga",
+              "municipalities": {
+                "Málaga": 234
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 9,
+              "provinces": {
+                "Málaga": 232
+              },
+              "several_provinces": false,
+              "site": "hospital universitario virgen de la victoria",
+              "trials": 59
+            },
+            {
+              "located": 209,
+              "main_province": "Sevilla",
+              "municipalities": {},
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 10,
+              "provinces": {
+                "Sevilla": 209
+              },
+              "several_provinces": false,
+              "site": "hospital universitario virgen macarena",
+              "trials": 59
+            },
+            {
+              "located": 257,
+              "main_province": "Barcelona",
+              "municipalities": {
+                "Barcelona": 256,
+                "Pamplona/Iruña": 1
+              },
+              "outside": 1,
+              "outside_share": 0.003891,
+              "position": 11,
+              "provinces": {
+                "Barcelona": 256,
+                "Navarra": 1
+              },
+              "several_provinces": false,
+              "site": "hospital del mar",
+              "trials": 54
+            },
+            {
+              "located": 379,
+              "main_province": "Barcelona",
+              "municipalities": {
+                "Badalona": 2,
+                "Barcelona": 377
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 12,
+              "provinces": {
+                "Barcelona": 379
+              },
+              "several_provinces": false,
+              "site": "hospital clinic de barcelona",
+              "trials": 52
+            },
+            {
+              "located": 210,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Madrid": 208,
+                "Madroñera": 1,
+                "València": 1
+              },
+              "outside": 1,
+              "outside_share": 0.004762,
+              "position": 13,
+              "provinces": {
+                "Madrid": 209,
+                "Valencia/València": 1
+              },
+              "several_provinces": false,
+              "site": "hospital clinico san carlos",
+              "trials": 52
+            },
+            {
+              "located": 210,
+              "main_province": "Valencia/València",
+              "municipalities": {
+                "València": 211
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 14,
+              "provinces": {
+                "Valencia/València": 210
+              },
+              "several_provinces": false,
+              "site": "instituto valenciano de oncologia",
+              "trials": 50
+            },
+            {
+              "located": 171,
+              "main_province": "Coruña, A",
+              "municipalities": {
+                "Coruña, A": 165,
+                "Ourense": 1,
+                "Santiago de Compostela": 1,
+                "Vigo": 1
+              },
+              "outside": 2,
+              "outside_share": 0.011696,
+              "position": 15,
+              "provinces": {
+                "Coruña, A": 169,
+                "Ourense": 1,
+                "Pontevedra": 1
+              },
+              "several_provinces": false,
+              "site": "complejo hospitalario universitario a coruna",
+              "trials": 49
+            }
+          ],
+          "trials": 512
+        },
+        {
+          "links": [
+            {
+              "max_score": 0.78,
+              "n_links": 8,
+              "province": "Madrid",
+              "site_a": "hospital universitario fundacion jimenez diaz",
+              "site_b": "hospital universitario hm sanchinarro"
+            },
+            {
+              "max_score": 0.881,
+              "n_links": 5,
+              "province": "Madrid",
+              "site_a": "hospital universitario 12 de octubre",
+              "site_b": "hospital universitario la paz"
+            },
+            {
+              "max_score": 0.87,
+              "n_links": 3,
+              "province": "Madrid",
+              "site_a": "hospital universitario hm sanchinarro",
+              "site_b": "hospital universitario la paz"
+            },
+            {
+              "max_score": 0.813,
+              "n_links": 2,
+              "province": "Madrid",
+              "site_a": "hospital universitario 12 de octubre",
+              "site_b": "hospital universitario hm sanchinarro"
+            }
+          ],
+          "mesh_id": "D015179",
+          "name": "Colorectal Neoplasms",
+          "rows": [
+            {
+              "located": 1212,
+              "main_province": "Barcelona",
+              "municipalities": {
+                "Barcelona": 1197,
+                "Madrid": 2,
+                "Sant Andreu de la Barca": 13
+              },
+              "outside": 1,
+              "outside_share": 0.000825,
+              "position": 1,
+              "provinces": {
+                "Barcelona": 1211,
+                "Madrid": 1
+              },
+              "several_provinces": false,
+              "site": "hospital universitario vall d'hebron",
+              "trials": 101
+            },
+            {
+              "located": 502,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Barcelona": 2,
+                "Boadilla del Monte": 1,
+                "Madrid": 498
+              },
+              "outside": 2,
+              "outside_share": 0.003984,
+              "position": 2,
+              "provinces": {
+                "Barcelona": 2,
+                "Madrid": 500
+              },
+              "several_provinces": false,
+              "site": "hospital universitario hm sanchinarro",
+              "trials": 54
+            },
+            {
+              "located": 739,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Alacant/Alicante": 1,
+                "Barcelona": 1,
+                "Córdoba": 2,
+                "Madrid": 740
+              },
+              "outside": 1,
+              "outside_share": 0.001353,
+              "position": 3,
+              "provinces": {
+                "Barcelona": 1,
+                "Madrid": 738
+              },
+              "several_provinces": false,
+              "site": "hospital universitario 12 de octubre",
+              "trials": 49
+            },
+            {
+              "located": 459,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Madrid": 460
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 4,
+              "provinces": {
+                "Madrid": 459
+              },
+              "several_provinces": false,
+              "site": "hospital general universitario gregorio maranon",
+              "trials": 37
+            },
+            {
+              "located": 548,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Madrid": 548,
+                "Pozuelo de Alarcón": 1
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 5,
+              "provinces": {
+                "Madrid": 548
+              },
+              "several_provinces": false,
+              "site": "hospital universitario ramon y cajal",
+              "trials": 37
+            },
+            {
+              "located": 512,
+              "main_province": "Sevilla",
+              "municipalities": {
+                "Barcelona": 1,
+                "Madrid": 1,
+                "Málaga": 1,
+                "Salamanca": 1
+              },
+              "outside": 3,
+              "outside_share": 0.005859,
+              "position": 6,
+              "provinces": {
+                "Barcelona": 1,
+                "Málaga": 1,
+                "Salamanca": 1,
+                "Sevilla": 509
+              },
+              "several_provinces": false,
+              "site": "hospital universitario virgen del rocio",
+              "trials": 33
+            },
+            {
+              "located": 478,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Madrid": 476,
+                "Valdemoro": 1
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 7,
+              "provinces": {
+                "Madrid": 478
+              },
+              "several_provinces": false,
+              "site": "hospital universitario la paz",
+              "trials": 30
+            },
+            {
+              "located": 379,
+              "main_province": "Barcelona",
+              "municipalities": {
+                "Badalona": 2,
+                "Barcelona": 377
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 8,
+              "provinces": {
+                "Barcelona": 379
+              },
+              "several_provinces": false,
+              "site": "hospital clinic de barcelona",
+              "trials": 27
+            },
+            {
+              "located": 313,
+              "main_province": "Alicante/Alacant",
+              "municipalities": {
+                "Alacant/Alicante": 79,
+                "Albacete": 15,
+                "Elda": 2,
+                "Elx/Elche": 72,
+                "Guadalajara": 11,
+                "Madrid": 1,
+                "Toledo": 14,
+                "València": 122
+              },
+              "outside": 160,
+              "outside_share": 0.511182,
+              "position": 9,
+              "provinces": {
+                "Albacete": 15,
+                "Alicante/Alacant": 153,
+                "Guadalajara": 11,
+                "Madrid": 1,
+                "Toledo": 14,
+                "Valencia/València": 119
+              },
+              "several_provinces": true,
+              "site": "hospital general universitario de valencia",
+              "trials": 26
+            },
+            {
+              "located": 335,
+              "main_province": "Valencia/València",
+              "municipalities": {
+                "Barcelona": 1,
+                "Girona": 1,
+                "València": 333
+              },
+              "outside": 1,
+              "outside_share": 0.002985,
+              "position": 10,
+              "provinces": {
+                "Girona": 1,
+                "Valencia/València": 334
+              },
+              "several_provinces": false,
+              "site": "hospital clinico universitario de valencia",
+              "trials": 25
+            },
+            {
+              "located": 257,
+              "main_province": "Barcelona",
+              "municipalities": {
+                "Barcelona": 256,
+                "Pamplona/Iruña": 1
+              },
+              "outside": 1,
+              "outside_share": 0.003891,
+              "position": 11,
+              "provinces": {
+                "Barcelona": 256,
+                "Navarra": 1
+              },
+              "several_provinces": false,
+              "site": "hospital del mar",
+              "trials": 23
+            },
+            {
+              "located": 381,
+              "main_province": "Barcelona",
+              "municipalities": {
+                "Barcelona": 381
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 12,
+              "provinces": {
+                "Barcelona": 381
+              },
+              "several_provinces": false,
+              "site": "hospital santa creu i sant pau",
+              "trials": 21
+            },
+            {
+              "located": 203,
+              "main_province": "Zaragoza",
+              "municipalities": {
+                "Pamplona/Iruña": 1,
+                "Zaragoza": 201
+              },
+              "outside": 1,
+              "outside_share": 0.004926,
+              "position": 13,
+              "provinces": {
+                "Navarra": 1,
+                "Zaragoza": 202
+              },
+              "several_provinces": false,
+              "site": "hospital universitario miguel servet",
+              "trials": 20
+            },
+            {
+              "located": 273,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Alcorcón": 1,
+                "Madrid": 272
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 14,
+              "provinces": {
+                "Madrid": 273
+              },
+              "several_provinces": false,
+              "site": "hospital universitario fundacion jimenez diaz",
+              "trials": 18
+            },
+            {
+              "located": 204,
+              "main_province": "Cantabria",
+              "municipalities": {
+                "Santander": 202
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 15,
+              "provinces": {
+                "Cantabria": 204
+              },
+              "several_provinces": false,
+              "site": "hospital universitario marques de valdecilla",
+              "trials": 17
+            }
+          ],
+          "trials": 281
+        },
+        {
+          "links": [
+            {
+              "max_score": 0.9,
+              "n_links": 17,
+              "province": "Barcelona",
+              "site_a": "hospital clinic de barcelona",
+              "site_b": "hospital clinic i provincial"
+            },
+            {
+              "max_score": 0.78,
+              "n_links": 8,
+              "province": "Madrid",
+              "site_a": "hospital universitario fundacion jimenez diaz",
+              "site_b": "hospital universitario hm sanchinarro"
+            },
+            {
+              "max_score": 0.881,
+              "n_links": 5,
+              "province": "Madrid",
+              "site_a": "hospital universitario 12 de octubre",
+              "site_b": "hospital universitario la paz"
+            },
+            {
+              "max_score": 0.87,
+              "n_links": 3,
+              "province": "Madrid",
+              "site_a": "hospital universitario hm sanchinarro",
+              "site_b": "hospital universitario la paz"
+            },
+            {
+              "max_score": 0.813,
+              "n_links": 2,
+              "province": "Madrid",
+              "site_a": "hospital universitario 12 de octubre",
+              "site_b": "hospital universitario hm sanchinarro"
+            }
+          ],
+          "mesh_id": "D008545",
+          "name": "Melanoma",
+          "rows": [
+            {
+              "located": 1212,
+              "main_province": "Barcelona",
+              "municipalities": {
+                "Barcelona": 1197,
+                "Madrid": 2,
+                "Sant Andreu de la Barca": 13
+              },
+              "outside": 1,
+              "outside_share": 0.000825,
+              "position": 1,
+              "provinces": {
+                "Barcelona": 1211,
+                "Madrid": 1
+              },
+              "several_provinces": false,
+              "site": "hospital universitario vall d'hebron",
+              "trials": 61
+            },
+            {
+              "located": 209,
+              "main_province": "Sevilla",
+              "municipalities": {},
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 2,
+              "provinces": {
+                "Sevilla": 209
+              },
+              "several_provinces": false,
+              "site": "hospital universitario virgen macarena",
+              "trials": 34
+            },
+            {
+              "located": 739,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Alacant/Alicante": 1,
+                "Barcelona": 1,
+                "Córdoba": 2,
+                "Madrid": 740
+              },
+              "outside": 1,
+              "outside_share": 0.001353,
+              "position": 3,
+              "provinces": {
+                "Barcelona": 1,
+                "Madrid": 738
+              },
+              "several_provinces": false,
+              "site": "hospital universitario 12 de octubre",
+              "trials": 33
+            },
+            {
+              "located": 502,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Barcelona": 2,
+                "Boadilla del Monte": 1,
+                "Madrid": 498
+              },
+              "outside": 2,
+              "outside_share": 0.003984,
+              "position": 4,
+              "provinces": {
+                "Barcelona": 2,
+                "Madrid": 500
+              },
+              "several_provinces": false,
+              "site": "hospital universitario hm sanchinarro",
+              "trials": 33
+            },
+            {
+              "located": 459,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Madrid": 460
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 5,
+              "provinces": {
+                "Madrid": 459
+              },
+              "several_provinces": false,
+              "site": "hospital general universitario gregorio maranon",
+              "trials": 30
+            },
+            {
+              "located": 379,
+              "main_province": "Barcelona",
+              "municipalities": {
+                "Badalona": 2,
+                "Barcelona": 377
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 6,
+              "provinces": {
+                "Barcelona": 379
+              },
+              "several_provinces": false,
+              "site": "hospital clinic de barcelona",
+              "trials": 29
+            },
+            {
+              "located": 313,
+              "main_province": "Alicante/Alacant",
+              "municipalities": {
+                "Alacant/Alicante": 79,
+                "Albacete": 15,
+                "Elda": 2,
+                "Elx/Elche": 72,
+                "Guadalajara": 11,
+                "Madrid": 1,
+                "Toledo": 14,
+                "València": 122
+              },
+              "outside": 160,
+              "outside_share": 0.511182,
+              "position": 7,
+              "provinces": {
+                "Albacete": 15,
+                "Alicante/Alacant": 153,
+                "Guadalajara": 11,
+                "Madrid": 1,
+                "Toledo": 14,
+                "Valencia/València": 119
+              },
+              "several_provinces": true,
+              "site": "hospital general universitario de valencia",
+              "trials": 28
+            },
+            {
+              "located": 548,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Madrid": 548,
+                "Pozuelo de Alarcón": 1
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 8,
+              "provinces": {
+                "Madrid": 548
+              },
+              "several_provinces": false,
+              "site": "hospital universitario ramon y cajal",
+              "trials": 26
+            },
+            {
+              "located": 274,
+              "main_province": "Navarra",
+              "municipalities": {
+                "Madrid": 94,
+                "Pamplona/Iruña": 179
+              },
+              "outside": 94,
+              "outside_share": 0.343066,
+              "position": 9,
+              "provinces": {
+                "Madrid": 94,
+                "Navarra": 180
+              },
+              "several_provinces": true,
+              "site": "clinica universidad de navarra",
+              "trials": 25
+            },
+            {
+              "located": 478,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Madrid": 476,
+                "Valdemoro": 1
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 10,
+              "provinces": {
+                "Madrid": 478
+              },
+              "several_provinces": false,
+              "site": "hospital universitario la paz",
+              "trials": 18
+            },
+            {
+              "located": 273,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Alcorcón": 1,
+                "Madrid": 272
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 11,
+              "provinces": {
+                "Madrid": 273
+              },
+              "several_provinces": false,
+              "site": "hospital universitario fundacion jimenez diaz",
+              "trials": 17
+            },
+            {
+              "located": 241,
+              "main_province": "Málaga",
+              "municipalities": {
+                "Badajoz": 15,
+                "Granada": 56,
+                "Madrid": 2,
+                "Málaga": 129,
+                "Palmas de Gran Canaria, Las": 1,
+                "Rincón de la Victoria": 2,
+                "Torrejón de Ardoz": 5
+              },
+              "outside": 110,
+              "outside_share": 0.456432,
+              "position": 12,
+              "provinces": {
+                "Badajoz": 15,
+                "Granada": 56,
+                "Madrid": 7,
+                "Málaga": 131,
+                "Palmas, Las": 1,
+                "Sevilla": 31
+              },
+              "several_provinces": true,
+              "site": "hospital regional universitario de malaga",
+              "trials": 16
+            },
+            {
+              "located": 209,
+              "main_province": "Barcelona",
+              "municipalities": {
+                "Barcelona": 208,
+                "Madrid": 1
+              },
+              "outside": 1,
+              "outside_share": 0.004785,
+              "position": 13,
+              "provinces": {
+                "Barcelona": 208,
+                "Madrid": 1
+              },
+              "several_provinces": false,
+              "site": "hospital clinic i provincial",
+              "trials": 15
+            },
+            {
+              "located": 381,
+              "main_province": "Barcelona",
+              "municipalities": {
+                "Barcelona": 381
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 14,
+              "provinces": {
+                "Barcelona": 381
+              },
+              "several_provinces": false,
+              "site": "hospital santa creu i sant pau",
+              "trials": 13
+            },
+            {
+              "located": 203,
+              "main_province": "Zaragoza",
+              "municipalities": {
+                "Pamplona/Iruña": 1,
+                "Zaragoza": 201
+              },
+              "outside": 1,
+              "outside_share": 0.004926,
+              "position": 15,
+              "provinces": {
+                "Navarra": 1,
+                "Zaragoza": 202
+              },
+              "several_provinces": false,
+              "site": "hospital universitario miguel servet",
+              "trials": 13
+            }
+          ],
+          "trials": 185
+        },
+        {
+          "links": [
+            {
+              "max_score": 0.939,
+              "n_links": 46,
+              "province": "Navarra",
+              "site_a": "clinica universidad de navarra",
+              "site_b": "clinica universitario de navarra"
+            },
+            {
+              "max_score": 0.9,
+              "n_links": 17,
+              "province": "Barcelona",
+              "site_a": "hospital clinic de barcelona",
+              "site_b": "hospital clinic i provincial"
+            },
+            {
+              "max_score": 0.881,
+              "n_links": 5,
+              "province": "Madrid",
+              "site_a": "hospital universitario 12 de octubre",
+              "site_b": "hospital universitario la paz"
+            }
+          ],
+          "mesh_id": "D009101",
+          "name": "Multiple Myeloma",
+          "rows": [
+            {
+              "located": 289,
+              "main_province": "Salamanca",
+              "municipalities": {
+                "Salamanca": 290
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 1,
+              "provinces": {
+                "Salamanca": 289
+              },
+              "several_provinces": false,
+              "site": "hospital universitario de salamanca",
+              "trials": 66
+            },
+            {
+              "located": 739,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Alacant/Alicante": 1,
+                "Barcelona": 1,
+                "Córdoba": 2,
+                "Madrid": 740
+              },
+              "outside": 1,
+              "outside_share": 0.001353,
+              "position": 2,
+              "provinces": {
+                "Barcelona": 1,
+                "Madrid": 738
+              },
+              "several_provinces": false,
+              "site": "hospital universitario 12 de octubre",
+              "trials": 47
+            },
+            {
+              "located": 245,
+              "main_province": "Barcelona",
+              "municipalities": {
+                "Badalona": 194,
+                "Barcelona": 45
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 3,
+              "provinces": {
+                "Barcelona": 245
+              },
+              "several_provinces": false,
+              "site": "hospital universitario germans trias i pujol",
+              "trials": 35
+            },
+            {
+              "located": 379,
+              "main_province": "Barcelona",
+              "municipalities": {
+                "Badalona": 2,
+                "Barcelona": 377
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 4,
+              "provinces": {
+                "Barcelona": 379
+              },
+              "several_provinces": false,
+              "site": "hospital clinic de barcelona",
+              "trials": 30
+            },
+            {
+              "located": 274,
+              "main_province": "Navarra",
+              "municipalities": {
+                "Madrid": 94,
+                "Pamplona/Iruña": 179
+              },
+              "outside": 94,
+              "outside_share": 0.343066,
+              "position": 5,
+              "provinces": {
+                "Madrid": 94,
+                "Navarra": 180
+              },
+              "several_provinces": true,
+              "site": "clinica universidad de navarra",
+              "trials": 29
+            },
+            {
+              "located": 478,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Madrid": 476,
+                "Valdemoro": 1
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 6,
+              "provinces": {
+                "Madrid": 478
+              },
+              "several_provinces": false,
+              "site": "hospital universitario la paz",
+              "trials": 28
+            },
+            {
+              "located": 163,
+              "main_province": "Navarra",
+              "municipalities": {
+                "Madrid": 24,
+                "Pamplona/Iruña": 138
+              },
+              "outside": 24,
+              "outside_share": 0.147239,
+              "position": 7,
+              "provinces": {
+                "Madrid": 24,
+                "Navarra": 139
+              },
+              "several_provinces": true,
+              "site": "clinica universitario de navarra",
+              "trials": 26
+            },
+            {
+              "located": 512,
+              "main_province": "Sevilla",
+              "municipalities": {
+                "Barcelona": 1,
+                "Madrid": 1,
+                "Málaga": 1,
+                "Salamanca": 1
+              },
+              "outside": 3,
+              "outside_share": 0.005859,
+              "position": 8,
+              "provinces": {
+                "Barcelona": 1,
+                "Málaga": 1,
+                "Salamanca": 1,
+                "Sevilla": 509
+              },
+              "several_provinces": false,
+              "site": "hospital universitario virgen del rocio",
+              "trials": 25
+            },
+            {
+              "located": 1212,
+              "main_province": "Barcelona",
+              "municipalities": {
+                "Barcelona": 1197,
+                "Madrid": 2,
+                "Sant Andreu de la Barca": 13
+              },
+              "outside": 1,
+              "outside_share": 0.000825,
+              "position": 9,
+              "provinces": {
+                "Barcelona": 1211,
+                "Madrid": 1
+              },
+              "several_provinces": false,
+              "site": "hospital universitario vall d'hebron",
+              "trials": 24
+            },
+            {
+              "located": 548,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Madrid": 548,
+                "Pozuelo de Alarcón": 1
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 10,
+              "provinces": {
+                "Madrid": 548
+              },
+              "several_provinces": false,
+              "site": "hospital universitario ramon y cajal",
+              "trials": 22
+            },
+            {
+              "located": 204,
+              "main_province": "Cantabria",
+              "municipalities": {
+                "Santander": 202
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 11,
+              "provinces": {
+                "Cantabria": 204
+              },
+              "several_provinces": false,
+              "site": "hospital universitario marques de valdecilla",
+              "trials": 21
+            },
+            {
+              "located": 209,
+              "main_province": "Barcelona",
+              "municipalities": {
+                "Barcelona": 208,
+                "Madrid": 1
+              },
+              "outside": 1,
+              "outside_share": 0.004785,
+              "position": 12,
+              "provinces": {
+                "Barcelona": 208,
+                "Madrid": 1
+              },
+              "several_provinces": false,
+              "site": "hospital clinic i provincial",
+              "trials": 18
+            },
+            {
+              "located": 459,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Madrid": 460
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 13,
+              "provinces": {
+                "Madrid": 459
+              },
+              "several_provinces": false,
+              "site": "hospital general universitario gregorio maranon",
+              "trials": 18
+            },
+            {
+              "located": 88,
+              "main_province": "Murcia",
+              "municipalities": {
+                "Murcia": 87,
+                "Pamplona/Iruña": 1
+              },
+              "outside": 1,
+              "outside_share": 0.011364,
+              "position": 14,
+              "provinces": {
+                "Murcia": 87,
+                "Navarra": 1
+              },
+              "several_provinces": false,
+              "site": "hospital general universitario j.m morales meseguer",
+              "trials": 17
+            },
+            {
+              "located": 381,
+              "main_province": "Barcelona",
+              "municipalities": {
+                "Barcelona": 381
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 15,
+              "provinces": {
+                "Barcelona": 381
+              },
+              "several_provinces": false,
+              "site": "hospital santa creu i sant pau",
+              "trials": 15
+            }
+          ],
+          "trials": 181
+        }
+      ],
+      "system": "Version 2 as registered: its classifier, normalization v2, key C2 and version 2's campus dictionary, on version 3's extract",
+      "vall_d_hebron": {
+        "links": [],
+        "rows": [
+          {
+            "names": 27,
+            "positions": {
+              "Breast Neoplasms": 1,
+              "Carcinoma, Non-Small-Cell Lung": 1,
+              "Colorectal Neoplasms": 1,
+              "Melanoma": 1,
+              "Multiple Myeloma": 9
+            },
+            "site": "hospital universitario vall d'hebron"
+          }
+        ]
+      },
+      "variants_order": "max_score"
+    },
+    "v3": {
+      "counts": {
+        "drawn_names_not_shown": 0,
+        "rows": 75,
+        "several_provinces": 0,
+        "withheld": 0
+      },
+      "indications": [
+        {
+          "links": [
+            {
+              "max_score": 0.882,
+              "n_links": 4,
+              "province": "Madrid",
+              "site_a": "hospital universitario fundacion jimenez diaz",
+              "site_b": "hospital universitario hm sanchinarro"
+            },
+            {
+              "max_score": 0.94,
+              "n_links": 2,
+              "province": "Valencia/València",
+              "site_a": "hospital clinico universitario de valencia",
+              "site_b": "hospital universitario y politecnico la fe"
+            }
+          ],
+          "mesh_id": "D002289",
+          "name": "Carcinoma, Non-Small-Cell Lung",
+          "rows": [
+            {
+              "located": 1239,
+              "main_province": "Barcelona",
+              "municipalities": {
+                "Barcelona": 1224,
+                "Madrid": 1,
+                "Sant Andreu de la Barca": 13
+              },
+              "outside": 1,
+              "outside_share": 0.000807,
+              "position": 1,
+              "provinces": {
+                "Barcelona": 1238,
+                "Madrid": 1
+              },
+              "several_provinces": false,
+              "site": "hospital universitario vall d hebron",
+              "trials": 176
+            },
+            {
+              "located": 1032,
+              "main_province": "Barcelona",
+              "municipalities": {
+                "Badalona": 373,
+                "Barcelona": 348,
+                "Córdoba": 1,
+                "Girona": 4,
+                "Hospitalet de Llobregat, L'": 274,
+                "Madrid": 1,
+                "Mataró": 1,
+                "Sabadell": 1
+              },
+              "outside": 6,
+              "outside_share": 0.005814,
+              "position": 2,
+              "provinces": {
+                "Barcelona": 1026,
+                "Córdoba": 1,
+                "Girona": 4,
+                "Madrid": 1
+              },
+              "several_provinces": false,
+              "site": "hospital duran i reynals",
+              "trials": 99
+            },
+            {
+              "located": 751,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Alacant/Alicante": 1,
+                "Barcelona": 1,
+                "Córdoba": 2,
+                "Madrid": 752
+              },
+              "outside": 1,
+              "outside_share": 0.001332,
+              "position": 3,
+              "provinces": {
+                "Barcelona": 1,
+                "Madrid": 750
+              },
+              "several_provinces": false,
+              "site": "hospital universitario 12 de octubre",
+              "trials": 98
+            },
+            {
+              "located": 436,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Alcorcón": 2,
+                "Barcelona": 1,
+                "Madrid": 432,
+                "Pamplona/Iruña": 1
+              },
+              "outside": 2,
+              "outside_share": 0.004587,
+              "position": 4,
+              "provinces": {
+                "Barcelona": 1,
+                "Madrid": 434,
+                "Navarra": 1
+              },
+              "several_provinces": false,
+              "site": "hospital universitario fundacion jimenez diaz",
+              "trials": 83
+            },
+            {
+              "located": 526,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Boadilla del Monte": 1,
+                "Madrid": 524
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 5,
+              "provinces": {
+                "Madrid": 526
+              },
+              "several_provinces": false,
+              "site": "hospital universitario hm sanchinarro",
+              "trials": 77
+            },
+            {
+              "located": 222,
+              "main_province": "Málaga",
+              "municipalities": {
+                "Málaga": 220,
+                "Rincón de la Victoria": 2
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 6,
+              "provinces": {
+                "Málaga": 222
+              },
+              "several_provinces": false,
+              "site": "hospital regional universitario de malaga",
+              "trials": 62
+            },
+            {
+              "located": 568,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Alcorcón": 46,
+                "Madrid": 520
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 7,
+              "provinces": {
+                "Madrid": 568
+              },
+              "several_provinces": false,
+              "site": "hospital universitario la paz",
+              "trials": 61
+            },
+            {
+              "located": 383,
+              "main_province": "Valencia/València",
+              "municipalities": {
+                "València": 382
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 8,
+              "provinces": {
+                "Valencia/València": 383
+              },
+              "several_provinces": false,
+              "site": "hospital universitario y politecnico la fe",
+              "trials": 60
+            },
+            {
+              "located": 244,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Madrid": 84,
+                "Majadahonda": 156
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 9,
+              "provinces": {
+                "Madrid": 244
+              },
+              "several_provinces": false,
+              "site": "hospital universitario puerta de hierro",
+              "trials": 56
+            },
+            {
+              "located": 654,
+              "main_province": "Barcelona",
+              "municipalities": {
+                "Badalona": 2,
+                "Barcelona": 650,
+                "Madrid": 1,
+                "València": 1
+              },
+              "outside": 2,
+              "outside_share": 0.003058,
+              "position": 10,
+              "provinces": {
+                "Barcelona": 652,
+                "Madrid": 1,
+                "Valencia/València": 1
+              },
+              "several_provinces": false,
+              "site": "hospital clinic de barcelona",
+              "trials": 55
+            },
+            {
+              "located": 527,
+              "main_province": "Sevilla",
+              "municipalities": {
+                "Barcelona": 1,
+                "Madrid": 1,
+                "Málaga": 1,
+                "Salamanca": 1
+              },
+              "outside": 3,
+              "outside_share": 0.005693,
+              "position": 11,
+              "provinces": {
+                "Barcelona": 1,
+                "Málaga": 1,
+                "Salamanca": 1,
+                "Sevilla": 524
+              },
+              "several_provinces": false,
+              "site": "hospital universitario virgen del rocio",
+              "trials": 55
+            },
+            {
+              "located": 458,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Madrid": 459
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 12,
+              "provinces": {
+                "Madrid": 458
+              },
+              "several_provinces": false,
+              "site": "hospital general universitario gregorio maranon",
+              "trials": 54
+            },
+            {
+              "located": 564,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Madrid": 564,
+                "Pozuelo de Alarcón": 1
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 13,
+              "provinces": {
+                "Madrid": 564
+              },
+              "several_provinces": false,
+              "site": "hospital universitario ramon y cajal",
+              "trials": 53
+            },
+            {
+              "located": 381,
+              "main_province": "Barcelona",
+              "municipalities": {
+                "Barcelona": 379,
+                "Tarragona": 2
+              },
+              "outside": 2,
+              "outside_share": 0.005249,
+              "position": 14,
+              "provinces": {
+                "Barcelona": 379,
+                "Tarragona": 2
+              },
+              "several_provinces": false,
+              "site": "hospital santa creu i sant pau",
+              "trials": 51
+            },
+            {
+              "located": 392,
+              "main_province": "Valencia/València",
+              "municipalities": {
+                "Barcelona": 1,
+                "Girona": 1,
+                "Madrid": 1,
+                "València": 390
+              },
+              "outside": 2,
+              "outside_share": 0.005102,
+              "position": 15,
+              "provinces": {
+                "Girona": 1,
+                "Madrid": 1,
+                "Valencia/València": 390
+              },
+              "several_provinces": false,
+              "site": "hospital clinico universitario de valencia",
+              "trials": 48
+            }
+          ],
+          "trials": 462
+        },
+        {
+          "links": [],
+          "mesh_id": "D001943",
+          "name": "Breast Neoplasms",
+          "rows": [
+            {
+              "located": 1239,
+              "main_province": "Barcelona",
+              "municipalities": {
+                "Barcelona": 1224,
+                "Madrid": 1,
+                "Sant Andreu de la Barca": 13
+              },
+              "outside": 1,
+              "outside_share": 0.000807,
+              "position": 1,
+              "provinces": {
+                "Barcelona": 1238,
+                "Madrid": 1
+              },
+              "several_provinces": false,
+              "site": "hospital universitario vall d hebron",
+              "trials": 166
+            },
+            {
+              "located": 564,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Madrid": 564,
+                "Pozuelo de Alarcón": 1
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 2,
+              "provinces": {
+                "Madrid": 564
+              },
+              "several_provinces": false,
+              "site": "hospital universitario ramon y cajal",
+              "trials": 104
+            },
+            {
+              "located": 392,
+              "main_province": "Valencia/València",
+              "municipalities": {
+                "Barcelona": 1,
+                "Girona": 1,
+                "Madrid": 1,
+                "València": 390
+              },
+              "outside": 2,
+              "outside_share": 0.005102,
+              "position": 3,
+              "provinces": {
+                "Girona": 1,
+                "Madrid": 1,
+                "Valencia/València": 390
+              },
+              "several_provinces": false,
+              "site": "hospital clinico universitario de valencia",
+              "trials": 102
+            },
+            {
+              "located": 1032,
+              "main_province": "Barcelona",
+              "municipalities": {
+                "Badalona": 373,
+                "Barcelona": 348,
+                "Córdoba": 1,
+                "Girona": 4,
+                "Hospitalet de Llobregat, L'": 274,
+                "Madrid": 1,
+                "Mataró": 1,
+                "Sabadell": 1
+              },
+              "outside": 6,
+              "outside_share": 0.005814,
+              "position": 4,
+              "provinces": {
+                "Barcelona": 1026,
+                "Córdoba": 1,
+                "Girona": 4,
+                "Madrid": 1
+              },
+              "several_provinces": false,
+              "site": "hospital duran i reynals",
+              "trials": 100
+            },
+            {
+              "located": 526,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Boadilla del Monte": 1,
+                "Madrid": 524
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 5,
+              "provinces": {
+                "Madrid": 526
+              },
+              "several_provinces": false,
+              "site": "hospital universitario hm sanchinarro",
+              "trials": 98
+            },
+            {
+              "located": 527,
+              "main_province": "Sevilla",
+              "municipalities": {
+                "Barcelona": 1,
+                "Madrid": 1,
+                "Málaga": 1,
+                "Salamanca": 1
+              },
+              "outside": 3,
+              "outside_share": 0.005693,
+              "position": 6,
+              "provinces": {
+                "Barcelona": 1,
+                "Málaga": 1,
+                "Salamanca": 1,
+                "Sevilla": 524
+              },
+              "several_provinces": false,
+              "site": "hospital universitario virgen del rocio",
+              "trials": 94
+            },
+            {
+              "located": 654,
+              "main_province": "Barcelona",
+              "municipalities": {
+                "Badalona": 2,
+                "Barcelona": 650,
+                "Madrid": 1,
+                "València": 1
+              },
+              "outside": 2,
+              "outside_share": 0.003058,
+              "position": 7,
+              "provinces": {
+                "Barcelona": 652,
+                "Madrid": 1,
+                "Valencia/València": 1
+              },
+              "several_provinces": false,
+              "site": "hospital clinic de barcelona",
+              "trials": 91
+            },
+            {
+              "located": 751,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Alacant/Alicante": 1,
+                "Barcelona": 1,
+                "Córdoba": 2,
+                "Madrid": 752
+              },
+              "outside": 1,
+              "outside_share": 0.001332,
+              "position": 8,
+              "provinces": {
+                "Barcelona": 1,
+                "Madrid": 750
+              },
+              "several_provinces": false,
+              "site": "hospital universitario 12 de octubre",
+              "trials": 87
+            },
+            {
+              "located": 458,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Madrid": 459
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 9,
+              "provinces": {
+                "Madrid": 458
+              },
+              "several_provinces": false,
+              "site": "hospital general universitario gregorio maranon",
+              "trials": 80
+            },
+            {
+              "located": 298,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Madrid": 298,
+                "Madroñera": 1
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 10,
+              "provinces": {
+                "Madrid": 298
+              },
+              "several_provinces": false,
+              "site": "hospital clinico san carlos",
+              "trials": 76
+            },
+            {
+              "located": 114,
+              "main_province": "Lleida",
+              "municipalities": {
+                "Lleida": 114
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 11,
+              "provinces": {
+                "Lleida": 114
+              },
+              "several_provinces": false,
+              "site": "hospital universitario arnau de vilanova de lleida",
+              "trials": 71
+            },
+            {
+              "located": 280,
+              "main_province": "Barcelona",
+              "municipalities": {
+                "Barcelona": 276,
+                "Cádiz": 2,
+                "Pamplona/Iruña": 1,
+                "Plasencia": 1
+              },
+              "outside": 4,
+              "outside_share": 0.014286,
+              "position": 12,
+              "provinces": {
+                "Barcelona": 276,
+                "Cáceres": 1,
+                "Cádiz": 2,
+                "Navarra": 1
+              },
+              "several_provinces": false,
+              "site": "hospital del mar",
+              "trials": 59
+            },
+            {
+              "located": 239,
+              "main_province": "Málaga",
+              "municipalities": {
+                "Málaga": 241
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 13,
+              "provinces": {
+                "Málaga": 239
+              },
+              "several_provinces": false,
+              "site": "hospital universitario virgen de la victoria",
+              "trials": 59
+            },
+            {
+              "located": 208,
+              "main_province": "Sevilla",
+              "municipalities": {},
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 14,
+              "provinces": {
+                "Sevilla": 208
+              },
+              "several_provinces": false,
+              "site": "hospital universitario virgen macarena",
+              "trials": 59
+            },
+            {
+              "located": 241,
+              "main_province": "Valencia/València",
+              "municipalities": {
+                "Ciudad Real": 1,
+                "Donostia/San Sebastián": 2,
+                "Elx/Elche": 1,
+                "Madrid": 1,
+                "Medina del Campo": 1,
+                "Málaga": 1,
+                "Requena": 1,
+                "Segovia": 1,
+                "València": 233
+              },
+              "outside": 8,
+              "outside_share": 0.033195,
+              "position": 15,
+              "provinces": {
+                "Alicante/Alacant": 1,
+                "Ciudad Real": 1,
+                "Gipuzkoa": 2,
+                "Madrid": 1,
+                "Málaga": 1,
+                "Segovia": 1,
+                "Valencia/València": 233,
+                "Valladolid": 1
+              },
+              "several_provinces": false,
+              "site": "instituto valenciano de oncologia",
+              "trials": 57
+            }
+          ],
+          "trials": 512
+        },
+        {
+          "links": [
+            {
+              "max_score": 0.882,
+              "n_links": 4,
+              "province": "Madrid",
+              "site_a": "hospital universitario fundacion jimenez diaz",
+              "site_b": "hospital universitario hm sanchinarro"
+            }
+          ],
+          "mesh_id": "D015179",
+          "name": "Colorectal Neoplasms",
+          "rows": [
+            {
+              "located": 1239,
+              "main_province": "Barcelona",
+              "municipalities": {
+                "Barcelona": 1224,
+                "Madrid": 1,
+                "Sant Andreu de la Barca": 13
+              },
+              "outside": 1,
+              "outside_share": 0.000807,
+              "position": 1,
+              "provinces": {
+                "Barcelona": 1238,
+                "Madrid": 1
+              },
+              "several_provinces": false,
+              "site": "hospital universitario vall d hebron",
+              "trials": 105
+            },
+            {
+              "located": 526,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Boadilla del Monte": 1,
+                "Madrid": 524
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 2,
+              "provinces": {
+                "Madrid": 526
+              },
+              "several_provinces": false,
+              "site": "hospital universitario hm sanchinarro",
+              "trials": 57
+            },
+            {
+              "located": 751,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Alacant/Alicante": 1,
+                "Barcelona": 1,
+                "Córdoba": 2,
+                "Madrid": 752
+              },
+              "outside": 1,
+              "outside_share": 0.001332,
+              "position": 3,
+              "provinces": {
+                "Barcelona": 1,
+                "Madrid": 750
+              },
+              "several_provinces": false,
+              "site": "hospital universitario 12 de octubre",
+              "trials": 49
+            },
+            {
+              "located": 1032,
+              "main_province": "Barcelona",
+              "municipalities": {
+                "Badalona": 373,
+                "Barcelona": 348,
+                "Córdoba": 1,
+                "Girona": 4,
+                "Hospitalet de Llobregat, L'": 274,
+                "Madrid": 1,
+                "Mataró": 1,
+                "Sabadell": 1
+              },
+              "outside": 6,
+              "outside_share": 0.005814,
+              "position": 4,
+              "provinces": {
+                "Barcelona": 1026,
+                "Córdoba": 1,
+                "Girona": 4,
+                "Madrid": 1
+              },
+              "several_provinces": false,
+              "site": "hospital duran i reynals",
+              "trials": 47
+            },
+            {
+              "located": 654,
+              "main_province": "Barcelona",
+              "municipalities": {
+                "Badalona": 2,
+                "Barcelona": 650,
+                "Madrid": 1,
+                "València": 1
+              },
+              "outside": 2,
+              "outside_share": 0.003058,
+              "position": 5,
+              "provinces": {
+                "Barcelona": 652,
+                "Madrid": 1,
+                "Valencia/València": 1
+              },
+              "several_provinces": false,
+              "site": "hospital clinic de barcelona",
+              "trials": 42
+            },
+            {
+              "located": 564,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Madrid": 564,
+                "Pozuelo de Alarcón": 1
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 6,
+              "provinces": {
+                "Madrid": 564
+              },
+              "several_provinces": false,
+              "site": "hospital universitario ramon y cajal",
+              "trials": 38
+            },
+            {
+              "located": 458,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Madrid": 459
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 7,
+              "provinces": {
+                "Madrid": 458
+              },
+              "several_provinces": false,
+              "site": "hospital general universitario gregorio maranon",
+              "trials": 37
+            },
+            {
+              "located": 568,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Alcorcón": 46,
+                "Madrid": 520
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 8,
+              "provinces": {
+                "Madrid": 568
+              },
+              "several_provinces": false,
+              "site": "hospital universitario la paz",
+              "trials": 35
+            },
+            {
+              "located": 519,
+              "main_province": "Navarra",
+              "municipalities": {
+                "Córdoba": 1,
+                "Madrid": 11,
+                "Pamplona/Iruña": 490
+              },
+              "outside": 12,
+              "outside_share": 0.023121,
+              "position": 9,
+              "provinces": {
+                "Córdoba": 1,
+                "Madrid": 11,
+                "Navarra": 507
+              },
+              "several_provinces": false,
+              "site": "clinica universidad de navarra - pamplona",
+              "trials": 34
+            },
+            {
+              "located": 527,
+              "main_province": "Sevilla",
+              "municipalities": {
+                "Barcelona": 1,
+                "Madrid": 1,
+                "Málaga": 1,
+                "Salamanca": 1
+              },
+              "outside": 3,
+              "outside_share": 0.005693,
+              "position": 10,
+              "provinces": {
+                "Barcelona": 1,
+                "Málaga": 1,
+                "Salamanca": 1,
+                "Sevilla": 524
+              },
+              "several_provinces": false,
+              "site": "hospital universitario virgen del rocio",
+              "trials": 33
+            },
+            {
+              "located": 392,
+              "main_province": "Valencia/València",
+              "municipalities": {
+                "Barcelona": 1,
+                "Girona": 1,
+                "Madrid": 1,
+                "València": 390
+              },
+              "outside": 2,
+              "outside_share": 0.005102,
+              "position": 11,
+              "provinces": {
+                "Girona": 1,
+                "Madrid": 1,
+                "Valencia/València": 390
+              },
+              "several_provinces": false,
+              "site": "hospital clinico universitario de valencia",
+              "trials": 31
+            },
+            {
+              "located": 436,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Alcorcón": 2,
+                "Barcelona": 1,
+                "Madrid": 432,
+                "Pamplona/Iruña": 1
+              },
+              "outside": 2,
+              "outside_share": 0.004587,
+              "position": 12,
+              "provinces": {
+                "Barcelona": 1,
+                "Madrid": 434,
+                "Navarra": 1
+              },
+              "several_provinces": false,
+              "site": "hospital universitario fundacion jimenez diaz",
+              "trials": 28
+            },
+            {
+              "located": 160,
+              "main_province": "Barcelona",
+              "municipalities": {
+                "Barcelona": 17,
+                "Marbella": 1,
+                "Sabadell": 138
+              },
+              "outside": 1,
+              "outside_share": 0.00625,
+              "position": 13,
+              "provinces": {
+                "Barcelona": 159,
+                "Málaga": 1
+              },
+              "several_provinces": false,
+              "site": "corporacio sanitaria parc tauli",
+              "trials": 25
+            },
+            {
+              "located": 280,
+              "main_province": "Barcelona",
+              "municipalities": {
+                "Barcelona": 276,
+                "Cádiz": 2,
+                "Pamplona/Iruña": 1,
+                "Plasencia": 1
+              },
+              "outside": 4,
+              "outside_share": 0.014286,
+              "position": 14,
+              "provinces": {
+                "Barcelona": 276,
+                "Cáceres": 1,
+                "Cádiz": 2,
+                "Navarra": 1
+              },
+              "several_provinces": false,
+              "site": "hospital del mar",
+              "trials": 25
+            },
+            {
+              "located": 244,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Madrid": 84,
+                "Majadahonda": 156
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 15,
+              "provinces": {
+                "Madrid": 244
+              },
+              "several_provinces": false,
+              "site": "hospital universitario puerta de hierro",
+              "trials": 22
+            }
+          ],
+          "trials": 281
+        },
+        {
+          "links": [
+            {
+              "max_score": 0.985,
+              "n_links": 6,
+              "province": "Valencia/València",
+              "site_a": "hospital clinico universitario de valencia",
+              "site_b": "hospital general universitario de valencia"
+            },
+            {
+              "max_score": 0.882,
+              "n_links": 4,
+              "province": "Madrid",
+              "site_a": "hospital universitario fundacion jimenez diaz",
+              "site_b": "hospital universitario hm sanchinarro"
+            },
+            {
+              "max_score": 0.93,
+              "n_links": 3,
+              "province": "Valencia/València",
+              "site_a": "hospital general universitario de valencia",
+              "site_b": "instituto valenciano de oncologia"
+            }
+          ],
+          "mesh_id": "D008545",
+          "name": "Melanoma",
+          "rows": [
+            {
+              "located": 1239,
+              "main_province": "Barcelona",
+              "municipalities": {
+                "Barcelona": 1224,
+                "Madrid": 1,
+                "Sant Andreu de la Barca": 13
+              },
+              "outside": 1,
+              "outside_share": 0.000807,
+              "position": 1,
+              "provinces": {
+                "Barcelona": 1238,
+                "Madrid": 1
+              },
+              "several_provinces": false,
+              "site": "hospital universitario vall d hebron",
+              "trials": 65
+            },
+            {
+              "located": 654,
+              "main_province": "Barcelona",
+              "municipalities": {
+                "Badalona": 2,
+                "Barcelona": 650,
+                "Madrid": 1,
+                "València": 1
+              },
+              "outside": 2,
+              "outside_share": 0.003058,
+              "position": 2,
+              "provinces": {
+                "Barcelona": 652,
+                "Madrid": 1,
+                "Valencia/València": 1
+              },
+              "several_provinces": false,
+              "site": "hospital clinic de barcelona",
+              "trials": 44
+            },
+            {
+              "located": 1032,
+              "main_province": "Barcelona",
+              "municipalities": {
+                "Badalona": 373,
+                "Barcelona": 348,
+                "Córdoba": 1,
+                "Girona": 4,
+                "Hospitalet de Llobregat, L'": 274,
+                "Madrid": 1,
+                "Mataró": 1,
+                "Sabadell": 1
+              },
+              "outside": 6,
+              "outside_share": 0.005814,
+              "position": 3,
+              "provinces": {
+                "Barcelona": 1026,
+                "Córdoba": 1,
+                "Girona": 4,
+                "Madrid": 1
+              },
+              "several_provinces": false,
+              "site": "hospital duran i reynals",
+              "trials": 42
+            },
+            {
+              "located": 519,
+              "main_province": "Navarra",
+              "municipalities": {
+                "Córdoba": 1,
+                "Madrid": 11,
+                "Pamplona/Iruña": 490
+              },
+              "outside": 12,
+              "outside_share": 0.023121,
+              "position": 4,
+              "provinces": {
+                "Córdoba": 1,
+                "Madrid": 11,
+                "Navarra": 507
+              },
+              "several_provinces": false,
+              "site": "clinica universidad de navarra - pamplona",
+              "trials": 34
+            },
+            {
+              "located": 751,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Alacant/Alicante": 1,
+                "Barcelona": 1,
+                "Córdoba": 2,
+                "Madrid": 752
+              },
+              "outside": 1,
+              "outside_share": 0.001332,
+              "position": 5,
+              "provinces": {
+                "Barcelona": 1,
+                "Madrid": 750
+              },
+              "several_provinces": false,
+              "site": "hospital universitario 12 de octubre",
+              "trials": 34
+            },
+            {
+              "located": 208,
+              "main_province": "Sevilla",
+              "municipalities": {},
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 6,
+              "provinces": {
+                "Sevilla": 208
+              },
+              "several_provinces": false,
+              "site": "hospital universitario virgen macarena",
+              "trials": 34
+            },
+            {
+              "located": 526,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Boadilla del Monte": 1,
+                "Madrid": 524
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 7,
+              "provinces": {
+                "Madrid": 526
+              },
+              "several_provinces": false,
+              "site": "hospital universitario hm sanchinarro",
+              "trials": 33
+            },
+            {
+              "located": 137,
+              "main_province": "Valencia/València",
+              "municipalities": {
+                "Valencia de Alcántara": 1,
+                "València": 140
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 8,
+              "provinces": {
+                "Valencia/València": 137
+              },
+              "several_provinces": false,
+              "site": "hospital general universitario de valencia",
+              "trials": 29
+            },
+            {
+              "located": 458,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Madrid": 459
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 9,
+              "provinces": {
+                "Madrid": 458
+              },
+              "several_provinces": false,
+              "site": "hospital general universitario gregorio maranon",
+              "trials": 28
+            },
+            {
+              "located": 564,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Madrid": 564,
+                "Pozuelo de Alarcón": 1
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 10,
+              "provinces": {
+                "Madrid": 564
+              },
+              "several_provinces": false,
+              "site": "hospital universitario ramon y cajal",
+              "trials": 27
+            },
+            {
+              "located": 436,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Alcorcón": 2,
+                "Barcelona": 1,
+                "Madrid": 432,
+                "Pamplona/Iruña": 1
+              },
+              "outside": 2,
+              "outside_share": 0.004587,
+              "position": 11,
+              "provinces": {
+                "Barcelona": 1,
+                "Madrid": 434,
+                "Navarra": 1
+              },
+              "several_provinces": false,
+              "site": "hospital universitario fundacion jimenez diaz",
+              "trials": 22
+            },
+            {
+              "located": 568,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Alcorcón": 46,
+                "Madrid": 520
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 12,
+              "provinces": {
+                "Madrid": 568
+              },
+              "several_provinces": false,
+              "site": "hospital universitario la paz",
+              "trials": 19
+            },
+            {
+              "located": 222,
+              "main_province": "Málaga",
+              "municipalities": {
+                "Málaga": 220,
+                "Rincón de la Victoria": 2
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 13,
+              "provinces": {
+                "Málaga": 222
+              },
+              "several_provinces": false,
+              "site": "hospital regional universitario de malaga",
+              "trials": 17
+            },
+            {
+              "located": 392,
+              "main_province": "Valencia/València",
+              "municipalities": {
+                "Barcelona": 1,
+                "Girona": 1,
+                "Madrid": 1,
+                "València": 390
+              },
+              "outside": 2,
+              "outside_share": 0.005102,
+              "position": 14,
+              "provinces": {
+                "Girona": 1,
+                "Madrid": 1,
+                "Valencia/València": 390
+              },
+              "several_provinces": false,
+              "site": "hospital clinico universitario de valencia",
+              "trials": 15
+            },
+            {
+              "located": 241,
+              "main_province": "Valencia/València",
+              "municipalities": {
+                "Ciudad Real": 1,
+                "Donostia/San Sebastián": 2,
+                "Elx/Elche": 1,
+                "Madrid": 1,
+                "Medina del Campo": 1,
+                "Málaga": 1,
+                "Requena": 1,
+                "Segovia": 1,
+                "València": 233
+              },
+              "outside": 8,
+              "outside_share": 0.033195,
+              "position": 15,
+              "provinces": {
+                "Alicante/Alacant": 1,
+                "Ciudad Real": 1,
+                "Gipuzkoa": 2,
+                "Madrid": 1,
+                "Málaga": 1,
+                "Segovia": 1,
+                "Valencia/València": 233,
+                "Valladolid": 1
+              },
+              "several_provinces": false,
+              "site": "instituto valenciano de oncologia",
+              "trials": 14
+            }
+          ],
+          "trials": 185
+        },
+        {
+          "links": [],
+          "mesh_id": "D009101",
+          "name": "Multiple Myeloma",
+          "rows": [
+            {
+              "located": 311,
+              "main_province": "Salamanca",
+              "municipalities": {
+                "Salamanca": 312
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 1,
+              "provinces": {
+                "Salamanca": 311
+              },
+              "several_provinces": false,
+              "site": "hospital universitario de salamanca",
+              "trials": 71
+            },
+            {
+              "located": 1032,
+              "main_province": "Barcelona",
+              "municipalities": {
+                "Badalona": 373,
+                "Barcelona": 348,
+                "Córdoba": 1,
+                "Girona": 4,
+                "Hospitalet de Llobregat, L'": 274,
+                "Madrid": 1,
+                "Mataró": 1,
+                "Sabadell": 1
+              },
+              "outside": 6,
+              "outside_share": 0.005814,
+              "position": 2,
+              "provinces": {
+                "Barcelona": 1026,
+                "Córdoba": 1,
+                "Girona": 4,
+                "Madrid": 1
+              },
+              "several_provinces": false,
+              "site": "hospital duran i reynals",
+              "trials": 63
+            },
+            {
+              "located": 519,
+              "main_province": "Navarra",
+              "municipalities": {
+                "Córdoba": 1,
+                "Madrid": 11,
+                "Pamplona/Iruña": 490
+              },
+              "outside": 12,
+              "outside_share": 0.023121,
+              "position": 3,
+              "provinces": {
+                "Córdoba": 1,
+                "Madrid": 11,
+                "Navarra": 507
+              },
+              "several_provinces": false,
+              "site": "clinica universidad de navarra - pamplona",
+              "trials": 58
+            },
+            {
+              "located": 654,
+              "main_province": "Barcelona",
+              "municipalities": {
+                "Badalona": 2,
+                "Barcelona": 650,
+                "Madrid": 1,
+                "València": 1
+              },
+              "outside": 2,
+              "outside_share": 0.003058,
+              "position": 4,
+              "provinces": {
+                "Barcelona": 652,
+                "Madrid": 1,
+                "Valencia/València": 1
+              },
+              "several_provinces": false,
+              "site": "hospital clinic de barcelona",
+              "trials": 55
+            },
+            {
+              "located": 751,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Alacant/Alicante": 1,
+                "Barcelona": 1,
+                "Córdoba": 2,
+                "Madrid": 752
+              },
+              "outside": 1,
+              "outside_share": 0.001332,
+              "position": 5,
+              "provinces": {
+                "Barcelona": 1,
+                "Madrid": 750
+              },
+              "several_provinces": false,
+              "site": "hospital universitario 12 de octubre",
+              "trials": 49
+            },
+            {
+              "located": 383,
+              "main_province": "Valencia/València",
+              "municipalities": {
+                "València": 382
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 6,
+              "provinces": {
+                "Valencia/València": 383
+              },
+              "several_provinces": false,
+              "site": "hospital universitario y politecnico la fe",
+              "trials": 32
+            },
+            {
+              "located": 527,
+              "main_province": "Sevilla",
+              "municipalities": {
+                "Barcelona": 1,
+                "Madrid": 1,
+                "Málaga": 1,
+                "Salamanca": 1
+              },
+              "outside": 3,
+              "outside_share": 0.005693,
+              "position": 7,
+              "provinces": {
+                "Barcelona": 1,
+                "Málaga": 1,
+                "Salamanca": 1,
+                "Sevilla": 524
+              },
+              "several_provinces": false,
+              "site": "hospital universitario virgen del rocio",
+              "trials": 29
+            },
+            {
+              "located": 568,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Alcorcón": 46,
+                "Madrid": 520
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 8,
+              "provinces": {
+                "Madrid": 568
+              },
+              "several_provinces": false,
+              "site": "hospital universitario la paz",
+              "trials": 28
+            },
+            {
+              "located": 1239,
+              "main_province": "Barcelona",
+              "municipalities": {
+                "Barcelona": 1224,
+                "Madrid": 1,
+                "Sant Andreu de la Barca": 13
+              },
+              "outside": 1,
+              "outside_share": 0.000807,
+              "position": 9,
+              "provinces": {
+                "Barcelona": 1238,
+                "Madrid": 1
+              },
+              "several_provinces": false,
+              "site": "hospital universitario vall d hebron",
+              "trials": 23
+            },
+            {
+              "located": 208,
+              "main_province": "Cantabria",
+              "municipalities": {
+                "Santander": 206
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 10,
+              "provinces": {
+                "Cantabria": 208
+              },
+              "several_provinces": false,
+              "site": "hospital universitario marques de valdecilla",
+              "trials": 22
+            },
+            {
+              "located": 564,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Madrid": 564,
+                "Pozuelo de Alarcón": 1
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 11,
+              "provinces": {
+                "Madrid": 564
+              },
+              "several_provinces": false,
+              "site": "hospital universitario ramon y cajal",
+              "trials": 22
+            },
+            {
+              "located": 458,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Madrid": 459
+              },
+              "outside": 0,
+              "outside_share": 0.0,
+              "position": 12,
+              "provinces": {
+                "Madrid": 458
+              },
+              "several_provinces": false,
+              "site": "hospital general universitario gregorio maranon",
+              "trials": 19
+            },
+            {
+              "located": 180,
+              "main_province": "Coruña, A",
+              "municipalities": {
+                "Coruña, A": 4,
+                "Santiago de Compostela": 172,
+                "València": 1
+              },
+              "outside": 1,
+              "outside_share": 0.005556,
+              "position": 13,
+              "provinces": {
+                "Coruña, A": 179,
+                "Valencia/València": 1
+              },
+              "several_provinces": false,
+              "site": "complejo hospitalario universitario de santiago",
+              "trials": 17
+            },
+            {
+              "located": 436,
+              "main_province": "Madrid",
+              "municipalities": {
+                "Alcorcón": 2,
+                "Barcelona": 1,
+                "Madrid": 432,
+                "Pamplona/Iruña": 1
+              },
+              "outside": 2,
+              "outside_share": 0.004587,
+              "position": 14,
+              "provinces": {
+                "Barcelona": 1,
+                "Madrid": 434,
+                "Navarra": 1
+              },
+              "several_provinces": false,
+              "site": "hospital universitario fundacion jimenez diaz",
+              "trials": 16
+            },
+            {
+              "located": 381,
+              "main_province": "Barcelona",
+              "municipalities": {
+                "Barcelona": 379,
+                "Tarragona": 2
+              },
+              "outside": 2,
+              "outside_share": 0.005249,
+              "position": 15,
+              "provinces": {
+                "Barcelona": 379,
+                "Tarragona": 2
+              },
+              "several_provinces": false,
+              "site": "hospital santa creu i sant pau",
+              "trials": 13
+            }
+          ],
+          "trials": 181
+        }
+      ],
+      "system": "Version 3 as chosen in phase 320 (normalization v3 + classifier v3 + V1 + C3 k=10), with registry version 3's classifier and version 3's campus rules",
+      "vall_d_hebron": {
+        "links": [
+          {
+            "linked": false,
+            "n_links": 0,
+            "position_in_a": null,
+            "position_in_b": null,
+            "site_a": "hospital universitario vall d hebron",
+            "site_b": "hospital universitario vall dhebron"
+          },
+          {
+            "linked": false,
+            "n_links": 0,
+            "position_in_a": null,
+            "position_in_b": null,
+            "site_a": "hospital universitario vall d hebron",
+            "site_b": "hospital universitario vll d hebron"
+          },
+          {
+            "linked": false,
+            "n_links": 0,
+            "position_in_a": null,
+            "position_in_b": null,
+            "site_a": "hospital universitario vall dhebron",
+            "site_b": "hospital universitario vll d hebron"
+          }
+        ],
+        "rows": [
+          {
+            "names": 25,
+            "positions": {
+              "Breast Neoplasms": 1,
+              "Carcinoma, Non-Small-Cell Lung": 1,
+              "Colorectal Neoplasms": 1,
+              "Melanoma": 1,
+              "Multiple Myeloma": 9
+            },
+            "site": "hospital universitario vall d hebron"
+          },
+          {
+            "names": 1,
+            "positions": {
+              "Breast Neoplasms": null,
+              "Carcinoma, Non-Small-Cell Lung": null,
+              "Colorectal Neoplasms": null,
+              "Melanoma": null,
+              "Multiple Myeloma": null
+            },
+            "site": "hospital universitario vall dhebron"
+          },
+          {
+            "names": 1,
+            "positions": {
+              "Breast Neoplasms": null,
+              "Carcinoma, Non-Small-Cell Lung": null,
+              "Colorectal Neoplasms": null,
+              "Melanoma": null,
+              "Multiple Myeloma": null
+            },
+            "site": "hospital universitario vll d hebron"
+          }
+        ]
+      },
+      "variants_order": "n_links"
+    }
+  }
+}
