@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use SiteForge or its method, please cite it as below."
+type: software
+title: "SiteForge: Spanish sites with recorded participation in oncology trials, from ClinicalTrials.gov"
+abstract: >-
+  SiteForge extracts a cohort of interventional oncology trials with sites in Spain from the
+  public ClinicalTrials.gov registry, groups the registry's inconsistent facility names into
+  sites with a pair classifier trained on annotated names, and reports each site's recorded
+  participation in an indication with the NCT identifiers of the trials behind it.
+authors:
+  - family-names: "Naranjo Ramírez"
+    given-names: "David"
+repository-code: "https://github.com/dnarram/evolve-data-science-project"
+license: MIT
+version: "0.1.0"
+keywords:
+  - clinical trials
+  - ClinicalTrials.gov
+  - entity resolution
+  - record linkage
+  - site feasibility
+  - oncology
+identifiers:
+  - type: url
+    value: "https://github.com/dnarram/evolve-data-science-project/releases/tag/entrega-03"
+    description: "The frozen registry extract that the figures of versions 1 and 2 come from, with its checksums"
+references:
+  - type: database
+    title: "ClinicalTrials.gov"
+    authors:
+      - name: "U.S. National Library of Medicine"
+    url: "https://clinicaltrials.gov"
+    notes: >-
+      Used under the ClinicalTrials.gov Terms and Conditions
+      (https://clinicaltrials.gov/about-site/terms-conditions). Version 3's figures come from
+      the data as processed by ClinicalTrials.gov on 2026-12-15T10:00:05; those of versions 1
+      and 2, on 2026-12-09T10:00:05.

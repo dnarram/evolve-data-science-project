@@ -312,12 +312,14 @@ def test_every_figure_of_deliverable_3_is_in_a_committed_record(
     quoted = _numbers(document, thousands=thousands, decimal=decimal)
     figures = {n for n in quoted if "." in n or int(n) > 100}
     # The model card is a live document: it may also quote version 2's records (phase 119).
-    live = _live_figures() if document == MODEL_CARD else set()
+    live = _live_figures() | CITED_SOURCES if document == MODEL_CARD else set()
     assert figures - _record_figures() - live - RECORDED_ELSEWHERE == set()
 
 
 # Version 2's records: the choice of the site key, its post-evaluation analysis, and the
-# resolution under it. They are live, not frozen, until a deliverable quotes them.
+# resolution under it. Version 3's: its extract, its cohort, its provinces and campus rules,
+# its test sample and labels, the choice, the registry, the single evaluation and the head of
+# the lists (phase 335). They are live, not frozen, until a deliverable quotes them.
 RECORDS_LIVE = tuple(
     ROOT / path
     for path in (
@@ -326,8 +328,30 @@ RECORDS_LIVE = tuple(
         "data/manifests/resolution_bronze.json",
         "reports/drift.json",
         "reports/baseline_clustering.json",
+        "data/manifests/v3/bronze.json",
+        "data/manifests/v3/pipeline_sample.json",
+        "data/manifests/v3/resolution_sample.json",
+        "reports/v3/cohort.json",
+        "reports/v3/province.json",
+        "reports/v3/campus_rules.json",
+        "reports/test_v3_draw.json",
+        "reports/test_v3_labels.json",
+        "reports/test_v3_review.json",
+        "reports/version_3_selection.json",
+        "models/v3/registry.json",
+        "reports/er_evaluation_v3.json",
+        "reports/head_of_lists.json",
+        "data/manifests/v3/pipeline_bronze.json",
+        "data/manifests/v3/resolution_bronze.json",
+        "reports/v3/drift_baseline.json",
     )
 )
+# Numbers of the sources the live documents cite for the list's intended use (phase 335).
+CITED_SOURCES = {
+    "536",  # Regulation (EU) No 536/2014
+    "2014",  # the regulation's year
+    "3.7.1",  # the section of ICH E6(R3) on the selection of investigators
+}
 
 
 def _live_figures() -> set[str]:
@@ -605,7 +629,7 @@ def test_every_figure_of_the_final_document_is_in_a_committed_record(
     figures = {n for n in quoted if "." in n or int(n) > 100}
     # The rubric's score is derived, not recorded: the items met over those that apply.
     met, listed = _rubric_count()
-    assert figures - _figures_5() - {f"{10 * met / listed:.1f}"} == set()
+    assert figures - _figures_5() - CITED_SOURCES - {f"{10 * met / listed:.1f}"} == set()
 
 
 def test_the_final_document_quotes_the_effect_of_withdrawn_trials_as_recorded() -> None:
@@ -623,11 +647,12 @@ def test_the_final_document_quotes_the_effect_of_withdrawn_trials_as_recorded() 
 
 
 def test_the_final_document_declares_what_it_must() -> None:
-    # Phase 190: withdrawn trials and why; simulated traffic; the rule that chose the site
-    # key is not a pre-registration; no tests with users. And it says it is a draft.
+    # Phase 190: withdrawn trials and why; simulated traffic; the rule that chose version 2's
+    # site key is not a pre-registration; no tests with users. Phase 335: what the list is
+    # for, the fall in precision, where the test labels come from, why △ left, the merges
+    # within one province as an illustration, and an automated review, not a person's.
     text = SPANISH_5.read_text(encoding="utf-8")
     for statement in (
-        "> **Borrador.**",
         "Los ensayos retirados ya no cuentan como experiencia",
         "lee el estado que publica el registro, no el número de pacientes",
         "El tráfico es simulado",
@@ -636,12 +661,58 @@ def test_the_final_document_declares_what_it_must() -> None:
         "un análisis posterior a la evaluación y no una segunda evaluación",
         "No se ha probado con usuarios",
         "esperan la orden del autor",
-        "Una revisión independiente auditó el repositorio",
+        "Una revisión automatizada auditó el repositorio",
         "la rama principal no estaba protegida",
-        "Un solo anotador",
+        "No selecciona centros ni demuestra que un centro o sus investigadores sean idóneos",
+        "la precisión baja de 0,849 a 0,702",
+        "es entre anotadores automáticos, no entre personas",
+        "La marca △ ya no se muestra",
+        "*Una ilustración, no un resultado*",
+        "Las reglas de campus no mostraron efecto",
     ):
         assert statement in text, statement
-    assert "> **Draft.**" in ENGLISH_5.read_text(encoding="utf-8")
+    for document, draft in ((SPANISH_5, "Borrador"), (ENGLISH_5, "Draft")):
+        assert draft not in document.read_text(encoding="utf-8")
+
+
+def _prose(document: Path) -> str:
+    """Return a document's text with its quotation marks and line breaks read as one space."""
+    text = re.sub(r"^> ?", "", document.read_text(encoding="utf-8"), flags=re.MULTILINE)
+    return re.sub(r"\s+", " ", text)
+
+
+@pytest.mark.parametrize(
+    ("document", "language"),
+    [
+        (SPANISH_5, "es"),
+        (ENGLISH_5, "en"),
+        (ROOT / "README.md", "en"),
+        (MODEL_CARD, "en"),
+    ],
+    ids=["spanish", "english", "readme", "model_card"],
+)
+def test_version_3s_result_is_given_with_its_fixed_sentence(document: Path, language: str) -> None:
+    # ADR-021, point 5: the sentence written for the outcome, word for word, from the record.
+    record = json.loads((ROOT / "reports" / "er_evaluation_v3.json").read_text(encoding="utf-8"))
+    sentence = record["runs"][-1]["reading"][f"sentence_{language}"]
+    assert sentence in _prose(document)
+
+
+# Numbers the README quotes that no record holds, each with where it comes from.
+README_ELSEWHERE = CITED_SOURCES | {
+    "2012",  # the year of Getz (2012), the source of the share of sites that enrol no patient
+    "1.36",  # the image's size on disk in gigabytes, as docker image ls reported it (2026-12-17)
+}
+
+
+def test_every_figure_of_the_readme_is_in_a_committed_record(tmp_path: Path) -> None:
+    # Commands, versions and file names in code are not figures.
+    readme = ROOT / "README.md"
+    prose = tmp_path / readme.name
+    prose.write_text(_CODE.sub("", readme.read_text(encoding="utf-8")), encoding="utf-8")
+    quoted = _numbers(prose, thousands=",", decimal=".")
+    figures = {n for n in quoted if "." in n or int(n) > 100}
+    assert figures - _all_figures() - README_ELSEWHERE == set()
 
 
 def test_the_final_document_counts_the_rubric_as_the_checklist_does() -> None:
