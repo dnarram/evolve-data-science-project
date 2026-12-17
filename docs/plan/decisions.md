@@ -2454,3 +2454,13 @@ to correct them in a third version, evaluated on names that no version was built
 open, phase 320 fixes it before the run (`phase-320-version-3-choice.md`, amended 2026-12-17).
 This covers the development counts, folds and pooling, the vetoes, key C3, campus targets and
 signals, the pairs listed, point 5 on development data, and the registry.
+
+**Amended 2026-12-17 — where version 3's test labels come from** (phase 335; the domain review
+of 2026-12-17). The consequence above that version 3's test labels are the author's own, made
+without any proposal, no longer holds. ADR-006, amended after the draw, replaced it: the labels
+are an automated proposal. Two independent automated annotators, each blind to the other and
+to every output of versions 2 and 3, labelled the 375 names; a third settled the 16 they read
+differently; the author reviewed every label and kept all 375 ([`reports/test_v3_review.md`](../../reports/test_v3_review.md),
+[`reports/er_evaluation_v3.md`](../../reports/er_evaluation_v3.md)). Their agreement, 95.7 % with
+Cohen's kappa 0.96 on the kind of label, is agreement between automated annotators. The
+documents say so wherever they give the test labels.
