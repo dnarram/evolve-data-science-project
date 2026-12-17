@@ -1,0 +1,178 @@
+# Changelog
+
+Notable changes to SiteForge, newest first. Until version 1.0.0 the milestones are git tags,
+not package versions: each tag freezes the code, the records and the documents of its day.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); each `#NN` is
+the pull request that made the change.
+
+## [Unreleased]
+
+Version 3 of the system: the head of the lists corrected, and evaluated once on new names
+(ADR-021).
+
+### Added
+
+- Version 3's extract of the registry, pinned to its data timestamp of 2026-12-15, with a
+  broad search, three routes and three more fields (#91, #92).
+- Version 3's cohort: rules on the MeSH tree, a reviewed list of mis-indexed trials, and a
+  table of condition phrases for the trials the registry indexes with no MeSH term (#93).
+- The province of every facility row, from its postal code, the INE municipality register or
+  a short table, with a tie-break; the names two sites share, split by province (#94).
+- Campus rules bounded to a name, each with its official source, and their record (#95, #96).
+- A new test sample of 375 names never seen during design, drawn once (#97, #98). Its labels:
+  an automated proposal by two independent annotators and a third, reviewed by the author
+  (#99, #100, #101).
+- 36 candidate systems, measured out of fold on the 476 annotated names, and the choice by a
+  rule fixed in advance; registry version 3, champion of its own MLflow store (#102, #103).
+- Version 3's single evaluation on the new names, and the head of the lists of versions 2 and
+  3 as an illustration (#104, #105, #106, #107).
+- The application serves the version its configuration names; the image and Compose serve
+  version 3, and version 3's product is built on the full extract, with each site's
+  municipalities and registry names (#108, #109).
+- The measurement of key C2 fed by baseline B3 beside the trained model, decided before the
+  run, its record and its sentence in the documents (#83, #84, #88, #89).
+- The package's own page for the index, `PYPI.md`: a short description with absolute links,
+  checked by a test (#77).
+- The project's presentation, in Spanish, with speaker notes on every slide (#82).
+- `CHANGELOG.md`, `CITATION.cff` and `SECURITY.md`.
+
+### Changed
+
+- The README, the model card and the final project's summary describe version 3 as the
+  product, with its single evaluation and its limits; versions 1 and 2 stay as history.
+
+### Fixed
+
+- What a review of the service found, each with a test that failed before the fix (#85).
+- Compose mounts only the cohort's tables, and publication checks the application (#86).
+- The seen-names list reproduces after the draw (#101, #108).
+
+## [rehearsal-1] — 2026-12-15
+
+The application, its observability, the container and a rehearsed release. Package version
+0.1.0.
+
+### Added
+
+- The application, `siteforge serve`: Spanish pages and a JSON interface from one set of
+  views, served from a store checked against the committed manifests and the registry
+  snapshot; online scoring of a pair with `POST /api/pairs` (#65, ADR-019).
+- Structured JSON logs, a metric derived from them, the drift of the scores as a population
+  stability index, and its alert (#67, ADR-020). The drift baseline and the first drift
+  check, on an extract five days after the cohort (#68).
+- The Docker image and the Compose file. The build retrains the model and fails unless it is
+  the registered one; `scripts/prepare_cohort.py` takes the frozen extract to a cohort ready
+  to serve, in one checked command (#69).
+- Publication, prepared: the distribution name `siteforge-trials`, a test of what the
+  archives and the image hold, and a release workflow that runs only on a tag (#70). The
+  tag `rehearsal-1` published version 0.1.0 to TestPyPI, and the workflow installed it from
+  there and ran it.
+- `scripts/withdrawn_effect.py` and its record: what leaving withdrawn trials out changed in
+  the example indication (#71, #72).
+- A test that pins what the front-end document quotes and shows to the records of its tag
+  (#62).
+- The final project's short summary, in Spanish and in English (#73, #75).
+
+### Changed
+
+- Withdrawn trials no longer count as a site's experience (#64). The resolution and the
+  profile were recorded again without them (#66).
+
+### Fixed
+
+- What an audit of the repository against the MLOps rubric found (#74).
+
+## [entrega-04] — 2026-12-14
+
+Version 2 of the site key, and the design of the interface.
+
+### Added
+
+- Four candidate site keys, two signals of uncertainty (a possible mixture, possible
+  variants of one hospital) and the rule that chooses a key on the train side (#53). The
+  record: the product's site key is average linkage, C2 (#56).
+- The post-evaluation analysis of C2 on the test side already seen, in its own record, apart
+  from the evaluation (#54, #57).
+- The resolution and the experience profile under C2 (#58).
+- The views and page templates of the interface (#55), and a static mockup rendered from real
+  output (#59).
+- A test that pins what the machine-learning document quotes to the records of its tag
+  (#49).
+- The coursework document on front-end design and user experience, in Spanish and in English
+  (#60, #61).
+
+### Fixed
+
+- Name normalization reads "C.H.U." as one abbreviation (#52).
+- Gaps found by audits in the entity-resolution code (#50).
+
+## [entrega-03] — 2026-12-13
+
+The pair classifier: selected, trained, registered and evaluated once. The frozen registry
+extract the reported figures come from is attached to the
+[release](https://github.com/dnarram/evolve-data-science-project/releases/tag/entrega-03),
+with its attribution and checksums.
+
+### Added
+
+- Checks that training is ready, before any model is fitted on real pairs (#31).
+- Model selection on the train side, with calibration (#32).
+- MLflow tracking, a model registry with `champion` and `challenger` aliases, and a written
+  promotion rule (#33, ADR-017).
+- Batch inference with typed contracts, and the model's lifecycle as a CI smoke test (#34).
+- The evaluation's record, its verdict and its reproduction with `--verify` (#35).
+- Resolved sites and the experience profile (#36, ADR-009).
+- The figures and the narrated notebook of the pair classifier (#43).
+- The records: the campus dictionary (#38); the annotation of the middle and tail strata and
+  the second round of the split (#39); model selection, training and the registry (#40); the
+  single evaluation on the test side (#41); the resolved sites and the profile example (#42).
+- The coursework document on machine learning, in Spanish and in English (#44, #45).
+
+### Fixed
+
+- The campus dictionary is read with either separator (#37).
+- What an audit of the whole project found before the tag (#48).
+
+## [entrega-02] — 2026-12-10
+
+Data and preparation, and the entity-resolution toolkit.
+
+### Added
+
+- The project's scaffolding (#2); a CI quality gate, the licence and the contribution guide
+  (#3).
+- Extraction from the ClinicalTrials.gov API v2 into Bronze, pinned to the registry's data
+  timestamp, with a manifest and a committed sample of 25 trials (#5).
+- A data-quality report on the Bronze extract (#6); the registry's terms of use, and the
+  attribution of the data (#7).
+- Typed Silver tables with contracts, and the rule for sites masked by their sponsor (#10).
+- The annotation sample, its template and its guide (#11), and the split of the annotation by
+  site, in rounds (#14). The annotation of the frequent stratum and the first round of the
+  split (#26).
+- A frozen fixture of site-name pathologies (#12).
+- Deterministic name normalization, baseline B2 (#13).
+- Gold tables, labelled name pairs and the `siteforge pipeline` command (#15).
+- Candidate generation by blocking (#17), and name-similarity features with baseline B3
+  (#18).
+- The code of the pair classifier, trained and tracked on the train side only (#19); of the
+  clustering into sites, with a chain guard and a campus dictionary (#20); and of the
+  evaluation on the test side, with intervals from resampled sites (#21).
+- The coursework document on data and preparation, with the narrated notebook from Bronze to
+  Gold, in Spanish and in English (#16, #27).
+
+### Changed
+
+- The scope is one decision, measured by one metric; the plan is rebuilt around the pair
+  classifier (#8, ADR-013).
+
+### Fixed
+
+- The data flow's integrity gaps (#22); development sites are matched by normalized name
+  (#23); the evaluation's validity, before any model was trained (#25); seven inaccuracies
+  of the data document (#28).
+
+[Unreleased]: https://github.com/dnarram/evolve-data-science-project/compare/rehearsal-1...HEAD
+[rehearsal-1]: https://github.com/dnarram/evolve-data-science-project/compare/entrega-04...rehearsal-1
+[entrega-04]: https://github.com/dnarram/evolve-data-science-project/compare/entrega-03...entrega-04
+[entrega-03]: https://github.com/dnarram/evolve-data-science-project/compare/entrega-02...entrega-03
+[entrega-02]: https://github.com/dnarram/evolve-data-science-project/tree/entrega-02
