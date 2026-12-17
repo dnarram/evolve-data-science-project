@@ -28,7 +28,7 @@ tests/entity_resolution/*, tests/datasets/test_experience.py   (modify)
 
 ## Closed decisions
 
-- **Deliverable 3 does not move** (CLAUDE.md; ADR-007, amended 2026-12-13).
+- **Deliverable 3 does not move** (CONTRIBUTING.md; ADR-007, amended 2026-12-13).
   - Its records are copied byte for byte from the tag `entrega-03` into the three
     `entrega-03/` folders.
   - The tests pin each copy's SHA-256, and Deliverable 3's checks read the copies.
