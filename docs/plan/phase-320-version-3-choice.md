@@ -168,3 +168,15 @@ choice runs.
     Its versions 1 and 2 must equal `models/registry.json`'s.
   - Version 2's store, `mlflow.db`, is never written again. `scripts/promote_model.py` and
     `scripts/predict_pairs.py`, which read it, stay on version 2.
+
+## Run 2026-12-17 — the choice, recorded and reproduced
+
+- **The order.** The author ordered the run after this phase's code was merged.
+- **The record.** `scripts/select_version_3.py --record` wrote `reports/version_3_selection.json`
+  and `.md` once. A second run said "Reproduced", in about six minutes.
+- **The choice.** The rule chose normalization v3 + classifier v3 + V1 + C3 k=10. Its twin with
+  V2 led by 0.002 in F1; at an equal number of switches, ADR-021's order puts V1 first.
+- **The registry.** `scripts/register_version_3.py --record` trained the chosen classifier on
+  all development names and registered it as version 3, champion of version 3's own store. It
+  wrote `models/v3/registry.json`, and a second run reproduced it. Version 2's store was not
+  written.

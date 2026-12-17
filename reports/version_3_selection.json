@@ -1,0 +1,6394 @@
+{
+  "analyses": {
+    "old_test_side": {
+      "chosen": {
+        "all": {
+          "f1": 0.918877,
+          "pairs": 5762,
+          "positive": 693,
+          "precision": 1.0,
+          "recall": 0.849928
+        },
+        "head": {
+          "f1": 0.938318,
+          "pairs": 2298,
+          "positive": 284,
+          "precision": 1.0,
+          "recall": 0.883803
+        },
+        "mid": {
+          "f1": 0.849817,
+          "pairs": 1534,
+          "positive": 157,
+          "precision": 1.0,
+          "recall": 0.738854
+        },
+        "tail": {
+          "f1": 0.936709,
+          "pairs": 1930,
+          "positive": 252,
+          "precision": 1.0,
+          "recall": 0.880952
+        }
+      },
+      "recipe": {
+        "all": {
+          "f1": 0.62908,
+          "pairs": 5762,
+          "positive": 693,
+          "precision": 1.0,
+          "recall": 0.458874
+        },
+        "head": {
+          "f1": 0.675991,
+          "pairs": 2298,
+          "positive": 284,
+          "precision": 1.0,
+          "recall": 0.510563
+        },
+        "mid": {
+          "f1": 0.546296,
+          "pairs": 1534,
+          "positive": 157,
+          "precision": 1.0,
+          "recall": 0.375796
+        },
+        "tail": {
+          "f1": 0.622951,
+          "pairs": 1930,
+          "positive": 252,
+          "precision": 1.0,
+          "recall": 0.452381
+        }
+      },
+      "version_2": {
+        "all": {
+          "f1": 0.678742,
+          "pairs": 5762,
+          "positive": 693,
+          "precision": 1.0,
+          "recall": 0.513709
+        },
+        "head": {
+          "f1": 0.70615,
+          "pairs": 2298,
+          "positive": 284,
+          "precision": 1.0,
+          "recall": 0.545775
+        },
+        "mid": {
+          "f1": 0.552995,
+          "pairs": 1534,
+          "positive": 157,
+          "precision": 1.0,
+          "recall": 0.382166
+        },
+        "tail": {
+          "f1": 0.717557,
+          "pairs": 1930,
+          "positive": 252,
+          "precision": 1.0,
+          "recall": 0.559524
+        }
+      }
+    },
+    "without_campus_rules": {
+      "all": {
+        "f1": 0.923791,
+        "pairs": 15667,
+        "positive": 1391,
+        "precision": 1.0,
+        "recall": 0.858375
+      },
+      "head": {
+        "f1": 0.949799,
+        "pairs": 5864,
+        "positive": 523,
+        "precision": 1.0,
+        "recall": 0.904398
+      },
+      "mid": {
+        "f1": 0.907087,
+        "pairs": 4348,
+        "positive": 347,
+        "precision": 1.0,
+        "recall": 0.829971
+      },
+      "tail": {
+        "f1": 0.907757,
+        "pairs": 5455,
+        "positive": 521,
+        "precision": 1.0,
+        "recall": 0.831094
+      }
+    }
+  },
+  "changes": {
+    "better": [
+      {
+        "fold": 0,
+        "name_a": "\"Hospital Uni. Reina Sofía - Hospital Provincial Departamento de Oncología Médica\"",
+        "name_b": "Córdoba,H.Reina Sofía,Oncología",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "\"Hospital Uni. Reina Sofía - Hospital Provincial Departamento de Oncología Médica\"",
+        "name_b": "Hospital Reina Sofia",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "\"Hospital Uni. Reina Sofía - Hospital Provincial Departamento de Oncología Médica\"",
+        "name_b": "Hospital Universitario Reina Sofia",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "\"Hospital Uni. Reina Sofía - Hospital Provincial Departamento de Oncología Médica\"",
+        "name_b": "Hospital Universitario Reina Sofia; Servicio de Oncologia",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "\"Hospital Uni. Reina Sofía - Hospital Provincial Departamento de Oncología Médica\"",
+        "name_b": "Hospital Universitario Reina Sofía",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Centro Integral Oncologico Clara Campal",
+        "name_b": "Hospital Madrid Norte Sanchinarro",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Centro Integral Oncologico Clara Campal (CIOCC); Dirección Médica",
+        "name_b": "Hospital Madrid Norte Sanchinarro",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Centro Integral Oncológico Clara Campal",
+        "name_b": "Hospital Madrid Norte Sanchinarro",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Complejo Hospitalario Universitario A Coruna",
+        "name_b": "Complejo Hospitalario Universitario A Coruña (CHUAC, Materno Infantil), Oncología",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Complejo Hospitalario Universitario A Coruna",
+        "name_b": "Complexo Hospital Universitario A Coruña",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Complejo Hospitalario Universitario A Coruna",
+        "name_b": "Hosp Univ A Coruna",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Complejo Hospitalario Universitario A Coruna",
+        "name_b": "Hospital Universitario A Coruña",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Complejo Hospitalario Universitario A Coruna",
+        "name_b": "Hospital Universitario A Coruña - CHUAC /ID# 135108",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Complejo Hospitalario Universitario A Coruna, Hospital \"Teresa Herrera,\" Site #554",
+        "name_b": "Complejo Hospitalario Universitario A Coruña (CHUAC, Materno Infantil), Oncología",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Complejo Hospitalario Universitario A Coruna, Hospital \"Teresa Herrera,\" Site #554",
+        "name_b": "Complexo Hospital Universitario A Coruña",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Complejo Hospitalario Universitario A Coruna, Hospital \"Teresa Herrera,\" Site #554",
+        "name_b": "Hosp Univ A Coruna",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Complejo Hospitalario Universitario A Coruna, Hospital \"Teresa Herrera,\" Site #554",
+        "name_b": "Hospital Universitario A Coruña",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Complejo Hospitalario Universitario A Coruna, Hospital \"Teresa Herrera,\" Site #554",
+        "name_b": "Hospital Universitario A Coruña - CHUAC /ID# 135108",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Complejo Hospitalario Universitario A Coruña",
+        "name_b": "Complejo Hospitalario Universitario A Coruña (CHUAC, Materno Infantil), Oncología",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Complejo Hospitalario Universitario A Coruña",
+        "name_b": "Complexo Hospital Universitario A Coruña",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Complejo Hospitalario Universitario A Coruña",
+        "name_b": "Hosp Univ A Coruna",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Complejo Hospitalario Universitario A Coruña",
+        "name_b": "Hospital Universitario A Coruña",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Complejo Hospitalario Universitario A Coruña",
+        "name_b": "Hospital Universitario A Coruña - CHUAC /ID# 135108",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Complejo Hospitalario Universitario A Coruña (CHUAC)",
+        "name_b": "Complejo Hospitalario Universitario A Coruña (CHUAC, Materno Infantil), Oncología",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Complejo Hospitalario Universitario A Coruña (CHUAC)",
+        "name_b": "Complexo Hospital Universitario A Coruña",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Complejo Hospitalario Universitario A Coruña (CHUAC)",
+        "name_b": "Hosp Univ A Coruna",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Complejo Hospitalario Universitario A Coruña (CHUAC)",
+        "name_b": "Hospital Universitario A Coruña",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Complejo Hospitalario Universitario A Coruña (CHUAC)",
+        "name_b": "Hospital Universitario A Coruña - CHUAC /ID# 135108",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Complejo Hospitalario Universitario A Coruña (CHUAC, Materno Infantil), Oncología",
+        "name_b": "Complexo Hospital Universitario A Coruña",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Complejo Hospitalario Universitario A Coruña (CHUAC, Materno Infantil), Oncología",
+        "name_b": "Complexo Hospitalario Universitario A Coruña",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Complejo Hospitalario Universitario A Coruña (CHUAC, Materno Infantil), Oncología",
+        "name_b": "Hosp Univ A Coruna",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Complejo Hospitalario Universitario A Coruña (CHUAC, Materno Infantil), Oncología",
+        "name_b": "Hospital Universitario A Coruña",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Complejo Hospitalario Universitario A Coruña (CHUAC, Materno Infantil), Oncología",
+        "name_b": "Hospital Universitario A Coruña - CHUAC /ID# 135108",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Complejo Hospitalario Universitario de Santiago",
+        "name_b": "Complejo Hospitalario Universitario de Santiago de Compostela",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Complejo Hospitalario Universitario de Santiago (CHUS)",
+        "name_b": "Complejo Hospitalario Universitario de Santiago de Compostela",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Complejo Hospitalario Universitario de Santiago (CHUS) ; Servicio de Oncologia",
+        "name_b": "Complejo Hospitalario Universitario de Santiago de Compostela",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Complejo Hospitalario Universitario de Santiago de Compostela",
+        "name_b": "Complejo Hospitalario de Santiago",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Complexo Hospital Universitario A Coruña",
+        "name_b": "Complexo Hospitalario Universitario A Coruña",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Complexo Hospitalario Universitario A Coruña",
+        "name_b": "Hosp Univ A Coruna",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Complexo Hospitalario Universitario A Coruña",
+        "name_b": "Hospital Universitario A Coruña",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Complexo Hospitalario Universitario A Coruña",
+        "name_b": "Hospital Universitario A Coruña - CHUAC /ID# 135108",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Córdoba,H.Reina Sofía,Oncología",
+        "name_b": "Hospital Reina Sofia",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Córdoba,H.Reina Sofía,Oncología",
+        "name_b": "Hospital Universitario Reina Sofia",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Córdoba,H.Reina Sofía,Oncología",
+        "name_b": "Hospital Universitario Reina Sofia; Servicio de Oncologia",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Córdoba,H.Reina Sofía,Oncología",
+        "name_b": "Hospital Universitario Reina Sofía",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "H. Uni. Madrid Sanchinarro - CIOCC Servicio de Oncología",
+        "name_b": "Hospital Madrid Norte Sanchinarro",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "HOSPITAL DE MADRID NORTE SANCHINARRO- CENTRO INTEGRAL ONCOLOGICO CLARA CAMPAL; Servicio de Oncologia",
+        "name_b": "Hospital Madrid Norte Sanchinarro",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Hosp Univ Hm Sanchinarro",
+        "name_b": "Hospital Madrid Norte Sanchinarro",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Hosp Univ Madrid Sanchinarro /ID# 161644",
+        "name_b": "Hospital Madrid Norte Sanchinarro",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Hosp. Univ. Germans Trias I Pujol",
+        "name_b": "Hospital Germans Trias i Pujol",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Hosp. Univ. Hm Sanchinarro",
+        "name_b": "Hospital Madrid Norte Sanchinarro",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Hospital Clinico San Carlos",
+        "name_b": "Hospital Universitario Clinico San Carlos",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Hospital Clinico San Carlos",
+        "name_b": "Hospital Universitario Clínico San Carlos",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Hospital Clinico San Carlos",
+        "name_b": "Hospital Universitario Clínico San Carlos; Servicio de Oncologia",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Hospital Clinico San Carlos; Servicio de Oncologia",
+        "name_b": "Hospital Universitario Clinico San Carlos",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Hospital Clinico San Carlos; Servicio de Oncologia",
+        "name_b": "Hospital Universitario Clínico San Carlos",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Hospital Clinico San Carlos; Servicio de Oncologia",
+        "name_b": "Hospital Universitario Clínico San Carlos; Servicio de Oncologia",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Hospital Clínico San Carlos",
+        "name_b": "Hospital Universitario Clinico San Carlos",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Hospital Clínico San Carlos",
+        "name_b": "Hospital Universitario Clínico San Carlos",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Hospital Clínico San Carlos",
+        "name_b": "Hospital Universitario Clínico San Carlos; Servicio de Oncologia",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Hospital Germans Trias i Pujol",
+        "name_b": "Hospital Universitari Germans Trias I Pujol",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Hospital Germans Trias i Pujol",
+        "name_b": "Hospital Universitari Germans Trias i Pujol",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Hospital Germans Trias i Pujol",
+        "name_b": "Hospital Universitari Germans Trias i Pujol; Servicio de Oncologia",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Hospital Germans Trias i Pujol",
+        "name_b": "Hospital Universitario Germans Trias i Pujol",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Hospital HM Universitario Sanchinarro",
+        "name_b": "Hospital Madrid Norte Sanchinarro",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Hospital Lucus Augusti",
+        "name_b": "Hospital Universitario Lucus Augusti",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Hospital Madrid Norte Sanchinarro",
+        "name_b": "Hospital Univ. Hm Sanchinarro Start Ciocc Early Phase",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Hospital Madrid Norte Sanchinarro",
+        "name_b": "Hospital Universitario HM Sanchinarro",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Hospital Madrid Norte Sanchinarro",
+        "name_b": "Hospital Universitario Madrid Sanchinarro",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Hospital Madrid Norte Sanchinarro",
+        "name_b": "Hospital de Madrid Norte Sanchinarro Centro Integral Oncológico Clara Campal (CIOCC)",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Hospital Reina Sofia",
+        "name_b": "Hospital Universitario Reina Sofia",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Hospital Reina Sofia",
+        "name_b": "Hospital Universitario Reina Sofia; Servicio de Oncologia",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Hospital Reina Sofia",
+        "name_b": "Hospital Universitario Reina Sofía",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Hospital Sant Pau i Santa Tecla",
+        "name_b": "Hosptial de Sant Pau i Santa Tecla de Tarragona",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Hospital Teresa Herrera (Chuac)",
+        "name_b": "Hospital Teresa Herrera - Materno Infantil",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "Hospital Universitario de Basurto",
+        "name_b": "Hospital de Basurto",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Complejo Hospitalario de Jaen",
+        "name_b": "Hospital Universitario de Jaén",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Complejo Hospitalario de Jaén",
+        "name_b": "Hospital Universitario de Jaén",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "H. Clinic de Barcelona",
+        "name_b": "Hospital Clinic I Provincial",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "H. Clinic de Barcelona",
+        "name_b": "Hospital Clinic I Provincial de Barcelona",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "H. Clinic de Barcelona",
+        "name_b": "Hospital Clinic i Provincial",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "H. Clinic de Barcelona",
+        "name_b": "Hospital Clinic i Provincial de Barcelona",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "H. Clinic de Barcelona",
+        "name_b": "Hospital Clínic i Provincial",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "H. Clinic de Barcelona",
+        "name_b": "Hospital Clínic i Provincial de Barcelona",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "H. Clinic de Barcelona",
+        "name_b": "Hospital Clínic i Provincial; Servicio de Hematología y Oncología",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "H. Clinic de Barcelona",
+        "name_b": "Hospital Clínic. Barcelona",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "H. Duran i Reynals-ICO",
+        "name_b": "Hospital Duran i Reynals",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "H. Duran i Reynals-ICO",
+        "name_b": "Hospital Duran i Reynals; Oncologia",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "H. Duran i Reynals-ICO",
+        "name_b": "ICO l'Hospitalet - Hospital Duran i Reynals",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "H. Duran i Reynals-ICO",
+        "name_b": "ICO lHospitalet Hospital Duran i Reynals",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "H. Duran i Reynals-ICO",
+        "name_b": "Institut Catala d Oncologia Hospital Duran i Reynals",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "H. Duran i Reynals-ICO",
+        "name_b": "Institut Catala d'Oncologia - Hospital Duran i Reynals (ICO L'Hospitalet)",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "H. Duran i Reynals-ICO",
+        "name_b": "Institut Catala d'Oncologia - ICO L'Hospitalet",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "H. Duran i Reynals-ICO",
+        "name_b": "Institut Català d'Oncologia - L'Hospitalet",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "H. Duran i Reynals-ICO",
+        "name_b": "Institut Català d'Oncologia de l'Hospitalet",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "HOSPITAL CLÍNIC DE BARCELONA ( Site 0707)",
+        "name_b": "Hospital Clinic I Provincial",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "HOSPITAL CLÍNIC DE BARCELONA ( Site 0707)",
+        "name_b": "Hospital Clinic I Provincial de Barcelona",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "HOSPITAL CLÍNIC DE BARCELONA ( Site 0707)",
+        "name_b": "Hospital Clinic i Provincial",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "HOSPITAL CLÍNIC DE BARCELONA ( Site 0707)",
+        "name_b": "Hospital Clinic i Provincial de Barcelona",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "HOSPITAL CLÍNIC DE BARCELONA ( Site 0707)",
+        "name_b": "Hospital Clínic i Provincial",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "HOSPITAL CLÍNIC DE BARCELONA ( Site 0707)",
+        "name_b": "Hospital Clínic i Provincial de Barcelona",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "HOSPITAL CLÍNIC DE BARCELONA ( Site 0707)",
+        "name_b": "Hospital Clínic i Provincial; Servicio de Hematología y Oncología",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "HOSPITAL CLÍNIC DE BARCELONA ( Site 0707)",
+        "name_b": "Hospital Clínic. Barcelona",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hosp Clinic de Barcelona",
+        "name_b": "Hospital Clinic I Provincial",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hosp Clinic de Barcelona",
+        "name_b": "Hospital Clinic I Provincial de Barcelona",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hosp Clinic de Barcelona",
+        "name_b": "Hospital Clinic i Provincial",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hosp Clinic de Barcelona",
+        "name_b": "Hospital Clinic i Provincial de Barcelona",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hosp Clinic de Barcelona",
+        "name_b": "Hospital Clínic i Provincial",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hosp Clinic de Barcelona",
+        "name_b": "Hospital Clínic i Provincial de Barcelona",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hosp Clinic de Barcelona",
+        "name_b": "Hospital Clínic i Provincial; Servicio de Hematología y Oncología",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hosp Clinic de Barcelona",
+        "name_b": "Hospital Clínic. Barcelona",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Clinic Barcelona",
+        "name_b": "Hospital Clinic I Provincial",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Clinic Barcelona",
+        "name_b": "Hospital Clinic I Provincial de Barcelona",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Clinic Barcelona",
+        "name_b": "Hospital Clinic i Provincial",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Clinic Barcelona",
+        "name_b": "Hospital Clinic i Provincial de Barcelona",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Clinic Barcelona",
+        "name_b": "Hospital Clínic i Provincial",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Clinic Barcelona",
+        "name_b": "Hospital Clínic i Provincial de Barcelona",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Clinic Barcelona",
+        "name_b": "Hospital Clínic i Provincial; Servicio de Hematología y Oncología",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Clinic Barcelona",
+        "name_b": "Hospital Clínic. Barcelona",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Clinic I Provincial",
+        "name_b": "Hospital Clinic de Barcelona",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Clinic I Provincial",
+        "name_b": "Hospital Clinic de Barcelona. Unidad de Nuevas Terapias;Oncology Department",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Clinic I Provincial",
+        "name_b": "Hospital Clínic Barcelona",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Clinic I Provincial",
+        "name_b": "Hospital Clínic de Barcelona",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Clinic I Provincial",
+        "name_b": "Hospital Clínic. Barcelona",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Clinic I Provincial de Barcelona",
+        "name_b": "Hospital Clinic de Barcelona",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Clinic I Provincial de Barcelona",
+        "name_b": "Hospital Clinic de Barcelona. Unidad de Nuevas Terapias;Oncology Department",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Clinic I Provincial de Barcelona",
+        "name_b": "Hospital Clínic Barcelona",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Clinic I Provincial de Barcelona",
+        "name_b": "Hospital Clínic de Barcelona",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Clinic I Provincial de Barcelona",
+        "name_b": "Hospital Clínic. Barcelona",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Clinic de Barcelona",
+        "name_b": "Hospital Clinic i Provincial",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Clinic de Barcelona",
+        "name_b": "Hospital Clinic i Provincial de Barcelona",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Clinic de Barcelona",
+        "name_b": "Hospital Clínic i Provincial",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Clinic de Barcelona",
+        "name_b": "Hospital Clínic i Provincial de Barcelona",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Clinic de Barcelona",
+        "name_b": "Hospital Clínic i Provincial; Servicio de Hematología y Oncología",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Clinic de Barcelona",
+        "name_b": "Hospital Clínic. Barcelona",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Clinic de Barcelona. Unidad de Nuevas Terapias;Oncology Department",
+        "name_b": "Hospital Clinic i Provincial",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Clinic de Barcelona. Unidad de Nuevas Terapias;Oncology Department",
+        "name_b": "Hospital Clinic i Provincial de Barcelona",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Clinic de Barcelona. Unidad de Nuevas Terapias;Oncology Department",
+        "name_b": "Hospital Clínic i Provincial",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Clinic de Barcelona. Unidad de Nuevas Terapias;Oncology Department",
+        "name_b": "Hospital Clínic i Provincial de Barcelona",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Clinic de Barcelona. Unidad de Nuevas Terapias;Oncology Department",
+        "name_b": "Hospital Clínic i Provincial; Servicio de Hematología y Oncología",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Clinic de Barcelona. Unidad de Nuevas Terapias;Oncology Department",
+        "name_b": "Hospital Clínic. Barcelona",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Clinic i Provincial",
+        "name_b": "Hospital Clínic Barcelona",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Clinic i Provincial",
+        "name_b": "Hospital Clínic de Barcelona",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Clinic i Provincial",
+        "name_b": "Hospital Clínic. Barcelona",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Clinic i Provincial de Barcelona",
+        "name_b": "Hospital Clínic Barcelona",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Clinic i Provincial de Barcelona",
+        "name_b": "Hospital Clínic de Barcelona",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Clinic i Provincial de Barcelona",
+        "name_b": "Hospital Clínic. Barcelona",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Clínic Barcelona",
+        "name_b": "Hospital Clínic i Provincial",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Clínic Barcelona",
+        "name_b": "Hospital Clínic i Provincial de Barcelona",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Clínic Barcelona",
+        "name_b": "Hospital Clínic i Provincial; Servicio de Hematología y Oncología",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Clínic Barcelona",
+        "name_b": "Hospital Clínic. Barcelona",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Clínic de Barcelona",
+        "name_b": "Hospital Clínic i Provincial",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Clínic de Barcelona",
+        "name_b": "Hospital Clínic i Provincial de Barcelona",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Clínic de Barcelona",
+        "name_b": "Hospital Clínic i Provincial; Servicio de Hematología y Oncología",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Clínic de Barcelona",
+        "name_b": "Hospital Clínic. Barcelona",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Clínic i Provincial",
+        "name_b": "Hospital Clínic. Barcelona",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Clínic i Provincial de Barcelona",
+        "name_b": "Hospital Clínic. Barcelona",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Clínic i Provincial; Servicio de Hematología y Oncología",
+        "name_b": "Hospital Clínic. Barcelona",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Duran i Reynals",
+        "name_b": "ICO l'Hospitalet - Hospital Duran i Reynals",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Duran i Reynals",
+        "name_b": "ICO lHospitalet Hospital Duran i Reynals",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Duran i Reynals",
+        "name_b": "Institut Catala d'Oncologia - ICO L'Hospitalet",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Duran i Reynals",
+        "name_b": "Institut Català d'Oncologia - L'Hospitalet",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Duran i Reynals",
+        "name_b": "Institut Català d'Oncologia de l'Hospitalet",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Duran i Reynals; Oncologia",
+        "name_b": "ICO l'Hospitalet - Hospital Duran i Reynals",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Duran i Reynals; Oncologia",
+        "name_b": "ICO lHospitalet Hospital Duran i Reynals",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Duran i Reynals; Oncologia",
+        "name_b": "Institut Catala d'Oncologia - ICO L'Hospitalet",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Duran i Reynals; Oncologia",
+        "name_b": "Institut Català d'Oncologia - L'Hospitalet",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Duran i Reynals; Oncologia",
+        "name_b": "Institut Català d'Oncologia de l'Hospitalet",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Universitario Donostia",
+        "name_b": "Hospital de Donostia",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Universitario Virgen de Valme",
+        "name_b": "University Hospital Virgen de Valme",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "ICO l'Hospitalet - Hospital Duran i Reynals",
+        "name_b": "Institut Catala d Oncologia Hospital Duran i Reynals",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "ICO l'Hospitalet - Hospital Duran i Reynals",
+        "name_b": "Institut Catala d'Oncologia - Hospital Duran i Reynals (ICO L'Hospitalet)",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "ICO l'Hospitalet - Hospital Duran i Reynals",
+        "name_b": "Institut Catala d'Oncologia - ICO L'Hospitalet",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "ICO l'Hospitalet - Hospital Duran i Reynals",
+        "name_b": "Institut Català d'Oncologia - L'Hospitalet",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "ICO l'Hospitalet - Hospital Duran i Reynals",
+        "name_b": "Institut Català d'Oncologia de l'Hospitalet",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "ICO lHospitalet Hospital Duran i Reynals",
+        "name_b": "Institut Catala d Oncologia Hospital Duran i Reynals",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "ICO lHospitalet Hospital Duran i Reynals",
+        "name_b": "Institut Catala d'Oncologia - Hospital Duran i Reynals (ICO L'Hospitalet)",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "ICO lHospitalet Hospital Duran i Reynals",
+        "name_b": "Institut Catala d'Oncologia - ICO L'Hospitalet",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "ICO lHospitalet Hospital Duran i Reynals",
+        "name_b": "Institut Català d'Oncologia - L'Hospitalet",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "ICO lHospitalet Hospital Duran i Reynals",
+        "name_b": "Institut Català d'Oncologia de l'Hospitalet",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Institut Catala d Oncologia Hospital Duran i Reynals",
+        "name_b": "Institut Catala d'Oncologia - ICO L'Hospitalet",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Institut Catala d Oncologia Hospital Duran i Reynals",
+        "name_b": "Institut Català d'Oncologia - L'Hospitalet",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Institut Catala d Oncologia Hospital Duran i Reynals",
+        "name_b": "Institut Català d'Oncologia de l'Hospitalet",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Institut Catala d'Oncologia - Hospital Duran i Reynals (ICO L'Hospitalet)",
+        "name_b": "Institut Catala d'Oncologia - ICO L'Hospitalet",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Institut Catala d'Oncologia - Hospital Duran i Reynals (ICO L'Hospitalet)",
+        "name_b": "Institut Català d'Oncologia - L'Hospitalet",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Institut Catala d'Oncologia - Hospital Duran i Reynals (ICO L'Hospitalet)",
+        "name_b": "Institut Català d'Oncologia de l'Hospitalet",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "COMPLEJO HOSPITALARIO DE NAVARRA;Servicio de Hematología",
+        "name_b": "Hospital Universitario de Navarra",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Complejo Hospitalario de Navarra",
+        "name_b": "Hospital Universitario de Navarra",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Consorcio Hospitalario Provincial de Castellon",
+        "name_b": "Hospital Provincial de Castellón",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Corporacio Sanitaria Parc Tauli",
+        "name_b": "Corporacion Sanitaria Parc Tauli",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Corporacio Sanitaria Parc Tauli",
+        "name_b": "Hospital Parc Tauli ( Site 0335)",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Corporacio Sanitaria Parc Tauli",
+        "name_b": "Parc Taulí Sabadell",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Corporacio Sanitaria Parc Tauli; Servicio de Oncologia",
+        "name_b": "Corporacion Sanitaria Parc Tauli",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Corporacio Sanitaria Parc Tauli; Servicio de Oncologia",
+        "name_b": "Hospital Parc Tauli ( Site 0335)",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Corporacio Sanitaria Parc Tauli; Servicio de Oncologia",
+        "name_b": "Parc Taulí Sabadell",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Corporacion Sanitaria Parc Tauli",
+        "name_b": "Hospital Parc Tauli ( Site 0335)",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Corporacion Sanitaria Parc Tauli",
+        "name_b": "Parc Taulí Sabadell",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Dept. of Radiation Oncology, Hospital Universitario y Politecnico La Fe,",
+        "name_b": "H La Fe de Valencia",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Dept. of Radiation Oncology, Hospital Universitario y Politecnico La Fe,",
+        "name_b": "Hospital La Fe",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Dept. of Radiation Oncology, Hospital Universitario y Politecnico La Fe,",
+        "name_b": "Hospital La Fe de Valencia",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Dept. of Radiation Oncology, Hospital Universitario y Politecnico La Fe,",
+        "name_b": "Hospital Universitari I Politecnic La Fe",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Dept. of Radiation Oncology, Hospital Universitario y Politecnico La Fe,",
+        "name_b": "Hospital Universitari i Politecnic La Fe",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Dept. of Radiation Oncology, Hospital Universitario y Politecnico La Fe,",
+        "name_b": "Hospital Universitari i Politecnic La Fe de Valencia",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Dept. of Radiation Oncology, Hospital Universitario y Politecnico La Fe,",
+        "name_b": "Hospital Universitari i Politècnic La Fe",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Dept. of Radiation Oncology, Hospital Universitario y Politecnico La Fe,",
+        "name_b": "Hospital Universitario La Fe",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "H La Fe de Valencia",
+        "name_b": "Hospital La Fe",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "H La Fe de Valencia",
+        "name_b": "Hospital Universitario La Fe",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "H La Fe de Valencia",
+        "name_b": "Hospital Universitario Y Politecnic La Fe",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "H La Fe de Valencia",
+        "name_b": "Hospital Universitario y Politécnico La Fe",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "H. Universitario La Paz Oncología Médica",
+        "name_b": "Hosp. Univ. La Paz",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "H. Universitario La Paz Oncología Médica",
+        "name_b": "Hospital La Paz",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "H. Universitario La Paz Oncología Médica",
+        "name_b": "Hospital Universitario La Paz",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "H. Universitario La Paz Oncología Médica",
+        "name_b": "Hospital Universitario La Paz; Servicio de Oncologia",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "H. Universitario La Paz Oncología Médica",
+        "name_b": "Hospital Universitario La Paz;Hematología",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "H. Universitario La Paz Oncología Médica",
+        "name_b": "La Paz University Hospital",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Hosp. Univ. La Paz",
+        "name_b": "Hospital La Paz",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Hosp. Univ. La Paz",
+        "name_b": "Hospital Universitario La Paz;Hematología",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Hosp. Univ. La Paz",
+        "name_b": "La Paz University Hospital",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Hospital Del Mar",
+        "name_b": "Servicio de Oncologia Hospital del Mar",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Hospital La Fe",
+        "name_b": "Hospital La Fe de Valencia",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Hospital La Fe",
+        "name_b": "Hospital Universitari I Politecnic La Fe",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Hospital La Fe",
+        "name_b": "Hospital Universitari i Politecnic La Fe",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Hospital La Fe",
+        "name_b": "Hospital Universitari i Politecnic La Fe de Valencia",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Hospital La Fe",
+        "name_b": "Hospital Universitari i Politècnic La Fe",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Hospital La Fe",
+        "name_b": "Hospital Universitario La Fe",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Hospital La Fe",
+        "name_b": "Hospital Universitario Y Politecnic La Fe",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Hospital La Fe",
+        "name_b": "Hospital Universitario y Politécnico La Fe",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Hospital La Fe de Valencia",
+        "name_b": "Hospital Universitario La Fe",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Hospital La Fe de Valencia",
+        "name_b": "Hospital Universitario Y Politecnic La Fe",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Hospital La Fe de Valencia",
+        "name_b": "Hospital Universitario y Politécnico La Fe",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Hospital La Paz",
+        "name_b": "Hospital Universitario La Paz",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Hospital La Paz",
+        "name_b": "Hospital Universitario La Paz; Servicio de Oncologia",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Hospital La Paz",
+        "name_b": "Hospital Universitario La Paz;Hematología",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Hospital Parc Tauli ( Site 0335)",
+        "name_b": "Parc Taulí Sabadell",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Hospital Parc de Salut del Mar /ID# 229371",
+        "name_b": "Servicio de Oncologia Hospital del Mar",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Hospital Universitari I Politecnic La Fe",
+        "name_b": "Hospital Universitario La Fe",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Hospital Universitari I Politecnic La Fe",
+        "name_b": "Hospital Universitario Y Politecnic La Fe",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Hospital Universitari I Politecnic La Fe",
+        "name_b": "Hospital Universitario y Politécnico La Fe",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Hospital Universitari i Politecnic La Fe",
+        "name_b": "Hospital Universitario La Fe",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Hospital Universitari i Politecnic La Fe",
+        "name_b": "Hospital Universitario Y Politecnic La Fe",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Hospital Universitari i Politecnic La Fe",
+        "name_b": "Hospital Universitario y Politécnico La Fe",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Hospital Universitari i Politecnic La Fe de Valencia",
+        "name_b": "Hospital Universitario La Fe",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Hospital Universitari i Politecnic La Fe de Valencia",
+        "name_b": "Hospital Universitario Y Politecnic La Fe",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Hospital Universitari i Politecnic La Fe de Valencia",
+        "name_b": "Hospital Universitario y Politécnico La Fe",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Hospital Universitari i Politècnic La Fe",
+        "name_b": "Hospital Universitario La Fe",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Hospital Universitari i Politècnic La Fe",
+        "name_b": "Hospital Universitario Y Politecnic La Fe",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Hospital Universitari i Politècnic La Fe",
+        "name_b": "Hospital Universitario y Politécnico La Fe",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Hospital Universitario La Fe",
+        "name_b": "Hospital Universitario Y Politecnic La Fe",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Hospital Universitario La Fe",
+        "name_b": "Hospital Universitario y Politécnico La Fe",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Hospital Universitario La Paz",
+        "name_b": "Hospital Universitario La Paz;Hematología",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Hospital Universitario La Paz",
+        "name_b": "La Paz University Hospital",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Hospital Universitario La Paz; Servicio de Oncologia",
+        "name_b": "Hospital Universitario La Paz;Hematología",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Hospital Universitario La Paz; Servicio de Oncologia",
+        "name_b": "La Paz University Hospital",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Hospital Universitario La Paz;Hematología",
+        "name_b": "La Paz University Hospital",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Hospital Universitario de Navarra",
+        "name_b": "Hospital de Navarra",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Hospital del Mar",
+        "name_b": "Servicio de Oncologia Hospital del Mar",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "Hospital del Mar; Servicio de Oncologia",
+        "name_b": "Servicio de Oncologia Hospital del Mar",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 2,
+        "name_a": "[name with a personal title, withheld]",
+        "name_b": "[name with a personal title, withheld]",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Clinica IMQ Zorrotzaurre",
+        "name_b": "Clínica Universitaria IMQ",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Complejo Hospitalario Regional Virgen de las Nieves",
+        "name_b": "Hospital Universitario Virgen de Las Nieves",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Complejo Hospitalario Regional Virgen de las Nieves",
+        "name_b": "Hospital Universitario Virgen de las Nieves",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Complejo Hospitalario Universitario Vigo",
+        "name_b": "Hospital Alvaro Cunqueiro",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Complejo Hospitalario Universitario de Vigo",
+        "name_b": "Hospital Alvaro Cunqueiro",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "H.U. Ramon y Cajal",
+        "name_b": "Hospital Ramon y Cajal",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "H.U. Ramon y Cajal",
+        "name_b": "Hospital Ramon y Cajal; Servicio de Oncologia",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "H.U. Ramon y Cajal",
+        "name_b": "Hospital Ramón y Cajal",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Hosp. Gral. Univ. Gregorio Maranon",
+        "name_b": "Hospital Unviersitario Gregorio Marañon Servicio de Oncología Médica",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Hosp. Univ. Ramon Y Cajal",
+        "name_b": "Hospital Ramon y Cajal",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Hosp. Univ. Ramon Y Cajal",
+        "name_b": "Hospital Ramon y Cajal; Servicio de Oncologia",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Hosp. Univ. Ramon Y Cajal",
+        "name_b": "Hospital Ramón y Cajal",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Hospital General Universitario Gregorio Maranon",
+        "name_b": "Hospital Unviersitario Gregorio Marañon Servicio de Oncología Médica",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Hospital General Universitario Gregorio Maranon /ID# 215107",
+        "name_b": "Hospital Unviersitario Gregorio Marañon Servicio de Oncología Médica",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Hospital General Universitario Gregorio Marañon",
+        "name_b": "Hospital Unviersitario Gregorio Marañon Servicio de Oncología Médica",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Hospital General Universitario Gregorio Marañon; Servicio de Oncologia",
+        "name_b": "Hospital Unviersitario Gregorio Marañon Servicio de Oncología Médica",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Hospital General Universitario Gregorio Marañón",
+        "name_b": "Hospital Unviersitario Gregorio Marañon Servicio de Oncología Médica",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Hospital Gregorio Maranon",
+        "name_b": "Hospital Unviersitario Gregorio Marañon Servicio de Oncología Médica",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Hospital Gregorio Maranon, Site #536",
+        "name_b": "Hospital Unviersitario Gregorio Marañon Servicio de Oncología Médica",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Hospital Gregorio Marañon",
+        "name_b": "Hospital Unviersitario Gregorio Marañon Servicio de Oncología Médica",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Hospital Puerta de Hierro",
+        "name_b": "Hospital Puerta de Hierro Majadahonda",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Hospital Puerta de Hierro",
+        "name_b": "Hospital Universitario Puerta de Hierro - Majadahonda",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Hospital Puerta de Hierro",
+        "name_b": "Hospital Universitario Puerta de Hierro Majadahonda",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Hospital Puerta de Hierro",
+        "name_b": "Hospital Universitario Puerta de Hierro de Majadahonda",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Hospital Puerta de Hierro Majadahonda",
+        "name_b": "Hospital Universitario Puerta de Hierro",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Hospital Puerta de Hierro Majadahonda",
+        "name_b": "Hospital Universitario Puerta de Hierro - Majadahonda",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Hospital Puerta de Hierro Majadahonda",
+        "name_b": "Hospital Universitario Puerta de Hierro Majadahonda",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Hospital Puerta de Hierro Majadahonda",
+        "name_b": "Hospital Universitario Puerta de Hierro de Majadahonda",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Hospital Puerta de Hierro Majadahonda",
+        "name_b": "Hospital Universitario Puerta de Hierro; Servicio de Hematologia",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Hospital Ramon y Cajal",
+        "name_b": "Hospital Universitario Ramon Y Cajal",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Hospital Ramon y Cajal",
+        "name_b": "Hospital Universitario Ramon y Cajal",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Hospital Ramon y Cajal",
+        "name_b": "Hospital Universitario Ramon y Cajal ( Site 0691)",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Hospital Ramon y Cajal",
+        "name_b": "Hospital Universitario Ramón y Cajal",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Hospital Ramon y Cajal",
+        "name_b": "Hospital Universitario Ramón y Cajal; Pharmacy",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Hospital Ramon y Cajal; Servicio de Oncologia",
+        "name_b": "Hospital Universitario Ramon Y Cajal",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Hospital Ramon y Cajal; Servicio de Oncologia",
+        "name_b": "Hospital Universitario Ramon y Cajal",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Hospital Ramon y Cajal; Servicio de Oncologia",
+        "name_b": "Hospital Universitario Ramon y Cajal ( Site 0691)",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Hospital Ramon y Cajal; Servicio de Oncologia",
+        "name_b": "Hospital Universitario Ramón y Cajal",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Hospital Ramon y Cajal; Servicio de Oncologia",
+        "name_b": "Hospital Universitario Ramón y Cajal; Pharmacy",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Hospital Ramón y Cajal",
+        "name_b": "Hospital Universitario Ramon Y Cajal",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Hospital Ramón y Cajal",
+        "name_b": "Hospital Universitario Ramon y Cajal",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Hospital Ramón y Cajal",
+        "name_b": "Hospital Universitario Ramon y Cajal ( Site 0691)",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Hospital Ramón y Cajal",
+        "name_b": "Hospital Universitario Ramón y Cajal",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Hospital Ramón y Cajal",
+        "name_b": "Hospital Universitario Ramón y Cajal; Pharmacy",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Hospital Son Dureta",
+        "name_b": "Hospital Universitari Son Espases",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Hospital Son Dureta",
+        "name_b": "Hospital Universitario Son Espases",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Hospital Son Espases",
+        "name_b": "Hospital Universitari Son Espases",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Hospital Son Espases",
+        "name_b": "Hospital Universitario Son Espases",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Hospital Universitario Gregorio Maranon",
+        "name_b": "Hospital Unviersitario Gregorio Marañon Servicio de Oncología Médica",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Hospital Universitario Gregorio Marañón",
+        "name_b": "Hospital Unviersitario Gregorio Marañon Servicio de Oncología Médica",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Hospital Universitario Puerta de Hierro",
+        "name_b": "Hospital Universitario Puerta de Hierro - Majadahonda",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Hospital Universitario Puerta de Hierro",
+        "name_b": "Hospital Universitario Puerta de Hierro Majadahonda",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Hospital Universitario Puerta de Hierro",
+        "name_b": "Hospital Universitario Puerta de Hierro de Majadahonda",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Hospital Universitario Puerta de Hierro - Majadahonda",
+        "name_b": "Hospital Universitario Puerta de Hierro; Servicio de Hematologia",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Hospital Universitario Puerta de Hierro Majadahonda",
+        "name_b": "Hospital Universitario Puerta de Hierro; Servicio de Hematologia",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Hospital Universitario Puerta de Hierro de Majadahonda",
+        "name_b": "Hospital Universitario Puerta de Hierro; Servicio de Hematologia",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Hospital Universitario de Fuenlabrada",
+        "name_b": "Hospital de Fuenlabrada de Madrid",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 3,
+        "name_a": "Hospital Unviersitario Gregorio Marañon Servicio de Oncología Médica",
+        "name_b": "University General Hospital Gregorio Maranon",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Fundacion Instituto Valenciano de Oncologia",
+        "name_b": "Fundación IVO",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Fundacion Instituto Valenciano de Oncologia",
+        "name_b": "IVO",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Fundacion Instituto Valenciano de Oncologia",
+        "name_b": "Instituto Valenciano Oncologia; Oncologia Medica",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Fundacion Instituto Valenciano de Oncologia",
+        "name_b": "Instituto Valenciano de Oncologia (IVO-FINCIVO)",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Fundacion Instituto Valenciano de Oncologia, Servicio de Oncologia",
+        "name_b": "Fundación IVO",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Fundacion Instituto Valenciano de Oncologia, Servicio de Oncologia",
+        "name_b": "IVO",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Fundacion Instituto Valenciano de Oncologia, Servicio de Oncologia",
+        "name_b": "Instituto Valenciano Oncologia; Oncologia Medica",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Fundacion Instituto Valenciano de Oncologia, Servicio de Oncologia",
+        "name_b": "Instituto Valenciano de Oncologia (IVO-FINCIVO)",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Fundacion Jimenez Diaz",
+        "name_b": "Hosp Univ Fund Jimenez Diaz",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Fundacion Jimenez Diaz",
+        "name_b": "Hospital Universitario Fundacion Jimenez Diaz",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Fundacion Jimenez Diaz",
+        "name_b": "Hospital Universitario Fundación Jiménez Diaz",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Fundacion Jimenez Diaz",
+        "name_b": "Hospital Universitario Fundación Jiménez Díaz",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Fundacion Jimenez Diaz",
+        "name_b": "Hospital Universitario Fundación Jiménez Díaz Site #703",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Fundacion Jimenez Diaz; Servicio de Hematologia",
+        "name_b": "Hosp Univ Fund Jimenez Diaz",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Fundacion Jimenez Diaz; Servicio de Hematologia",
+        "name_b": "Hospital Universitario Fundacion Jimenez Diaz",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Fundacion Jimenez Diaz; Servicio de Hematologia",
+        "name_b": "Hospital Universitario Fundación Jiménez Diaz",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Fundacion Jimenez Diaz; Servicio de Hematologia",
+        "name_b": "Hospital Universitario Fundación Jiménez Díaz",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Fundacion Jimenez Diaz; Servicio de Hematologia",
+        "name_b": "Hospital Universitario Fundación Jiménez Díaz Site #703",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Fundacion Jimenez Diaz; Servicio de Oncologia",
+        "name_b": "Hosp Univ Fund Jimenez Diaz",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Fundacion Jimenez Diaz; Servicio de Oncologia",
+        "name_b": "Hospital Universitario Fundacion Jimenez Diaz",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Fundacion Jimenez Diaz; Servicio de Oncologia",
+        "name_b": "Hospital Universitario Fundación Jiménez Diaz",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Fundacion Jimenez Diaz; Servicio de Oncologia",
+        "name_b": "Hospital Universitario Fundación Jiménez Díaz",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Fundacion Jimenez Diaz; Servicio de Oncologia",
+        "name_b": "Hospital Universitario Fundación Jiménez Díaz Site #703",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Fundación IVO",
+        "name_b": "Fundación Instituto Valenciano de Oncología",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Fundación IVO",
+        "name_b": "IVO",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Fundación IVO",
+        "name_b": "Instituto Valenciano Oncologia; Oncologia Medica",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Fundación IVO",
+        "name_b": "Instituto Valenciano de Oncologia",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Fundación IVO",
+        "name_b": "Instituto Valenciano de Oncologia ( Site 0331)",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Fundación IVO",
+        "name_b": "Instituto Valenciano de Oncologia (IVO-FINCIVO)",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Fundación IVO",
+        "name_b": "Instituto Valenciano de Oncología",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Fundación Instituto Valenciano de Oncología",
+        "name_b": "IVO",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Fundación Instituto Valenciano de Oncología",
+        "name_b": "Instituto Valenciano Oncologia; Oncologia Medica",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Fundación Instituto Valenciano de Oncología",
+        "name_b": "Instituto Valenciano de Oncologia (IVO-FINCIVO)",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Fundación Jiménez Díaz",
+        "name_b": "Hosp Univ Fund Jimenez Diaz",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Fundación Jiménez Díaz",
+        "name_b": "Hospital Universitario Fundacion Jimenez Diaz",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Fundación Jiménez Díaz",
+        "name_b": "Hospital Universitario Fundación Jiménez Diaz",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Fundación Jiménez Díaz",
+        "name_b": "Hospital Universitario Fundación Jiménez Díaz",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Fundación Jiménez Díaz",
+        "name_b": "Hospital Universitario Fundación Jiménez Díaz Site #703",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hosp Univ Fund Jimenez Diaz",
+        "name_b": "Hospital Universitario Fundacion Jimenez Diaz",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hosp Univ Fund Jimenez Diaz",
+        "name_b": "Hospital Universitario Fundación Jiménez Diaz",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hosp Univ Fund Jimenez Diaz",
+        "name_b": "Hospital Universitario Fundación Jiménez Díaz",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hosp Univ Fund Jimenez Diaz",
+        "name_b": "Hospital Universitario Fundación Jiménez Díaz Site #703",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hosp Univ Vall D Hebron",
+        "name_b": "Hospital Univ Vall d'Hebron; Servicio de Oncologia",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hosp Univ Vall D Hebron",
+        "name_b": "Hospital Univeritario Vall d'Hebron",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hosp Univ Vall D Hebron",
+        "name_b": "Hospital Universitari Vall D'Hebron",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hosp Univ Vall D Hebron",
+        "name_b": "Hospital Universitari Vall d'Hebron",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hosp Univ Vall D Hebron",
+        "name_b": "Hospital Universitari Vall d'Hebron, Vall d'Hebron Institute of Oncology",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hosp Univ Vall D Hebron",
+        "name_b": "Hospital Universitari Vall d'Hebron; Servicio de Hematologia",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hosp Univ Vall D Hebron",
+        "name_b": "Hospital Universitari Vall d'Hebrón",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hosp Univ Vall D Hebron",
+        "name_b": "Hospital Universitari de la Vall d'Hebron",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hosp Univ Vall D Hebron",
+        "name_b": "Hospital Universitario Vall D'Hebron",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hosp Univ Vall D Hebron",
+        "name_b": "Hospital Universitario Vall d'Hebron",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hosp Univ Vall D Hebron",
+        "name_b": "Hospital Universitario Vall d'Hebron - PPDS",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hosp Univ Vall D Hebron",
+        "name_b": "Hospital Universitario Vall d'Hebrón",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hosp Univ Vall D Hebron",
+        "name_b": "Hospital Universitario Vall d´hebron",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hosp Univ Vall D Hebron",
+        "name_b": "Hospital Vall D'Hebron",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hosp Univ Vall D Hebron",
+        "name_b": "Hospital Vall d'Hebron",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hosp Univ Vall D Hebron",
+        "name_b": "Vall d'Hebron Institute of Oncology",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hosp Univ Vall D Hebron",
+        "name_b": "Vall d'Hebron University Hospital",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hosp Univ Vall D Hebron",
+        "name_b": "Vall d'hebron university hospital",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hosp Univ Vall D Hebron",
+        "name_b": "Vall d?Hebron Institute of Oncology (VHIO), Barcelona",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hosp Univ Vall D Hebron",
+        "name_b": "Vall dHebron Institute of Oncology (VHIO)",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Carlos Haya",
+        "name_b": "Hospital Regional Universitario de Malaga; Oncologia",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Clinico Universitario De Valencia",
+        "name_b": "Hospital Clínico de Valencia",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Clinico Universitario De Valencia",
+        "name_b": "Hospital Clínico de Valencia",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Clinico Universitario de Valencia",
+        "name_b": "Hospital Clínico de Valencia",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Clinico Universitario de Valencia",
+        "name_b": "Hospital Clínico de Valencia",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Clinico Universitario de Valencia; Servicio de Onco-hematologia",
+        "name_b": "Hospital Clínico de Valencia",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Clinico Universitario de Valencia; Servicio de Onco-hematologia",
+        "name_b": "Hospital Clínico de Valencia",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Clínico de Valencia",
+        "name_b": "Hospital Clínico Universitario de Valencia",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Clínico Universitario de Valencia",
+        "name_b": "Hospital Clínico de Valencia",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital General Univ. de Alicante; Servicio de Oncologia",
+        "name_b": "Hospital General de Alicante",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital General Universitario Vall D Hebron",
+        "name_b": "Hospital Univ Vall d'Hebron; Servicio de Oncologia",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital General Universitario Vall D Hebron",
+        "name_b": "Hospital Univeritario Vall d'Hebron",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital General Universitario Vall D Hebron",
+        "name_b": "Hospital Universitari Vall D'Hebron",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital General Universitario Vall D Hebron",
+        "name_b": "Hospital Universitari Vall d'Hebron",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital General Universitario Vall D Hebron",
+        "name_b": "Hospital Universitari Vall d'Hebron, Vall d'Hebron Institute of Oncology",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital General Universitario Vall D Hebron",
+        "name_b": "Hospital Universitari Vall d'Hebron; Servicio de Hematologia",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital General Universitario Vall D Hebron",
+        "name_b": "Hospital Universitari Vall d'Hebrón",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital General Universitario Vall D Hebron",
+        "name_b": "Hospital Universitari de la Vall d'Hebron",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital General Universitario Vall D Hebron",
+        "name_b": "Hospital Universitario Vall D'Hebron",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital General Universitario Vall D Hebron",
+        "name_b": "Hospital Universitario Vall d'Hebron",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital General Universitario Vall D Hebron",
+        "name_b": "Hospital Universitario Vall d'Hebron - PPDS",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital General Universitario Vall D Hebron",
+        "name_b": "Hospital Universitario Vall d'Hebrón",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital General Universitario Vall D Hebron",
+        "name_b": "Hospital Universitario Vall d´hebron",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital General Universitario Vall D Hebron",
+        "name_b": "Hospital Vall D'Hebron",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital General Universitario Vall D Hebron",
+        "name_b": "Hospital Vall d'Hebron",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital General Universitario Vall D Hebron",
+        "name_b": "Vall d'Hebron Institute of Oncology",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital General Universitario Vall D Hebron",
+        "name_b": "Vall d'Hebron University Hospital",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital General Universitario Vall D Hebron",
+        "name_b": "Vall d'hebron university hospital",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital General Universitario Vall D Hebron",
+        "name_b": "Vall d?Hebron Institute of Oncology (VHIO), Barcelona",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital General Universitario Vall D Hebron",
+        "name_b": "Vall dHebron Institute of Oncology (VHIO)",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital General Universitario de Alicante",
+        "name_b": "Hospital General de Alicante",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital MD Anderson",
+        "name_b": "MD Anderson Cancer Center",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital MD Anderson",
+        "name_b": "MD Anderson Cancer Center Madrid",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital MD Anderson",
+        "name_b": "MD Anderson Cancer Centre",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Regional Universitario Carlos Haya",
+        "name_b": "Hospital Regional Universitario de Malaga; Oncologia",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Regional Universitario de Malaga",
+        "name_b": "Hospital Regional Universitario de Malaga; Oncologia",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Regional Universitario de Malaga; Oncologia",
+        "name_b": "Hospital Regional Universitario de Málaga",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Regional Universitario de Malaga; Oncologia",
+        "name_b": "Hospital Universitario Regional de Malaga",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Univ Vall d'Hebron; Servicio de Oncologia",
+        "name_b": "Hospital Univeritario Vall d'Hebron",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Univ Vall d'Hebron; Servicio de Oncologia",
+        "name_b": "Hospital Universitari Vall d Hebron",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Univ Vall d'Hebron; Servicio de Oncologia",
+        "name_b": "Hospital Universitari Vall d Hebron ( Site 0634)",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Univ Vall d'Hebron; Servicio de Oncologia",
+        "name_b": "Hospital Universitari Vall d Hebrón",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Univ Vall d'Hebron; Servicio de Oncologia",
+        "name_b": "Hospital Universitari Vall d'Hebron, Vall d'Hebron Institute of Oncology",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Univ Vall d'Hebron; Servicio de Oncologia",
+        "name_b": "Hospital Vall D'Hebron",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Univ Vall d'Hebron; Servicio de Oncologia",
+        "name_b": "Hospital Vall d'Hebron",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Univ Vall d'Hebron; Servicio de Oncologia",
+        "name_b": "Vall d'Hebron Institute of Oncology",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Univ Vall d'Hebron; Servicio de Oncologia",
+        "name_b": "Vall d'Hebron University Hospital",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Univ Vall d'Hebron; Servicio de Oncologia",
+        "name_b": "Vall d'hebron university hospital",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Univ Vall d'Hebron; Servicio de Oncologia",
+        "name_b": "Vall d?Hebron Institute of Oncology (VHIO), Barcelona",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Univ Vall d'Hebron; Servicio de Oncologia",
+        "name_b": "Vall dHebron Institute of Oncology (VHIO)",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Univeritario Vall d'Hebron",
+        "name_b": "Hospital Universitari Vall D'Hebron",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Univeritario Vall d'Hebron",
+        "name_b": "Hospital Universitari Vall d Hebron",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Univeritario Vall d'Hebron",
+        "name_b": "Hospital Universitari Vall d Hebron ( Site 0634)",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Univeritario Vall d'Hebron",
+        "name_b": "Hospital Universitari Vall d Hebrón",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Univeritario Vall d'Hebron",
+        "name_b": "Hospital Universitari Vall d'Hebron",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Univeritario Vall d'Hebron",
+        "name_b": "Hospital Universitari Vall d'Hebron; Servicio de Hematologia",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Univeritario Vall d'Hebron",
+        "name_b": "Hospital Universitari Vall d'Hebrón",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Univeritario Vall d'Hebron",
+        "name_b": "Hospital Universitari de la Vall d'Hebron",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Univeritario Vall d'Hebron",
+        "name_b": "Hospital Universitario Vall D'Hebron",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Univeritario Vall d'Hebron",
+        "name_b": "Hospital Universitario Vall d'Hebron",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Univeritario Vall d'Hebron",
+        "name_b": "Hospital Universitario Vall d'Hebron - PPDS",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Univeritario Vall d'Hebron",
+        "name_b": "Hospital Universitario Vall d'Hebrón",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Univeritario Vall d'Hebron",
+        "name_b": "Hospital Universitario Vall d´hebron",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Univeritario Vall d'Hebron",
+        "name_b": "Hospital Vall D'Hebron",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Univeritario Vall d'Hebron",
+        "name_b": "Hospital Vall d'Hebron",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall D'Hebron",
+        "name_b": "Hospital Universitari Vall d Hebron",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall D'Hebron",
+        "name_b": "Hospital Universitari Vall d Hebron ( Site 0634)",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall D'Hebron",
+        "name_b": "Hospital Universitari Vall d Hebrón",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall D'Hebron",
+        "name_b": "Hospital Universitari Vall d'Hebron, Vall d'Hebron Institute of Oncology",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall D'Hebron",
+        "name_b": "Hospital Vall D'Hebron",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall D'Hebron",
+        "name_b": "Hospital Vall d'Hebron",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall D'Hebron",
+        "name_b": "Vall d'Hebron Institute of Oncology",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall D'Hebron",
+        "name_b": "Vall d'Hebron University Hospital",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall D'Hebron",
+        "name_b": "Vall d'hebron university hospital",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall D'Hebron",
+        "name_b": "Vall d?Hebron Institute of Oncology (VHIO), Barcelona",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall D'Hebron",
+        "name_b": "Vall dHebron Institute of Oncology (VHIO)",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebron",
+        "name_b": "Hospital Universitari Vall d'Hebron",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebron",
+        "name_b": "Hospital Universitari Vall d'Hebron, Vall d'Hebron Institute of Oncology",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebron",
+        "name_b": "Hospital Universitari Vall d'Hebron; Servicio de Hematologia",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebron",
+        "name_b": "Hospital Universitari Vall d'Hebrón",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebron",
+        "name_b": "Hospital Universitari de la Vall d'Hebron",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebron",
+        "name_b": "Hospital Universitario Vall D'Hebron",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebron",
+        "name_b": "Hospital Universitario Vall d'Hebron",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebron",
+        "name_b": "Hospital Universitario Vall d'Hebron - PPDS",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebron",
+        "name_b": "Hospital Universitario Vall d'Hebrón",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebron",
+        "name_b": "Hospital Universitario Vall d´hebron",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebron",
+        "name_b": "Hospital Vall D'Hebron",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebron",
+        "name_b": "Hospital Vall d'Hebron",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebron",
+        "name_b": "Vall d'Hebron Institute of Oncology",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebron",
+        "name_b": "Vall d'Hebron University Hospital",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebron",
+        "name_b": "Vall d'hebron university hospital",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebron",
+        "name_b": "Vall d?Hebron Institute of Oncology (VHIO), Barcelona",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebron",
+        "name_b": "Vall dHebron Institute of Oncology (VHIO)",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebron ( Site 0634)",
+        "name_b": "Hospital Universitari Vall d'Hebron",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebron ( Site 0634)",
+        "name_b": "Hospital Universitari Vall d'Hebron, Vall d'Hebron Institute of Oncology",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebron ( Site 0634)",
+        "name_b": "Hospital Universitari Vall d'Hebron; Servicio de Hematologia",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebron ( Site 0634)",
+        "name_b": "Hospital Universitari Vall d'Hebrón",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebron ( Site 0634)",
+        "name_b": "Hospital Universitari de la Vall d'Hebron",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebron ( Site 0634)",
+        "name_b": "Hospital Universitario Vall D'Hebron",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebron ( Site 0634)",
+        "name_b": "Hospital Universitario Vall d'Hebron",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebron ( Site 0634)",
+        "name_b": "Hospital Universitario Vall d'Hebron - PPDS",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebron ( Site 0634)",
+        "name_b": "Hospital Universitario Vall d'Hebrón",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebron ( Site 0634)",
+        "name_b": "Hospital Universitario Vall d´hebron",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebron ( Site 0634)",
+        "name_b": "Hospital Vall D'Hebron",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebron ( Site 0634)",
+        "name_b": "Hospital Vall d'Hebron",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebron ( Site 0634)",
+        "name_b": "Vall d'Hebron Institute of Oncology",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebron ( Site 0634)",
+        "name_b": "Vall d'Hebron University Hospital",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebron ( Site 0634)",
+        "name_b": "Vall d'hebron university hospital",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebron ( Site 0634)",
+        "name_b": "Vall d?Hebron Institute of Oncology (VHIO), Barcelona",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebron ( Site 0634)",
+        "name_b": "Vall dHebron Institute of Oncology (VHIO)",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebrón",
+        "name_b": "Hospital Universitari Vall d'Hebron",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebrón",
+        "name_b": "Hospital Universitari Vall d'Hebron, Vall d'Hebron Institute of Oncology",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebrón",
+        "name_b": "Hospital Universitari Vall d'Hebron; Servicio de Hematologia",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebrón",
+        "name_b": "Hospital Universitari Vall d'Hebrón",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebrón",
+        "name_b": "Hospital Universitari de la Vall d'Hebron",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebrón",
+        "name_b": "Hospital Universitario Vall D'Hebron",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebrón",
+        "name_b": "Hospital Universitario Vall d'Hebron",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebrón",
+        "name_b": "Hospital Universitario Vall d'Hebron - PPDS",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebrón",
+        "name_b": "Hospital Universitario Vall d'Hebrón",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebrón",
+        "name_b": "Hospital Universitario Vall d´hebron",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebrón",
+        "name_b": "Hospital Vall D'Hebron",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebrón",
+        "name_b": "Hospital Vall d'Hebron",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebrón",
+        "name_b": "Vall d'Hebron Institute of Oncology",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebrón",
+        "name_b": "Vall d'Hebron University Hospital",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebrón",
+        "name_b": "Vall d'hebron university hospital",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebrón",
+        "name_b": "Vall d?Hebron Institute of Oncology (VHIO), Barcelona",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebrón",
+        "name_b": "Vall dHebron Institute of Oncology (VHIO)",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d'Hebron",
+        "name_b": "Hospital Universitari Vall d'Hebron, Vall d'Hebron Institute of Oncology",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d'Hebron",
+        "name_b": "Hospital Vall D'Hebron",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d'Hebron",
+        "name_b": "Hospital Vall d'Hebron",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d'Hebron",
+        "name_b": "Vall d'Hebron Institute of Oncology",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d'Hebron",
+        "name_b": "Vall d'Hebron University Hospital",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d'Hebron",
+        "name_b": "Vall d'hebron university hospital",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d'Hebron",
+        "name_b": "Vall d?Hebron Institute of Oncology (VHIO), Barcelona",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d'Hebron",
+        "name_b": "Vall dHebron Institute of Oncology (VHIO)",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d'Hebron, Vall d'Hebron Institute of Oncology",
+        "name_b": "Hospital Universitari Vall d'Hebron; Servicio de Hematologia",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d'Hebron, Vall d'Hebron Institute of Oncology",
+        "name_b": "Hospital Universitari Vall d'Hebrón",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d'Hebron, Vall d'Hebron Institute of Oncology",
+        "name_b": "Hospital Universitari de la Vall d'Hebron",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d'Hebron, Vall d'Hebron Institute of Oncology",
+        "name_b": "Hospital Universitario Vall D'Hebron",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d'Hebron, Vall d'Hebron Institute of Oncology",
+        "name_b": "Hospital Universitario Vall d'Hebron",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d'Hebron, Vall d'Hebron Institute of Oncology",
+        "name_b": "Hospital Universitario Vall d'Hebron - PPDS",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d'Hebron, Vall d'Hebron Institute of Oncology",
+        "name_b": "Hospital Universitario Vall d'Hebrón",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d'Hebron, Vall d'Hebron Institute of Oncology",
+        "name_b": "Hospital Universitario Vall d´hebron",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d'Hebron, Vall d'Hebron Institute of Oncology",
+        "name_b": "Hospital Vall D'Hebron",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d'Hebron, Vall d'Hebron Institute of Oncology",
+        "name_b": "Hospital Vall d'Hebron",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d'Hebron; Servicio de Hematologia",
+        "name_b": "Hospital Vall D'Hebron",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d'Hebron; Servicio de Hematologia",
+        "name_b": "Hospital Vall d'Hebron",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d'Hebron; Servicio de Hematologia",
+        "name_b": "Vall d'Hebron Institute of Oncology",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d'Hebron; Servicio de Hematologia",
+        "name_b": "Vall d'Hebron University Hospital",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d'Hebron; Servicio de Hematologia",
+        "name_b": "Vall d'hebron university hospital",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d'Hebron; Servicio de Hematologia",
+        "name_b": "Vall d?Hebron Institute of Oncology (VHIO), Barcelona",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d'Hebron; Servicio de Hematologia",
+        "name_b": "Vall dHebron Institute of Oncology (VHIO)",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d'Hebrón",
+        "name_b": "Hospital Vall D'Hebron",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d'Hebrón",
+        "name_b": "Hospital Vall d'Hebron",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d'Hebrón",
+        "name_b": "Vall d'Hebron Institute of Oncology",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d'Hebrón",
+        "name_b": "Vall d'Hebron University Hospital",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d'Hebrón",
+        "name_b": "Vall d'hebron university hospital",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d'Hebrón",
+        "name_b": "Vall d?Hebron Institute of Oncology (VHIO), Barcelona",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d'Hebrón",
+        "name_b": "Vall dHebron Institute of Oncology (VHIO)",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari de la Vall d'Hebron",
+        "name_b": "Hospital Vall D'Hebron",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari de la Vall d'Hebron",
+        "name_b": "Hospital Vall d'Hebron",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari de la Vall d'Hebron",
+        "name_b": "Vall d'Hebron Institute of Oncology",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari de la Vall d'Hebron",
+        "name_b": "Vall d'Hebron University Hospital",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari de la Vall d'Hebron",
+        "name_b": "Vall d'hebron university hospital",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari de la Vall d'Hebron",
+        "name_b": "Vall d?Hebron Institute of Oncology (VHIO), Barcelona",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari de la Vall d'Hebron",
+        "name_b": "Vall dHebron Institute of Oncology (VHIO)",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitario Vall D'Hebron",
+        "name_b": "Hospital Vall D'Hebron",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitario Vall D'Hebron",
+        "name_b": "Hospital Vall d'Hebron",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitario Vall D'Hebron",
+        "name_b": "Vall d'Hebron Institute of Oncology",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitario Vall D'Hebron",
+        "name_b": "Vall d'Hebron University Hospital",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitario Vall D'Hebron",
+        "name_b": "Vall d'hebron university hospital",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitario Vall D'Hebron",
+        "name_b": "Vall d?Hebron Institute of Oncology (VHIO), Barcelona",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitario Vall D'Hebron",
+        "name_b": "Vall dHebron Institute of Oncology (VHIO)",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitario Vall d'Hebron",
+        "name_b": "Hospital Vall D'Hebron",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitario Vall d'Hebron",
+        "name_b": "Hospital Vall d'Hebron",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitario Vall d'Hebron",
+        "name_b": "Vall d'Hebron Institute of Oncology",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitario Vall d'Hebron",
+        "name_b": "Vall d'Hebron University Hospital",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitario Vall d'Hebron",
+        "name_b": "Vall d'hebron university hospital",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitario Vall d'Hebron",
+        "name_b": "Vall d?Hebron Institute of Oncology (VHIO), Barcelona",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitario Vall d'Hebron",
+        "name_b": "Vall dHebron Institute of Oncology (VHIO)",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitario Vall d'Hebron - PPDS",
+        "name_b": "Hospital Vall D'Hebron",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitario Vall d'Hebron - PPDS",
+        "name_b": "Hospital Vall d'Hebron",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitario Vall d'Hebron - PPDS",
+        "name_b": "Vall d'Hebron Institute of Oncology",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitario Vall d'Hebron - PPDS",
+        "name_b": "Vall d'Hebron University Hospital",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitario Vall d'Hebron - PPDS",
+        "name_b": "Vall d'hebron university hospital",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitario Vall d'Hebron - PPDS",
+        "name_b": "Vall d?Hebron Institute of Oncology (VHIO), Barcelona",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitario Vall d'Hebron - PPDS",
+        "name_b": "Vall dHebron Institute of Oncology (VHIO)",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitario Vall d'Hebrón",
+        "name_b": "Hospital Vall D'Hebron",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitario Vall d'Hebrón",
+        "name_b": "Hospital Vall d'Hebron",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitario Vall d'Hebrón",
+        "name_b": "Vall d'Hebron Institute of Oncology",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitario Vall d'Hebrón",
+        "name_b": "Vall d'Hebron University Hospital",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitario Vall d'Hebrón",
+        "name_b": "Vall d'hebron university hospital",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitario Vall d'Hebrón",
+        "name_b": "Vall d?Hebron Institute of Oncology (VHIO), Barcelona",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitario Vall d'Hebrón",
+        "name_b": "Vall dHebron Institute of Oncology (VHIO)",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitario Vall d´hebron",
+        "name_b": "Hospital Vall D'Hebron",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitario Vall d´hebron",
+        "name_b": "Hospital Vall d'Hebron",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitario Vall d´hebron",
+        "name_b": "Vall d'Hebron Institute of Oncology",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitario Vall d´hebron",
+        "name_b": "Vall d'Hebron University Hospital",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitario Vall d´hebron",
+        "name_b": "Vall d'hebron university hospital",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitario Vall d´hebron",
+        "name_b": "Vall d?Hebron Institute of Oncology (VHIO), Barcelona",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitario Vall d´hebron",
+        "name_b": "Vall dHebron Institute of Oncology (VHIO)",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Vall D'Hebron",
+        "name_b": "Vall d'Hebron Institute of Oncology",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Vall D'Hebron",
+        "name_b": "Vall d'Hebron University Hospital",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Vall D'Hebron",
+        "name_b": "Vall d'hebron university hospital",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Vall D'Hebron",
+        "name_b": "Vall d?Hebron Institute of Oncology (VHIO), Barcelona",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Vall D'Hebron",
+        "name_b": "Vall dHebron Institute of Oncology (VHIO)",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Vall d'Hebron",
+        "name_b": "Vall d'Hebron Institute of Oncology",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Vall d'Hebron",
+        "name_b": "Vall d'Hebron University Hospital",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Vall d'Hebron",
+        "name_b": "Vall d'hebron university hospital",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Vall d'Hebron",
+        "name_b": "Vall d?Hebron Institute of Oncology (VHIO), Barcelona",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Vall d'Hebron",
+        "name_b": "Vall dHebron Institute of Oncology (VHIO)",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "IVO",
+        "name_b": "Instituto Valenciano Oncologia; Oncologia Medica",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "IVO",
+        "name_b": "Instituto Valenciano de Oncologia",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "IVO",
+        "name_b": "Instituto Valenciano de Oncologia ( Site 0331)",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "IVO",
+        "name_b": "Instituto Valenciano de Oncologia (IVO-FINCIVO)",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "IVO",
+        "name_b": "Instituto Valenciano de Oncología",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Instituto Valenciano Oncologia; Oncologia Medica",
+        "name_b": "Instituto Valenciano de Oncologia",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Instituto Valenciano Oncologia; Oncologia Medica",
+        "name_b": "Instituto Valenciano de Oncologia ( Site 0331)",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Instituto Valenciano Oncologia; Oncologia Medica",
+        "name_b": "Instituto Valenciano de Oncologia (IVO-FINCIVO)",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Instituto Valenciano Oncologia; Oncologia Medica",
+        "name_b": "Instituto Valenciano de Oncología",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Instituto Valenciano de Oncologia",
+        "name_b": "Instituto Valenciano de Oncologia (IVO-FINCIVO)",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Instituto Valenciano de Oncologia ( Site 0331)",
+        "name_b": "Instituto Valenciano de Oncologia (IVO-FINCIVO)",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Instituto Valenciano de Oncologia (IVO-FINCIVO)",
+        "name_b": "Instituto Valenciano de Oncología",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "MD Anderson Cancer Center",
+        "name_b": "MD Anderson Cancer Center Madrid",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "MD Anderson Cancer Center",
+        "name_b": "MD Anderson Cancer Centre",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "MD Anderson Cancer Center Madrid",
+        "name_b": "MD Anderson Cancer Centre",
+        "pair_stratum": "head",
+        "same_site": true
+      }
+    ],
+    "worse": [
+      {
+        "fold": 0,
+        "name_a": "Hosp. Univ. Quiron Dexeus",
+        "name_b": "Hospital Universitari Dexeus",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 0,
+        "name_a": "[name with a personal title, withheld]",
+        "name_b": "[name with a personal title, withheld]",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "H. Clinic de Barcelona",
+        "name_b": "Hospital Clinic",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "HOSPITAL CLÍNIC DE BARCELONA ( Site 0707)",
+        "name_b": "Hospital Clinic",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hosp Clinic de Barcelona",
+        "name_b": "Hospital Clinic",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hosp. Quiron Madrid Pozuelo",
+        "name_b": "Hospital Quirón Madrid",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Clinic",
+        "name_b": "Hospital Clinic Barcelona",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Clinic",
+        "name_b": "Hospital Clinic de Barcelona",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Clinic",
+        "name_b": "Hospital Clinic de Barcelona. Unidad de Nuevas Terapias;Oncology Department",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Clinic",
+        "name_b": "Hospital Clínic Barcelona",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 1,
+        "name_a": "Hospital Clinic",
+        "name_b": "Hospital Clínic de Barcelona",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Fundacion Instituto Valenciano de Oncologia",
+        "name_b": "Inst. Valenciano de Oncologia",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Fundacion Instituto Valenciano de Oncologia, Servicio de Oncologia",
+        "name_b": "Inst. Valenciano de Oncologia",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Fundación Instituto Valenciano de Oncología",
+        "name_b": "Inst. Valenciano de Oncologia",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hosp Univ Vall D Hebron",
+        "name_b": "Hospital Universitari Vll D' Hebron",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hosp Univ Vall D Hebron",
+        "name_b": "Hospital Universitario Vall Dhebron",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital General Universitario Vall D Hebron",
+        "name_b": "Hospital Universitari Vll D' Hebron",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital General Universitario Vall D Hebron",
+        "name_b": "Hospital Universitario Vall Dhebron",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebron",
+        "name_b": "Hospital Universitari Vll D' Hebron",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebron",
+        "name_b": "Hospital Universitario Vall Dhebron",
+        "pair_stratum": "head",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebron ( Site 0634)",
+        "name_b": "Hospital Universitari Vll D' Hebron",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebron ( Site 0634)",
+        "name_b": "Hospital Universitario Vall Dhebron",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebrón",
+        "name_b": "Hospital Universitari Vll D' Hebron",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vall d Hebrón",
+        "name_b": "Hospital Universitario Vall Dhebron",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Hospital Universitari Vll D' Hebron",
+        "name_b": "Hospital Universitario Vall Dhebron",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Inst. Valenciano de Oncologia",
+        "name_b": "Instituto Valenciano de Oncologia",
+        "pair_stratum": "mid",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Inst. Valenciano de Oncologia",
+        "name_b": "Instituto Valenciano de Oncologia ( Site 0331)",
+        "pair_stratum": "tail",
+        "same_site": true
+      },
+      {
+        "fold": 4,
+        "name_a": "Inst. Valenciano de Oncologia",
+        "name_b": "Instituto Valenciano de Oncología",
+        "pair_stratum": "mid",
+        "same_site": true
+      }
+    ]
+  },
+  "chosen": {
+    "band": [
+      "normalization v3 + classifier v3 + V1 + C3 k=10",
+      "normalization v3 + classifier v3 + V2 + C3 k=10"
+    ],
+    "band_floor": 0.928,
+    "leader": "normalization v3 + classifier v3 + V2 + C3 k=10",
+    "leader_f1": 0.933,
+    "precision_floor": 0.99,
+    "system": "normalization v3 + classifier v3 + V1 + C3 k=10"
+  },
+  "counts": {
+    "absent_from_cohort": 3,
+    "campus_moved_v2": 248,
+    "campus_moved_v3": 245,
+    "candidate_pairs_v2": 867122,
+    "candidate_pairs_v3": 848832,
+    "development_names": 476,
+    "labelled_names": 398,
+    "labelled_sites": 108,
+    "left_out_shared": 3,
+    "named_rows": 17195,
+    "names_v2": 3029,
+    "names_v3": 2993,
+    "product_trials": 3602,
+    "read_names": 392,
+    "read_pairs": 15667,
+    "read_positive": 1391,
+    "read_sites": 106,
+    "rows_in_no_unit_v2": 7,
+    "rows_in_no_unit_v3": 7,
+    "training_names": 395,
+    "training_pairs": 77815
+  },
+  "dictionaries": {
+    "none": {
+      "all": {
+        "f1": 0.923791,
+        "pairs": 15667,
+        "positive": 1391,
+        "precision": 1.0,
+        "recall": 0.858375
+      },
+      "head": {
+        "f1": 0.949799,
+        "pairs": 5864,
+        "positive": 523,
+        "precision": 1.0,
+        "recall": 0.904398
+      },
+      "mid": {
+        "f1": 0.907087,
+        "pairs": 4348,
+        "positive": 347,
+        "precision": 1.0,
+        "recall": 0.829971
+      },
+      "tail": {
+        "f1": 0.907757,
+        "pairs": 5455,
+        "positive": 521,
+        "precision": 1.0,
+        "recall": 0.831094
+      }
+    },
+    "v2_file": {
+      "all": {
+        "f1": 0.929176,
+        "pairs": 15667,
+        "positive": 1391,
+        "precision": 1.0,
+        "recall": 0.867721
+      },
+      "head": {
+        "f1": 0.949799,
+        "pairs": 5864,
+        "positive": 523,
+        "precision": 1.0,
+        "recall": 0.904398
+      },
+      "mid": {
+        "f1": 0.907087,
+        "pairs": 4348,
+        "positive": 347,
+        "precision": 1.0,
+        "recall": 0.829971
+      },
+      "tail": {
+        "f1": 0.922441,
+        "pairs": 5455,
+        "positive": 521,
+        "precision": 1.0,
+        "recall": 0.856046
+      }
+    },
+    "v3_rules": {
+      "all": {
+        "f1": 0.930822,
+        "pairs": 15667,
+        "positive": 1391,
+        "precision": 1.0,
+        "recall": 0.870597
+      },
+      "head": {
+        "f1": 0.951904,
+        "pairs": 5864,
+        "positive": 523,
+        "precision": 1.0,
+        "recall": 0.908222
+      },
+      "mid": {
+        "f1": 0.907087,
+        "pairs": 4348,
+        "positive": 347,
+        "precision": 1.0,
+        "recall": 0.829971
+      },
+      "tail": {
+        "f1": 0.924665,
+        "pairs": 5455,
+        "positive": 521,
+        "precision": 1.0,
+        "recall": 0.859885
+      }
+    }
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "pairs": 3916,
+      "positive": 282,
+      "sites": 22
+    },
+    {
+      "fold": 1,
+      "pairs": 2556,
+      "positive": 244,
+      "sites": 22
+    },
+    {
+      "fold": 2,
+      "pairs": 2415,
+      "positive": 151,
+      "sites": 21
+    },
+    {
+      "fold": 3,
+      "pairs": 1830,
+      "positive": 163,
+      "sites": 21
+    },
+    {
+      "fold": 4,
+      "pairs": 4950,
+      "positive": 551,
+      "sites": 21
+    }
+  ],
+  "inputs": {
+    "data/annotations/campus_dictionary.csv": "f2ef434bdbdc9e9d15011bf387436cda0495dcfcdc495b80ac1fc93d3eba3d21",
+    "data/annotations/label_corrections_v3.csv": "absent",
+    "data/annotations/site_gold_standard.csv": "97888e8adf33cdfe12d2e9a6cb00fe7195c94d905283a030106ca16a4096b8e3",
+    "data/annotations/site_split.csv": "3bcf60d8d2b888d988ce96f137e81b5035bf7fc7992902ef45f997df64d74358",
+    "data/curation/campus_rules_v3.csv": "bc4a41232dcda8bc06e237f0ed9c3c24b2c6efdcb798351d6ee20e37fb6a1a12",
+    "data/curation/person_names_v3.csv": "b5abf0f6ceeec7252ec7253006c2cd0a4fff6d4fb78a864bf4e3dd21af66cdb2",
+    "data/curation/placeholder_patterns_v3.csv": "1e4e75ab3fba58995f25e1447f4f924241884376be689d76876b12f7d4f01fe9",
+    "data/curation/placeholder_patterns_v3_draw.csv": "2e9cd33cc5dc156741de1a19609fbc8615b5cad2bdd1a55afb7a53f4f864c010",
+    "data/curation/registry_error_units.csv": "fcfd9e9c0ec46ec5f003223a99f0895bdcd463c9d6000b271db9ab8e162eeb43",
+    "data/curation/shared_names.csv": "b20fb8d7e5da24b0ad63f61699579ddcbe4d3333cdfcca52431f870c392396d9",
+    "data/reference/token_document_frequency_v3.csv": "df99a715c6033c5e359c8079d8e6702da2d33f9eec662dc936063efa649f37a3",
+    "data/v3/bronze/studies.jsonl": "41b1f3ac038db2b95d01d79d8192f75cb74ae5dbdac4f51bf00f5bf9068e8cb7",
+    "models/registry.json": "f6d9ef42c7bd7ba590c7f0ad8cc44a5dc901abbc6f190cede69616c956401853"
+  },
+  "rule": {
+    "band": 0.005,
+    "decimals": 3,
+    "folds": 5,
+    "margin": 0.01,
+    "order": "normalization, classifier, veto (V1, V2), k (20, 15, 10)",
+    "seed": 42,
+    "side": "development"
+  },
+  "signals": {
+    "possible_mixture": {
+      "chosen": "v2",
+      "figures": {
+        "v2": {
+          "all": {
+            "f1": null,
+            "flagged": 38,
+            "precision": 0.0,
+            "recall": null,
+            "true": 0
+          },
+          "head": {
+            "f1": null,
+            "flagged": 9,
+            "precision": 0.0,
+            "recall": null,
+            "true": 0
+          },
+          "mid": {
+            "f1": null,
+            "flagged": 10,
+            "precision": 0.0,
+            "recall": null,
+            "true": 0
+          },
+          "tail": {
+            "f1": null,
+            "flagged": 19,
+            "precision": 0.0,
+            "recall": null,
+            "true": 0
+          }
+        },
+        "v3": {
+          "all": {
+            "f1": null,
+            "flagged": 38,
+            "precision": 0.0,
+            "recall": null,
+            "true": 0
+          },
+          "head": {
+            "f1": null,
+            "flagged": 9,
+            "precision": 0.0,
+            "recall": null,
+            "true": 0
+          },
+          "mid": {
+            "f1": null,
+            "flagged": 10,
+            "precision": 0.0,
+            "recall": null,
+            "true": 0
+          },
+          "tail": {
+            "f1": null,
+            "flagged": 19,
+            "precision": 0.0,
+            "recall": null,
+            "true": 0
+          }
+        }
+      },
+      "why": {
+        "band": [
+          "v2",
+          "v3"
+        ],
+        "eligible": {
+          "v2": true,
+          "v3": true
+        },
+        "leader": "v2",
+        "precision_floor": -0.01
+      }
+    },
+    "unmerged_variants": {
+      "chosen": "v3",
+      "figures": {
+        "v2": {
+          "all": {
+            "f1": 0.54902,
+            "flagged": 22,
+            "precision": 0.636364,
+            "recall": 0.482759,
+            "true": 29
+          },
+          "head": {
+            "f1": 0.5,
+            "flagged": 1,
+            "precision": 1.0,
+            "recall": 0.333333,
+            "true": 3
+          },
+          "mid": {
+            "f1": 0.545455,
+            "flagged": 3,
+            "precision": 1.0,
+            "recall": 0.375,
+            "true": 8
+          },
+          "tail": {
+            "f1": 0.555556,
+            "flagged": 18,
+            "precision": 0.555556,
+            "recall": 0.555556,
+            "true": 18
+          }
+        },
+        "v3": {
+          "all": {
+            "f1": 0.55814,
+            "flagged": 14,
+            "precision": 0.857143,
+            "recall": 0.413793,
+            "true": 29
+          },
+          "head": {
+            "f1": 0.5,
+            "flagged": 1,
+            "precision": 1.0,
+            "recall": 0.333333,
+            "true": 3
+          },
+          "mid": {
+            "f1": 0.545455,
+            "flagged": 3,
+            "precision": 1.0,
+            "recall": 0.375,
+            "true": 8
+          },
+          "tail": {
+            "f1": 0.571429,
+            "flagged": 10,
+            "precision": 0.8,
+            "recall": 0.444444,
+            "true": 18
+          }
+        }
+      },
+      "why": {
+        "band": [
+          "v3"
+        ],
+        "eligible": {
+          "v2": true,
+          "v3": true
+        },
+        "leader": "v3",
+        "precision_floor": 0.626
+      }
+    }
+  },
+  "snapshot_id": "2026-12-15T10:00:05",
+  "systems": [
+    {
+      "classifier": "v2",
+      "eligible": true,
+      "figures": {
+        "all": {
+          "f1": 0.626851,
+          "pairs": 15667,
+          "positive": 1391,
+          "precision": 1.0,
+          "recall": 0.456506
+        },
+        "head": {
+          "f1": 0.68593,
+          "pairs": 5864,
+          "positive": 523,
+          "precision": 1.0,
+          "recall": 0.521989
+        },
+        "mid": {
+          "f1": 0.612,
+          "pairs": 4348,
+          "positive": 347,
+          "precision": 1.0,
+          "recall": 0.440922
+        },
+        "tail": {
+          "f1": 0.572603,
+          "pairs": 5455,
+          "positive": 521,
+          "precision": 1.0,
+          "recall": 0.401152
+        }
+      },
+      "k": 0,
+      "normalization": "v2",
+      "switches": 0,
+      "system": "recipe",
+      "veto": "none"
+    },
+    {
+      "classifier": "v2",
+      "eligible": true,
+      "figures": {
+        "all": {
+          "f1": 0.629557,
+          "pairs": 15667,
+          "positive": 1391,
+          "precision": 1.0,
+          "recall": 0.459382
+        },
+        "head": {
+          "f1": 0.690864,
+          "pairs": 5864,
+          "positive": 523,
+          "precision": 1.0,
+          "recall": 0.527725
+        },
+        "mid": {
+          "f1": 0.61477,
+          "pairs": 4348,
+          "positive": 347,
+          "precision": 1.0,
+          "recall": 0.443804
+        },
+        "tail": {
+          "f1": 0.572603,
+          "pairs": 5455,
+          "positive": 521,
+          "precision": 1.0,
+          "recall": 0.401152
+        }
+      },
+      "k": 0,
+      "normalization": "v2",
+      "switches": 1,
+      "system": "V1",
+      "veto": "v1"
+    },
+    {
+      "classifier": "v2",
+      "eligible": true,
+      "figures": {
+        "all": {
+          "f1": 0.736029,
+          "pairs": 15667,
+          "positive": 1391,
+          "precision": 1.0,
+          "recall": 0.582315
+        },
+        "head": {
+          "f1": 0.769412,
+          "pairs": 5864,
+          "positive": 523,
+          "precision": 1.0,
+          "recall": 0.625239
+        },
+        "mid": {
+          "f1": 0.751799,
+          "pairs": 4348,
+          "positive": 347,
+          "precision": 1.0,
+          "recall": 0.602305
+        },
+        "tail": {
+          "f1": 0.689308,
+          "pairs": 5455,
+          "positive": 521,
+          "precision": 1.0,
+          "recall": 0.525912
+        }
+      },
+      "k": 20,
+      "normalization": "v2",
+      "switches": 2,
+      "system": "V1 + C3 k=20",
+      "veto": "v1"
+    },
+    {
+      "classifier": "v2",
+      "eligible": true,
+      "figures": {
+        "all": {
+          "f1": 0.788855,
+          "pairs": 15667,
+          "positive": 1391,
+          "precision": 1.0,
+          "recall": 0.65133
+        },
+        "head": {
+          "f1": 0.844199,
+          "pairs": 5864,
+          "positive": 523,
+          "precision": 1.0,
+          "recall": 0.730402
+        },
+        "mid": {
+          "f1": 0.803448,
+          "pairs": 4348,
+          "positive": 347,
+          "precision": 1.0,
+          "recall": 0.67147
+        },
+        "tail": {
+          "f1": 0.716749,
+          "pairs": 5455,
+          "positive": 521,
+          "precision": 1.0,
+          "recall": 0.558541
+        }
+      },
+      "k": 15,
+      "normalization": "v2",
+      "switches": 2,
+      "system": "V1 + C3 k=15",
+      "veto": "v1"
+    },
+    {
+      "classifier": "v2",
+      "eligible": false,
+      "figures": {
+        "all": {
+          "f1": 0.854986,
+          "pairs": 15667,
+          "positive": 1391,
+          "precision": 0.955595,
+          "recall": 0.773544
+        },
+        "head": {
+          "f1": 0.896065,
+          "pairs": 5864,
+          "positive": 523,
+          "precision": 0.948718,
+          "recall": 0.848948
+        },
+        "mid": {
+          "f1": 0.820513,
+          "pairs": 4348,
+          "positive": 347,
+          "precision": 0.924188,
+          "recall": 0.737752
+        },
+        "tail": {
+          "f1": 0.833703,
+          "pairs": 5455,
+          "positive": 521,
+          "precision": 0.986877,
+          "recall": 0.721689
+        }
+      },
+      "k": 10,
+      "normalization": "v2",
+      "switches": 2,
+      "system": "V1 + C3 k=10",
+      "veto": "v1"
+    },
+    {
+      "classifier": "v2",
+      "eligible": true,
+      "figures": {
+        "all": {
+          "f1": 0.630906,
+          "pairs": 15667,
+          "positive": 1391,
+          "precision": 1.0,
+          "recall": 0.46082
+        },
+        "head": {
+          "f1": 0.690864,
+          "pairs": 5864,
+          "positive": 523,
+          "precision": 1.0,
+          "recall": 0.527725
+        },
+        "mid": {
+          "f1": 0.61753,
+          "pairs": 4348,
+          "positive": 347,
+          "precision": 1.0,
+          "recall": 0.446686
+        },
+        "tail": {
+          "f1": 0.574555,
+          "pairs": 5455,
+          "positive": 521,
+          "precision": 1.0,
+          "recall": 0.403071
+        }
+      },
+      "k": 0,
+      "normalization": "v2",
+      "switches": 1,
+      "system": "V2",
+      "veto": "v2"
+    },
+    {
+      "classifier": "v2",
+      "eligible": true,
+      "figures": {
+        "all": {
+          "f1": 0.737177,
+          "pairs": 15667,
+          "positive": 1391,
+          "precision": 1.0,
+          "recall": 0.583753
+        },
+        "head": {
+          "f1": 0.769412,
+          "pairs": 5864,
+          "positive": 523,
+          "precision": 1.0,
+          "recall": 0.625239
+        },
+        "mid": {
+          "f1": 0.754039,
+          "pairs": 4348,
+          "positive": 347,
+          "precision": 1.0,
+          "recall": 0.605187
+        },
+        "tail": {
+          "f1": 0.690955,
+          "pairs": 5455,
+          "positive": 521,
+          "precision": 1.0,
+          "recall": 0.527831
+        }
+      },
+      "k": 20,
+      "normalization": "v2",
+      "switches": 2,
+      "system": "V2 + C3 k=20",
+      "veto": "v2"
+    },
+    {
+      "classifier": "v2",
+      "eligible": true,
+      "figures": {
+        "all": {
+          "f1": 0.789909,
+          "pairs": 15667,
+          "positive": 1391,
+          "precision": 1.0,
+          "recall": 0.652768
+        },
+        "head": {
+          "f1": 0.844199,
+          "pairs": 5864,
+          "positive": 523,
+          "precision": 1.0,
+          "recall": 0.730402
+        },
+        "mid": {
+          "f1": 0.805508,
+          "pairs": 4348,
+          "positive": 347,
+          "precision": 1.0,
+          "recall": 0.674352
+        },
+        "tail": {
+          "f1": 0.718327,
+          "pairs": 5455,
+          "positive": 521,
+          "precision": 1.0,
+          "recall": 0.560461
+        }
+      },
+      "k": 15,
+      "normalization": "v2",
+      "switches": 2,
+      "system": "V2 + C3 k=15",
+      "veto": "v2"
+    },
+    {
+      "classifier": "v2",
+      "eligible": false,
+      "figures": {
+        "all": {
+          "f1": 0.857709,
+          "pairs": 15667,
+          "positive": 1391,
+          "precision": 0.95583,
+          "recall": 0.777858
+        },
+        "head": {
+          "f1": 0.896065,
+          "pairs": 5864,
+          "positive": 523,
+          "precision": 0.948718,
+          "recall": 0.848948
+        },
+        "mid": {
+          "f1": 0.8224,
+          "pairs": 4348,
+          "positive": 347,
+          "precision": 0.92446,
+          "recall": 0.740634
+        },
+        "tail": {
+          "f1": 0.840132,
+          "pairs": 5455,
+          "positive": 521,
+          "precision": 0.987047,
+          "recall": 0.731286
+        }
+      },
+      "k": 10,
+      "normalization": "v2",
+      "switches": 2,
+      "system": "V2 + C3 k=10",
+      "veto": "v2"
+    },
+    {
+      "classifier": "v3",
+      "eligible": true,
+      "figures": {
+        "all": {
+          "f1": 0.820187,
+          "pairs": 15667,
+          "positive": 1391,
+          "precision": 1.0,
+          "recall": 0.695183
+        },
+        "head": {
+          "f1": 0.856831,
+          "pairs": 5864,
+          "positive": 523,
+          "precision": 1.0,
+          "recall": 0.749522
+        },
+        "mid": {
+          "f1": 0.790941,
+          "pairs": 4348,
+          "positive": 347,
+          "precision": 1.0,
+          "recall": 0.654179
+        },
+        "tail": {
+          "f1": 0.800921,
+          "pairs": 5455,
+          "positive": 521,
+          "precision": 1.0,
+          "recall": 0.667946
+        }
+      },
+      "k": 0,
+      "normalization": "v2",
+      "switches": 1,
+      "system": "classifier v3",
+      "veto": "none"
+    },
+    {
+      "classifier": "v3",
+      "eligible": true,
+      "figures": {
+        "all": {
+          "f1": 0.820187,
+          "pairs": 15667,
+          "positive": 1391,
+          "precision": 1.0,
+          "recall": 0.695183
+        },
+        "head": {
+          "f1": 0.856831,
+          "pairs": 5864,
+          "positive": 523,
+          "precision": 1.0,
+          "recall": 0.749522
+        },
+        "mid": {
+          "f1": 0.790941,
+          "pairs": 4348,
+          "positive": 347,
+          "precision": 1.0,
+          "recall": 0.654179
+        },
+        "tail": {
+          "f1": 0.800921,
+          "pairs": 5455,
+          "positive": 521,
+          "precision": 1.0,
+          "recall": 0.667946
+        }
+      },
+      "k": 0,
+      "normalization": "v2",
+      "switches": 2,
+      "system": "classifier v3 + V1",
+      "veto": "v1"
+    },
+    {
+      "classifier": "v3",
+      "eligible": true,
+      "figures": {
+        "all": {
+          "f1": 0.895593,
+          "pairs": 15667,
+          "positive": 1391,
+          "precision": 1.0,
+          "recall": 0.810927
+        },
+        "head": {
+          "f1": 0.938071,
+          "pairs": 5864,
+          "positive": 523,
+          "precision": 1.0,
+          "recall": 0.883365
+        },
+        "mid": {
+          "f1": 0.839465,
+          "pairs": 4348,
+          "positive": 347,
+          "precision": 1.0,
+          "recall": 0.723343
+        },
+        "tail": {
+          "f1": 0.886752,
+          "pairs": 5455,
+          "positive": 521,
+          "precision": 1.0,
+          "recall": 0.796545
+        }
+      },
+      "k": 20,
+      "normalization": "v2",
+      "switches": 3,
+      "system": "classifier v3 + V1 + C3 k=20",
+      "veto": "v1"
+    },
+    {
+      "classifier": "v3",
+      "eligible": true,
+      "figures": {
+        "all": {
+          "f1": 0.911155,
+          "pairs": 15667,
+          "positive": 1391,
+          "precision": 1.0,
+          "recall": 0.836808
+        },
+        "head": {
+          "f1": 0.949799,
+          "pairs": 5864,
+          "positive": 523,
+          "precision": 1.0,
+          "recall": 0.904398
+        },
+        "mid": {
+          "f1": 0.866013,
+          "pairs": 4348,
+          "positive": 347,
+          "precision": 1.0,
+          "recall": 0.763689
+        },
+        "tail": {
+          "f1": 0.899683,
+          "pairs": 5455,
+          "positive": 521,
+          "precision": 1.0,
+          "recall": 0.817658
+        }
+      },
+      "k": 15,
+      "normalization": "v2",
+      "switches": 3,
+      "system": "classifier v3 + V1 + C3 k=15",
+      "veto": "v1"
+    },
+    {
+      "classifier": "v3",
+      "eligible": true,
+      "figures": {
+        "all": {
+          "f1": 0.921705,
+          "pairs": 15667,
+          "positive": 1391,
+          "precision": 1.0,
+          "recall": 0.854781
+        },
+        "head": {
+          "f1": 0.956088,
+          "pairs": 5864,
+          "positive": 523,
+          "precision": 1.0,
+          "recall": 0.91587
+        },
+        "mid": {
+          "f1": 0.8896,
+          "pairs": 4348,
+          "positive": 347,
+          "precision": 1.0,
+          "recall": 0.801153
+        },
+        "tail": {
+          "f1": 0.906611,
+          "pairs": 5455,
+          "positive": 521,
+          "precision": 1.0,
+          "recall": 0.829175
+        }
+      },
+      "k": 10,
+      "normalization": "v2",
+      "switches": 3,
+      "system": "classifier v3 + V1 + C3 k=10",
+      "veto": "v1"
+    },
+    {
+      "classifier": "v3",
+      "eligible": true,
+      "figures": {
+        "all": {
+          "f1": 0.821686,
+          "pairs": 15667,
+          "positive": 1391,
+          "precision": 1.0,
+          "recall": 0.69734
+        },
+        "head": {
+          "f1": 0.856831,
+          "pairs": 5864,
+          "positive": 523,
+          "precision": 1.0,
+          "recall": 0.749522
+        },
+        "mid": {
+          "f1": 0.790941,
+          "pairs": 4348,
+          "positive": 347,
+          "precision": 1.0,
+          "recall": 0.654179
+        },
+        "tail": {
+          "f1": 0.805046,
+          "pairs": 5455,
+          "positive": 521,
+          "precision": 1.0,
+          "recall": 0.673704
+        }
+      },
+      "k": 0,
+      "normalization": "v2",
+      "switches": 2,
+      "system": "classifier v3 + V2",
+      "veto": "v2"
+    },
+    {
+      "classifier": "v3",
+      "eligible": true,
+      "figures": {
+        "all": {
+          "f1": 0.896907,
+          "pairs": 15667,
+          "positive": 1391,
+          "precision": 1.0,
+          "recall": 0.813084
+        },
+        "head": {
+          "f1": 0.938071,
+          "pairs": 5864,
+          "positive": 523,
+          "precision": 1.0,
+          "recall": 0.883365
+        },
+        "mid": {
+          "f1": 0.839465,
+          "pairs": 4348,
+          "positive": 347,
+          "precision": 1.0,
+          "recall": 0.723343
+        },
+        "tail": {
+          "f1": 0.890309,
+          "pairs": 5455,
+          "positive": 521,
+          "precision": 1.0,
+          "recall": 0.802303
+        }
+      },
+      "k": 20,
+      "normalization": "v2",
+      "switches": 3,
+      "system": "classifier v3 + V2 + C3 k=20",
+      "veto": "v2"
+    },
+    {
+      "classifier": "v3",
+      "eligible": true,
+      "figures": {
+        "all": {
+          "f1": 0.912432,
+          "pairs": 15667,
+          "positive": 1391,
+          "precision": 1.0,
+          "recall": 0.838965
+        },
+        "head": {
+          "f1": 0.949799,
+          "pairs": 5864,
+          "positive": 523,
+          "precision": 1.0,
+          "recall": 0.904398
+        },
+        "mid": {
+          "f1": 0.866013,
+          "pairs": 4348,
+          "positive": 347,
+          "precision": 1.0,
+          "recall": 0.763689
+        },
+        "tail": {
+          "f1": 0.903158,
+          "pairs": 5455,
+          "positive": 521,
+          "precision": 1.0,
+          "recall": 0.823417
+        }
+      },
+      "k": 15,
+      "normalization": "v2",
+      "switches": 3,
+      "system": "classifier v3 + V2 + C3 k=15",
+      "veto": "v2"
+    },
+    {
+      "classifier": "v3",
+      "eligible": true,
+      "figures": {
+        "all": {
+          "f1": 0.925454,
+          "pairs": 15667,
+          "positive": 1391,
+          "precision": 1.0,
+          "recall": 0.861251
+        },
+        "head": {
+          "f1": 0.956088,
+          "pairs": 5864,
+          "positive": 523,
+          "precision": 1.0,
+          "recall": 0.91587
+        },
+        "mid": {
+          "f1": 0.8896,
+          "pairs": 4348,
+          "positive": 347,
+          "precision": 1.0,
+          "recall": 0.801153
+        },
+        "tail": {
+          "f1": 0.91684,
+          "pairs": 5455,
+          "positive": 521,
+          "precision": 1.0,
+          "recall": 0.846449
+        }
+      },
+      "k": 10,
+      "normalization": "v2",
+      "switches": 3,
+      "system": "classifier v3 + V2 + C3 k=10",
+      "veto": "v2"
+    },
+    {
+      "classifier": "v2",
+      "eligible": true,
+      "figures": {
+        "all": {
+          "f1": 0.771063,
+          "pairs": 15667,
+          "positive": 1391,
+          "precision": 0.997717,
+          "recall": 0.628325
+        },
+        "head": {
+          "f1": 0.794016,
+          "pairs": 5864,
+          "positive": 523,
+          "precision": 0.99711,
+          "recall": 0.659656
+        },
+        "mid": {
+          "f1": 0.733577,
+          "pairs": 4348,
+          "positive": 347,
+          "precision": 1.0,
+          "recall": 0.579251
+        },
+        "tail": {
+          "f1": 0.771765,
+          "pairs": 5455,
+          "positive": 521,
+          "precision": 0.99696,
+          "recall": 0.629559
+        }
+      },
+      "k": 0,
+      "normalization": "v3",
+      "switches": 1,
+      "system": "normalization v3",
+      "veto": "none"
+    },
+    {
+      "classifier": "v2",
+      "eligible": true,
+      "figures": {
+        "all": {
+          "f1": 0.775528,
+          "pairs": 15667,
+          "positive": 1391,
+          "precision": 1.0,
+          "recall": 0.633357
+        },
+        "head": {
+          "f1": 0.801833,
+          "pairs": 5864,
+          "positive": 523,
+          "precision": 1.0,
+          "recall": 0.669216
+        },
+        "mid": {
+          "f1": 0.735883,
+          "pairs": 4348,
+          "positive": 347,
+          "precision": 1.0,
+          "recall": 0.582133
+        },
+        "tail": {
+          "f1": 0.774118,
+          "pairs": 5455,
+          "positive": 521,
+          "precision": 1.0,
+          "recall": 0.631478
+        }
+      },
+      "k": 0,
+      "normalization": "v3",
+      "switches": 2,
+      "system": "normalization v3 + V1",
+      "veto": "v1"
+    },
+    {
+      "classifier": "v2",
+      "eligible": true,
+      "figures": {
+        "all": {
+          "f1": 0.829617,
+          "pairs": 15667,
+          "positive": 1391,
+          "precision": 1.0,
+          "recall": 0.708843
+        },
+        "head": {
+          "f1": 0.845475,
+          "pairs": 5864,
+          "positive": 523,
+          "precision": 1.0,
+          "recall": 0.732314
+        },
+        "mid": {
+          "f1": 0.821732,
+          "pairs": 4348,
+          "positive": 347,
+          "precision": 1.0,
+          "recall": 0.697406
+        },
+        "tail": {
+          "f1": 0.818594,
+          "pairs": 5455,
+          "positive": 521,
+          "precision": 1.0,
+          "recall": 0.692898
+        }
+      },
+      "k": 20,
+      "normalization": "v3",
+      "switches": 3,
+      "system": "normalization v3 + V1 + C3 k=20",
+      "veto": "v1"
+    },
+    {
+      "classifier": "v2",
+      "eligible": true,
+      "figures": {
+        "all": {
+          "f1": 0.848033,
+          "pairs": 15667,
+          "positive": 1391,
+          "precision": 1.0,
+          "recall": 0.736161
+        },
+        "head": {
+          "f1": 0.866739,
+          "pairs": 5864,
+          "positive": 523,
+          "precision": 1.0,
+          "recall": 0.764818
+        },
+        "mid": {
+          "f1": 0.845258,
+          "pairs": 4348,
+          "positive": 347,
+          "precision": 1.0,
+          "recall": 0.731988
+        },
+        "tail": {
+          "f1": 0.830527,
+          "pairs": 5455,
+          "positive": 521,
+          "precision": 1.0,
+          "recall": 0.710173
+        }
+      },
+      "k": 15,
+      "normalization": "v3",
+      "switches": 3,
+      "system": "normalization v3 + V1 + C3 k=15",
+      "veto": "v1"
+    },
+    {
+      "classifier": "v2",
+      "eligible": false,
+      "figures": {
+        "all": {
+          "f1": 0.863565,
+          "pairs": 15667,
+          "positive": 1391,
+          "precision": 0.956332,
+          "recall": 0.787203
+        },
+        "head": {
+          "f1": 0.901606,
+          "pairs": 5864,
+          "positive": 523,
+          "precision": 0.94926,
+          "recall": 0.858509
+        },
+        "mid": {
+          "f1": 0.842767,
+          "pairs": 4348,
+          "positive": 347,
+          "precision": 0.927336,
+          "recall": 0.772334
+        },
+        "tail": {
+          "f1": 0.836283,
+          "pairs": 5455,
+          "positive": 521,
+          "precision": 0.986945,
+          "recall": 0.725528
+        }
+      },
+      "k": 10,
+      "normalization": "v3",
+      "switches": 3,
+      "system": "normalization v3 + V1 + C3 k=10",
+      "veto": "v1"
+    },
+    {
+      "classifier": "v2",
+      "eligible": true,
+      "figures": {
+        "all": {
+          "f1": 0.776067,
+          "pairs": 15667,
+          "positive": 1391,
+          "precision": 1.0,
+          "recall": 0.634076
+        },
+        "head": {
+          "f1": 0.801833,
+          "pairs": 5864,
+          "positive": 523,
+          "precision": 1.0,
+          "recall": 0.669216
+        },
+        "mid": {
+          "f1": 0.738182,
+          "pairs": 4348,
+          "positive": 347,
+          "precision": 1.0,
+          "recall": 0.585014
+        },
+        "tail": {
+          "f1": 0.774118,
+          "pairs": 5455,
+          "positive": 521,
+          "precision": 1.0,
+          "recall": 0.631478
+        }
+      },
+      "k": 0,
+      "normalization": "v3",
+      "switches": 2,
+      "system": "normalization v3 + V2",
+      "veto": "v2"
+    },
+    {
+      "classifier": "v2",
+      "eligible": true,
+      "figures": {
+        "all": {
+          "f1": 0.830109,
+          "pairs": 15667,
+          "positive": 1391,
+          "precision": 1.0,
+          "recall": 0.709561
+        },
+        "head": {
+          "f1": 0.845475,
+          "pairs": 5864,
+          "positive": 523,
+          "precision": 1.0,
+          "recall": 0.732314
+        },
+        "mid": {
+          "f1": 0.823729,
+          "pairs": 4348,
+          "positive": 347,
+          "precision": 1.0,
+          "recall": 0.700288
+        },
+        "tail": {
+          "f1": 0.818594,
+          "pairs": 5455,
+          "positive": 521,
+          "precision": 1.0,
+          "recall": 0.692898
+        }
+      },
+      "k": 20,
+      "normalization": "v3",
+      "switches": 3,
+      "system": "normalization v3 + V2 + C3 k=20",
+      "veto": "v2"
+    },
+    {
+      "classifier": "v2",
+      "eligible": true,
+      "figures": {
+        "all": {
+          "f1": 0.84851,
+          "pairs": 15667,
+          "positive": 1391,
+          "precision": 1.0,
+          "recall": 0.73688
+        },
+        "head": {
+          "f1": 0.866739,
+          "pairs": 5864,
+          "positive": 523,
+          "precision": 1.0,
+          "recall": 0.764818
+        },
+        "mid": {
+          "f1": 0.847176,
+          "pairs": 4348,
+          "positive": 347,
+          "precision": 1.0,
+          "recall": 0.73487
+        },
+        "tail": {
+          "f1": 0.830527,
+          "pairs": 5455,
+          "positive": 521,
+          "precision": 1.0,
+          "recall": 0.710173
+        }
+      },
+      "k": 15,
+      "normalization": "v3",
+      "switches": 3,
+      "system": "normalization v3 + V2 + C3 k=15",
+      "veto": "v2"
+    },
+    {
+      "classifier": "v2",
+      "eligible": false,
+      "figures": {
+        "all": {
+          "f1": 0.864013,
+          "pairs": 15667,
+          "positive": 1391,
+          "precision": 0.95637,
+          "recall": 0.787922
+        },
+        "head": {
+          "f1": 0.900503,
+          "pairs": 5864,
+          "positive": 523,
+          "precision": 0.949153,
+          "recall": 0.856597
+        },
+        "mid": {
+          "f1": 0.839117,
+          "pairs": 4348,
+          "positive": 347,
+          "precision": 0.926829,
+          "recall": 0.766571
+        },
+        "tail": {
+          "f1": 0.84141,
+          "pairs": 5455,
+          "positive": 521,
+          "precision": 0.98708,
+          "recall": 0.733205
+        }
+      },
+      "k": 10,
+      "normalization": "v3",
+      "switches": 3,
+      "system": "normalization v3 + V2 + C3 k=10",
+      "veto": "v2"
+    },
+    {
+      "classifier": "v3",
+      "eligible": true,
+      "figures": {
+        "all": {
+          "f1": 0.830046,
+          "pairs": 15667,
+          "positive": 1391,
+          "precision": 0.996976,
+          "recall": 0.710999
+        },
+        "head": {
+          "f1": 0.856522,
+          "pairs": 5864,
+          "positive": 523,
+          "precision": 0.992443,
+          "recall": 0.753346
+        },
+        "mid": {
+          "f1": 0.811644,
+          "pairs": 4348,
+          "positive": 347,
+          "precision": 1.0,
+          "recall": 0.682997
+        },
+        "tail": {
+          "f1": 0.814562,
+          "pairs": 5455,
+          "positive": 521,
+          "precision": 1.0,
+          "recall": 0.68714
+        }
+      },
+      "k": 0,
+      "normalization": "v3",
+      "switches": 2,
+      "system": "normalization v3 + classifier v3",
+      "veto": "none"
+    },
+    {
+      "classifier": "v3",
+      "eligible": true,
+      "figures": {
+        "all": {
+          "f1": 0.834032,
+          "pairs": 15667,
+          "positive": 1391,
+          "precision": 1.0,
+          "recall": 0.715313
+        },
+        "head": {
+          "f1": 0.859324,
+          "pairs": 5864,
+          "positive": 523,
+          "precision": 1.0,
+          "recall": 0.753346
+        },
+        "mid": {
+          "f1": 0.811644,
+          "pairs": 4348,
+          "positive": 347,
+          "precision": 1.0,
+          "recall": 0.682997
+        },
+        "tail": {
+          "f1": 0.822599,
+          "pairs": 5455,
+          "positive": 521,
+          "precision": 1.0,
+          "recall": 0.698656
+        }
+      },
+      "k": 0,
+      "normalization": "v3",
+      "switches": 3,
+      "system": "normalization v3 + classifier v3 + V1",
+      "veto": "v1"
+    },
+    {
+      "classifier": "v3",
+      "eligible": true,
+      "figures": {
+        "all": {
+          "f1": 0.919192,
+          "pairs": 15667,
+          "positive": 1391,
+          "precision": 1.0,
+          "recall": 0.850467
+        },
+        "head": {
+          "f1": 0.948744,
+          "pairs": 5864,
+          "positive": 523,
+          "precision": 1.0,
+          "recall": 0.902486
+        },
+        "mid": {
+          "f1": 0.8896,
+          "pairs": 4348,
+          "positive": 347,
+          "precision": 1.0,
+          "recall": 0.801153
+        },
+        "tail": {
+          "f1": 0.907757,
+          "pairs": 5455,
+          "positive": 521,
+          "precision": 1.0,
+          "recall": 0.831094
+        }
+      },
+      "k": 20,
+      "normalization": "v3",
+      "switches": 4,
+      "system": "normalization v3 + classifier v3 + V1 + C3 k=20",
+      "veto": "v1"
+    },
+    {
+      "classifier": "v3",
+      "eligible": true,
+      "figures": {
+        "all": {
+          "f1": 0.924207,
+          "pairs": 15667,
+          "positive": 1391,
+          "precision": 1.0,
+          "recall": 0.859094
+        },
+        "head": {
+          "f1": 0.951904,
+          "pairs": 5864,
+          "positive": 523,
+          "precision": 1.0,
+          "recall": 0.908222
+        },
+        "mid": {
+          "f1": 0.8896,
+          "pairs": 4348,
+          "positive": 347,
+          "precision": 1.0,
+          "recall": 0.801153
+        },
+        "tail": {
+          "f1": 0.917965,
+          "pairs": 5455,
+          "positive": 521,
+          "precision": 1.0,
+          "recall": 0.848369
+        }
+      },
+      "k": 15,
+      "normalization": "v3",
+      "switches": 4,
+      "system": "normalization v3 + classifier v3 + V1 + C3 k=15",
+      "veto": "v1"
+    },
+    {
+      "classifier": "v3",
+      "eligible": true,
+      "figures": {
+        "all": {
+          "f1": 0.930822,
+          "pairs": 15667,
+          "positive": 1391,
+          "precision": 1.0,
+          "recall": 0.870597
+        },
+        "head": {
+          "f1": 0.951904,
+          "pairs": 5864,
+          "positive": 523,
+          "precision": 1.0,
+          "recall": 0.908222
+        },
+        "mid": {
+          "f1": 0.907087,
+          "pairs": 4348,
+          "positive": 347,
+          "precision": 1.0,
+          "recall": 0.829971
+        },
+        "tail": {
+          "f1": 0.924665,
+          "pairs": 5455,
+          "positive": 521,
+          "precision": 1.0,
+          "recall": 0.859885
+        }
+      },
+      "k": 10,
+      "normalization": "v3",
+      "switches": 4,
+      "system": "normalization v3 + classifier v3 + V1 + C3 k=10",
+      "veto": "v1"
+    },
+    {
+      "classifier": "v3",
+      "eligible": true,
+      "figures": {
+        "all": {
+          "f1": 0.834032,
+          "pairs": 15667,
+          "positive": 1391,
+          "precision": 1.0,
+          "recall": 0.715313
+        },
+        "head": {
+          "f1": 0.859324,
+          "pairs": 5864,
+          "positive": 523,
+          "precision": 1.0,
+          "recall": 0.753346
+        },
+        "mid": {
+          "f1": 0.811644,
+          "pairs": 4348,
+          "positive": 347,
+          "precision": 1.0,
+          "recall": 0.682997
+        },
+        "tail": {
+          "f1": 0.822599,
+          "pairs": 5455,
+          "positive": 521,
+          "precision": 1.0,
+          "recall": 0.698656
+        }
+      },
+      "k": 0,
+      "normalization": "v3",
+      "switches": 3,
+      "system": "normalization v3 + classifier v3 + V2",
+      "veto": "v2"
+    },
+    {
+      "classifier": "v3",
+      "eligible": true,
+      "figures": {
+        "all": {
+          "f1": 0.919192,
+          "pairs": 15667,
+          "positive": 1391,
+          "precision": 1.0,
+          "recall": 0.850467
+        },
+        "head": {
+          "f1": 0.948744,
+          "pairs": 5864,
+          "positive": 523,
+          "precision": 1.0,
+          "recall": 0.902486
+        },
+        "mid": {
+          "f1": 0.8896,
+          "pairs": 4348,
+          "positive": 347,
+          "precision": 1.0,
+          "recall": 0.801153
+        },
+        "tail": {
+          "f1": 0.907757,
+          "pairs": 5455,
+          "positive": 521,
+          "precision": 1.0,
+          "recall": 0.831094
+        }
+      },
+      "k": 20,
+      "normalization": "v3",
+      "switches": 4,
+      "system": "normalization v3 + classifier v3 + V2 + C3 k=20",
+      "veto": "v2"
+    },
+    {
+      "classifier": "v3",
+      "eligible": true,
+      "figures": {
+        "all": {
+          "f1": 0.924207,
+          "pairs": 15667,
+          "positive": 1391,
+          "precision": 1.0,
+          "recall": 0.859094
+        },
+        "head": {
+          "f1": 0.951904,
+          "pairs": 5864,
+          "positive": 523,
+          "precision": 1.0,
+          "recall": 0.908222
+        },
+        "mid": {
+          "f1": 0.8896,
+          "pairs": 4348,
+          "positive": 347,
+          "precision": 1.0,
+          "recall": 0.801153
+        },
+        "tail": {
+          "f1": 0.917965,
+          "pairs": 5455,
+          "positive": 521,
+          "precision": 1.0,
+          "recall": 0.848369
+        }
+      },
+      "k": 15,
+      "normalization": "v3",
+      "switches": 4,
+      "system": "normalization v3 + classifier v3 + V2 + C3 k=15",
+      "veto": "v2"
+    },
+    {
+      "classifier": "v3",
+      "eligible": true,
+      "figures": {
+        "all": {
+          "f1": 0.933282,
+          "pairs": 15667,
+          "positive": 1391,
+          "precision": 1.0,
+          "recall": 0.87491
+        },
+        "head": {
+          "f1": 0.951904,
+          "pairs": 5864,
+          "positive": 523,
+          "precision": 1.0,
+          "recall": 0.908222
+        },
+        "mid": {
+          "f1": 0.907087,
+          "pairs": 4348,
+          "positive": 347,
+          "precision": 1.0,
+          "recall": 0.829971
+        },
+        "tail": {
+          "f1": 0.931282,
+          "pairs": 5455,
+          "positive": 521,
+          "precision": 1.0,
+          "recall": 0.871401
+        }
+      },
+      "k": 10,
+      "normalization": "v3",
+      "switches": 4,
+      "system": "normalization v3 + classifier v3 + V2 + C3 k=10",
+      "veto": "v2"
+    }
+  ],
+  "thresholds": {
+    "normalization v2 / classifier v2": [
+      {
+        "strict_threshold": 0.7,
+        "threshold": 0.35
+      },
+      {
+        "strict_threshold": 0.5,
+        "threshold": 0.3
+      },
+      {
+        "strict_threshold": 0.6,
+        "threshold": 0.35
+      },
+      {
+        "strict_threshold": 0.5,
+        "threshold": 0.3
+      },
+      {
+        "strict_threshold": 0.5,
+        "threshold": 0.3
+      }
+    ],
+    "normalization v2 / classifier v3": [
+      {
+        "strict_threshold": 0.9,
+        "threshold": 0.6
+      },
+      {
+        "strict_threshold": 0.8,
+        "threshold": 0.4
+      },
+      {
+        "strict_threshold": 0.9,
+        "threshold": 0.6
+      },
+      {
+        "strict_threshold": 0.9,
+        "threshold": 0.15
+      },
+      {
+        "strict_threshold": 0.5,
+        "threshold": 0.25
+      }
+    ],
+    "normalization v3 / classifier v2": [
+      {
+        "strict_threshold": 0.7,
+        "threshold": 0.4
+      },
+      {
+        "strict_threshold": 0.5,
+        "threshold": 0.3
+      },
+      {
+        "strict_threshold": 0.6,
+        "threshold": 0.35
+      },
+      {
+        "strict_threshold": 0.5,
+        "threshold": 0.3
+      },
+      {
+        "strict_threshold": 0.5,
+        "threshold": 0.25
+      }
+    ],
+    "normalization v3 / classifier v3": [
+      {
+        "strict_threshold": 0.9,
+        "threshold": 0.6
+      },
+      {
+        "strict_threshold": 0.8,
+        "threshold": 0.6
+      },
+      {
+        "strict_threshold": 0.9,
+        "threshold": 0.35
+      },
+      {
+        "strict_threshold": 0.9,
+        "threshold": 0.15
+      },
+      {
+        "strict_threshold": 0.5,
+        "threshold": 0.25
+      }
+    ]
+  },
+  "vetoes": {
+    "v1": [],
+    "v2": []
+  }
+}
