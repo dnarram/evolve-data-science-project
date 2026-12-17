@@ -1,0 +1,58 @@
+{
+  "champion": {
+    "family": "logistic",
+    "role": "trained",
+    "version": 3
+  },
+  "example": {
+    "mesh_term": "Carcinoma, Non-Small-Cell Lung",
+    "sites": 167,
+    "trials": 279
+  },
+  "key": "c3",
+  "largest_site_variants": 463,
+  "placeholder_shaped_sites": 0,
+  "possible_mixtures": 124,
+  "rows_without_municipality": 1379,
+  "signals": {
+    "possible_mixture": "v2",
+    "unmerged_variants": "v3"
+  },
+  "site_keys": 2993,
+  "sites": 522,
+  "snapshot_id": "2026-12-15T10:00:05",
+  "system": "normalization v3 + classifier v3 + V1 + C3 k=10",
+  "tables": {
+    "site_experience": {
+      "fingerprint": "efb46ec77f35d0047650cbac58a2a6059a1aebcd6baaa9e85b377281bfc3c69e",
+      "rows": 16686
+    },
+    "site_links": {
+      "fingerprint": "a29e0c951cd347af0462aba22a52587755ee166e62fd05cb97ea81fabaf46506",
+      "rows": 59
+    },
+    "site_municipalities": {
+      "fingerprint": "cc9a9bac4236d81e2ac162cae597c93aeb8b58b930dd7829b433eb8d8fad2205",
+      "rows": 753
+    },
+    "site_registered_names": {
+      "fingerprint": "50dd51ab6cfb29c1e979a95c7454fcb1fd1812fef05f087774504a4d496ccfe5",
+      "rows": 5208
+    },
+    "site_resolution": {
+      "fingerprint": "2b6faccf6b5b20089acdb4edb239cac9ccf725b1bd4cd9cafb0ebcd87779a3cb",
+      "rows": 2993
+    },
+    "sites": {
+      "fingerprint": "edbbb4fc63bb8fdef87f5b1bb0b00a13d798f32294c41402a7e35fd9d0c61a18",
+      "rows": 522
+    }
+  },
+  "trials_by_tier": {
+    "counted": 2253,
+    "never": 23,
+    "on_selection": 114
+  },
+  "version": 3,
+  "withdrawn_trials_excluded": 30
+}
