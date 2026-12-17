@@ -1,0 +1,1223 @@
+{
+  "label": "version 3's single evaluation, on new names",
+  "runs": [
+    {
+      "bias": {
+        "seen_left_out": {
+          "head": 25,
+          "mid": 577,
+          "tail": 1682
+        },
+        "why": "The names seen during design were left out of the draw. They come from the head of the lists, where the review found the errors, so leaving them out may leave out some of the hardest names (ADR-006, amended 2026-12-15)."
+      },
+      "checks": [
+        "Every input the draw record pins has its digest (14).",
+        "The annotation is complete and valid against the template (375).",
+        "Phase 320's record and version 3's registry name the same system.",
+        "The draw, repeated, gives the template's names in their order.",
+        "Version 2's own path reproduces `data/manifests/resolution_bronze.json` on the extract of 2026-12-09: its site resolution and its links."
+      ],
+      "chosen": "normalization v3 + classifier v3 + V1 + C3 k=10",
+      "groups": {
+        "known, only version 3": {
+          "difference": 0.299077,
+          "high": 0.485636,
+          "low": 0.119594,
+          "pairs": 106713,
+          "positive": 2121,
+          "version_2": {
+            "f1": 0.40565,
+            "precision": 0.875,
+            "recall": 0.264026
+          },
+          "version_3": {
+            "f1": 0.704727,
+            "precision": 0.683348,
+            "recall": 0.727487
+          }
+        },
+        "known, version 2's training side": {
+          "difference": 0.194139,
+          "high": 0.361798,
+          "low": 0.04141,
+          "pairs": 31931,
+          "positive": 574,
+          "version_2": {
+            "f1": 0.619048,
+            "precision": 0.886364,
+            "recall": 0.47561
+          },
+          "version_3": {
+            "f1": 0.813187,
+            "precision": 0.857143,
+            "recall": 0.773519
+          }
+        },
+        "mixed": {
+          "pairs": 37574
+        },
+        "new": {
+          "difference": 0.259349,
+          "high": 0.449127,
+          "low": 0.045398,
+          "pairs": 32870,
+          "positive": 63,
+          "version_2": {
+            "f1": 0.530973,
+            "precision": 0.6,
+            "recall": 0.47619
+          },
+          "version_3": {
+            "f1": 0.790323,
+            "precision": 0.803279,
+            "recall": 0.777778
+          }
+        }
+      },
+      "inputs": {
+        "data/annotations/campus_dictionary.csv": "f2ef434bdbdc9e9d15011bf387436cda0495dcfcdc495b80ac1fc93d3eba3d21",
+        "data/annotations/label_corrections_v3.csv": "absent",
+        "data/annotations/site_gold_standard.csv": "97888e8adf33cdfe12d2e9a6cb00fe7195c94d905283a030106ca16a4096b8e3",
+        "data/annotations/site_split.csv": "3bcf60d8d2b888d988ce96f137e81b5035bf7fc7992902ef45f997df64d74358",
+        "data/annotations/test_v3_annotated.csv": "89fc5c9acd5cec6d37ec0a595ae96f89ade75691213bc74357913cfa778b6c01",
+        "data/annotations/test_v3_template.csv": "c0d763e7a14da137ed09d2f552a78ecc34ff3318b3bf642b9786045ae26bfef2",
+        "data/curation/campus_rules_v3.csv": "bc4a41232dcda8bc06e237f0ed9c3c24b2c6efdcb798351d6ee20e37fb6a1a12",
+        "data/curation/person_names_v3.csv": "b5abf0f6ceeec7252ec7253006c2cd0a4fff6d4fb78a864bf4e3dd21af66cdb2",
+        "data/curation/placeholder_patterns_v3.csv": "1e4e75ab3fba58995f25e1447f4f924241884376be689d76876b12f7d4f01fe9",
+        "data/curation/placeholder_patterns_v3_draw.csv": "2e9cd33cc5dc156741de1a19609fbc8615b5cad2bdd1a55afb7a53f4f864c010",
+        "data/curation/shared_names.csv": "b20fb8d7e5da24b0ad63f61699579ddcbe4d3333cdfcca52431f870c392396d9",
+        "data/manifests/resolution_bronze.json": "a1d889fa978de5fbf83221a0d6eb66f6455a6ac43af052d9a1b36330669221a6",
+        "data/reference/token_document_frequency_v3.csv": "df99a715c6033c5e359c8079d8e6702da2d33f9eec662dc936063efa649f37a3",
+        "data/v3/bronze/studies.jsonl": "41b1f3ac038db2b95d01d79d8192f75cb74ae5dbdac4f51bf00f5bf9068e8cb7",
+        "models/registry.json": "f6d9ef42c7bd7ba590c7f0ad8cc44a5dc901abbc6f190cede69616c956401853",
+        "models/v3/registry.json": "a7da446b0cab0360369d9e99ce5ab9d5f8c610c16ccfb273def4675755abd29a",
+        "reports/test_v3_draw.json": "8a02cfb2121113771f0672bcffb72d8b31e0ca837e4157e2c0f4b99064384f92",
+        "reports/test_v3_labels.json": "4e250e81e20e174e442351fae4d998529b2021fd7b786d3a25ca2e7123bd6e0a",
+        "reports/test_v3_review.json": "b06624a76f8f12da0dde30202d74f67cbbb793cae59d98a756d20ed328341ae6",
+        "reports/version_3_selection.json": "7dab125cfb1d369a220245bba0737bff0c8e579ed1361365f35fdf7fe7815b37"
+      },
+      "intervals": [
+        {
+          "high": 0.418426,
+          "low": 0.238113,
+          "n_nan": 0,
+          "quantity": "b3_c2_f1",
+          "stratum": "all"
+        },
+        {
+          "high": 0.961641,
+          "low": 0.759091,
+          "n_nan": 0,
+          "quantity": "b3_c2_precision",
+          "stratum": "all"
+        },
+        {
+          "high": 0.270908,
+          "low": 0.137868,
+          "n_nan": 0,
+          "quantity": "b3_c2_recall",
+          "stratum": "all"
+        },
+        {
+          "high": 0.593803,
+          "low": 0.425293,
+          "n_nan": 0,
+          "quantity": "classifier_v2_f1",
+          "stratum": "all"
+        },
+        {
+          "high": 0.846798,
+          "low": 0.533874,
+          "n_nan": 0,
+          "quantity": "classifier_v2_precision",
+          "stratum": "all"
+        },
+        {
+          "high": 0.511779,
+          "low": 0.305064,
+          "n_nan": 0,
+          "quantity": "classifier_v2_recall",
+          "stratum": "all"
+        },
+        {
+          "high": 0.754702,
+          "low": 0.619609,
+          "n_nan": 0,
+          "quantity": "classifier_v3_f1",
+          "stratum": "all"
+        },
+        {
+          "high": 0.887505,
+          "low": 0.673125,
+          "n_nan": 0,
+          "quantity": "classifier_v3_precision",
+          "stratum": "all"
+        },
+        {
+          "high": 0.691877,
+          "low": 0.539505,
+          "n_nan": 0,
+          "quantity": "classifier_v3_recall",
+          "stratum": "all"
+        },
+        {
+          "high": 0.862692,
+          "low": 0.52591,
+          "n_nan": 0,
+          "quantity": "model_f1",
+          "stratum": "all"
+        },
+        {
+          "high": 0.559694,
+          "low": 0.255469,
+          "n_nan": 0,
+          "quantity": "model_minus_b3_c2_f1",
+          "stratum": "all"
+        },
+        {
+          "high": 0.371544,
+          "low": 0.081028,
+          "n_nan": 0,
+          "quantity": "model_minus_classifier_v2_f1",
+          "stratum": "all"
+        },
+        {
+          "high": 0.186811,
+          "low": -0.111191,
+          "n_nan": 0,
+          "quantity": "model_minus_classifier_v3_f1",
+          "stratum": "all"
+        },
+        {
+          "high": 0.472416,
+          "low": 0.184336,
+          "n_nan": 0,
+          "quantity": "model_minus_recipe_all_development_f1",
+          "stratum": "all"
+        },
+        {
+          "high": 0.416199,
+          "low": 0.11287,
+          "n_nan": 0,
+          "quantity": "model_minus_version_2_f1",
+          "stratum": "all"
+        },
+        {
+          "high": 0.00397,
+          "low": -0.007965,
+          "n_nan": 0,
+          "quantity": "model_minus_version_3_without_campus_rules_f1",
+          "stratum": "all"
+        },
+        {
+          "high": 0.97422,
+          "low": 0.412819,
+          "n_nan": 0,
+          "quantity": "model_precision",
+          "stratum": "all"
+        },
+        {
+          "high": 0.799842,
+          "low": 0.693672,
+          "n_nan": 0,
+          "quantity": "model_recall",
+          "stratum": "all"
+        },
+        {
+          "high": 0.526732,
+          "low": 0.318352,
+          "n_nan": 0,
+          "quantity": "recipe_all_development_f1",
+          "stratum": "all"
+        },
+        {
+          "high": 0.98551,
+          "low": 0.792131,
+          "n_nan": 0,
+          "quantity": "recipe_all_development_precision",
+          "stratum": "all"
+        },
+        {
+          "high": 0.36822,
+          "low": 0.192159,
+          "n_nan": 0,
+          "quantity": "recipe_all_development_recall",
+          "stratum": "all"
+        },
+        {
+          "high": 0.571259,
+          "low": 0.380537,
+          "n_nan": 0,
+          "quantity": "version_2_f1",
+          "stratum": "all"
+        },
+        {
+          "high": 0.960817,
+          "low": 0.692695,
+          "n_nan": 0,
+          "quantity": "version_2_precision",
+          "stratum": "all"
+        },
+        {
+          "high": 0.428595,
+          "low": 0.246677,
+          "n_nan": 0,
+          "quantity": "version_2_recall",
+          "stratum": "all"
+        },
+        {
+          "high": 0.862566,
+          "low": 0.52549,
+          "n_nan": 0,
+          "quantity": "version_3_without_campus_rules_f1",
+          "stratum": "all"
+        },
+        {
+          "high": 0.974903,
+          "low": 0.413835,
+          "n_nan": 0,
+          "quantity": "version_3_without_campus_rules_precision",
+          "stratum": "all"
+        },
+        {
+          "high": 0.795932,
+          "low": 0.689816,
+          "n_nan": 0,
+          "quantity": "version_3_without_campus_rules_recall",
+          "stratum": "all"
+        },
+        {
+          "high": 1.0,
+          "low": 0.0,
+          "n_nan": 49,
+          "quantity": "b3_c2_f1",
+          "stratum": "head"
+        },
+        {
+          "high": 1.0,
+          "low": 1.0,
+          "n_nan": 129,
+          "quantity": "b3_c2_precision",
+          "stratum": "head"
+        },
+        {
+          "high": 1.0,
+          "low": 0.0,
+          "n_nan": 49,
+          "quantity": "b3_c2_recall",
+          "stratum": "head"
+        },
+        {
+          "high": 0.833333,
+          "low": 0.0,
+          "n_nan": 49,
+          "quantity": "classifier_v2_f1",
+          "stratum": "head"
+        },
+        {
+          "high": 1.0,
+          "low": 1.0,
+          "n_nan": 129,
+          "quantity": "classifier_v2_precision",
+          "stratum": "head"
+        },
+        {
+          "high": 0.714286,
+          "low": 0.0,
+          "n_nan": 49,
+          "quantity": "classifier_v2_recall",
+          "stratum": "head"
+        },
+        {
+          "high": 1.0,
+          "low": 0.666667,
+          "n_nan": 49,
+          "quantity": "classifier_v3_f1",
+          "stratum": "head"
+        },
+        {
+          "high": 1.0,
+          "low": 1.0,
+          "n_nan": 49,
+          "quantity": "classifier_v3_precision",
+          "stratum": "head"
+        },
+        {
+          "high": 1.0,
+          "low": 0.5,
+          "n_nan": 49,
+          "quantity": "classifier_v3_recall",
+          "stratum": "head"
+        },
+        {
+          "high": 1.0,
+          "low": 0.0,
+          "n_nan": 49,
+          "quantity": "model_f1",
+          "stratum": "head"
+        },
+        {
+          "high": 1.0,
+          "low": -0.833333,
+          "n_nan": 49,
+          "quantity": "model_minus_b3_c2_f1",
+          "stratum": "head"
+        },
+        {
+          "high": 1.0,
+          "low": -0.833333,
+          "n_nan": 49,
+          "quantity": "model_minus_classifier_v2_f1",
+          "stratum": "head"
+        },
+        {
+          "high": 0.333333,
+          "low": -0.923077,
+          "n_nan": 49,
+          "quantity": "model_minus_classifier_v3_f1",
+          "stratum": "head"
+        },
+        {
+          "high": 1.0,
+          "low": 0.0,
+          "n_nan": 49,
+          "quantity": "model_minus_recipe_all_development_f1",
+          "stratum": "head"
+        },
+        {
+          "high": 1.0,
+          "low": -0.25,
+          "n_nan": 49,
+          "quantity": "model_minus_version_2_f1",
+          "stratum": "head"
+        },
+        {
+          "high": 0.0,
+          "low": 0.0,
+          "n_nan": 49,
+          "quantity": "model_minus_version_3_without_campus_rules_f1",
+          "stratum": "head"
+        },
+        {
+          "high": 1.0,
+          "low": 1.0,
+          "n_nan": 138,
+          "quantity": "model_precision",
+          "stratum": "head"
+        },
+        {
+          "high": 1.0,
+          "low": 0.0,
+          "n_nan": 49,
+          "quantity": "model_recall",
+          "stratum": "head"
+        },
+        {
+          "high": 0.933333,
+          "low": 0.0,
+          "n_nan": 49,
+          "quantity": "recipe_all_development_f1",
+          "stratum": "head"
+        },
+        {
+          "high": 1.0,
+          "low": 1.0,
+          "n_nan": 372,
+          "quantity": "recipe_all_development_precision",
+          "stratum": "head"
+        },
+        {
+          "high": 0.875,
+          "low": 0.0,
+          "n_nan": 49,
+          "quantity": "recipe_all_development_recall",
+          "stratum": "head"
+        },
+        {
+          "high": 0.933333,
+          "low": 0.0,
+          "n_nan": 49,
+          "quantity": "version_2_f1",
+          "stratum": "head"
+        },
+        {
+          "high": 1.0,
+          "low": 1.0,
+          "n_nan": 129,
+          "quantity": "version_2_precision",
+          "stratum": "head"
+        },
+        {
+          "high": 0.875,
+          "low": 0.0,
+          "n_nan": 49,
+          "quantity": "version_2_recall",
+          "stratum": "head"
+        },
+        {
+          "high": 1.0,
+          "low": 0.0,
+          "n_nan": 49,
+          "quantity": "version_3_without_campus_rules_f1",
+          "stratum": "head"
+        },
+        {
+          "high": 1.0,
+          "low": 1.0,
+          "n_nan": 138,
+          "quantity": "version_3_without_campus_rules_precision",
+          "stratum": "head"
+        },
+        {
+          "high": 1.0,
+          "low": 0.0,
+          "n_nan": 49,
+          "quantity": "version_3_without_campus_rules_recall",
+          "stratum": "head"
+        },
+        {
+          "high": 0.458071,
+          "low": 0.256978,
+          "n_nan": 0,
+          "quantity": "b3_c2_f1",
+          "stratum": "mid"
+        },
+        {
+          "high": 0.973919,
+          "low": 0.70065,
+          "n_nan": 0,
+          "quantity": "b3_c2_precision",
+          "stratum": "mid"
+        },
+        {
+          "high": 0.307952,
+          "low": 0.152717,
+          "n_nan": 0,
+          "quantity": "b3_c2_recall",
+          "stratum": "mid"
+        },
+        {
+          "high": 0.638005,
+          "low": 0.455776,
+          "n_nan": 0,
+          "quantity": "classifier_v2_f1",
+          "stratum": "mid"
+        },
+        {
+          "high": 0.824609,
+          "low": 0.427821,
+          "n_nan": 0,
+          "quantity": "classifier_v2_precision",
+          "stratum": "mid"
+        },
+        {
+          "high": 0.591278,
+          "low": 0.412643,
+          "n_nan": 0,
+          "quantity": "classifier_v2_recall",
+          "stratum": "mid"
+        },
+        {
+          "high": 0.774046,
+          "low": 0.616978,
+          "n_nan": 0,
+          "quantity": "classifier_v3_f1",
+          "stratum": "mid"
+        },
+        {
+          "high": 0.890272,
+          "low": 0.600728,
+          "n_nan": 0,
+          "quantity": "classifier_v3_precision",
+          "stratum": "mid"
+        },
+        {
+          "high": 0.732513,
+          "low": 0.564437,
+          "n_nan": 0,
+          "quantity": "classifier_v3_recall",
+          "stratum": "mid"
+        },
+        {
+          "high": 0.893849,
+          "low": 0.564824,
+          "n_nan": 0,
+          "quantity": "model_f1",
+          "stratum": "mid"
+        },
+        {
+          "high": 0.558651,
+          "low": 0.259283,
+          "n_nan": 0,
+          "quantity": "model_minus_b3_c2_f1",
+          "stratum": "mid"
+        },
+        {
+          "high": 0.362798,
+          "low": 0.040229,
+          "n_nan": 0,
+          "quantity": "model_minus_classifier_v2_f1",
+          "stratum": "mid"
+        },
+        {
+          "high": 0.223054,
+          "low": -0.120729,
+          "n_nan": 0,
+          "quantity": "model_minus_classifier_v3_f1",
+          "stratum": "mid"
+        },
+        {
+          "high": 0.384323,
+          "low": 0.098209,
+          "n_nan": 0,
+          "quantity": "model_minus_recipe_all_development_f1",
+          "stratum": "mid"
+        },
+        {
+          "high": 0.358015,
+          "low": 0.067894,
+          "n_nan": 0,
+          "quantity": "model_minus_version_2_f1",
+          "stratum": "mid"
+        },
+        {
+          "high": 0.015789,
+          "low": 0.0,
+          "n_nan": 0,
+          "quantity": "model_minus_version_3_without_campus_rules_f1",
+          "stratum": "mid"
+        },
+        {
+          "high": 1.0,
+          "low": 0.464525,
+          "n_nan": 0,
+          "quantity": "model_precision",
+          "stratum": "mid"
+        },
+        {
+          "high": 0.848634,
+          "low": 0.653767,
+          "n_nan": 0,
+          "quantity": "model_recall",
+          "stratum": "mid"
+        },
+        {
+          "high": 0.624621,
+          "low": 0.418601,
+          "n_nan": 0,
+          "quantity": "recipe_all_development_f1",
+          "stratum": "mid"
+        },
+        {
+          "high": 0.992752,
+          "low": 0.731736,
+          "n_nan": 0,
+          "quantity": "recipe_all_development_precision",
+          "stratum": "mid"
+        },
+        {
+          "high": 0.476811,
+          "low": 0.27391,
+          "n_nan": 0,
+          "quantity": "recipe_all_development_recall",
+          "stratum": "mid"
+        },
+        {
+          "high": 0.645074,
+          "low": 0.447983,
+          "n_nan": 0,
+          "quantity": "version_2_f1",
+          "stratum": "mid"
+        },
+        {
+          "high": 0.980217,
+          "low": 0.677516,
+          "n_nan": 0,
+          "quantity": "version_2_precision",
+          "stratum": "mid"
+        },
+        {
+          "high": 0.510981,
+          "low": 0.306897,
+          "n_nan": 0,
+          "quantity": "version_2_recall",
+          "stratum": "mid"
+        },
+        {
+          "high": 0.886833,
+          "low": 0.560908,
+          "n_nan": 0,
+          "quantity": "version_3_without_campus_rules_f1",
+          "stratum": "mid"
+        },
+        {
+          "high": 1.0,
+          "low": 0.462008,
+          "n_nan": 0,
+          "quantity": "version_3_without_campus_rules_precision",
+          "stratum": "mid"
+        },
+        {
+          "high": 0.835631,
+          "low": 0.649931,
+          "n_nan": 0,
+          "quantity": "version_3_without_campus_rules_recall",
+          "stratum": "mid"
+        },
+        {
+          "high": 0.405468,
+          "low": 0.220952,
+          "n_nan": 0,
+          "quantity": "b3_c2_f1",
+          "stratum": "tail"
+        },
+        {
+          "high": 0.972356,
+          "low": 0.733318,
+          "n_nan": 0,
+          "quantity": "b3_c2_precision",
+          "stratum": "tail"
+        },
+        {
+          "high": 0.2635,
+          "low": 0.126188,
+          "n_nan": 0,
+          "quantity": "b3_c2_recall",
+          "stratum": "tail"
+        },
+        {
+          "high": 0.59202,
+          "low": 0.395285,
+          "n_nan": 0,
+          "quantity": "classifier_v2_f1",
+          "stratum": "tail"
+        },
+        {
+          "high": 0.87152,
+          "low": 0.57076,
+          "n_nan": 0,
+          "quantity": "classifier_v2_precision",
+          "stratum": "tail"
+        },
+        {
+          "high": 0.49266,
+          "low": 0.269781,
+          "n_nan": 0,
+          "quantity": "classifier_v2_recall",
+          "stratum": "tail"
+        },
+        {
+          "high": 0.759916,
+          "low": 0.608223,
+          "n_nan": 0,
+          "quantity": "classifier_v3_f1",
+          "stratum": "tail"
+        },
+        {
+          "high": 0.893142,
+          "low": 0.688069,
+          "n_nan": 0,
+          "quantity": "classifier_v3_precision",
+          "stratum": "tail"
+        },
+        {
+          "high": 0.690841,
+          "low": 0.516905,
+          "n_nan": 0,
+          "quantity": "classifier_v3_recall",
+          "stratum": "tail"
+        },
+        {
+          "high": 0.86647,
+          "low": 0.517825,
+          "n_nan": 0,
+          "quantity": "model_f1",
+          "stratum": "tail"
+        },
+        {
+          "high": 0.586345,
+          "low": 0.254586,
+          "n_nan": 0,
+          "quantity": "model_minus_b3_c2_f1",
+          "stratum": "tail"
+        },
+        {
+          "high": 0.402625,
+          "low": 0.090105,
+          "n_nan": 0,
+          "quantity": "model_minus_classifier_v2_f1",
+          "stratum": "tail"
+        },
+        {
+          "high": 0.190617,
+          "low": -0.107565,
+          "n_nan": 0,
+          "quantity": "model_minus_classifier_v3_f1",
+          "stratum": "tail"
+        },
+        {
+          "high": 0.517758,
+          "low": 0.20718,
+          "n_nan": 0,
+          "quantity": "model_minus_recipe_all_development_f1",
+          "stratum": "tail"
+        },
+        {
+          "high": 0.448658,
+          "low": 0.126511,
+          "n_nan": 0,
+          "quantity": "model_minus_version_2_f1",
+          "stratum": "tail"
+        },
+        {
+          "high": 0.00161,
+          "low": -0.011659,
+          "n_nan": 0,
+          "quantity": "model_minus_version_3_without_campus_rules_f1",
+          "stratum": "tail"
+        },
+        {
+          "high": 0.972666,
+          "low": 0.399946,
+          "n_nan": 0,
+          "quantity": "model_precision",
+          "stratum": "tail"
+        },
+        {
+          "high": 0.800837,
+          "low": 0.689773,
+          "n_nan": 0,
+          "quantity": "model_recall",
+          "stratum": "tail"
+        },
+        {
+          "high": 0.49508,
+          "low": 0.279069,
+          "n_nan": 0,
+          "quantity": "recipe_all_development_f1",
+          "stratum": "tail"
+        },
+        {
+          "high": 0.991984,
+          "low": 0.791864,
+          "n_nan": 0,
+          "quantity": "recipe_all_development_precision",
+          "stratum": "tail"
+        },
+        {
+          "high": 0.336057,
+          "low": 0.165654,
+          "n_nan": 0,
+          "quantity": "recipe_all_development_recall",
+          "stratum": "tail"
+        },
+        {
+          "high": 0.554742,
+          "low": 0.348563,
+          "n_nan": 0,
+          "quantity": "version_2_f1",
+          "stratum": "tail"
+        },
+        {
+          "high": 0.965176,
+          "low": 0.66517,
+          "n_nan": 0,
+          "quantity": "version_2_precision",
+          "stratum": "tail"
+        },
+        {
+          "high": 0.40735,
+          "low": 0.219987,
+          "n_nan": 0,
+          "quantity": "version_2_recall",
+          "stratum": "tail"
+        },
+        {
+          "high": 0.866454,
+          "low": 0.518206,
+          "n_nan": 0,
+          "quantity": "version_3_without_campus_rules_f1",
+          "stratum": "tail"
+        },
+        {
+          "high": 0.973752,
+          "low": 0.401121,
+          "n_nan": 0,
+          "quantity": "version_3_without_campus_rules_precision",
+          "stratum": "tail"
+        },
+        {
+          "high": 0.798802,
+          "low": 0.687954,
+          "n_nan": 0,
+          "quantity": "version_3_without_campus_rules_recall",
+          "stratum": "tail"
+        }
+      ],
+      "label": "version 3's single evaluation, on new names",
+      "labels": {
+        "adjudicated": 16,
+        "agreement": {
+          "exact": 0.9573,
+          "kind_kappa": 0.9561,
+          "name_agreement": 0.9573,
+          "names": 375,
+          "pair_agreement": 0.9904,
+          "same_site_pairs": {
+            "both": 1030,
+            "either": 1040
+          }
+        },
+        "changed_by_the_author": 0,
+        "how": "An automated proposal: two independent automated annotators labelled every name, each blind to the other and to every output of versions 2 and 3; a third settled the names they read differently and gave each new site one identifier; the author then reviewed every label (ADR-006, amended after the draw).",
+        "kept_by_the_author": 375,
+        "new_sites": 44,
+        "reviewed": 375
+      },
+      "n_resamples": 1000,
+      "names": {
+        "development_names": 395,
+        "development_sites": 107,
+        "test_names": {
+          "head": {
+            "site": 5
+          },
+          "mid": {
+            "AMBIGUOUS": 4,
+            "site": 134
+          },
+          "tail": {
+            "AMBIGUOUS": 8,
+            "site": 224
+          }
+        },
+        "test_sites": {
+          "known, only version 3": 47,
+          "known, version 2's training side": 27,
+          "new": 45
+        }
+      },
+      "pairs": {
+        "by_other": {
+          "development": {
+            "pairs": 143385,
+            "positive": 1728
+          },
+          "test": {
+            "pairs": 65703,
+            "positive": 1030
+          }
+        },
+        "by_stratum": {
+          "head": {
+            "pairs": 1205,
+            "positive": 19
+          },
+          "mid": {
+            "pairs": 52449,
+            "positive": 630
+          },
+          "tail": {
+            "pairs": 155434,
+            "positive": 2109
+          }
+        },
+        "pairs": 209088,
+        "positive": 2758
+      },
+      "reading": {
+        "difference": 0.262598,
+        "high": 0.416199,
+        "low": 0.11287,
+        "outcome": "higher",
+        "sentence_en": "On new names, version 3 gives a higher end-to-end F1 than version 2 (difference 0.263, interval from 0.113 to 0.416): it corrects more than it spoils.",
+        "sentence_es": "Sobre nombres nuevos, la versión 3 da un F1 de extremo a extremo mayor que la versión 2 (diferencia 0,263, intervalo de 0,113 a 0,416): corrige más de lo que estropea.",
+        "version_2": {
+          "f1": 0.457219,
+          "precision": 0.848574,
+          "recall": 0.312908
+        },
+        "version_3": {
+          "f1": 0.719816,
+          "precision": 0.702311,
+          "recall": 0.738216
+        }
+      },
+      "recipe": {
+        "strict_threshold": 0.7,
+        "threshold": 0.3
+      },
+      "registry": {
+        "version_2": {
+          "strict_threshold": 0.6,
+          "threshold": 0.35,
+          "training_fingerprint": "bf17c7a4679be299645e8bd8f9833230b51cea672587a897fd1c82a2bb9cf88c",
+          "version": 2
+        },
+        "version_3": {
+          "strict_threshold": 0.8,
+          "threshold": 0.2,
+          "training_fingerprint": "145c30dfcda04b0edcbbe3c56738b3ded49b25be3216c9d4d6cd850dda85d359",
+          "version": 3
+        }
+      },
+      "rerun_reason": null,
+      "seed": 42,
+      "snapshot_id": "2026-12-15T10:00:05",
+      "systems": [
+        {
+          "f1": 0.429887,
+          "n_pairs": 155434,
+          "n_positive": 2109,
+          "precision": 0.848951,
+          "recall": 0.287814,
+          "stratum": "tail",
+          "system": "version_2"
+        },
+        {
+          "f1": 0.536797,
+          "n_pairs": 52449,
+          "n_positive": 630,
+          "precision": 0.843537,
+          "recall": 0.393651,
+          "stratum": "mid",
+          "system": "version_2"
+        },
+        {
+          "f1": 0.592593,
+          "n_pairs": 1205,
+          "n_positive": 19,
+          "precision": 1.0,
+          "recall": 0.421053,
+          "stratum": "head",
+          "system": "version_2"
+        },
+        {
+          "f1": 0.457219,
+          "n_pairs": 209088,
+          "n_positive": 2758,
+          "precision": 0.848574,
+          "recall": 0.312908,
+          "stratum": "all",
+          "system": "version_2"
+        },
+        {
+          "f1": 0.711934,
+          "n_pairs": 155434,
+          "n_positive": 2109,
+          "precision": 0.687417,
+          "recall": 0.738265,
+          "stratum": "tail",
+          "system": "model"
+        },
+        {
+          "f1": 0.746006,
+          "n_pairs": 52449,
+          "n_positive": 630,
+          "precision": 0.750804,
+          "recall": 0.74127,
+          "stratum": "mid",
+          "system": "model"
+        },
+        {
+          "f1": 0.774194,
+          "n_pairs": 1205,
+          "n_positive": 19,
+          "precision": 1.0,
+          "recall": 0.631579,
+          "stratum": "head",
+          "system": "model"
+        },
+        {
+          "f1": 0.719816,
+          "n_pairs": 209088,
+          "n_positive": 2758,
+          "precision": 0.702311,
+          "recall": 0.738216,
+          "stratum": "all",
+          "system": "model"
+        },
+        {
+          "f1": 0.290016,
+          "n_pairs": 155434,
+          "n_positive": 2109,
+          "precision": 0.881928,
+          "recall": 0.173542,
+          "stratum": "tail",
+          "system": "b3_c2"
+        },
+        {
+          "f1": 0.340967,
+          "n_pairs": 52449,
+          "n_positive": 630,
+          "precision": 0.858974,
+          "recall": 0.212698,
+          "stratum": "mid",
+          "system": "b3_c2"
+        },
+        {
+          "f1": 0.8125,
+          "n_pairs": 1205,
+          "n_positive": 19,
+          "precision": 1.0,
+          "recall": 0.684211,
+          "stratum": "head",
+          "system": "b3_c2"
+        },
+        {
+          "f1": 0.307002,
+          "n_pairs": 209088,
+          "n_positive": 2758,
+          "precision": 0.878425,
+          "recall": 0.186004,
+          "stratum": "all",
+          "system": "b3_c2"
+        },
+        {
+          "f1": 0.473584,
+          "n_pairs": 155434,
+          "n_positive": 2109,
+          "precision": 0.720232,
+          "recall": 0.352774,
+          "stratum": "tail",
+          "system": "classifier_v2"
+        },
+        {
+          "f1": 0.537053,
+          "n_pairs": 52449,
+          "n_positive": 630,
+          "precision": 0.595745,
+          "recall": 0.488889,
+          "stratum": "mid",
+          "system": "classifier_v2"
+        },
+        {
+          "f1": 0.592593,
+          "n_pairs": 1205,
+          "n_positive": 19,
+          "precision": 1.0,
+          "recall": 0.421053,
+          "stratum": "head",
+          "system": "classifier_v2"
+        },
+        {
+          "f1": 0.491196,
+          "n_pairs": 209088,
+          "n_positive": 2758,
+          "precision": 0.680359,
+          "recall": 0.384336,
+          "stratum": "all",
+          "system": "classifier_v2"
+        },
+        {
+          "f1": 0.673753,
+          "n_pairs": 155434,
+          "n_positive": 2109,
+          "precision": 0.792308,
+          "recall": 0.58606,
+          "stratum": "tail",
+          "system": "classifier_v3"
+        },
+        {
+          "f1": 0.695353,
+          "n_pairs": 52449,
+          "n_positive": 630,
+          "precision": 0.759398,
+          "recall": 0.64127,
+          "stratum": "mid",
+          "system": "classifier_v3"
+        },
+        {
+          "f1": 0.848485,
+          "n_pairs": 1205,
+          "n_positive": 19,
+          "precision": 1.0,
+          "recall": 0.736842,
+          "stratum": "head",
+          "system": "classifier_v3"
+        },
+        {
+          "f1": 0.680099,
+          "n_pairs": 209088,
+          "n_positive": 2758,
+          "precision": 0.785375,
+          "recall": 0.59971,
+          "stratum": "all",
+          "system": "classifier_v3"
+        },
+        {
+          "f1": 0.362391,
+          "n_pairs": 155434,
+          "n_positive": 2109,
+          "precision": 0.918919,
+          "recall": 0.225699,
+          "stratum": "tail",
+          "system": "recipe_all_development"
+        },
+        {
+          "f1": 0.509583,
+          "n_pairs": 52449,
+          "n_positive": 630,
+          "precision": 0.879377,
+          "recall": 0.35873,
+          "stratum": "mid",
+          "system": "recipe_all_development"
+        },
+        {
+          "f1": 0.538462,
+          "n_pairs": 1205,
+          "n_positive": 19,
+          "precision": 1.0,
+          "recall": 0.368421,
+          "stratum": "head",
+          "system": "recipe_all_development"
+        },
+        {
+          "f1": 0.400565,
+          "n_pairs": 209088,
+          "n_positive": 2758,
+          "precision": 0.90665,
+          "recall": 0.25707,
+          "stratum": "all",
+          "system": "recipe_all_development"
+        },
+        {
+          "f1": 0.713008,
+          "n_pairs": 155434,
+          "n_positive": 2109,
+          "precision": 0.690667,
+          "recall": 0.736842,
+          "stratum": "tail",
+          "system": "version_3_without_campus_rules"
+        },
+        {
+          "f1": 0.740978,
+          "n_pairs": 52449,
+          "n_positive": 630,
+          "precision": 0.748784,
+          "recall": 0.733333,
+          "stratum": "mid",
+          "system": "version_3_without_campus_rules"
+        },
+        {
+          "f1": 0.774194,
+          "n_pairs": 1205,
+          "n_positive": 19,
+          "precision": 1.0,
+          "recall": 0.631579,
+          "stratum": "head",
+          "system": "version_3_without_campus_rules"
+        },
+        {
+          "f1": 0.719532,
+          "n_pairs": 209088,
+          "n_positive": 2758,
+          "precision": 0.704411,
+          "recall": 0.735315,
+          "stratum": "all",
+          "system": "version_3_without_campus_rules"
+        }
+      ]
+    }
+  ]
+}
