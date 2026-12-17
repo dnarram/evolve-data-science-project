@@ -3,7 +3,7 @@ import json
 import pytest
 
 from siteforge.api import views
-from tests.api.tables import PIPELINE_MANIFEST, RESOLUTION_MANIFEST, tables
+from tests.api.tables import PIPELINE_MANIFEST, RESOLUTION_MANIFEST, RESOLUTION_MANIFEST_V3, tables
 
 NORTE = "hospital-universitario-norte"
 
@@ -115,9 +115,10 @@ def test_a_row_carries_its_evidence_its_period_and_its_uncertainty(data: views.T
     assert mar["nct_ids"] == ["NCT00000003", "NCT00000001", "NCT00000006"]  # the undated last
     assert (norte["first_year"], norte["last_year"]) == (2012, 2021)  # the lung trial is not in it
     assert norte["n_spellings"] == 3 and norte["unmerged_variants"] == 2
-    assert not norte["possible_mixture"] and not norte["placeholder"]
+    assert not norte["placeholder"]
     mar = _row(result, "Clínica del Mar Ficticia")
-    assert mar["possible_mixture"] and mar["unmerged_variants"] == 0
+    # No row is said to be a possible mixture: the mark caught none (ADR-013, 2026-12-17).
+    assert "possible_mixture" not in mar and mar["unmerged_variants"] == 0
     assert (mar["first_year"], mar["last_year"]) == (2012, 2019)  # one trial has no start date
     assert "withdrawn" not in mar  # a withdrawn trial is in no row: the experience left it out
     assert _row(result, "Facility 1")["placeholder"]
@@ -211,7 +212,8 @@ def test_the_detail_opened_from_a_search_lists_the_trials_of_that_search(
 
 def test_the_detail_states_a_mixture_and_missing_values(data: views.Tables) -> None:
     detail = views.site_detail(data, "clinica-del-mar-ficticia", "c1")
-    assert detail["possible_mixture"] and detail["strict_groups"] == 2
+    # The strict groups stay as data; no answer calls them a mixture (ADR-013, 2026-12-17).
+    assert "possible_mixture" not in detail and detail["strict_groups"] == 2
     assert not detail["lower_bounds"] and detail["variants"] == []
     undated = detail["trials"][-1]  # the trial with no date comes last
     assert undated == {"nct_id": "NCT00000006", "title": None, "phase": "NA",
@@ -251,20 +253,31 @@ def test_a_site_is_withheld_when_only_its_identifier_carries_a_title(data: views
 # --- the cautions and the attribution ---------------------------------------------------------
 
 
-def test_the_four_cautions_come_as_data_in_their_order() -> None:
+def test_the_cautions_come_as_data_in_the_order_of_the_harm_they_prevent() -> None:
+    # ADR-018's four and phase 335's A2, the grouping first (the domain review of 2026-12-17).
     assert views.cautions(PIPELINE_MANIFEST, RESOLUTION_MANIFEST | {"key": "c2"}) == [
+        {"code": "site_key", "key": "c2", "evaluation": None},
         {"code": "experience"},
-        {"code": "site_key", "key": "c2"},
+        {"code": "sponsor_list"},
+        {"code": "masking", "coverage": 0.705732},
+        {"code": "similar"},
+        {"code": "basket"},
         {"code": "cohort", "coverage": 0.705732, "snapshot_id": "2026-12-09T10:00:05"},
         {"code": "withdrawn", "excluded": 24},
     ]
+    # Version 3 counts by purpose, and says so; the rates come from the evaluation's record.
+    evaluation = {"version": 3, "precision": 0.702, "recall": 0.738, "names": 375}
+    third = views.cautions(PIPELINE_MANIFEST, RESOLUTION_MANIFEST_V3, evaluation)
+    assert third[0] == {"code": "site_key", "key": "c3", "evaluation": evaluation}
+    assert [caution["code"] for caution in third][6] == "tiers"
     with pytest.raises(ValueError, match="unknown site key"):
         views.cautions(PIPELINE_MANIFEST, RESOLUTION_MANIFEST | {"key": "rank"})
 
 
 def test_the_provenance_names_the_data_the_model_and_the_key() -> None:
     named = {"snapshot_id": "2026-12-09T10:00:05", "champion_version": 2,
-             "champion_family": "logistic", "key": "b2", "trials": 6}  # fmt: skip
+             "champion_family": "logistic", "key": "b2", "product_version": 2,
+             "trials": 6}  # fmt: skip
     # With nothing served, a page says nothing of a data set.
     assert views.provenance(PIPELINE_MANIFEST, RESOLUTION_MANIFEST) == named | {
         "dataset": None,

@@ -1,62 +1,99 @@
-{# The detail of one site: the trials behind the row it was opened from, every name the
-   site gathers, and the similar names left apart, so that a reader who knows the hospitals
-   can judge the site. #}
+{# The detail of one site: what it is made of (its municipalities and the registry's names it
+   gathers), the sites with a similar name left apart, and its trials, so that a reader who
+   knows the hospitals can judge it (the domain review of 2026-12-17). #}
 {% extends "base.html.j2" %}
-{% from "_macros.html.j2" import phase_name, period, term, searched, mark %}
-{% set statuses = {"COMPLETED": "Completado", "TERMINATED": "Terminado antes de tiempo",
-                   "ACTIVE_NOT_RECRUITING": "Activo, ya no recluta", "WITHDRAWN": "Retirado antes de reclutar",
-                   "SUSPENDED": "Suspendido", "UNKNOWN": "Estado desconocido", "RECRUITING": "Reclutando",
-                   "NOT_YET_RECRUITING": "Aún sin reclutar", "ENROLLING_BY_INVITATION": "Reclutando por invitación"} %}
+{% from "_words.txt.j2" import phase_name, status_name, purpose_name, counts, period, withheld_name, similar %}
+{% from "_macros.html.j2" import term, searched, mark %}
 {% set search = detail.search %}
+{% set purposes = detail.get("purposes", []) %}
+{% set version_3 = detail.get("registry_names") is not none %}
 {% block title %}{{ detail.name }}{% endblock %}
 {% block lead %}
-{% set back = links.search(search.mesh_term, search.phase) if search else none %}
+{% set back = links.search(search.mesh_term, search.phase, purposes) if search else none %}
 <p class="back">{% if back %}<a href="{{ back }}">Volver a los resultados de {{ searched(search) }}</a>{% else %}<a href="{{ links.home }}">Ir a la búsqueda</a>{% endif %}</p>
 <h1>{{ detail.name }}</h1>
 <p class="summary">
 {% if search %}
-{% if detail.lower_bounds %}Al menos {% endif %}{{ search.n_trials | thousands }} ensayos en {{ searched(search) }}. Sumando todas las indicaciones de la cohorte, {{ detail.n_trials | thousands }} ensayos, {{ period(detail.first_year, detail.last_year) }}.
+{% if detail.lower_bounds %}Al menos {% endif %}{{ search.n_trials | thousands }} ensayos en {{ searched(search) }}. Sumando todas las indicaciones de los ensayos analizados, {{ detail.n_trials | thousands }} ensayos, {{ period(detail.first_year, detail.last_year) }}.
 {% else %}
-{% if detail.lower_bounds %}Al menos {% endif %}{{ detail.n_trials | thousands }} ensayos en la cohorte, {{ period(detail.first_year, detail.last_year) }}.
+{% if detail.lower_bounds %}Al menos {% endif %}{{ detail.n_trials | thousands }} ensayos entre los analizados, {{ period(detail.first_year, detail.last_year) }}.
 {% endif %}
+Este centro es un grupo de nombres del registro que el modelo ha unido: revise sus nombres y sus municipios antes de usar una cifra.
 {% if detail.placeholder %}<span class="flag">{{ mark("†") }} Nombre genérico: no identifica un hospital</span>{% endif %}
-{% if detail.possible_mixture %}<span class="flag">{{ mark("△") }} Puede incluir otro hospital: sus nombres forman {{ detail.strict_groups | thousands }} grupos que el modelo unió con poca seguridad. Revise la lista de nombres.</span>{% endif %}
 </p>
 {% endblock %}
 {% block main %}
-<section aria-labelledby="nombres">
-<h2 id="nombres">{{ detail.n_spellings | thousands }} {% if detail.n_spellings == 1 %}forma{% else %}formas{% endif %} de escribirlo en el registro</h2>
-<p>Así escriben los promotores este centro, de la forma más frecuente a la menos. Si alguna no es de este hospital, sus ensayos están contados aquí por error.</p>
+{% if version_3 %}
+<section aria-labelledby="municipios">
+<h2 id="municipios">Municipios registrados</h2>
+<p>Los municipios con que los promotores registraron las filas de este centro, de más a menos filas. <a href="#lectura-municipios">Cómo leerlos</a></p>
 <ul class="spellings">
-{% for spelling in detail.spellings[:shown_spellings] %}
-<li>{% if spelling.name is none %}<span class="withheld">Nombre con un título personal, no mostrado</span>{% else %}{{ spelling.name }}{% endif %} <span class="quiet">{{ spelling.occurrences | thousands }} {% if spelling.occurrences == 1 %}vez{% else %}veces{% endif %}</span></li>
+{% for place in detail.municipalities %}
+<li>{{ place.name }} <span class="quiet">{{ place.rows | thousands }} {% if place.rows == 1 %}fila{% else %}filas{% endif %}</span></li>
+{% endfor %}
+{% if detail.rows_without_municipality %}
+<li>Sin municipio reconocido <span class="quiet">{{ detail.rows_without_municipality | thousands }} {% if detail.rows_without_municipality == 1 %}fila{% else %}filas{% endif %}</span></li>
+{% endif %}
+</ul>
+</section>
+<section aria-labelledby="nombres">
+<h2 id="nombres">{{ detail.n_registry_names | thousands }} {% if detail.n_registry_names == 1 %}nombre del registro unido{% else %}nombres del registro unidos{% endif %} en este centro</h2>
+<p>Son los nombres con que los promotores registraron sus centros y que el modelo ha unido aquí, del más frecuente al menos, con su municipio y sus ensayos{% if search %} en esta búsqueda{% endif %}. Si alguno es de otro hospital, sus ensayos están contados aquí por error.</p>
+<ul class="spellings">
+{% for entry in detail.registry_names[:shown_spellings] %}
+<li>{% if entry.name is none %}<span class="withheld">{{ withheld_name() }}</span>{% else %}{{ entry.name }}{% endif %} <span class="quiet">{% if entry.municipality %}{{ entry.municipality }}, {% else %}sin municipio reconocido, {% endif %}{% if search %}{{ entry.trials_in_search | thousands }} en esta búsqueda, {% endif %}{{ entry.trials | thousands }} {% if entry.trials == 1 %}ensayo{% else %}ensayos{% endif %}{% if search %} en total{% endif %}</span></li>
 {% endfor %}
 </ul>
-{% if detail.spellings | length > shown_spellings %}
+{% if detail.registry_names | length > shown_spellings %}
 <details>
-<summary>Ver las otras {{ (detail.spellings | length - shown_spellings) | thousands }}</summary>
+<summary>Ver los otros {{ (detail.registry_names | length - shown_spellings) | thousands }}</summary>
 <ul class="spellings">
-{% for spelling in detail.spellings[shown_spellings:] %}
-<li>{% if spelling.name is none %}<span class="withheld">Nombre con un título personal, no mostrado</span>{% else %}{{ spelling.name }}{% endif %} <span class="quiet">{{ spelling.occurrences | thousands }} {% if spelling.occurrences == 1 %}vez{% else %}veces{% endif %}</span></li>
+{% for entry in detail.registry_names[shown_spellings:] %}
+<li>{% if entry.name is none %}<span class="withheld">{{ withheld_name() }}</span>{% else %}{{ entry.name }}{% endif %} <span class="quiet">{% if entry.municipality %}{{ entry.municipality }}, {% else %}sin municipio reconocido, {% endif %}{% if search %}{{ entry.trials_in_search | thousands }} en esta búsqueda, {% endif %}{{ entry.trials | thousands }} {% if entry.trials == 1 %}ensayo{% else %}ensayos{% endif %}{% if search %} en total{% endif %}</span></li>
 {% endfor %}
 </ul>
 </details>
 {% endif %}
 </section>
+{% else %}
+<section aria-labelledby="nombres">
+<h2 id="nombres">{{ detail.n_spellings | thousands }} {% if detail.n_spellings == 1 %}nombre del registro unido{% else %}nombres del registro unidos{% endif %} en este centro</h2>
+<p>Así escriben los promotores este centro, de la forma más frecuente a la menos. Si alguno es de otro hospital, sus ensayos están contados aquí por error.</p>
+<ul class="spellings">
+{% for spelling in detail.spellings[:shown_spellings] %}
+<li>{% if spelling.name is none %}<span class="withheld">{{ withheld_name() }}</span>{% else %}{{ spelling.name }}{% endif %} <span class="quiet">{{ spelling.occurrences | thousands }} {% if spelling.occurrences == 1 %}vez{% else %}veces{% endif %}</span></li>
+{% endfor %}
+</ul>
+{% if detail.spellings | length > shown_spellings %}
+<details>
+<summary>Ver los otros {{ (detail.spellings | length - shown_spellings) | thousands }}</summary>
+<ul class="spellings">
+{% for spelling in detail.spellings[shown_spellings:] %}
+<li>{% if spelling.name is none %}<span class="withheld">{{ withheld_name() }}</span>{% else %}{{ spelling.name }}{% endif %} <span class="quiet">{{ spelling.occurrences | thousands }} {% if spelling.occurrences == 1 %}vez{% else %}veces{% endif %}</span></li>
+{% endfor %}
+</ul>
+</details>
+{% endif %}
+</section>
+{% endif %}
 {% if detail.variants %}
 <section aria-labelledby="parecidos">
-<h2 id="parecidos">{{ mark("≈") }} {{ detail.variants | length | thousands }} {% if detail.variants | length == 1 %}nombre parecido sin sumar{% else %}nombres parecidos sin sumar{% endif %}</h2>
+<h2 id="parecidos">{{ mark("≈") }} {{ similar(detail.variants | length, detail.key, provenance.product_version) }}</h2>
+{% if provenance.product_version >= 3 %}
+<p>Son otros centros de la misma provincia cuyos nombres el modelo encuentra parecidos a los de este. Sus ensayos no están sumados aquí. Pueden ser este mismo hospital escrito de otra forma o un hospital distinto con palabras en común; entre los hospitales grandes de una ciudad, a menudo es lo segundo. Compruebe sus nombres antes de sumar nada.</p>
+{% else %}
 <p>El modelo los encuentra parecidos a este centro, pero no los ha unido: sus ensayos no están sumados arriba. Van del más parecido al menos. Algunos serán otro hospital: compruébelo antes de sumar nada.</p>
+{% endif %}
 <ul class="variants">
 {% for variant in detail.variants %}
 <li>
 {% if variant.withheld %}
-<span class="withheld">Nombre con un título personal, no mostrado</span>
+<span class="withheld">{{ withheld_name() }}</span>
 {% else %}
-{% set other = links.site(variant.site_id, search.mesh_term if search else none, search.phase if search else none) %}
+{% set other = links.site(variant.site_id, search.mesh_term if search else none, search.phase if search else none, purposes) %}
 {% if other %}<a href="{{ other }}">{{ variant.name }}</a>{% else %}{{ variant.name }}{% endif %}
 {% endif %}
-<span class="quiet">{% if search %}{{ variant.n_trials_in_search | thousands }} en esta indicación, {% endif %}{{ variant.n_trials | thousands }} {% if variant.n_trials == 1 %}ensayo{% else %}ensayos{% endif %}{% if search %} en total{% endif %}</span>
+<span class="quiet">{% if variant.get("municipality") %}{{ variant.municipality }}, {% endif %}{% if search %}{{ variant.n_trials_in_search | thousands }} en esta indicación, {% endif %}{{ variant.n_trials | thousands }} {% if variant.n_trials == 1 %}ensayo{% else %}ensayos{% endif %}{% if search %} en total{% endif %}</span>
 </li>
 {% endfor %}
 </ul>
@@ -64,11 +101,13 @@
 {% endif %}
 <section aria-labelledby="ensayos">
 <h2 id="ensayos">{% if search %}{{ search.n_trials | thousands }} ensayos en {{ searched(search) }}{% else %}Ensayos{% endif %}</h2>
-{% if search %}<p>Son los que cuenta la fila de la tabla, del inicio más reciente al más antiguo.</p>{% endif %}
+{% if search and version_3 %}<p>Son los que cuenta la fila de la tabla y los que quedan fuera del recuento por su propósito, del inicio más reciente al más antiguo.</p>
+{% elif search %}<p>Son los que cuenta la fila de la tabla, del inicio más reciente al más antiguo.</p>
+{% elif version_3 %}<p>Todos los ensayos en que figura el centro, también los que no cuentan por su propósito, del inicio más reciente al más antiguo.</p>{% endif %}
 <div class="scroll" role="region" aria-labelledby="ensayos" tabindex="0">
 <table class="trials" aria-labelledby="ensayos">
 <thead>
-<tr><th scope="col">Identificador</th><th scope="col">Título</th><th scope="col">Fase</th><th scope="col">Inicio</th><th scope="col">Estado</th></tr>
+<tr><th scope="col">Identificador</th><th scope="col">Título</th><th scope="col">Fase</th><th scope="col">Inicio</th><th scope="col">Estado</th>{% if version_3 %}<th scope="col">Propósito</th><th scope="col">Nombre en el registro</th>{% endif %}</tr>
 </thead>
 <tbody>
 {% for trial in detail.trials %}
@@ -77,7 +116,11 @@
 <td{% if trial.title is not none %} lang="en"{% endif %}>{% if trial.title is none %}Sin título en el registro{% else %}{{ trial.title }}{% endif %}</td>
 <td>{{ phase_name(trial.phase) }}</td>
 <td>{% if trial.start_year is none %}Sin fecha{% else %}{{ trial.start_year }}{% endif %}</td>
-<td>{% if trial.status is none %}Sin estado{% else %}{{ statuses.get(trial.status, trial.status) }}{% endif %}</td>
+<td>{% if trial.status is none %}Sin estado{% else %}{{ status_name(trial.status) }}{% endif %}</td>
+{% if version_3 %}
+<td>{{ purpose_name(trial.purpose) }}{% if not trial.counted %} <span class="quiet">({{ counts(trial) }})</span>{% endif %}</td>
+<td>{% for name in trial.names %}{% if name is none %}<span class="withheld">{{ withheld_name() }}</span>{% else %}{{ name }}{% endif %}{{ "; " if not loop.last }}{% endfor %}</td>
+{% endif %}
 </tr>
 {% endfor %}
 </tbody>

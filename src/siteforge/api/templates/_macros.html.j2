@@ -1,13 +1,6 @@
-{# What several pages say the same way: a trial's phase, a span of years, a term of the
-   registry, which is English inside a Spanish page, and the marks of uncertainty. #}
-{% macro phase_name(phase) -%}
-{%- set names = {"EARLY_PHASE1": "Fase 1 temprana", "PHASE1": "Fase 1", "PHASE2": "Fase 2",
-                 "PHASE3": "Fase 3", "PHASE4": "Fase 4", "NA": "No aplica", "UNKNOWN": "Fase no registrada"} -%}
-{%- for part in phase.split("/") -%}{{ names.get(part, part) }}{{ " / " if not loop.last }}{%- endfor -%}
-{%- endmacro %}
-{% macro period(first, last) -%}
-{%- if first is none -%}Sin fecha{%- elif first == last -%}{{ first }}{%- else -%}{{ first }}–{{ last }}{%- endif -%}
-{%- endmacro %}
+{# What several pages write as markup: a term of the registry, which is English inside a
+   Spanish page, a search as a page names it, and a mark read by sight only. #}
+{% from "_words.txt.j2" import phase_name %}
 {% macro term(mesh_term) -%}<span lang="en">{{ mesh_term }}</span>{%- endmacro %}
 {% macro searched(search) -%}{{ term(search.mesh_term) }}{% if search.phase %}, {{ phase_name(search.phase) | lower }}{% endif %}{%- endmacro %}
 {% macro mark(symbol) -%}<span aria-hidden="true">{{ symbol }}</span>{%- endmacro %}

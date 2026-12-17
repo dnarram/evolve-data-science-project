@@ -38,6 +38,10 @@ class Settings(BaseSettings):
     # the README's commands set 3.
     version: Annotated[int, Field(ge=2, le=3)] = 2
     curation_dir: Path = Path("data/curation")
+    # What the pages read from committed records and lists (phase 335): the single
+    # evaluation's figures on new names, and the MeSH reference of the first screen's rule.
+    reports_dir: Path = Path("reports")
+    reference_dir: Path = Path("data/reference")
 
     # extra="ignore": a .env written for an earlier configuration (for example an unused
     # SITEFORGE_DATABASE_URL) must not stop the package from loading.

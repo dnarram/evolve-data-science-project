@@ -59,7 +59,9 @@ def test_no_cohort_data_and_no_annotation_enters_the_image() -> None:
         if "--from=" not in copy:
             assert not any(path in copy for path in COHORT), copy
     # The image itself takes what the build made from the sample, and nothing else; and
-    # version 3's committed lists that mask a pair's names: patterns, and persons by digest.
+    # version 3's committed lists that mask a pair's names: patterns, and persons by digest;
+    # and what its pages read (phase 335): the single evaluation's record, which holds
+    # figures and no name, and the MeSH reference and the lists of the first screen's rule.
     made = (
         "/app/.venv",
         "/app/data/sample_run/",
@@ -68,6 +70,11 @@ def test_no_cohort_data_and_no_annotation_enters_the_image() -> None:
         "/app/models/",
         "/app/data/curation/placeholder_patterns_v3",
         "/app/data/curation/person_names_v3.csv",
+        "/app/reports/er_evaluation_v3.json",
+        "/app/data/reference/mesh_2025_trees.csv",
+        "/app/data/curation/oncology_extra_descriptors.csv",
+        "/app/data/curation/organising_headings.csv",
+        "/app/data/curation/not_offered.csv",
     )
     for copy in _instructions(RUN, "COPY"):
         if copy == "COPY LICENSE NOTICE ./":
@@ -77,6 +84,8 @@ def test_no_cohort_data_and_no_annotation_enters_the_image() -> None:
             assert source.startswith(made), source
         assert "annotations" not in copy and "name_pairs" not in copy, copy
     assert "SITEFORGE_DATASET=sample" in RUN and "SITEFORGE_VERSION=3" in RUN
+    assert "SITEFORGE_REPORTS_DIR=/app/reports" in RUN
+    assert "SITEFORGE_REFERENCE_DIR=/app/reference" in RUN
 
 
 def test_the_image_carries_the_licence_and_the_attribution() -> None:
@@ -227,7 +236,8 @@ def test_the_wheel_holds_the_code_the_templates_and_the_style_sheet(
     for path in in_wheel:
         assert path.startswith(("siteforge/", information)), path
     code = [path for path in in_wheel if path.startswith("siteforge/")]
-    assert all(path.endswith((".py", ".html.j2", ".csv.j2", ".css")) for path in code), code
+    endings = (".py", ".html.j2", ".csv.j2", ".txt.j2", ".css")
+    assert all(path.endswith(endings) for path in code), code
     for needed in (
         "siteforge/api/static/siteforge.css",
         "siteforge/api/templates/base.html.j2",

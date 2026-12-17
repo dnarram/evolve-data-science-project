@@ -90,6 +90,8 @@ def _serve(host: str | None, port: int | None, check: bool = False) -> int:
             settings.dataset,
             settings.version,
             settings.curation_dir,
+            settings.reports_dir,
+            settings.reference_dir,
         )
     except StoreError as error:
         print(f"Refused to start: {error}", file=sys.stderr)

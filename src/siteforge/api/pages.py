@@ -6,10 +6,10 @@ the application that serves them.
 """
 
 import functools
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Final
+from typing import Any, Final, Protocol
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoescape
 
@@ -29,6 +29,26 @@ FORMULA_STARTS: Final[tuple[str, ...]] = ("=", "+", "-", "@", "\t", "\r")
 BYTE_ORDER_MARK: Final[str] = "\ufeff"
 
 
+class SearchLink(Protocol):
+    """From an indication, a phase and the purposes added to the count, to a page."""
+
+    def __call__(
+        self, term: str, phase: str | None, purposes: Sequence[str] = ()
+    ) -> str | None:  # pragma: no cover - a protocol has no body
+        """Return the address, or ``None`` when there is no such page."""
+        ...
+
+
+class SiteLink(Protocol):
+    """From a site and the search it is opened from, to its detail."""
+
+    def __call__(
+        self, site_id: str, term: str | None, phase: str | None, purposes: Sequence[str] = ()
+    ) -> str | None:  # pragma: no cover - a protocol has no body
+        """Return the address, or ``None`` when there is no such page."""
+        ...
+
+
 @dataclass(frozen=True)
 class Links:
     """Where the things a page links to live: the routes of whatever serves the pages.
@@ -36,19 +56,20 @@ class Links:
     Attributes:
         home: The main screen, with no search.
         stylesheet: The style sheet.
-        search: From an indication and a phase, or ``None`` for every phase, to its results,
-            or ``None`` when there is no such page.
-        site: From a site identifier and the indication and phase of the search it is opened
-            from (each ``None`` when there is none) to its detail, or ``None`` when there is
-            no such page.
-        shortlist: From an indication and a phase to the download of its rows, or ``None``.
+        search: From an indication, a phase (``None`` for every phase) and the purposes
+            added to the count, to its results, or ``None`` when there is no such page.
+        site: From a site identifier and the indication, phase and purposes of the search it
+            is opened from (``None`` and empty when there is none) to its detail, or
+            ``None`` when there is no such page.
+        shortlist: From an indication, a phase and the purposes added, to the download of
+            its rows, or ``None``.
     """
 
     home: str
     stylesheet: str
-    search: Callable[[str, str | None], str | None]
-    site: Callable[[str, str | None, str | None], str | None]
-    shortlist: Callable[[str, str | None], str | None]
+    search: SearchLink
+    site: SiteLink
+    shortlist: SearchLink
 
 
 def thousands(value: int) -> str:
@@ -59,6 +80,28 @@ def thousands(value: int) -> str:
 def percent(share: float) -> str:
     """Return a share as a Spanish percentage with one decimal: ``70,6 %``."""
     return f"{100 * share:.1f}".replace(".", ",") + " %"
+
+
+def one_in(share: float) -> str:
+    """Return a share as Spanish says it to a reader: ``1 de cada 4``, ``unos 3 de cada 10``.
+
+    The denominator is the first of 4, 10 and 100 whose fraction lies within 1.5 points of
+    the share, so that 0.262 reads "1 de cada 4" and 0.298 "unos 3 de cada 10".
+    """
+    for denominator in (4, 10, 100):
+        count = round(share * denominator)
+        if count and abs(count / denominator - share) <= 0.015:
+            return (
+                f"{count} de cada {denominator}"
+                if count == 1
+                else (f"unos {count} de cada {denominator}")
+            )
+    return f"unos {round(100 * share)} de cada 100"
+
+
+def decimal(value: float, digits: int = 3) -> str:
+    """Return a figure as Spanish writes it, with a decimal comma: ``0,702``."""
+    return f"{value:.{digits}f}".replace(".", ",")
 
 
 def day(snapshot_id: str) -> str:
@@ -93,7 +136,14 @@ def environment() -> Environment:
         lstrip_blocks=True,
         keep_trailing_newline=True,
     )
-    env.filters.update(thousands=thousands, percent=percent, day=day, csv_cell=csv_cell)
+    env.filters.update(
+        thousands=thousands,
+        percent=percent,
+        day=day,
+        csv_cell=csv_cell,
+        one_in=one_in,
+        decimal=decimal,
+    )
     env.globals.update(
         registry_study=REGISTRY_STUDY,
         shown_evidence=SHOWN_EVIDENCE,
