@@ -1,0 +1,68 @@
+{# The words several outputs say the same way, as plain text: a trial's phase, status and
+   purpose, whether it counts, a span of years, a withheld name, a row's municipalities and
+   the ≈ mark's words. Plain, not escaped, so that the download can use them as well as the
+   pages, which escape them where they are written. The vocabulary is phase 335's A1:
+   statuses as the REec and Regulation (EU) 536/2014 name them, phases as the registry
+   gives them. #}
+{% macro phase_name(phase) -%}
+{%- set names = {"EARLY_PHASE1": "Fase 1 temprana", "PHASE1": "Fase 1", "PHASE2": "Fase 2",
+                 "PHASE3": "Fase 3", "PHASE4": "Fase 4", "NA": "Sin fase (no aplica)", "UNKNOWN": "Fase no registrada"} -%}
+{%- for part in phase.split("/") -%}{{ names.get(part, part) }}{{ " / " if not loop.last }}{%- endfor -%}
+{%- endmacro %}
+{# The filter's label: a trial of combined phases counts in each of them. #}
+{% macro phase_filter(phase) -%}
+{%- set names = {"EARLY_PHASE1": "Fase 1 temprana", "PHASE1": "Fase 1 (incluye 1/2)",
+                 "PHASE2": "Fase 2 (incluye 1/2 y 2/3)", "PHASE3": "Fase 3 (incluye 2/3)",
+                 "PHASE4": "Fase 4", "NA": "Sin fase (no aplica)"} -%}
+{{ names.get(phase, phase) }}
+{%- endmacro %}
+{% macro status_name(status) -%}
+{%- set names = {"COMPLETED": "Finalizado", "TERMINATED": "Finalización anticipada",
+                 "ACTIVE_NOT_RECRUITING": "Reclutamiento finalizado",
+                 "WITHDRAWN": "Retirado antes de incluir al primer participante",
+                 "SUSPENDED": "Paralizado temporalmente",
+                 "UNKNOWN": "Desconocido (sin verificar por el promotor)",
+                 "RECRUITING": "Reclutando", "NOT_YET_RECRUITING": "No iniciado",
+                 "ENROLLING_BY_INVITATION": "Reclutando por invitación"} -%}
+{{ names.get(status, status) }}
+{%- endmacro %}
+{% macro purpose_name(purpose) -%}
+{%- set names = {"TREATMENT": "Tratamiento", "BASIC_SCIENCE": "Ciencia básica", "OTHER": "Otro",
+                 "SUPPORTIVE_CARE": "Cuidados de soporte", "PREVENTION": "Prevención",
+                 "DIAGNOSTIC": "Diagnóstico", "SCREENING": "Cribado",
+                 "HEALTH_SERVICES_RESEARCH": "Investigación de servicios sanitarios",
+                 "DEVICE_FEASIBILITY": "Viabilidad de un dispositivo",
+                 "ECT": "Educación, orientación o formación"} -%}
+{%- if purpose is none -%}Sin propósito declarado{%- else -%}{{ names.get(purpose, purpose) }}{%- endif -%}
+{%- endmacro %}
+{# Whether a trial counts, by its tier and the purposes added (ADR-013, amended 2026-12-16). #}
+{% macro counts(trial) -%}
+{%- if trial.counted -%}cuenta{%- elif trial.tier == "on_selection" -%}no cuenta salvo que lo añada{%- else -%}no cuenta nunca{%- endif -%}
+{%- endmacro %}
+{% macro period(first, last) -%}
+{%- if first is none -%}Sin fecha{%- elif first == last -%}{{ first }}{%- else -%}{{ first }}–{{ last }}{%- endif -%}
+{%- endmacro %}
+{% macro withheld_name() -%}Nombre con «Dr.» o «Doctor», no mostrado{%- endmacro %}
+{# A row's municipalities as the domain review of 2026-12-17 words them (MUST 4.1): the first
+   three and how many more, with their rows, as the view counted them; or, for the download,
+   every one. Then the rows with none recognised. #}
+{% macro places(row, every=false) -%}
+{%- set listed = row.municipalities if every else row.municipalities[:3] -%}
+{%- set more = 0 if every else row.more_municipalities -%}
+{%- for place in listed -%}
+{{ place.name }} ({{ place.rows | thousands }}){% if not loop.last %}{% if loop.revindex == 2 and not more %} y {% else %}, {% endif %}{% endif %}
+{%- endfor -%}
+{%- if more %} y {{ more }} {% if more == 1 %}municipio más{% else %}municipios más{% endif %} ({{ row.more_municipality_rows | thousands }}){% endif -%}
+{%- if row.rows_without_municipality %}{% if listed %}; {% endif %}sin municipio reconocido ({{ row.rows_without_municipality | thousands }}){% endif -%}
+{%- endmacro %}
+{# The ≈ mark, by what a site is: under B2 a name, under version 2's keys a group of names,
+   under version 3 a group of names of the same province. #}
+{% macro similar(count, key, version) -%}
+{%- if key == "b2" -%}
+{%- if count == 1 %}1 nombre parecido sin sumar{% else %}{{ count | thousands }} nombres parecidos sin sumar{% endif -%}
+{%- elif version >= 3 -%}
+{%- if count == 1 %}1 centro de la provincia con nombre parecido, sin sumar{% else %}{{ count | thousands }} centros de la provincia con nombre parecido, sin sumar{% endif -%}
+{%- else -%}
+{%- if count == 1 %}1 centro con nombre parecido, sin sumar{% else %}{{ count | thousands }} centros con nombre parecido, sin sumar{% endif -%}
+{%- endif -%}
+{%- endmacro %}

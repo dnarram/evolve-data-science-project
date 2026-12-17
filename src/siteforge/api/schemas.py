@@ -5,6 +5,8 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 Phase = Literal["EARLY_PHASE1", "PHASE1", "PHASE2", "PHASE3", "PHASE4", "NA"]
+# The purposes a reader may add to the count (ADR-013 and ADR-018, amended 2026-12-16).
+Purpose = Literal["SUPPORTIVE_CARE", "PREVENTION", "DIAGNOSTIC"]
 
 
 class Health(BaseModel):
@@ -41,16 +43,42 @@ class Municipality(BaseModel):
 
 
 class RegistryName(BaseModel):
-    """A name the registry gives a site, withheld when it carries a title (version 3)."""
+    """A name the registry gives a site, withheld when it carries a title (version 3).
+
+    ``trials_in_search`` is given when the site is opened from a search.
+    """
 
     name: str | None
     municipality: str | None
     trials: int
     rows: int
+    trials_in_search: int | None = None
+
+
+class TrialDetail(BaseModel):
+    """A trial of a search that a site holds, counted or not, and its names in it (version 3)."""
+
+    nct_id: str
+    purpose: str | None
+    tier: str
+    counted: bool
+    names: list[str | None]
+
+
+class OutsideCount(BaseModel):
+    """The trials of a search held by an identified site that do not count, by tier."""
+
+    on_selection: list[str]
+    never: list[str]
 
 
 class SiteRow(BaseModel):
-    """One site of a search, with the trials behind its count and its uncertainty."""
+    """One site of a search, with the trials behind its count and what it is made of.
+
+    ``unmerged_variants`` counts the sites with a similar name left apart, whose trials are
+    never added. Version 3 adds the municipalities the site's rows were registered in, and
+    each trial of the search it holds, counted or not.
+    """
 
     site_id: str | None
     name: str | None
@@ -61,10 +89,13 @@ class SiteRow(BaseModel):
     nct_ids: list[str]
     n_spellings: int
     placeholder: bool
-    possible_mixture: bool
     unmerged_variants: int
     municipalities: list[Municipality] | None = None
     rows_without_municipality: int | None = None
+    places_shown: bool | None = None
+    more_municipalities: int | None = None
+    more_municipality_rows: int | None = None
+    trial_details: list[TrialDetail] | None = None
 
 
 class Sites(BaseModel):
@@ -82,6 +113,10 @@ class Sites(BaseModel):
     suggestions: list[str]
     popular: list[Indication]
     rows: list[SiteRow]
+    tiers: bool | None = None
+    purposes: list[Purpose] | None = None
+    outside_count: OutsideCount | None = None
+    first_screen_term: bool | None = None
 
 
 class Spelling(BaseModel):
@@ -92,7 +127,7 @@ class Spelling(BaseModel):
 
 
 class Variant(BaseModel):
-    """A site the model finds similar and did not join; its trials are never added."""
+    """A site with a similar name that the model did not join; its trials are never added."""
 
     site_id: str | None
     name: str | None
@@ -114,6 +149,7 @@ class Trial(BaseModel):
     status: str | None
     purpose: str | None = None
     tier: str | None = None
+    counted: bool | None = None
     names: list[str | None] | None = None
 
 
@@ -126,15 +162,20 @@ class Search(BaseModel):
 
 
 class Site(BaseModel):
-    """One site: every name it gathers, the similar names left apart, and its trials."""
+    """One site: every name it gathers, the sites with a similar name left apart, its trials."""
 
     site_id: str
     name: str
     key: str
     lower_bounds: bool
     placeholder: bool
-    possible_mixture: bool
-    strict_groups: int
+    strict_groups: int = Field(
+        description=(
+            "The groups the site's names fall into under strict links alone (ADR-013). No "
+            "page shows it as a warning: on development data, the mark built on it flagged "
+            "38 sites and none held two labelled sites (ADR-013, note of 2026-12-17)."
+        )
+    )
     n_spellings: int
     spellings: list[Spelling]
     n_trials: int
@@ -147,6 +188,10 @@ class Site(BaseModel):
     rows_without_municipality: int | None = None
     registry_names: list[RegistryName] | None = None
     n_registry_names: int | None = None
+    places_shown: bool | None = None
+    more_municipalities: int | None = None
+    more_municipality_rows: int | None = None
+    purposes: list[Purpose] | None = None
 
 
 class PairRequest(BaseModel):

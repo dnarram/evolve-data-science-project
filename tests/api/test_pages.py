@@ -10,7 +10,16 @@ import pytest
 
 from siteforge.api import pages, views
 from siteforge.datasets import figures
-from tests.api.tables import PIPELINE_MANIFEST, RESOLUTION_MANIFEST, SITES, links, tables
+from tests.api.tables import (
+    EVALUATION,
+    PIPELINE_MANIFEST,
+    RESOLUTION_MANIFEST,
+    RESOLUTION_MANIFEST_V3,
+    SITES,
+    links,
+    tables,
+    tables_v3,
+)
 
 NORTE = "hospital-universitario-norte"
 TEMPLATES = sorted(pages.TEMPLATES.glob("*.j2"))
@@ -62,6 +71,26 @@ def _site(site_id: str, key: str = "b2", term: str | None = None, phase: str | N
     )
 
 
+def _search_v3(term: str | None, purposes: tuple[str, ...] = ()) -> str:
+    data = tables_v3()
+    return pages.render_search(
+        views.site_rows(data, term, None, "c3", purposes, {"Breast Neoplasms", "Lung Neoplasms"}),
+        views.indication_catalogue(data.trial_conditions),
+        views.cautions(PIPELINE_MANIFEST, RESOLUTION_MANIFEST_V3, EVALUATION),
+        views.provenance(PIPELINE_MANIFEST, RESOLUTION_MANIFEST_V3),
+        links(),
+    )
+
+
+def _site_v3(site_id: str, term: str | None = None) -> str:
+    return pages.render_site(
+        views.site_detail(tables_v3(), site_id, "c3", term),
+        views.cautions(PIPELINE_MANIFEST, RESOLUTION_MANIFEST_V3, EVALUATION),
+        views.provenance(PIPELINE_MANIFEST, RESOLUTION_MANIFEST_V3),
+        links(),
+    )
+
+
 EVERY_PAGE = {
     "start": lambda: _search(None),
     "results under b2": lambda: _search("Breast Neoplasms"),
@@ -71,6 +100,9 @@ EVERY_PAGE = {
     "site": lambda: _site(NORTE),
     "site from a search": lambda: _site(NORTE, "c1", "Breast Neoplasms"),
     "mixed site": lambda: _site("clinica-del-mar-ficticia", "c1"),
+    "version 3 start": lambda: _search_v3(None),
+    "version 3 results": lambda: _search_v3("Breast Neoplasms"),
+    "version 3 site": lambda: _site_v3(NORTE, "Breast Neoplasms"),
 }
 
 
@@ -83,20 +115,46 @@ def test_every_page_states_the_cautions_and_the_attribution(name: str) -> None:
     assert html.startswith('<!doctype html>\n<html lang="es">')
     assert html == EVERY_PAGE[name]()  # two renders are byte-identical
     page = _Page(html)
-    # Four one-line cautions above the content, each leading to its full text on the page.
-    for anchor in ("lectura-experiencia", "lectura-centro", "lectura-cohorte", "lectura-retirados"):
+    # One-line cautions above the content, each leading to its full text on the page: ADR-018's
+    # four and phase 335's A2, the grouping first (the domain review of 2026-12-17).
+    anchors = (
+        "lectura-centro",
+        "lectura-experiencia",
+        "lectura-promotor",
+        "lectura-ocultos",
+        "lectura-similar",
+        "lectura-cesta",
+        "lectura-cohorte",
+        "lectura-retirados",
+    )
+    for anchor in anchors:
         assert f"#{anchor}" in page.hrefs and f'id="{anchor}"' in html
+    cautions = html.split('class="cautions"')[1].split("</ul>")[0]
+    assert [cautions.index(f"#{anchor}") for anchor in anchors] == sorted(
+        cautions.index(f"#{anchor}") for anchor in anchors
+    )
     assert html.index('class="cautions"') < html.index("<h2")
     assert "Experiencia no es rendimiento." in page.text
-    assert "Faltan los ensayos que aún reclutan" in page.text
-    assert "solo el 70,6 % de las filas de centros" in page.text
+    assert "Faltan los ensayos sin número real de pacientes publicado" in page.text
+    assert "Solo el 70,6 % de las filas de centros lleva un nombre identificable." in page.text
+    assert "La lista de centros de cada ensayo la declara el promotor." in page.text
+    assert "Similar quiere decir el mismo término y la misma fase." in page.text
+    assert "Un ensayo de varios tumores cuenta en cada uno." in page.text
+    # What the list is for (the domain review of 2026-12-17, SHOULD 1.8), with its sources.
+    assert "Para qué sirve esta lista" in page.text
+    assert "No selecciona centros ni demuestra que un centro" in page.text
+    assert "Reglamento (UE) n.º 536/2014, artículo 7.1, letras e y f" in page.text
+    assert "Participación registrada de centros españoles en ensayos clínicos" in page.text
+    assert "acredita" not in page.text and "demostrable" not in page.text  # D1
     # Every mark a row may carry is explained on the page, whether or not a row carries it.
-    assert "«≈ nombres parecidos sin sumar»" in page.text
-    assert "«† Nombre genérico»" in page.text
+    assert "«≈ " in page.text and "sin sumar»" in page.text
+    assert "«† Nombre genérico»" in page.text and "△" not in html
     # ADR-013: withdrawn trials are left out, and every page says how many.
     assert "Los ensayos retirados no cuentan." in page.text
     assert "Quedan fuera 24 ensayos que el registro da como retirados." in page.text
-    assert "también los terminados antes de tiempo, que sí reclutaron" in page.text
+    assert (
+        "también los de finalización anticipada: el ensayo llegó a incluir pacientes" in page.text
+    )
     assert "son 24 ensayos con algún centro identificado" in page.text
     # ADR-014: the source, the date the registry processed the data, the modifications.
     assert "Fuente: ClinicalTrials.gov" in page.text
@@ -119,7 +177,8 @@ def test_no_page_runs_a_script_or_leaves_the_registry(name: str) -> None:
     # Nothing a user must open to read a caution: the cautions sit outside any such control.
     html = EVERY_PAGE[name]()
     for control in re.findall(r"<details>.*?</details>", html, flags=re.DOTALL):
-        assert 'class="spellings"' in control and "caution" not in control
+        listed = 'class="spellings"' in control or "Ver sus identificadores" in control
+        assert listed and "caution" not in control
 
 
 def test_the_caution_about_what_a_site_is_follows_the_key() -> None:
@@ -127,9 +186,30 @@ def test_the_caution_about_what_a_site_is_follows_the_key() -> None:
     clustered = _Page(_search("Breast Neoplasms", key="c1")).text
     assert "Un hospital escrito de varias formas aparece en varias filas." in by_name
     assert "Ensayos (al menos)" in by_name and "cada cifra es un mínimo" in by_name
-    assert "Cada cifra depende de qué nombres ha unido el modelo." in clustered
-    assert "Puede quedarse corta, o incluir otro hospital." in clustered
-    assert "(al menos)" not in clustered and "«△ Puede incluir otro hospital»" in clustered
+    # False attribution first (the domain review of 2026-12-17, MUST 1.1), and no △.
+    assert "Una fila puede incluir ensayos de otro hospital." in clustered
+    assert "Cada centro es un grupo de nombres del registro que forma un modelo" in clustered
+    assert "(al menos)" not in clustered and "△" not in clustered
+    assert "«≈ centros con nombre parecido, sin sumar»" in clustered
+
+
+def test_the_grouping_caution_gives_the_served_versions_rates_from_the_record() -> None:
+    data = tables()
+    evaluation = {"version": 2, "precision": 0.849, "recall": 0.313, "names": 375}
+    html = pages.render_search(
+        views.site_rows(data, "Breast Neoplasms", None, "c1"),
+        views.indication_catalogue(data.trial_conditions),
+        views.cautions(PIPELINE_MANIFEST, RESOLUTION_MANIFEST | {"key": "c1"}, evaluation),
+        views.provenance(PIPELINE_MANIFEST, RESOLUTION_MANIFEST | {"key": "c1"}),
+        links(),
+    )
+    text = _Page(html).text
+    assert (
+        "unos 15 de cada 100 pares de nombres que une son de hospitales distintos, y deja sin"
+        " unir unos 7 de cada 10 pares de un mismo hospital." in text
+    )
+    assert "El modelo se midió una vez, sobre 375 nombres que no había visto" in text
+    assert "Son pares de nombres, no ensayos." in text
 
 
 def test_english_inside_the_spanish_page_is_marked_as_english() -> None:
@@ -155,7 +235,7 @@ def test_the_table_has_no_rank_and_every_row_has_its_evidence() -> None:
         "Centro",
         "Ensayos (al menos)",
         "Años de inicio",
-        "Ensayos que lo acreditan, los más recientes",
+        "Ensayos en que figura, los más recientes",
     ]
     rows = html.split("<tbody>")[1].split("</tbody>")[0].split("</tr>")[:-1]
     assert len(rows) == 5
@@ -173,7 +253,7 @@ def test_the_table_has_no_rank_and_every_row_has_its_evidence() -> None:
 def test_the_summary_says_how_many_trials_have_a_site() -> None:
     # Five trials carry the term and every one has a named site.
     assert (
-        "Figuran en los 5 ensayos de la cohorte en esta indicación."
+        "Figuran en los 5 ensayos analizados en esta indicación."
         in _Page(_search("Breast Neoplasms")).text
     )
     data = tables()
@@ -186,12 +266,14 @@ def test_the_summary_says_how_many_trials_have_a_site() -> None:
         links(),
     )
     text = _Page(html).text
-    assert "Figuran en 2 de los 9 ensayos de la cohorte en esta indicación y fase" in text
+    assert "Figuran en 2 de los 9 ensayos analizados en esta indicación y fase" in text
     # The trials not shown are those with no named site, and the withdrawn ones (ADR-013).
     assert (
-        "los demás no tienen ningún centro con nombre identificable, o se retiraron antes de"
-        " reclutar." in text
+        "los demás no tienen ningún centro con nombre identificable o se retiraron antes de"
+        " incluir al primer participante." in text
     )
+    # A row that gathers hospitals climbs (the domain review of 2026-12-17, SHOULD 4.10).
+    assert "Una fila que reúne varios hospitales sube en el orden." in text
     assert "<title>Breast Neoplasms, fase 3: SiteForge</title>" in html
 
 
@@ -216,11 +298,11 @@ def test_uncertainty_is_a_symbol_and_words() -> None:
     page = _Page(html)
     assert "≈ 2 nombres parecidos sin sumar" in page.text
     assert "≈ 1 nombre parecido sin sumar" in page.text
-    assert "△ Puede incluir otro hospital" in page.text
+    assert "△" not in html  # never shown: it caught no mixture (ADR-013, note of 2026-12-17)
     assert "† Nombre genérico: no identifica un hospital" in page.text
-    assert "3 formas de escribirlo" in page.text
+    assert "3 nombres del registro" in page.text and "formas de escribirlo" not in page.text
     # The symbol is for the eye; a screen reader is given the words.
-    for symbol in "△≈†":
+    for symbol in "≈†":
         assert f'<span aria-hidden="true">{symbol}</span>' in html
         assert html.count(symbol) == html.count(f'<span aria-hidden="true">{symbol}</span>') + (
             html.count(f"«{symbol} ")
@@ -244,7 +326,7 @@ def test_a_site_with_no_dated_trial_says_so() -> None:
 
 def test_a_withheld_site_shows_no_name_no_identifier_and_no_link() -> None:
     html = _search("Breast Neoplasms")
-    assert "Nombre con un título personal, no mostrado" in html
+    assert "Nombre con «Dr.» o «Doctor», no mostrado" in html
     assert "Hospital Dr. Ficticio" not in html and "hospital-dr-ficticio" not in html
     # Every other site of the page is linked to its detail: by its name, and by "and N more".
     assert len(re.findall(r'<a href="centro-[a-z0-9-]+\.html">', html)) == 4
@@ -317,7 +399,9 @@ def test_the_detail_opened_from_a_search_lists_the_trials_behind_the_row() -> No
     page = _Page(html)
     assert "<h1>Hospital Universitario Norte</h1>" in html
     assert "4 ensayos en Breast Neoplasms." in page.text
-    assert "Sumando todas las indicaciones de la cohorte, 5 ensayos, 2012–2021." in page.text
+    assert "Sumando todas las indicaciones de los ensayos analizados, 5 ensayos, 2012–2021." in (
+        page.text
+    )
     assert "Son los que cuenta la fila de la tabla" in page.text
     # The four of the indication, each linked; the lung trial is not among them.
     assert html.count("https://clinicaltrials.gov/study/NCT") == 4 and "NCT00000005" not in html
@@ -335,10 +419,11 @@ def test_the_detail_opened_from_a_search_lists_the_trials_behind_the_row() -> No
 def test_the_detail_lists_names_similar_names_and_trials() -> None:
     html = _site(NORTE)
     page = _Page(html)
-    assert "Al menos 5 ensayos en la cohorte, 2012–2021." in page.text
+    assert "Al menos 5 ensayos entre los analizados, 2012–2021." in page.text
     assert "Ir a la búsqueda" in page.text
     assert (
-        "3 formas de escribirlo en el registro" in page.text and "H.U. Norte 4 veces" in page.text
+        "3 nombres del registro unidos en este centro" in page.text
+        and "H.U. Norte 4 veces" in page.text
     )
     assert "≈ 2 nombres parecidos sin sumar" in page.text
     assert "sus ensayos no están sumados arriba" in page.text
@@ -346,15 +431,16 @@ def test_the_detail_lists_names_similar_names_and_trials() -> None:
     assert "centro-instituto-oncologico-norte.html" in page.hrefs
     assert "Hospital Dr. Ficticio" not in html and "hospital-dr-ficticio" not in html
     assert html.count("https://clinicaltrials.gov/study/NCT") == 5
-    assert "Fase 1 / Fase 2" in page.text and "Terminado antes de tiempo" in page.text
-    assert "Activo, ya no recluta" in page.text and "Completado" in page.text
+    # Statuses as the REec and Regulation (EU) 536/2014 name them (phase 335's A1).
+    assert "Fase 1 / Fase 2" in page.text and "Finalización anticipada" in page.text
+    assert "Reclutamiento finalizado" in page.text and "Finalizado" in page.text
     mixed = _Page(_site("clinica-del-mar-ficticia", "c1")).text
-    assert "△ Puede incluir otro hospital: sus nombres forman 2 grupos" in mixed
-    assert "3 ensayos en la cohorte, 2012–2019." in mixed
+    assert "△" not in mixed and "Puede incluir otro hospital" not in mixed
+    assert "3 ensayos entre los analizados, 2012–2019." in mixed
     assert "Al menos" not in mixed
     assert "Sin título en el registro" in mixed and "Sin fecha" in mixed
-    assert "Suspendido" in mixed and "No aplica" in mixed
-    assert "nombres parecidos sin sumar" not in mixed.split("Cómo leer")[0]
+    assert "Paralizado temporalmente" in mixed and "Sin fase (no aplica)" in mixed
+    assert "sin sumar" not in mixed.split("Cómo leer")[0]
 
 
 def test_a_long_list_of_names_opens_with_a_native_control() -> None:
@@ -366,7 +452,7 @@ def test_a_long_list_of_names_opens_with_a_native_control() -> None:
         views.provenance(PIPELINE_MANIFEST, RESOLUTION_MANIFEST),
         links(),
     )
-    assert "<summary>Ver las otras 5</summary>" in html and html.count("<details>") == 1
+    assert "<summary>Ver los otros 5</summary>" in html and html.count("<details>") == 1
     shown, hidden = html.split("<details>")
     assert "Hospital Norte 19" in shown and "Hospital Norte 20" not in shown
     assert "Hospital Norte 20" in hidden and "Hospital Norte 24" in hidden
@@ -385,23 +471,35 @@ def _shortlist(key: str) -> str:
 
 def test_the_shortlist_is_csv_with_every_trial_behind_each_count() -> None:
     text = _shortlist("b2")
-    # A spreadsheet set to Spanish opens it as columns, with its accents.
-    assert text.startswith("\ufeffcentro;identificador;indicacion;fase;datos_del_registro;")
+    # A spreadsheet set to Spanish opens it as columns, with its accents. The headers are
+    # phase 335's A1 and the domain review's MUST 5.1, with the model's version (SHOULD 5.5).
+    assert text.startswith(
+        "\ufeffcentro;id_centro_siteforge;indicacion_mesh;fase;fecha_datos_registro;"
+    )
     rows = list(csv.DictReader(io.StringIO(text.removeprefix("\ufeff")), delimiter=";"))
     assert len(rows) == 5 and "ensayos_al_menos" in rows[0]
+    assert list(rows[0])[8:] == [
+        "nombres_del_registro",
+        "municipios_registrados",
+        "nombres_parecidos_sin_sumar",
+        "nombre_generico",
+        "ensayos_nct",
+        "detalle_por_ensayo",
+        "version_del_modelo",
+    ]
     assert rows[0]["centro"] == "Hospital Universitario Norte"
     assert rows[0]["ensayos_nct"].split() == ["NCT00000004", "NCT00000003", "NCT00000002",
                                               "NCT00000001"]  # fmt: skip
-    assert rows[0]["nombres_parecidos_sin_sumar"] == "2"
-    assert rows[1]["puede_incluir_otro_hospital"] == "sí"
+    assert rows[0]["nombres_parecidos_sin_sumar"] == "2" and rows[0]["version_del_modelo"] == "2"
+    assert "puede_incluir_otro_hospital" not in rows[1]  # △ is gone (MUST 2.1)
     assert "retirados_antes_de_reclutar" not in rows[0]  # withdrawn trials are in no row
     # The file stands on its own: every line says what was searched and of what date.
-    assert {(row["indicacion"], row["fase"], row["datos_del_registro"]) for row in rows} == {
-        ("Breast Neoplasms", "todas", "09/12/2026")
+    assert {(row["indicacion_mesh"], row["fase"], row["fecha_datos_registro"]) for row in rows} == {
+        ("Breast Neoplasms", "Todas las fases", "09/12/2026")
     }
     # The withheld row keeps its evidence and gives neither its name nor its identifier.
-    assert rows[2]["centro"] == "Nombre con un título personal, no mostrado"
-    assert rows[2]["identificador"] == "" and rows[2]["ensayos_nct"]
+    assert rows[2]["centro"] == "Nombre con «Dr.» o «Doctor», no mostrado"
+    assert rows[2]["id_centro_siteforge"] == "" and rows[2]["ensayos_nct"]
     assert "Ficticio" not in text.replace("Clínica del Mar Ficticia", "")
     assert _shortlist("c1").splitlines()[0].split(";")[5] == "ensayos"
 
@@ -518,7 +616,9 @@ def test_a_term_with_no_identifiable_site_has_its_own_page() -> None:
     html = pages.render_search(result, *frame)
     page = _Page(html)
     assert "Ningún centro identificable en Carcinoid Tumor" in page.text
-    assert "La cohorte tiene un ensayo con esta indicación, y no tiene ningún centro" in page.text
+    assert "Hay un ensayo analizado con esta indicación, y no cuenta para ningún centro" in (
+        page.text
+    )
     assert "<title>Sin centros: Carcinoid Tumor: SiteForge</title>" in html
     assert "Sin el filtro de fase" not in page.text  # there is no filter to lift
     # With a phase, the same term says the same, and names the phase.

@@ -128,11 +128,11 @@ def test_health_says_what_data_are_served(client: TestClient, store: Store) -> N
 def test_every_page_says_what_data_it_serves(client: TestClient, sample: TestClient) -> None:
     for path in ("/", "/?indicacion=Breast+Neoplasms", f"/centro/{NORTE}"):
         cohort, demo = client.get(path).text, sample.get(path).text
-        assert "Datos servidos: cohorte completa, 6 ensayos, del 09/12/2026." in cohort
+        assert "Datos servidos: todos los ensayos analizados, 6, del 09/12/2026." in cohort
         assert "Demostración" not in cohort
         # The sample is announced, above everything else the page says (ADR-018).
         assert "Datos servidos: muestra de 6 ensayos, del 09/12/2026." in demo
-        assert "<strong>Demostración.</strong> Esta página muestra una muestra de 6 ensayos" in demo
+        assert "<strong>Demostración.</strong> Esta página usa una muestra de 6 ensayos" in demo
         assert demo.index("Demostración") < demo.index("<h1>")
         assert "Huella del manifiesto:" in demo
     assert sample.get("/health").json()["dataset"] == "sample"
@@ -181,7 +181,7 @@ def test_the_download_is_the_searchs_csv(client: TestClient) -> None:
     assert answer.status_code == 200
     assert answer.headers["content-type"] == "text/csv; charset=utf-8"
     assert "attachment" in answer.headers["content-disposition"]
-    assert answer.text.startswith("﻿centro;identificador;indicacion;")
+    assert answer.text.startswith("﻿centro;id_centro_siteforge;indicacion_mesh;")
     assert answer.text.count("\n") == 1 + 5
     assert client.get("/preseleccion.csv", params={"indicacion": "nothing"}).status_code == 404
     assert client.get("/preseleccion.csv").status_code == 422

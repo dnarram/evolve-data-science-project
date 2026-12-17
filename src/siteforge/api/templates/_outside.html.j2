@@ -1,0 +1,11 @@
+{# The trials of a search held by an identified site that do not count, by tier, with their
+   identifiers: every view says them (ADR-013 and ADR-018, amended 2026-12-16). #}
+{% if outside and (outside.on_selection or outside.never) %}
+<div class="outside">
+<p>Fuera del recuento:{% if outside.on_selection %} {{ outside.on_selection | length | thousands }} {% if outside.on_selection | length == 1 %}ensayo{% else %}ensayos{% endif %} de cuidados de soporte, prevención o diagnóstico, que puede añadir arriba{% endif %}{% if outside.on_selection and outside.never %};{% endif %}{% if outside.never %} {{ outside.never | length | thousands }} {% if outside.never | length == 1 %}ensayo{% else %}ensayos{% endif %} de cribado, investigación de servicios sanitarios, viabilidad de un dispositivo o formación, que no {% if outside.never | length == 1 %}cuenta{% else %}cuentan{% endif %} nunca{% endif %}.</p>
+<details>
+<summary>Ver sus identificadores</summary>
+<p>{% for nct_id in outside.on_selection + outside.never %}<span class="trial"><a href="{{ registry_study }}{{ nct_id }}">{{ nct_id }}</a></span> {% endfor %}</p>
+</details>
+</div>
+{% endif %}

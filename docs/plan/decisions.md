@@ -1543,6 +1543,23 @@ that the pharma expert chose:
 - Resolution never reads the purpose, and the evaluation's frame holds every tier.
 - An unknown purpose value stops the build.
 
+**Amended 2026-12-17 — the mark △ is no longer shown** (phase 335, the domain review of
+2026-12-17, MUST 2.1 and 2.2).
+
+- **Why.** On development data, on the chosen system's out-of-fold clusterings, △ flagged 38
+  sites, and none held development names of more than one labelled site: precision 0.000,
+  recall not measurable (`reports/version_3_selection.md`). A mark that has never caught a
+  mixture is a false alarm where it appears, and reads as a clearance where it does not.
+- **What changes.** The pages, the download and the JSON interface no longer show it.
+  `strict_groups` is still computed and recorded, so every record that reads it reproduces,
+  and a site's JSON keeps it as a figure, with what it is and why no page shows it.
+- **What replaces it.** The grouping caution, first among the cautions, with the served
+  version's rates on new names read from the single evaluation's record. And each row's
+  composition: the municipalities its rows were registered in, and the registry's names it
+  gathers.
+- **≈ stays.** Under version 3 it lists other sites of the same main province, and says so:
+  «≈ N centros de la provincia con nombre parecido, sin sumar».
+
 ---
 
 ## ADR-014 — Data layers, extraction and snapshot pinning

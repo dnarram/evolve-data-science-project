@@ -1,5 +1,6 @@
 """Synthetic tables for the front end's tests: invented hospitals, every state a page shows."""
 
+import dataclasses
 import json
 
 import pandas as pd
@@ -133,12 +134,93 @@ def tables() -> Tables:
 
 def links(detail_of: tuple[str, ...] = tuple(SITES)) -> Links:
     """Return links as a static mockup has them: files beside the page."""
+
+    def added(purposes: tuple[str, ...] | list[str]) -> str:
+        return "".join(f"-{purpose.lower()}" for purpose in purposes)
+
     return Links(
         home="index.html",
         stylesheet="siteforge.css",
-        search=lambda term, phase: f"buscar-{term}-{phase or 'todas'}.html",
-        site=lambda site_id, term, phase: (
-            f"centro-{site_id}.html" if site_id in detail_of else None
+        search=lambda term, phase, purposes=(): (
+            f"buscar-{term}-{phase or 'todas'}{added(purposes)}.html"
         ),
-        shortlist=lambda term, phase: "lista.csv",
+        site=lambda site_id, term, phase, purposes=(): (
+            f"centro-{site_id}{added(purposes)}.html" if site_id in detail_of else None
+        ),
+        shortlist=lambda term, phase, purposes=(): f"lista{added(purposes)}.csv",
+    )
+
+
+# Version 3's additions to the same invented hospitals: each trial's purpose and the names the
+# site carries in it, each site's municipalities and registered names (phase 335).
+PURPOSES: dict[str, str | None] = {
+    "NCT00000001": "TREATMENT",
+    "NCT00000002": "SUPPORTIVE_CARE",  # counted only when selected
+    "NCT00000003": None,  # no purpose stated: counted by default
+    "NCT00000004": "SCREENING",  # never counted
+    "NCT00000005": "TREATMENT",
+    "NCT00000006": "OTHER",
+}
+TIER: dict[str | None, str] = {
+    "TREATMENT": "counted",
+    None: "counted",
+    "OTHER": "counted",
+    "SUPPORTIVE_CARE": "on_selection",
+    "SCREENING": "never",
+}
+# site_id: (municipality, rows), the first the main one; "" names the rows with none known.
+MUNICIPALITIES: dict[str, tuple[tuple[str, str, int], ...]] = {
+    "hospital-universitario-norte": (
+        ("28079", "Madrid", 60),
+        ("28007", "Alcorcón", 30),
+        ("", "", 4),
+    ),
+    "clinica-del-mar-ficticia": (
+        ("08019", "Barcelona", 40),
+        ("08101", "L'Hospitalet de Llobregat", 1),
+    ),
+    "hospital-dr-ficticio": (("46250", "València", 5),),
+    "facility-1": (("", "", 2),),
+    "instituto-oncologico-norte": (("28079", "Madrid", 3),),
+    "centro-sur": (("41091", "Sevilla", 7),),
+}
+RESOLUTION_MANIFEST_V3 = RESOLUTION_MANIFEST | {
+    "champion": {"version": 3, "role": "trained", "family": "logistic"},
+    "key": "c3",
+    "version": 3,
+    "trials_by_tier": {"counted": 4, "on_selection": 1, "never": 1},
+}
+EVALUATION = {"version": 3, "precision": 0.702, "recall": 0.738, "names": 375}
+
+
+def tables_v3() -> Tables:
+    """Return the synthetic tables as version 3 builds them: tiers, places and names."""
+    base = tables()
+    experience = base.site_experience.copy()
+    purposes = [PURPOSES[str(nct_id)] for nct_id in experience["nct_id"]]
+    experience["purpose"] = pd.Series(purposes, index=experience.index, dtype=object)
+    experience["tier"] = [TIER[purpose] for purpose in purposes]
+    experience["names"] = [
+        json.dumps(sorted(SITES[site][1])[:1], ensure_ascii=False) for site in experience["site_id"]
+    ]
+    municipalities = pd.DataFrame(
+        [
+            {"site_id": site_id, "municipality_code": code, "municipality": name, "rows": rows}
+            for site_id, places in sorted(MUNICIPALITIES.items())
+            for code, name, rows in places
+        ]
+    )
+    registered = pd.DataFrame(
+        [
+            {"site_id": site_id, "name": name, "municipality": MUNICIPALITIES[site_id][0][1],
+             "trials": len(EXPERIENCE[site_id]), "rows": occurrences}
+            for site_id, (_, spellings, _) in sorted(SITES.items())
+            for name, occurrences in spellings.items()
+        ]
+    )  # fmt: skip
+    return dataclasses.replace(
+        base,
+        site_experience=experience,
+        site_municipalities=municipalities,
+        site_registered_names=registered,
     )

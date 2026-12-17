@@ -96,11 +96,20 @@ COPY --from=build /app/models/v3/pair_classifier.joblib /app/models/v3/registry.
 COPY --from=build /app/data/curation/placeholder_patterns_v3.csv \
                   /app/data/curation/placeholder_patterns_v3_draw.csv \
                   /app/data/curation/person_names_v3.csv ./curation/
+# What the pages read from records and lists (phase 335): each version's rates on new names,
+# from the single evaluation, and what the first screen's rule needs (ADR-018, amended).
+COPY --from=build /app/reports/er_evaluation_v3.json ./reports/
+COPY --from=build /app/data/reference/mesh_2025_trees.csv ./reference/
+COPY --from=build /app/data/curation/oncology_extra_descriptors.csv \
+                  /app/data/curation/organising_headings.csv \
+                  /app/data/curation/not_offered.csv ./curation/
 COPY LICENSE NOTICE ./
 
 ENV PATH="/app/.venv/bin:$PATH" \
     SITEFORGE_VERSION=3 \
     SITEFORGE_CURATION_DIR=/app/curation \
+    SITEFORGE_REPORTS_DIR=/app/reports \
+    SITEFORGE_REFERENCE_DIR=/app/reference \
     SITEFORGE_DATASET=sample \
     SITEFORGE_DATA_DIR=/app/data \
     SITEFORGE_MANIFESTS_DIR=/app/manifests \

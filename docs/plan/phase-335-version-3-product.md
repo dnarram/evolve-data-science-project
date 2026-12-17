@@ -147,3 +147,51 @@ author's order.
   uv run python scripts/check_drift.py --version 3 --baseline              # once
   SITEFORGE_VERSION=3 SITEFORGE_DATA_DIR=data/v3 uv run siteforge serve --check
   ```
+
+## Amended 2026-12-17 — the interface's readings (T335.2)
+
+The domain review of 2026-12-17 read version 3's results for the product. Its MUST items for
+the interface are all applied, and its drafted Spanish wording is used as written, with the
+served version's figures read from the records.
+
+- **The cautions** are ADR-018's four and A2's, in the order of the harm each prevents, the
+  grouping first. Each is one line, and each leads to its section of "Cómo leer", which adds
+  «Para qué sirve esta lista». The grouping caution gives the served version's precision and
+  recall on new names, read at start from `reports/er_evaluation_v3.json`: version 3 needs it,
+  and version 2 reads its own row when the record is there. A2's masking figure is the
+  served pipeline manifest's coverage.
+- **A1** is applied as the domain review of 2026-12-15 worded it: statuses, phases,
+  «los ensayos analizados», interventional studies, generic names, titled names, and the
+  wording for early termination and withdrawal. Two exceptions:
+  - «Fase 0 (fase 1 temprana)» is not adopted, because that review marked it unconfirmed;
+  - its «Ensayos (NCT), los más recientes» gives way to the 2026-12-17 review's «Ensayos en
+    que figura, los más recientes» (MUST 5.2).
+- **The download's header** joins A1's renames (`id_centro_siteforge`, `indicacion_mesh`,
+  `fecha_datos_registro`, phases by name) to the 2026-12-17 review's composition (MUST 5.1).
+  It adds `detalle_por_ensayo`, with each trial's purpose, whether it counts and the name it
+  was registered under (ADR-018, amended 2026-12-16; SHOULD 4.7), and `version_del_modelo`
+  (SHOULD 5.5). A1's "city and province" are given by `municipios_registrados`; there is no
+  province column.
+- **D1.** «Participación registrada» in Spanish. In English, "recorded participation" (SHOULD
+  5.3) replaces this phase's "documented participation": in sponsor usage "documented"
+  suggests evidence on file. The domain criterion prevails, and the documents follow it.
+- **The first screen** is computed when the application starts, by phase 305's rule
+  (`offered_first`) on the served terms, from `data/reference/mesh_2025_trees.csv` and phase
+  305's lists. A term outside the rule says so on its results page.
+- **The purposes** a reader adds to the count are three native check boxes, with no script.
+  The address carries them as `incluir`, and the JSON interface as `purpose`; any other
+  value is refused. Every view lists the trials outside the count, and a site's detail shows
+  every trial with whether it counts.
+- **△** is gone from the pages, the download and the JSON (ADR-013, note of 2026-12-17).
+- **The municipalities.**
+  - The results table shows a row's municipalities when a second one holds 5 % or more of
+    its located rows: the first three, then how many more and their rows, then the rows
+    with no recognised municipality.
+  - The site page and the download name them all.
+- **The REec and CTIS** are named in "Cómo leer" without links: the pages link nothing
+  outside the registry's study pages.
+- **Not in this part.**
+  - The documents' items (1.2 to 1.5, 2.2, 3.4, 3.5, 4.4, 4.5, 4.9, 6.1b, 6.2b, 6.3, 7.1 and
+    7.2) belong to the documents.
+  - SHOULD 4.11 belongs to the captures and the presentation.
+  - COULD 2.4 is moot once △ is gone, and COULD 4.12, a lookup, lies outside this phase.

@@ -1,5 +1,7 @@
-{# The frame of every page: what the product is, the four cautions, and the attribution.
-   The text a user reads is Spanish (ADR-018); comments and names stay in English. #}
+{# The frame of every page: what the product is, the cautions, how to read the results, and
+   the attribution. The cautions are in the order of the harm each prevents, the grouping
+   first (the domain review of 2026-12-17); every figure comes from a committed record or
+   manifest. The text a user reads is Spanish (ADR-018); comments and names stay in English. #}
 <!doctype html>
 <html lang="es">
 <head>
@@ -12,23 +14,35 @@
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="masthead">
 <a class="wordmark" href="{{ links.home }}">SiteForge</a>
-<p>Experiencia demostrable de centros españoles en ensayos clínicos de oncología, con los ensayos que la acreditan.</p>
+<p>Participación registrada de centros españoles en ensayos clínicos de oncología, con los ensayos del registro en que figura cada centro.</p>
 </header>
 <main id="contenido">
 {% if provenance.dataset == "sample" %}
-<p class="notice" role="note"><strong>Demostración.</strong> Esta página muestra una muestra de {{ provenance.trials | thousands }} ensayos, no la cohorte completa.</p>
+<p class="notice" role="note"><strong>Demostración.</strong> Esta página usa una muestra de {{ provenance.trials | thousands }} ensayos, no todos los ensayos analizados.</p>
 {% endif %}
 {% block lead %}{% endblock %}
 <ul class="cautions" aria-label="Antes de leer los resultados">
 {% for caution in cautions %}
-{% if caution.code == "experience" %}
-<li><a href="#lectura-experiencia">Experiencia no es rendimiento.</a> La tabla dice dónde ha trabajado un centro, no cuánto reclutó.</li>
-{% elif caution.code == "site_key" and caution.key == "b2" %}
+{% if caution.code == "site_key" and caution.key == "b2" %}
 <li><a href="#lectura-centro">Un hospital escrito de varias formas aparece en varias filas.</a> Cada cifra es un mínimo.</li>
+{% elif caution.code == "site_key" and caution.evaluation %}
+<li><a href="#lectura-centro">Una fila puede incluir ensayos de otro hospital.</a> Cada centro es un grupo de nombres del registro que forma un modelo: {{ (1 - caution.evaluation.precision) | one_in }} pares de nombres que une son de hospitales distintos, y deja sin unir {{ (1 - caution.evaluation.recall) | one_in }} pares de un mismo hospital.</li>
 {% elif caution.code == "site_key" %}
-<li><a href="#lectura-centro">Cada cifra depende de qué nombres ha unido el modelo.</a> Puede quedarse corta, o incluir otro hospital.</li>
+<li><a href="#lectura-centro">Una fila puede incluir ensayos de otro hospital.</a> Cada centro es un grupo de nombres del registro que forma un modelo, que a veces une hospitales distintos.</li>
+{% elif caution.code == "experience" %}
+<li><a href="#lectura-experiencia">Experiencia no es rendimiento.</a> La tabla dice en qué ensayos figura un centro, no cuántos pacientes incluyó.</li>
+{% elif caution.code == "sponsor_list" %}
+<li><a href="#lectura-promotor">La lista de centros de cada ensayo la declara el promotor.</a> Figurar en ella no prueba que el centro incluyera pacientes.</li>
+{% elif caution.code == "masking" %}
+<li><a href="#lectura-ocultos">Algunos promotores ocultan sus centros.</a> Solo el {{ caution.coverage | percent }} de las filas de centros lleva un nombre identificable.</li>
+{% elif caution.code == "similar" %}
+<li><a href="#lectura-similar">Similar quiere decir el mismo término y la misma fase.</a> No compara diseño, línea de tratamiento ni biomarcador.</li>
+{% elif caution.code == "basket" %}
+<li><a href="#lectura-cesta">Un ensayo de varios tumores cuenta en cada uno.</a> Un ensayo cesta figura en todas sus indicaciones.</li>
+{% elif caution.code == "tiers" %}
+<li><a href="#lectura-proposito">Cuentan los ensayos de tratamiento.</a> Los de cuidados de soporte, prevención y diagnóstico, solo si los añade.</li>
 {% elif caution.code == "cohort" %}
-<li><a href="#lectura-cohorte">Los datos son parciales.</a> Faltan los ensayos que aún reclutan, y solo el {{ caution.coverage | percent }} de las filas de centros del registro lleva un nombre identificable.</li>
+<li><a href="#lectura-cohorte">Los datos son parciales.</a> Faltan los ensayos sin número real de pacientes publicado: en curso, no iniciados o sin actualizar.</li>
 {% elif caution.code == "withdrawn" %}
 <li><a href="#lectura-retirados">Los ensayos retirados no cuentan.</a> {% if caution.excluded == 1 %}Queda fuera 1 ensayo que el registro da como retirado.{% else %}Quedan fuera {{ caution.excluded | thousands }} ensayos que el registro da como retirados.{% endif %}</li>
 {% endif %}
@@ -37,34 +51,69 @@
 {% block main %}{% endblock %}
 <section class="reading" aria-labelledby="lectura">
 <h2 id="lectura">Cómo leer los resultados</h2>
+<h3 id="lectura-uso">Para qué sirve esta lista</h3>
+<p>Esta lista es un punto de partida para la viabilidad: dice en qué ensayos del registro figuran los nombres que reúne cada centro. No selecciona centros ni demuestra que un centro o sus investigadores sean idóneos. En la Unión Europea, eso lo valora cada Estado miembro con la documentación del promotor, que incluye una declaración sobre la idoneidad de cada centro emitida por su dirección (Reglamento (UE) n.º 536/2014, artículo 7.1, letras e y f, artículos 49 y 50, y anexo I, puntos 65 y 67). Confirme con cada centro su experiencia.</p>
 {% for caution in cautions %}
-{% if caution.code == "experience" %}
-<h3 id="lectura-experiencia">Experiencia no es rendimiento</h3>
-<p>Cada fila dice en qué ensayos figura un centro, y enlaza cada uno al registro para que pueda comprobarlo. No dice cuántos pacientes reclutó el centro ni cuántos reclutará: el registro no publica esa cifra por centro.</p>
-{% elif caution.code == "site_key" and caution.key == "b2" %}
+{% if caution.code == "site_key" and caution.key == "b2" %}
 <h3 id="lectura-centro">Qué es un centro en esta tabla</h3>
 <p>Un centro es un nombre tal como figura en el registro, una vez normalizado. Nombres distintos no se unen, así que un hospital escrito de varias formas ocupa varias filas y cada cifra es un mínimo. La marca «≈ nombres parecidos sin sumar» dice cuántos nombres encuentra el modelo parecidos al del centro; sus ensayos nunca se suman a los del centro.</p>
 {% elif caution.code == "site_key" %}
 <h3 id="lectura-centro">Qué es un centro en esta tabla</h3>
-<p>Un centro es un grupo de nombres del registro que el modelo considera el mismo hospital, y el modelo se equivoca de dos maneras. Puede unir nombres de hospitales distintos: la marca «△ Puede incluir otro hospital» señala los centros con nombres unidos con poca seguridad. Y puede dejar sin unir nombres del mismo hospital: la marca «≈ nombres parecidos sin sumar» dice cuántos ha encontrado. Sus ensayos no se suman, así que la cifra del centro puede quedarse corta. El detalle de cada centro lista sus nombres para que lo juzgue quien conoce los hospitales.</p>
+<p>Un centro es un grupo de nombres del registro que el modelo considera un mismo hospital. El registro no identifica a los hospitales, así que el grupo es una lectura del modelo, no un dato del registro.</p>
+{% if caution.evaluation %}
+<p>El modelo se midió una vez, sobre {{ caution.evaluation.names | thousands }} nombres que no había visto, y se equivoca de dos maneras: une nombres de hospitales distintos ({{ (1 - caution.evaluation.precision) | one_in }} pares que une) y deja sin unir nombres de un mismo hospital ({{ (1 - caution.evaluation.recall) | one_in }} pares). Son pares de nombres, no ensayos. La medida apenas cubre los nombres más frecuentes, que son los de los hospitales con más ensayos.</p>
+{% else %}
+<p>El modelo se equivoca de dos maneras: une nombres de hospitales distintos y deja sin unir nombres de un mismo hospital.</p>
+{% endif %}
+{% if provenance.product_version >= 3 %}
+<p>El modelo evita unir nombres de provincias distintas, así que las uniones erróneas que quedan suelen juntar hospitales de una misma provincia, a veces de municipios vecinos. Una fila así suma los ensayos de otro hospital, sube en el orden y puede ocultar la fila de ese hospital. Antes de usar una cifra, mire los nombres y los municipios del centro, y abra sus ensayos en el registro: cada ensayo lista sus centros.</p>
+<p>La marca «≈ centros de la provincia con nombre parecido, sin sumar» señala otros centros de la misma provincia cuyos nombres el modelo encuentra parecidos. Pueden ser este mismo hospital escrito de otra forma o un hospital distinto con palabras en común; entre los hospitales grandes de una ciudad, a menudo es lo segundo. Sus ensayos nunca se suman.</p>
+{% else %}
+<p>Una fila que une dos hospitales suma los ensayos del otro y sube en el orden. Antes de usar una cifra, mire los nombres del centro y abra sus ensayos en el registro: cada ensayo lista sus centros. La marca «≈ centros con nombre parecido, sin sumar» señala otros centros cuyos nombres el modelo encuentra parecidos; pueden ser el mismo hospital o uno distinto, y sus ensayos nunca se suman.</p>
+{% endif %}
+{% elif caution.code == "experience" %}
+<h3 id="lectura-experiencia">Experiencia no es rendimiento</h3>
+<p>Cada fila dice en qué ensayos figura un centro, y enlaza cada uno al registro para que pueda comprobarlo. No dice cuántos pacientes incluyó el centro ni cuántos incluirá: el registro no publica esa cifra por centro.</p>
+{% elif caution.code == "sponsor_list" %}
+<h3 id="lectura-promotor">La lista de centros la declara el promotor</h3>
+<p>Cada ensayo lista sus centros tal como los declara el promotor en ClinicalTrials.gov. Que un centro figure en la lista no prueba que llegara a activarse ni que incluyera a algún paciente, y el promotor puede no haberla actualizado.</p>
+{% elif caution.code == "masking" %}
+<h3 id="lectura-ocultos">Centros ocultos por el promotor</h3>
+<p>Algunos promotores publican sus centros con un nombre genérico con que ocultan el centro, como «Research Site» o «Site 001». Esas filas no cuentan para ningún centro: solo el {{ caution.coverage | percent }} de las filas de centros de los ensayos analizados lleva un nombre identificable. Hacerlo depende del promotor, así que la experiencia de un centro en los ensayos de un promotor que oculta sus centros no aparece aquí.</p>
+{% elif caution.code == "similar" %}
+<h3 id="lectura-similar">Qué quiere decir similar</h3>
+<p>La pregunta es qué centros han participado en ensayos similares al suyo. Aquí, similar quiere decir con el mismo término MeSH y, si la elige, la misma fase. No compara el diseño, la línea de tratamiento, el biomarcador ni la población.</p>
+{% elif caution.code == "basket" %}
+<h3 id="lectura-cesta">Ensayos de varios tumores</h3>
+<p>Un ensayo cesta, que incluye pacientes con tumores distintos, lleva un término por cada tumor y cuenta en cada una de esas indicaciones, aunque el centro solo incluyera pacientes de una.</p>
+{% elif caution.code == "tiers" %}
+<h3 id="lectura-proposito">Qué ensayos cuentan según su propósito</h3>
+<p>Cada ensayo declara su propósito principal. Cuentan siempre los de tratamiento, ciencia básica, otro y sin propósito declarado; en los ensayos analizados son sobre todo estudios con medicamentos en pacientes. Los de cuidados de soporte, prevención y diagnóstico cuentan solo si los añade en la búsqueda. Los de cribado, investigación de servicios sanitarios, viabilidad de un dispositivo y formación no cuentan nunca, y figuran en el detalle de cada centro. Cada búsqueda dice cuántos ensayos quedan fuera del recuento.</p>
 {% elif caution.code == "cohort" %}
 <h3 id="lectura-cohorte">Qué datos hay y cuáles faltan</h3>
-<p>Los datos son los ensayos de intervención de oncología con centros en España, iniciados desde 2010 y con reclutamiento real y fecha de finalización informados, tal como ClinicalTrials.gov los procesó el {{ caution.snapshot_id | day }}. Los ensayos que aún reclutan no informan esas cifras y no están. El {{ caution.coverage | percent }} de las filas de centros lleva un nombre identificable; el resto lleva el nombre en blanco o un rótulo del promotor y no cuenta para ningún centro.</p>
+<p>Los datos son los estudios intervencionales de oncología con centros en España (en la clasificación de ClinicalTrials.gov: ensayos con medicamentos y otros estudios con intervención, como cirugía o radioterapia), iniciados desde 2010 y con el número real de pacientes incluidos (no el previsto) y la fecha de finalización primaria publicados, tal como ClinicalTrials.gov los procesó el {{ caution.snapshot_id | day }}. Faltan los ensayos sin número real de pacientes publicado: en curso, no iniciados o sin actualizar.</p>
 {% elif caution.code == "withdrawn" %}
 <h3 id="lectura-retirados">Qué ensayos cuentan</h3>
-<p>Cuenta todo ensayo de la cohorte en que figura el centro, también los terminados antes de tiempo, que sí reclutaron. No cuentan los que el registro da como retirados (<span lang="en">withdrawn</span>), porque se cancelaron antes de reclutar a nadie: {% if caution.excluded == 1 %}es 1 ensayo{% else %}son {{ caution.excluded | thousands }} ensayos{% endif %} con algún centro identificado. La regla lee el estado que publica el registro.</p>
+<p>Cuenta todo ensayo en que figura el centro, también los de finalización anticipada: el ensayo llegó a incluir pacientes, no necesariamente en este centro. No cuentan los que el registro da como retirados (<span lang="en">withdrawn</span>), porque se detuvieron antes de incluir al primer participante: {% if caution.excluded == 1 %}es 1 ensayo{% else %}son {{ caution.excluded | thousands }} ensayos{% endif %} con algún centro identificado. La regla lee el estado que publica el registro.</p>
 {% endif %}
 {% endfor %}
+{% if provenance.product_version >= 3 %}
+<h3 id="lectura-municipios">Los municipios de un centro</h3>
+<p>Bajo cada centro figuran los municipios con que los promotores registraron sus filas. Un mismo hospital puede figurar con la ciudad vecina, como un hospital de Majadahonda registrado como Madrid. Pero si los municipios son de hospitales distintos, la fila los mezcla: Alcorcón, Badalona o L'Hospitalet de Llobregat tienen hospitales propios. El municipio no separa dos hospitales de una misma ciudad; para eso, mire los nombres.</p>
+<p>La tabla los muestra cuando un segundo municipio reúne el 5 % o más de las filas del centro; el detalle de cada centro y la descarga los muestran siempre. Las filas cuya ciudad no reconoce el registro de municipios del INE figuran como «sin municipio reconocido».</p>
+{% endif %}
 <h3 id="lectura-generico">Nombres que no son un hospital</h3>
-<p>La marca «† Nombre genérico» señala un nombre que no identifica ningún hospital, como «Facility 1». Un nombre que contiene el título de una persona no se muestra.</p>
+<p>La marca «† Nombre genérico» señala un nombre que no identifica ningún hospital, como «Facility 1». Un nombre que lleva «Dr.» o «Doctor» no se muestra.</p>
 <h3 id="lectura-indicacion">Las indicaciones están en inglés</h3>
-<p>La indicación se elige entre los términos MeSH, el vocabulario médico que el registro asigna a cada ensayo y publica en inglés. Un ensayo cuenta para un término si lo lleva como propio o si lleva uno más específico. Los nombres de los centros se muestran como los escribe el registro.</p>
+<p>La indicación se elige entre los términos MeSH, el vocabulario médico que el registro deduce automáticamente de las condiciones que declara el promotor y publica en inglés; algunos términos son erróneos. Un ensayo cuenta para un término si lo lleva como propio o si lleva uno más específico.{% if provenance.product_version >= 3 %} Un ensayo sin término MeSH recibe el suyo de una tabla revisada que lee sus condiciones.{% endif %} Los nombres de los centros se muestran como los escribe el registro.</p>
+<h3 id="lectura-comprobar">Dónde comprobar la participación de un centro</h3>
+<p>Cada ensayo enlaza a su página en ClinicalTrials.gov, que lista sus centros. Otros dos registros públicos también los dan: el Registro Español de Estudios Clínicos (REec) publica los centros participantes de los ensayos autorizados en España que publica, aunque por defecto no publica los de fase I sin población pediátrica; y el portal público de CTIS da los lugares de cada ensayo de la Unión Europea. Confirme siempre con el centro.</p>
 </section>
 </main>
 <footer class="attribution">
-<p>Fuente: ClinicalTrials.gov, base de datos del Gobierno de los Estados Unidos (U.S. National Library of Medicine), tal como ClinicalTrials.gov procesó los datos el {{ provenance.snapshot_id | day }}. Modificaciones: registros limitados a los ensayos de la cohorte y a los campos solicitados; ningún valor cambiado. Uso sujeto a los términos y condiciones de ClinicalTrials.gov.</p>
+<p>Fuente: ClinicalTrials.gov, base de datos del Gobierno de los Estados Unidos (U.S. National Library of Medicine), tal como ClinicalTrials.gov procesó los datos el {{ provenance.snapshot_id | day }}. Modificaciones: registros limitados a los ensayos analizados y a los campos solicitados; ningún valor cambiado. Uso sujeto a los términos y condiciones de ClinicalTrials.gov.</p>
 {% if provenance.dataset %}
-<p>Datos servidos: {% if provenance.dataset == "sample" %}muestra de {{ provenance.trials | thousands }} ensayos{% else %}cohorte completa, {{ provenance.trials | thousands }} ensayos{% endif %}, del {{ provenance.snapshot_id | day }}. Huella del manifiesto: <span class="fingerprint">{{ provenance.manifest_sha256[:12] }}</span>.</p>
+<p>Datos servidos: {% if provenance.dataset == "sample" %}muestra de {{ provenance.trials | thousands }} ensayos{% else %}todos los ensayos analizados, {{ provenance.trials | thousands }}{% endif %}, del {{ provenance.snapshot_id | day }}. Huella del manifiesto: <span class="fingerprint">{{ provenance.manifest_sha256[:12] }}</span>.</p>
 {% endif %}
 <p>Centros agrupados automáticamente con la versión {{ provenance.champion_version }} del modelo de SiteForge. Prototipo: diseño aún no probado con usuarios.</p>
 </footer>

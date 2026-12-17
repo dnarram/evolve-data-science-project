@@ -1,4 +1,12 @@
-centro;identificador;indicacion;fase;datos_del_registro;{% if result.lower_bounds %}ensayos_al_menos{% else %}ensayos{% endif %};primer_inicio;ultimo_inicio;formas_de_escribirlo;puede_incluir_otro_hospital;nombres_parecidos_sin_sumar;nombre_generico;ensayos_nct
+{% from "_words.txt.j2" import phase_name, purpose_name, counts, withheld_name, places %}
+{% set version_3 = provenance.product_version >= 3 %}
+centro;id_centro_siteforge;indicacion_mesh;fase;fecha_datos_registro;{% if result.lower_bounds %}ensayos_al_menos{% else %}ensayos{% endif %};primer_inicio;ultimo_inicio;nombres_del_registro;municipios_registrados;{% if result.key == "b2" %}nombres_parecidos_sin_sumar{% elif version_3 %}centros_parecidos_en_la_provincia{% else %}centros_parecidos_sin_sumar{% endif %};nombre_generico;ensayos_nct;detalle_por_ensayo;version_del_modelo
 {% for row in result.rows %}
-{{ ("Nombre con un título personal, no mostrado" if row.withheld else row.name) | csv_cell }};{{ row.site_id | csv_cell }};{{ result.query.mesh_term | csv_cell }};{{ (result.query.phase or "todas") | csv_cell }};{{ provenance.snapshot_id | day }};{{ row.n_trials }};{{ row.first_year | csv_cell }};{{ row.last_year | csv_cell }};{{ row.n_spellings }};{{ "sí" if row.possible_mixture else "no" }};{{ row.unmerged_variants }};{{ "sí" if row.placeholder else "no" }};{{ row.nct_ids | join(" ") | csv_cell }}
+{% set details = [] %}
+{% for trial in row.get("trial_details", []) %}
+{% set registered = [] %}
+{% for name in trial.names %}{% set _ = registered.append(withheld_name() if name is none else name) %}{% endfor %}
+{% set _ = details.append(trial.nct_id ~ " (" ~ purpose_name(trial.purpose) ~ "; " ~ counts(trial) ~ "; registrado como " ~ registered | join(" / ") ~ ")") %}
+{% endfor %}
+{{ (withheld_name() if row.withheld else row.name) | csv_cell }};{{ row.site_id | csv_cell }};{{ result.query.mesh_term | csv_cell }};{{ (phase_name(result.query.phase) if result.query.phase else "Todas las fases") | csv_cell }};{{ provenance.snapshot_id | day }};{{ row.n_trials }};{{ row.first_year | csv_cell }};{{ row.last_year | csv_cell }};{{ row.n_spellings }};{{ (places(row, true) if row.get("municipalities") is not none else "") | csv_cell }};{{ row.unmerged_variants }};{{ "sí" if row.placeholder else "no" }};{{ row.nct_ids | join(" ") | csv_cell }};{{ details | join(" | ") | csv_cell }};{{ provenance.champion_version }}
 {% endfor %}

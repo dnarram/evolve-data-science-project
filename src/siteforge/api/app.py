@@ -5,7 +5,7 @@ what came back. Every route but the scoring of a pair is a read, and none change
 """
 
 import time
-from collections.abc import Awaitable, Callable
+from collections.abc import Awaitable, Callable, Sequence
 from http import HTTPStatus
 from typing import Annotated, Any, Final
 from urllib.parse import quote, urlencode
@@ -27,6 +27,8 @@ STYLESHEET: Final[str] = "/static/siteforge.css"
 # What a request searched for, by either name: the pages speak Spanish and the interface
 # English. Nothing else of an address is logged.
 SEARCHED: Final[tuple[str, ...]] = ("indicacion", "fase", "indication", "phase")
+# The purposes a reader adds to the count (ADR-018, amended 2026-12-16), by each name.
+Added = Annotated[list[str] | None, Query()]
 UNMATCHED: Final[str] = "unmatched"
 # A page or a state is read with GET, or checked with HEAD (curl -I, uptime monitors).
 READ: Final[list[str]] = ["GET", "HEAD"]
@@ -58,17 +60,32 @@ PAGE_ERRORS: Final[dict[int, str]] = {
 }
 
 
-def _query(term: str | None, phase: str | None) -> str:
-    fields = {"indicacion": term or "", **({"fase": phase} if phase else {})}
+def _query(term: str | None, phase: str | None, purposes: Sequence[str] = ()) -> str:
+    fields = [("indicacion", term or ""), *([("fase", phase)] if phase else [])]
+    fields += [("incluir", purpose) for purpose in purposes]
     return "?" + urlencode(fields) if term else ""
+
+
+def _search_link(term: str, phase: str | None, purposes: Sequence[str] = ()) -> str:
+    return "/" + _query(term, phase, purposes)
+
+
+def _site_link(
+    site_id: str, term: str | None, phase: str | None, purposes: Sequence[str] = ()
+) -> str:
+    return f"/centro/{quote(site_id, safe='')}" + _query(term, phase, purposes)
+
+
+def _shortlist_link(term: str, phase: str | None, purposes: Sequence[str] = ()) -> str:
+    return "/preseleccion.csv" + _query(term, phase, purposes)
 
 
 LINKS: Final[pages.Links] = pages.Links(
     home="/",
     stylesheet=STYLESHEET,
-    search=lambda term, phase: "/" + _query(term, phase),
-    site=lambda site_id, term, phase: f"/centro/{quote(site_id, safe='')}" + _query(term, phase),
-    shortlist=lambda term, phase: "/preseleccion.csv" + _query(term, phase),
+    search=_search_link,
+    site=_site_link,
+    shortlist=_shortlist_link,
 )
 
 
@@ -79,6 +96,18 @@ def _phase(value: str | None) -> str | None:
     if value not in views.PHASES:
         raise HTTPException(status_code=422, detail="La fase indicada no existe.")
     return value
+
+
+def _purposes(values: Sequence[str] | None) -> tuple[str, ...]:
+    """Return the purposes a form added to the count, or refuse one that cannot be added."""
+    try:
+        return views.check_purposes(values)
+    except ValueError:
+        detail = (
+            "Ese propósito no se puede añadir al recuento. Solo se pueden añadir los ensayos "
+            "de cuidados de soporte, de prevención y de diagnóstico."
+        )
+        raise HTTPException(status_code=422, detail=detail) from None
 
 
 def _error_page(status: int, title: str, message: str) -> HTMLResponse:
@@ -99,7 +128,9 @@ def create_app(store: Store) -> FastAPI:
     """
     app = FastAPI(title="SiteForge", version=__version__, docs_url=None, redoc_url=None)
     tables, key = store.tables, str(store.identity["site_key"])
-    cautions = views.cautions(store.pipeline_manifest, store.resolution_manifest)
+    evaluation = store.facts.get("evaluation")
+    first_screen = store.facts.get("first_screen")
+    cautions = views.cautions(store.pipeline_manifest, store.resolution_manifest, evaluation)
     provenance = views.provenance(
         store.pipeline_manifest,
         store.resolution_manifest,
@@ -179,31 +210,40 @@ def create_app(store: Store) -> FastAPI:
         return Response(stylesheet, media_type="text/css")
 
     @app.api_route("/", methods=READ, response_class=HTMLResponse, include_in_schema=False)
-    def search_page(indicacion: Term = None, fase: str | None = None) -> str:
-        result = views.site_rows(tables, indicacion, _phase(fase), key)
+    def search_page(indicacion: Term = None, fase: str | None = None, incluir: Added = None) -> str:
+        purposes = _purposes(incluir)
+        result = views.site_rows(tables, indicacion, _phase(fase), key, purposes, first_screen)
         return pages.render_search(result, catalogue, cautions, provenance, LINKS)
 
     @app.api_route(
         "/centro/{site_id}", methods=READ, response_class=HTMLResponse, include_in_schema=False
     )
-    def site_page(site_id: SiteId, indicacion: Term = None, fase: str | None = None) -> str:
-        detail = _detail(site_id, indicacion or None, _phase(fase), api=False)
+    def site_page(
+        site_id: SiteId, indicacion: Term = None, fase: str | None = None, incluir: Added = None
+    ) -> str:
+        purposes = _purposes(incluir)
+        detail = _detail(site_id, indicacion or None, _phase(fase), purposes, api=False)
         return pages.render_site(detail, cautions, provenance, LINKS)
 
     @app.get("/preseleccion.csv", include_in_schema=False)
     def shortlist(
-        indicacion: Annotated[str, Query(max_length=LONGEST)], fase: str | None = None
+        indicacion: Annotated[str, Query(max_length=LONGEST)],
+        fase: str | None = None,
+        incluir: Added = None,
     ) -> Response:
-        result = views.site_rows(tables, indicacion, _phase(fase), key)
+        purposes = _purposes(incluir)
+        result = views.site_rows(tables, indicacion, _phase(fase), key, purposes, first_screen)
         if result["state"] != views.RESULTS:
             raise HTTPException(status_code=404, detail="Esa búsqueda no tiene centros.")
         text = pages.render_shortlist(result, provenance)
         headers = {"Content-Disposition": 'attachment; filename="preseleccion.csv"'}
         return PlainTextResponse(text, media_type="text/csv; charset=utf-8", headers=headers)
 
-    def _detail(site_id: str, term: str | None, phase: str | None, api: bool) -> dict[str, Any]:
+    def _detail(
+        site_id: str, term: str | None, phase: str | None, purposes: Sequence[str], api: bool
+    ) -> dict[str, Any]:
         try:
-            return views.site_detail(tables, site_id, key, term, phase)
+            return views.site_detail(tables, site_id, key, term, phase, purposes)
         except KeyError:
             raise HTTPException(404, detail=MESSAGES["no_site"][api]) from None
         except ValueError:
@@ -220,16 +260,24 @@ def create_app(store: Store) -> FastAPI:
     def sites(
         indication: Annotated[str, Query(min_length=1, max_length=200)],
         phase: schemas.Phase | None = None,
+        purpose: Annotated[list[schemas.Purpose] | None, Query()] = None,
     ) -> dict[str, Any]:
-        """Return the sites with experience in an indication, with their evidence."""
-        return views.site_rows(tables, indication, phase, key)
+        """Return the sites with recorded participation in an indication, with their trials.
+
+        ``purpose`` adds a selectable purpose to the count (version 3); the answer lists the
+        trials left out of it.
+        """
+        return views.site_rows(tables, indication, phase, key, purpose, first_screen)
 
     @app.get("/api/sites/{site_id}", response_model=schemas.Site, response_model_exclude_unset=True)
     def site(
-        site_id: SiteId, indication: Term = None, phase: schemas.Phase | None = None
+        site_id: SiteId,
+        indication: Term = None,
+        phase: schemas.Phase | None = None,
+        purpose: Annotated[list[schemas.Purpose] | None, Query()] = None,
     ) -> dict[str, Any]:
-        """Return one site: its names, the similar names left apart, and its trials."""
-        return _detail(site_id, indication, phase, api=True)
+        """Return one site: its names, the sites with a similar name left apart, its trials."""
+        return _detail(site_id, indication, phase, purpose or (), api=True)
 
     @app.post("/api/pairs", response_model=schemas.PairScore)
     def pair(request: schemas.PairRequest) -> dict[str, Any]:

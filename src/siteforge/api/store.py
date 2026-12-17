@@ -9,7 +9,7 @@ identity, is what the health endpoint and every page say.
 import hashlib
 import json
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Final
 
@@ -20,12 +20,15 @@ from siteforge.datasets.experience import RESOLUTION_KEYS
 from siteforge.datasets.io import read_table, table_fingerprint
 from siteforge.datasets.masked import is_masked
 from siteforge.datasets.masked_v3 import name_status_v3, patterns_v3, read_pattern_files
+from siteforge.datasets.mesh import DESCRIPTOR, read_reference
+from siteforge.datasets.oncology import Reference, offered_first
 from siteforge.entity_resolution.classifier import PairClassifier
 from siteforge.entity_resolution.clustering_selection import champion_scorer
 from siteforge.entity_resolution.normalize import normalize_name
 from siteforge.entity_resolution.records import read_record
 from siteforge.entity_resolution.registry import PairModel
 from siteforge.entity_resolution.registry_v3 import PairModelV3
+from siteforge.ingestion.curation import EXTRA_DESCRIPTORS, MESH_ID, read_list
 from siteforge.pipeline import TABLE_KEYS
 from siteforge.product_v3 import EXTRA_TABLES, RESOLUTION_KEYS_V3
 from siteforge.test_sample import name_digest, read_digests
@@ -52,6 +55,15 @@ PATTERN_FILES_V3: Final[tuple[str, ...]] = (
     "placeholder_patterns_v3_draw.csv",
 )
 PERSONS_V3: Final[str] = "person_names_v3.csv"
+# What the pages read from committed records and lists (phase 335): the single evaluation's
+# figures on new names, and what the first screen's rule needs (ADR-018, amended).
+EVALUATION_RECORD: Final[str] = "er_evaluation_v3.json"
+# How that record names each version's end-to-end system: version 3's is the bootstrap's
+# "model" column (phase 330).
+EVALUATED: Final[dict[int, str]] = {2: "version_2", 3: "model"}
+REFERENCE_TABLE: Final[str] = "mesh_2025_trees.csv"
+ORGANISING_HEADINGS: Final[str] = "organising_headings.csv"
+NOT_OFFERED: Final[str] = "not_offered.csv"
 
 
 class StoreError(RuntimeError):
@@ -106,6 +118,9 @@ class Store:
         champion: The model that scores a pair on request.
         identity: What the data are: ``dataset``, ``snapshot_id``, ``manifest_sha256``,
             ``model_version`` and ``site_key``.
+        facts: What the pages read from committed records: ``evaluation``, the served
+            version's figures on new names, or ``None``; and ``first_screen``, the terms the
+            first screen may offer, or ``None``, which keeps version 2's offer.
     """
 
     tables: views.Tables
@@ -113,6 +128,7 @@ class Store:
     resolution_manifest: dict[str, Any]
     champion: Champion
     identity: dict[str, Any]
+    facts: dict[str, Any] = field(default_factory=dict)
 
 
 def _checked(path: Path, keys: tuple[str, ...], pinned: dict[str, Any]) -> pd.DataFrame:
@@ -144,6 +160,8 @@ def load_store(
     dataset: str,
     version: int = 2,
     curation_dir: Path | None = None,
+    reports_dir: Path | None = None,
+    reference_dir: Path | None = None,
 ) -> Store:
     """Read and verify what the application serves.
 
@@ -155,7 +173,13 @@ def load_store(
         version: The version served: 2, or 3, whose manifests and model are read from the
             ``v3`` folders of ``manifests_dir`` and ``models_dir`` (phase 335).
         curation_dir: The folder of version 3's placeholder lists and persons' names, which
-            mask the names of a pair; read for version 3 only.
+            mask the names of a pair, and of the lists of the first screen's rule; read for
+            version 3 only.
+        reports_dir: The folder of the committed records, ``reports`` by default: the single
+            evaluation's record gives the served version's figures on new names, which
+            version 3 requires and version 2 reads when it is there.
+        reference_dir: The folder of the MeSH reference, ``data/reference`` by default; read
+            for version 3's first screen.
 
     Returns:
         The store, with every table checked against its manifest and the model against
@@ -163,8 +187,8 @@ def load_store(
 
     Raises:
         StoreError: if the data set or the version is unknown, a file is missing, a table is
-            not the one its manifest pins, or the model is not the one that resolved the
-            sites.
+            not the one its manifest pins, the model is not the one that resolved the sites,
+            or version 3's record or lists cannot be read.
     """
     if dataset not in SOURCES:
         raise StoreError(f"unknown data set {dataset!r}; expected one of {', '.join(SOURCES)}")
@@ -181,9 +205,95 @@ def load_store(
     pipeline, resolution = _manifest(pipeline_path), _manifest(resolution_path)
     try:
         store = _verified(pipeline, resolution, resolution_path, data_dir, models_dir, dataset)
-        return _version_3(store, models_dir, curation_dir) if version == 3 else store
+        store = _version_3(store, models_dir, curation_dir) if version == 3 else store
     except KeyError as error:
         raise StoreError(f"a manifest or the registry lacks the entry {error}") from error
+    evaluation = served_evaluation(reports_dir or Path("reports"), version)
+    if version == 3 and evaluation is None:
+        raise StoreError(f"{(reports_dir or Path('reports')) / EVALUATION_RECORD} not found")
+    first_screen = (
+        first_screen_terms(
+            store.tables.trial_conditions,
+            reference_dir or Path("data/reference"),
+            curation_dir or Path("data/curation"),
+        )
+        if version == 3
+        else None
+    )
+    return replace(store, facts={"evaluation": evaluation, "first_screen": first_screen})
+
+
+def served_evaluation(reports_dir: Path, version: int) -> dict[str, Any] | None:
+    """Return a version's end-to-end figures on new names, from the single evaluation's record.
+
+    Args:
+        reports_dir: The folder of the committed records.
+        version: The version served.
+
+    Returns:
+        ``version``, ``precision`` and ``recall`` on all test pairs, and ``names``, the test
+        names they were measured on; ``None`` when the record is not there.
+
+    Raises:
+        StoreError: if the record does not hold the version's figures.
+    """
+    path = reports_dir / EVALUATION_RECORD
+    if not path.exists():
+        return None
+    try:
+        run = read_record(path)["runs"][-1]
+        entry = next(
+            row
+            for row in run["systems"]
+            if row["system"] == EVALUATED[version] and row["stratum"] == "all"
+        )
+        names = sum(
+            int(count) for kinds in run["names"]["test_names"].values() for count in kinds.values()
+        )
+        figures = {"precision": float(entry["precision"]), "recall": float(entry["recall"])}
+    except (KeyError, IndexError, StopIteration, TypeError, ValueError) as error:
+        raise StoreError(f"{path} does not hold version {version}'s figures: {error!r}") from error
+    return {"version": version, **figures, "names": names}
+
+
+def first_screen_terms(
+    trial_conditions: pd.DataFrame, reference_dir: Path, curation_dir: Path
+) -> frozenset[str]:
+    """Return the served terms the first screen may offer (ADR-018, amended 2026-12-16).
+
+    The rule is phase 305's: a qualifying descriptor that is neither an organising heading
+    nor a term left out of the first screen. Its lists are read as phase 305 reads them.
+
+    Args:
+        trial_conditions: The served table of the same name, which names its terms.
+        reference_dir: The folder of the MeSH reference.
+        curation_dir: The folder of the curated lists.
+
+    Returns:
+        The terms, by name.
+
+    Raises:
+        StoreError: if the reference or a list cannot be read.
+    """
+    try:
+        table = read_reference(reference_dir / REFERENCE_TABLE)
+        extra = set(read_list(curation_dir / EXTRA_DESCRIPTORS, "mesh_id", MESH_ID).values)
+        organising = set(read_list(curation_dir / ORGANISING_HEADINGS, "mesh_id", MESH_ID).values)
+        left = pd.read_csv(curation_dir / NOT_OFFERED, dtype=str, keep_default_na=False)
+        left_out = set(left.loc[left["where"] == "first_screen", "mesh_id"])
+    except (OSError, ValueError, KeyError) as error:
+        raise StoreError(f"the first screen's rule cannot be read: {error}") from error
+    reference = Reference.from_table(table)
+    by_name: dict[str, str] = {}
+    for ui, name, kind in zip(table["mesh_id"], table["name"], table["kind"], strict=True):
+        if name not in by_name or kind == DESCRIPTOR:
+            by_name[str(name)] = str(ui)
+    served = {str(term) for term in trial_conditions["mesh_term"]}
+    return frozenset(
+        term
+        for term in served
+        if term in by_name and offered_first(by_name[term], reference, extra, organising, left_out)
+    )
 
 
 def _version_3(store: Store, models_dir: Path, curation_dir: Path | None) -> Store:
