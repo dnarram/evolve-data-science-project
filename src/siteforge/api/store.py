@@ -8,6 +8,7 @@ identity, is what the health endpoint and every page say.
 
 import hashlib
 import json
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Final
@@ -17,11 +18,18 @@ import pandas as pd
 from siteforge.api import views
 from siteforge.datasets.experience import RESOLUTION_KEYS
 from siteforge.datasets.io import read_table, table_fingerprint
+from siteforge.datasets.masked import is_masked
+from siteforge.datasets.masked_v3 import name_status_v3, patterns_v3, read_pattern_files
 from siteforge.entity_resolution.classifier import PairClassifier
 from siteforge.entity_resolution.clustering_selection import champion_scorer
+from siteforge.entity_resolution.normalize import normalize_name
 from siteforge.entity_resolution.records import read_record
 from siteforge.entity_resolution.registry import PairModel
+from siteforge.entity_resolution.registry_v3 import PairModelV3
 from siteforge.pipeline import TABLE_KEYS
+from siteforge.product_v3 import EXTRA_TABLES, RESOLUTION_KEYS_V3
+from siteforge.test_sample import name_digest, read_digests
+from siteforge.version_3 import NORMALIZATIONS
 
 COHORT: Final[str] = "cohort"
 SAMPLE: Final[str] = "sample"
@@ -34,6 +42,16 @@ PIPELINE_TABLES: Final[dict[str, str]] = {
     "trial_conditions": "gold/trial_conditions",
 }
 RESOLVED_TABLES: Final[tuple[str, ...]] = ("sites", "site_links", "site_experience")
+# The versions an application can serve (phase 335). Version 3's manifests and model sit in a
+# ``v3`` folder beside version 2's, and its resolution adds the tables of ``EXTRA_TABLES``.
+VERSIONS: Final[tuple[int, ...]] = (2, 3)
+V3: Final[str] = "v3"
+# Version 3 masks the names of a pair with its own lists, read from the curation folder.
+PATTERN_FILES_V3: Final[tuple[str, ...]] = (
+    "placeholder_patterns_v3.csv",
+    "placeholder_patterns_v3_draw.csv",
+)
+PERSONS_V3: Final[str] = "person_names_v3.csv"
 
 
 class StoreError(RuntimeError):
@@ -43,15 +61,26 @@ class StoreError(RuntimeError):
 class Champion:
     """The registry's champion behind the one call batch inference makes: ``predict``."""
 
-    def __init__(self, model: PairModel, version: int) -> None:
+    def __init__(
+        self,
+        model: PairModel | PairModelV3,
+        version: int,
+        normalize: Callable[[str], str] = normalize_name,
+        masked: Callable[[str], bool] = is_masked,
+    ) -> None:
         """Wrap a registered model.
 
         Args:
             model: The champion, a trained classifier or baseline B3.
             version: Its version in the registry.
+            normalize: The normalization an answer shows; version 2's by default.
+            masked: Whether a name is a placeholder, which gets no score; version 2's list
+                by default.
         """
         self.model = model
         self.version = version
+        self.normalize = normalize
+        self.masked = masked
 
     def predict(self, pairs: pd.DataFrame) -> pd.DataFrame:
         """Return ``probability`` and ``same_site`` for each pair of names.
@@ -108,7 +137,14 @@ def _manifest(path: Path) -> dict[str, Any]:
     return manifest
 
 
-def load_store(data_dir: Path, manifests_dir: Path, models_dir: Path, dataset: str) -> Store:
+def load_store(
+    data_dir: Path,
+    manifests_dir: Path,
+    models_dir: Path,
+    dataset: str,
+    version: int = 2,
+    curation_dir: Path | None = None,
+) -> Store:
     """Read and verify what the application serves.
 
     Args:
@@ -116,17 +152,26 @@ def load_store(data_dir: Path, manifests_dir: Path, models_dir: Path, dataset: s
         manifests_dir: The directory of the committed manifests.
         models_dir: The directory of the registry snapshot and the trained model.
         dataset: ``"cohort"`` or ``"sample"``: which manifests the tables must match.
+        version: The version served: 2, or 3, whose manifests and model are read from the
+            ``v3`` folders of ``manifests_dir`` and ``models_dir`` (phase 335).
+        curation_dir: The folder of version 3's placeholder lists and persons' names, which
+            mask the names of a pair; read for version 3 only.
 
     Returns:
         The store, with every table checked against its manifest and the model against
         the registry.
 
     Raises:
-        StoreError: if the data set is unknown, a file is missing, a table is not the one
-            its manifest pins, or the model is not the one that resolved the sites.
+        StoreError: if the data set or the version is unknown, a file is missing, a table is
+            not the one its manifest pins, or the model is not the one that resolved the
+            sites.
     """
     if dataset not in SOURCES:
         raise StoreError(f"unknown data set {dataset!r}; expected one of {', '.join(SOURCES)}")
+    if version not in VERSIONS:
+        raise StoreError(f"unknown version {version!r}; expected 2 or 3")
+    if version == 3:
+        manifests_dir, models_dir = manifests_dir / V3, models_dir / V3
     source = SOURCES[dataset]
     pipeline_path = manifests_dir / f"pipeline_{source}.json"
     resolution_path = manifests_dir / f"resolution_{source}.json"
@@ -135,9 +180,39 @@ def load_store(data_dir: Path, manifests_dir: Path, models_dir: Path, dataset: s
             raise StoreError(f"{path} not found")
     pipeline, resolution = _manifest(pipeline_path), _manifest(resolution_path)
     try:
-        return _verified(pipeline, resolution, resolution_path, data_dir, models_dir, dataset)
+        store = _verified(pipeline, resolution, resolution_path, data_dir, models_dir, dataset)
+        return _version_3(store, models_dir, curation_dir) if version == 3 else store
     except KeyError as error:
         raise StoreError(f"a manifest or the registry lacks the entry {error}") from error
+
+
+def _version_3(store: Store, models_dir: Path, curation_dir: Path | None) -> Store:
+    """Return a version 3 store: its model behind version 3's normalization and masking."""
+    snapshot = read_record(models_dir / "registry.json")
+    label = str(snapshot["version_3"]["normalization"])
+    if label not in NORMALIZATIONS:
+        raise StoreError(f"registry version 3's normalization {label!r} is unknown")
+    folder = curation_dir if curation_dir is not None else Path("data/curation")
+    try:
+        patterns = patterns_v3(read_pattern_files([folder / name for name in PATTERN_FILES_V3]))
+        persons = read_digests(folder / PERSONS_V3)
+    except (OSError, ValueError) as error:
+        raise StoreError(f"version 3's lists of names cannot be read: {error}") from error
+
+    def masked(name: str) -> bool:
+        return name_status_v3(name, patterns) == "masked" or name_digest(name) in persons
+
+    model = store.champion.model
+    if isinstance(model, PairModel) and model.classifier is not None:
+        model = PairModelV3(model.classifier, label)
+    champion = Champion(model, store.champion.version, NORMALIZATIONS[label], masked)
+    return Store(
+        tables=store.tables,
+        pipeline_manifest=store.pipeline_manifest,
+        resolution_manifest=store.resolution_manifest,
+        champion=champion,
+        identity=store.identity,
+    )
 
 
 def _verified(
@@ -155,6 +230,11 @@ def _verified(
     for name in RESOLVED_TABLES:
         path = data_dir / "resolved" / f"{name}.parquet"
         frames[name] = _checked(path, RESOLUTION_KEYS[name], resolution["tables"][name])
+    # Version 3's resolution pins the tables it adds; version 2's pins none of them.
+    for name in EXTRA_TABLES:
+        if name in resolution["tables"]:
+            path = data_dir / "resolved" / f"{name}.parquet"
+            frames[name] = _checked(path, RESOLUTION_KEYS_V3[name], resolution["tables"][name])
 
     try:
         entry, scorer = champion_scorer(

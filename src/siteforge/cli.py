@@ -84,7 +84,12 @@ def _serve(host: str | None, port: int | None, check: bool = False) -> int:
         return 1
     try:
         store = load_store(
-            settings.data_dir, settings.manifests_dir, settings.models_dir, settings.dataset
+            settings.data_dir,
+            settings.manifests_dir,
+            settings.models_dir,
+            settings.dataset,
+            settings.version,
+            settings.curation_dir,
         )
     except StoreError as error:
         print(f"Refused to start: {error}", file=sys.stderr)
@@ -99,7 +104,8 @@ def _serve(host: str | None, port: int | None, check: bool = False) -> int:
     # For whoever starts it; standard output is kept for the JSON log lines alone.
     print(
         f"Serving the {identity['dataset']}, data of {identity['snapshot_id']}, "
-        f"manifest {identity['manifest_sha256'][:12]}, model version {identity['model_version']}",
+        f"manifest {identity['manifest_sha256'][:12]}, model version {identity['model_version']}"
+        + (f", product version {settings.version}" if settings.version != 2 else ""),
         file=sys.stderr,
     )
     if check:

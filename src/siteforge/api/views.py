@@ -15,7 +15,11 @@ import pandas as pd
 
 from siteforge.datasets.experience import experience_profile, placeholder_shaped_sites
 from siteforge.entity_resolution.cluster import B2, LINKAGES
+from siteforge.entity_resolution.cluster_v3 import C3
 from siteforge.ingestion.quality import has_person_title
+
+# The site keys a store may have been built with: version 2's four, and version 3's.
+SITE_KEYS: Final[tuple[str, ...]] = (*LINKAGES, C3)
 
 # The phases a trial may carry, in the order a filter lists them.
 PHASES: Final[tuple[str, ...]] = ("EARLY_PHASE1", "PHASE1", "PHASE2", "PHASE3", "PHASE4", "NA")
@@ -50,6 +54,10 @@ class Tables:
         trial_conditions: The Gold table of the same name.
         trials: The Silver table of the same name; it supplies titles and statuses.
         site_names: The Gold table of the same name; it supplies each spelling's occurrences.
+        site_municipalities: Version 3's: each site's municipalities with their rows, code
+            ``""`` for the rows whose city names none; ``None`` for version 2.
+        site_registered_names: Version 3's: each site's names as registered, with their
+            rows, trials and main municipality; ``None`` for version 2.
     """
 
     sites: pd.DataFrame
@@ -58,11 +66,59 @@ class Tables:
     trial_conditions: pd.DataFrame
     trials: pd.DataFrame
     site_names: pd.DataFrame
+    site_municipalities: pd.DataFrame | None = None
+    site_registered_names: pd.DataFrame | None = None
 
 
 def _check_key(key: str) -> None:
-    if key not in LINKAGES:
-        raise ValueError(f"unknown site key {key!r}; expected one of {', '.join(LINKAGES)}")
+    if key not in SITE_KEYS:
+        raise ValueError(f"unknown site key {key!r}; expected one of {', '.join(SITE_KEYS)}")
+
+
+def _places(tables: Tables, site_id: str) -> tuple[list[dict[str, Any]] | None, int | None]:
+    """Return a site's recognised municipalities with their rows, most first, and the rest.
+
+    Version 3 only (phase 335): ``(None, None)`` for a store with no such table.
+    """
+    if tables.site_municipalities is None:
+        return None, None
+    table = tables.site_municipalities
+    mine = table.loc[table["site_id"] == site_id]
+    known = mine.loc[mine["municipality_code"] != ""]
+    places = [
+        {"name": str(name), "rows": int(rows)}
+        for name, rows in sorted(
+            zip(known["municipality"], known["rows"], strict=True),
+            key=lambda item: (-int(item[1]), str(item[0])),
+        )
+    ]
+    return places, int(mine.loc[mine["municipality_code"] == "", "rows"].sum())
+
+
+def _main_municipality(tables: Tables, site_id: str) -> str | None:
+    """Return the municipality that holds most of a site's recognised rows, if any."""
+    places, _ = _places(tables, site_id)
+    return str(places[0]["name"]) if places else None
+
+
+def _registry_names(tables: Tables, site_id: str) -> list[dict[str, Any]] | None:
+    """Return a site's names as registered, the most trials first; titled ones withheld."""
+    if tables.site_registered_names is None:
+        return None
+    table = tables.site_registered_names
+    mine = table.loc[table["site_id"] == site_id]
+    entries = [
+        {
+            "name": None if has_person_title(str(name)) else str(name),
+            "municipality": str(place) if place else None,
+            "trials": int(trials),
+            "rows": int(rows),
+        }
+        for name, place, trials, rows in zip(
+            mine["name"], mine["municipality"], mine["trials"], mine["rows"], strict=True
+        )
+    ]
+    return sorted(entries, key=lambda item: (-item["trials"], -item["rows"], item["name"] or ""))
 
 
 def indication_catalogue(trial_conditions: pd.DataFrame) -> list[dict[str, Any]]:
@@ -291,6 +347,7 @@ def site_rows(tables: Tables, mesh_term: str | None, phase: str | None, key: str
                 "placeholder": site_id in placeholders,
                 "possible_mixture": int(groups[site_id]) > 1,
                 "unmerged_variants": int(variants.get(site_id, 0)),
+                **_composition(tables, site_id),
             }
         )
     return result | {
@@ -299,6 +356,29 @@ def site_rows(tables: Tables, mesh_term: str | None, phase: str | None, key: str
         "trials": len({nct for row in rows for nct in row["nct_ids"]}),
         "largest": max(row["n_trials"] for row in rows),
         "rows": rows,
+    }
+
+
+def _composition(tables: Tables, site_id: str) -> dict[str, Any]:
+    """Return a row's municipalities and its rows with none known; ``{}`` for version 2."""
+    if tables.site_municipalities is None:
+        return {}
+    places, unknown = _places(tables, site_id)
+    return {"municipalities": places, "rows_without_municipality": unknown}
+
+
+def _detail_extras(tables: Tables, site_id: str) -> dict[str, Any]:
+    """Return what version 3's site page adds: municipalities and registered names.
+
+    ``{}`` for version 2, whose answers keep their shape.
+    """
+    if tables.site_municipalities is None:
+        return {}
+    names = _registry_names(tables, site_id) or []
+    return {
+        **_composition(tables, site_id),
+        "registry_names": names,
+        "n_registry_names": len(names),
     }
 
 
@@ -379,6 +459,11 @@ def site_detail(
                 "withheld": withheld,
                 "max_score": float(link["max_score"]),
                 "n_links": int(link["n_links"]),
+                **(
+                    {}
+                    if tables.site_municipalities is None
+                    else {"municipality": None if withheld else _main_municipality(tables, other)}
+                ),
                 "n_trials": len(theirs),
                 "n_trials_in_search": None
                 if searched is None
@@ -394,8 +479,10 @@ def site_detail(
             "phase": str(trial_phase),
             "start_year": None if pd.isna(year) else int(year),
             "status": None if pd.isna(status) else str(status),
+            **_trial_extras(mine, index),
         }
-        for nct_id, title, trial_phase, year, status in zip(
+        for index, nct_id, title, trial_phase, year, status in zip(
+            mine.index,
             mine["nct_id"],
             mine["brief_title"],
             mine["phase"],
@@ -405,6 +492,7 @@ def site_detail(
         )
     ]
     return {
+        **_detail_extras(tables, site_id),
         "site_id": site_id,
         "name": spellings[0][0],
         "key": key,
@@ -423,6 +511,21 @@ def site_detail(
         "search": search,
         "variants": variants,
         "trials": trials,
+    }
+
+
+def _trial_extras(experience: pd.DataFrame, index: Any) -> dict[str, Any]:
+    """Return a trial's purpose, tier and the names the site carries in it; version 3 only."""
+    if "tier" not in experience.columns:
+        return {}
+    row = experience.loc[index]
+    purpose = row["purpose"]
+    return {
+        "purpose": None if pd.isna(purpose) else str(purpose),
+        "tier": str(row["tier"]),
+        "names": [
+            None if has_person_title(str(name)) else str(name) for name in json.loads(row["names"])
+        ],
     }
 
 

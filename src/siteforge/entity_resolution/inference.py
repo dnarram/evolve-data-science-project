@@ -10,6 +10,7 @@ institution, so it gets no prediction (ADR-016).
 """
 
 import re
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any, Final
 
@@ -120,7 +121,13 @@ def validate_requests(requests: pd.DataFrame) -> pd.DataFrame:
     return valid
 
 
-def score_pairs(requests: pd.DataFrame, model: Any, version: int) -> pd.DataFrame:
+def score_pairs(
+    requests: pd.DataFrame,
+    model: Any,
+    version: int,
+    normalize: Callable[[str], str] = normalize_name,
+    masked: Callable[[str], bool] = is_masked,
+) -> pd.DataFrame:
     """Validate the requests, score them and return rows that satisfy the output contract.
 
     Args:
@@ -128,6 +135,9 @@ def score_pairs(requests: pd.DataFrame, model: Any, version: int) -> pd.DataFram
         model: A registered model: ``model.predict(frame)`` takes ``name_a`` and ``name_b``
             and returns ``probability`` and ``same_site``, one row per pair.
         version: The registry version of ``model``.
+        normalize: The normalization the answer shows; version 2's by default. Version 3
+            passes its own, as its model normalizes (phase 335).
+        masked: Whether a name is a placeholder; version 2's list by default.
 
     Returns:
         The input columns, ``name_a_normalized`` and ``name_b_normalized``, ``status``
@@ -140,10 +150,10 @@ def score_pairs(requests: pd.DataFrame, model: Any, version: int) -> pd.DataFram
         pandera.errors.SchemaErrors: if the model's answer breaks the output contract.
     """
     valid = validate_requests(requests).reset_index(drop=True)
-    normalized = {column: valid[column].map(normalize_name) for column in INPUT_COLUMNS}
-    masked = valid["name_a"].map(is_masked) | valid["name_b"].map(is_masked)
-    blank = ~masked & ((normalized["name_a"] == "") | (normalized["name_b"] == ""))
-    status = pd.Series(SCORED, index=valid.index).mask(blank, BLANK).mask(masked, MASKED)
+    normalized = {column: valid[column].map(normalize) for column in INPUT_COLUMNS}
+    placeholder = valid["name_a"].map(masked) | valid["name_b"].map(masked)
+    blank = ~placeholder & ((normalized["name_a"] == "") | (normalized["name_b"] == ""))
+    status = pd.Series(SCORED, index=valid.index).mask(blank, BLANK).mask(placeholder, MASKED)
     scored = status == SCORED
     probability = pd.Series(pd.NA, index=valid.index, dtype=pd.Float64Dtype())
     same_site = pd.Series(pd.NA, index=valid.index, dtype=pd.BooleanDtype())
