@@ -1932,6 +1932,20 @@ on 2026-12-14, replaces "run 2" above.
 `models/registry.json`, so it keeps version 2 as the champion. Where the amendment of
 2026-12-15 says that the champion moves, it moves in version 3's registry.
 
+**Amended 2026-12-17 — version 3's registry is a second local store** (phase 320). The
+amendment above assumed that every check of version 2 reads `models/registry.json`. Two
+programs read the live store, `mlflow.db`, instead: `scripts/promote_model.py`, a check of
+version 2, and `scripts/predict_pairs.py`, which scores pairs in batch.
+
+- *Version 3's store.* Version 3's registry is a second local store, `mlflow_v3.db`, seeded
+  once from version 2's.
+  - Version 3 is registered there as the next version of `siteforge-pair-classifier`, with its
+    artifacts in a folder of its own, and becomes the champion there.
+  - `models/v3/registry.json` is that store's snapshot.
+- *Version 2's store* is never written again, and keeps version 2 as the champion.
+- *Batch scoring.* `scripts/predict_pairs.py` stays on version 2 until phase 335 decides how it
+  moves to version 3.
+
 ---
 
 ## ADR-018 — The front end: the rules that bind its code
@@ -2435,3 +2449,8 @@ to correct them in a third version, evaluated on names that no version was built
 - *The rule of choice* is point 4's, unchanged.
 - *What follows.* No candidate is added from now on. One thought of later is reported as an
   analysis and never chosen.
+
+**Amended 2026-12-17 — readings fixed before the choice runs.** Where this ADR leaves a reading
+open, phase 320 fixes it before the run (`phase-320-version-3-choice.md`, amended 2026-12-17).
+This covers the development counts, folds and pooling, the vetoes, key C3, campus targets and
+signals, the pairs listed, point 5 on development data, and the registry.

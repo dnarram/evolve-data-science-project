@@ -42,6 +42,9 @@ coverage.xml
 mlruns/
 mlartifacts/
 mlflow.db
+# Version 3's registry: a second local store, seeded from version 2's (ADR-017)
+mlartifacts_v3/
+mlflow_v3.db
 
 # Serialized / trained models
 *.pkl
