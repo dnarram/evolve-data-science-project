@@ -40,6 +40,8 @@ V2: Final[str] = "v2"
 VETOES: Final[tuple[str, ...]] = (NO_VETO, V1, V2)
 # Key C3's strict pass: off, or the strict links two components need, k (ADR-021).
 STRICT_LINKS: Final[tuple[int, ...]] = (0, 20, 15, 10)
+# The site key of version 3's systems: C2 with a veto, then C3's strict pass (ADR-021).
+C3: Final[str] = "c3"
 RECORD_COLUMNS_V3: Final[tuple[str, ...]] = (
     "key",
     "name_normalized",

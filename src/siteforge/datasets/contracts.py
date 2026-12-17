@@ -21,6 +21,12 @@ from siteforge.datasets.silver import (
     OVERALL_STATUSES,
 )
 
+# Version 3's condition sources: a trial the condition-text table admits carries the
+# descriptors it assigns (ADR-002, amended 2026-12-16). Its experience carries each trial's
+# primary purpose and tier (ADR-013, amended 2026-12-16).
+CONDITION_SOURCES_V3: Final[tuple[str, ...]] = (*CONDITION_SOURCES, "condition_text")
+PURPOSE_TIERS: Final[tuple[str, ...]] = ("counted", "on_selection", "never")
+
 _NCT_ID: Final[str] = r"^NCT\d{8}$"
 _PHASE_VALUE: Final[str] = r"(EARLY_PHASE1|PHASE[1-4]|NA)"
 _PHASE: Final[str] = rf"^{_PHASE_VALUE}(/{_PHASE_VALUE})*$"
@@ -184,6 +190,57 @@ CONTRACTS: Final[dict[str, pa.DataFrameSchema]] = {
         strict=True,
         ordered=True,
         unique=["site_id", "nct_id"],
+    ),
+    # Version 3's tables (phase 335). Its other tables keep version 2's contracts.
+    "trial_conditions_v3": pa.DataFrameSchema(
+        {
+            "nct_id": _nct_id(),
+            "mesh_term": _text(nullable=False),
+            "source": _category(CONDITION_SOURCES_V3),
+        },
+        strict=True,
+        ordered=True,
+        unique=["nct_id", "source", "mesh_term"],
+    ),
+    "site_experience_v3": pa.DataFrameSchema(
+        {
+            "site_id": pa.Column(pd.StringDtype(), pa.Check.str_length(min_value=1)),
+            "nct_id": _nct_id(),
+            "start_date": pa.Column(pa.DateTime, nullable=True),
+            "phase": pa.Column(pd.StringDtype(), pa.Check.str_matches(_PHASE_OR_UNKNOWN)),
+            "purpose": _text(),
+            "tier": _category(PURPOSE_TIERS),
+            # The names the site carries in the trial, as a JSON array of raw names.
+            "names": _text(nullable=False),
+        },
+        strict=True,
+        ordered=True,
+        unique=["site_id", "nct_id"],
+    ),
+    "site_municipalities": pa.DataFrameSchema(
+        {
+            "site_id": pa.Column(pd.StringDtype(), pa.Check.str_length(min_value=1)),
+            # The INE code, or empty for the rows whose city names no municipality.
+            "municipality_code": pa.Column(pd.StringDtype(), pa.Check.str_matches(r"^(\d{5})?$")),
+            "municipality": _text(nullable=False),
+            "rows": pa.Column("int64", pa.Check.ge(1)),
+        },
+        strict=True,
+        ordered=True,
+        unique=["site_id", "municipality_code"],
+    ),
+    "site_registered_names": pa.DataFrameSchema(
+        {
+            "site_id": pa.Column(pd.StringDtype(), pa.Check.str_length(min_value=1)),
+            "name": _text(nullable=False),
+            "rows": pa.Column("int64", pa.Check.ge(1)),
+            "trials": pa.Column("int64", pa.Check.ge(0)),
+            "municipality_code": pa.Column(pd.StringDtype(), pa.Check.str_matches(r"^(\d{5})?$")),
+            "municipality": _text(nullable=False),
+        },
+        strict=True,
+        ordered=True,
+        unique=["site_id", "name"],
     ),
 }
 

@@ -160,6 +160,68 @@ the trials left out.
 | `start_date` | date | The trial's start date |
 | `phase` | text | The trial's phase, `UNKNOWN` when the registry gives none |
 
+## Version 3's tables (phase 335)
+
+Version 3's product has version 2's tables, with the same contracts, except four, below. They
+are built from version 3's extract by `scripts/build_experience_profile.py --version 3`, under
+`data/v3/` (or `data/sample_v3_run/` for the committed sample), and pinned by the manifests
+under `data/manifests/v3/`. Version 2's tables and manifests are never touched.
+
+### trial_conditions_v3
+
+Version 3's catalogue: a product trial's conditions, only the terms the catalogue offers
+(ADR-018, amended 2026-12-16). A trial the condition-text table admits carries the descriptors
+it assigns (ADR-002, amended 2026-12-16). It is written as `gold/trial_conditions`.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `nct_id` | text | The trial |
+| `mesh_term` | text | The MeSH term's name, as the reference table writes it |
+| `source` | category | `mesh` (its own term), `ancestor` (the registry's ancestor) or `condition_text` (assigned by the table) |
+
+### site_experience_v3
+
+Version 2's `site_experience`, with each trial's purpose and tier (ADR-013, amended
+2026-12-16) and the names the site carries in it. It is written as `resolved/site_experience`.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `site_id` | text | The resolved site |
+| `nct_id` | text | The trial |
+| `start_date` | date | The trial's start date |
+| `phase` | text | The trial's phase, `UNKNOWN` when the registry gives none |
+| `purpose` | text | The trial's primary purpose, as the registry states it; missing when none is stated |
+| `tier` | category | `counted` (counted by default), `on_selection` (counted when the user selects it) or `never` |
+| `names` | text | The names under which the site appears in the trial, as a JSON array of raw names |
+
+### site_municipalities
+
+Each version 3 site's municipalities, as the registry's city field names them (ADR-004), with
+their rows. A row whose city names no municipality the INE register knows is counted under an
+empty code. The product never merges or splits by municipality; it only shows them.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `site_id` | text | The resolved site |
+| `municipality_code` | text | The INE code, five digits; empty for the rows with no municipality recognised |
+| `municipality` | text | The municipality's name in the INE register; empty with the empty code |
+| `rows` | integer | The site's facility rows registered there |
+
+### site_registered_names
+
+Each version 3 site's names as the registry gives them: what a feasibility lead reads to judge a
+row (phase 335, domain review of 2026-12-17). Titled names are kept as published and withheld
+wherever a page shows names (ADR-015); names that are only a person's name are in no table.
+
+| Column | Type | Meaning |
+|---|---|---|
+| `site_id` | text | The resolved site |
+| `name` | text | The name as written |
+| `rows` | integer | The site's facility rows with that name |
+| `trials` | integer | The trials of the site's experience in which the name appears |
+| `municipality_code` | text | The INE code of the municipality most of its recognised rows name; empty when none |
+| `municipality` | text | That municipality's name; empty when none |
+
 ## The run's manifest
 
 Each run writes `manifest.json` beside the tables, with no clock time in it: the source's

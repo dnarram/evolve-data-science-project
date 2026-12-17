@@ -476,3 +476,99 @@ def load_trial_terms(root: Path, records: Sequence[Mapping[str, Any]]) -> dict[s
     }
     terms.update({trial: frozenset(assigned) for trial, assigned in parts.admitted.items()})
     return terms
+
+
+@dataclass(frozen=True)
+class ProductParts:
+    """The product's trials of some records of version 3's extract, and what the catalogue reads.
+
+    Attributes:
+        product: The kept indexed trials in record order, then the admitted no-MeSH trials,
+            sorted, as :func:`product_trials` orders them.
+        kept_indexed: The kept indexed trials' records.
+        admitted: Each admitted no-MeSH trial with the descriptors the table assigns it.
+    """
+
+    product: list[str]
+    kept_indexed: list[Mapping[str, Any]]
+    admitted: dict[str, list[str]]
+
+
+def recorded_checks(
+    recorded: Sequence[Mapping[str, Any]], phrases: Sequence[Phrase]
+) -> dict[tuple[str, ...], PhraseCheck]:
+    """Return each phrase's check as phase 305's record holds it.
+
+    The checks were made once, on the whole extract's indexed trials. A part of the extract,
+    such as the committed sample, is read with those checks, never with checks of its own.
+
+    Args:
+        recorded: ``condition_text.checks`` of ``reports/v3/cohort.json``.
+        phrases: The condition-text table.
+
+    Returns:
+        Each phrase's check, by its folded tokens.
+
+    Raises:
+        ValueError: if the table is not the one the record checked.
+    """
+    by_tokens = {tuple(str(entry["phrase"]).split(" ")): entry for entry in recorded}
+    if set(by_tokens) != {phrase.tokens for phrase in phrases}:
+        raise ValueError("the condition-text table is not the one phase 305's record checked")
+    for phrase in phrases:
+        if str(by_tokens[phrase.tokens]["mesh_id"]) != phrase.mesh_id:
+            raise ValueError(f"the phrase {' '.join(phrase.tokens)!r} changed its descriptor")
+    return {
+        tokens: PhraseCheck(int(entry["trials"]), int(entry["right"]), bool(entry["kept"]))
+        for tokens, entry in by_tokens.items()
+    }
+
+
+def recorded_product_parts(root: Path, records: Sequence[Mapping[str, Any]]) -> ProductParts:
+    """Return the product's trials of any records of version 3's extract, by phase 305's record.
+
+    The rules are phase 305's: the oncology rule on a trial's own terms, the reviewed
+    exclusion list, and the condition-text table for trials with no MeSH term. Which phrases
+    are kept, and whether the transfer check passed, are read from phase 305's record, as it
+    decided them on the whole extract. On the whole extract this gives
+    :func:`load_product_trials`'s trials; a test checks it on the author's machine.
+
+    Args:
+        root: The repository's root.
+        records: Records of version 3's extract, already checked against their manifest.
+
+    Returns:
+        The parts.
+
+    Raises:
+        ValueError: if a list is malformed, or the table is not the one the record checked.
+    """
+    curation = root / "data" / "curation"
+    table = read_reference(root / "data" / "reference" / "mesh_2025_trees.csv")
+    reference = Reference.from_table(table)
+    extra = set(read_list(curation / EXTRA_DESCRIPTORS, "mesh_id", MESH_ID).values)
+    excluded = excluded_trials(read_exclusions(curation / "excluded_trials.csv"))
+    phrases = read_table(curation / "condition_text.csv")
+    record = json.loads((root / "reports" / "v3" / "cohort.json").read_text(encoding="utf-8"))
+    checks = recorded_checks(record["condition_text"]["checks"], phrases)
+    passed = bool(record["condition_text"]["transfer_check"]["passed"])
+    kept_indexed = [
+        r
+        for r in records
+        if own_terms(r)
+        and oncology_trial(own_terms(r), reference, extra)
+        and nct(r) not in excluded
+    ]
+    admitted: dict[str, list[str]] = {}
+    if passed:
+        for r in records:
+            if own_terms(r) or nct(r) in excluded:
+                continue
+            terms = sorted(assign(phrases, checks, trial_texts(r)))
+            if terms:
+                admitted[nct(r)] = terms
+    return ProductParts(
+        product=[nct(r) for r in kept_indexed] + sorted(admitted),
+        kept_indexed=kept_indexed,
+        admitted=admitted,
+    )
