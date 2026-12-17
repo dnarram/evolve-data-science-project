@@ -957,16 +957,28 @@ def test_the_presentation_has_its_slides_and_every_slide_its_notes() -> None:
     assert len(slides) == len(notes) == 13
     assert slides[0].startswith("SiteForge") and "Trabajo Fin de Máster" in slides[0]
     assert all(len(note) > 150 for note in notes)
-    # What the thesis must state, the slides state too.
+    # What the documents must state, the slides state too.
     said = " ".join(slides)
+    record = json.loads((ROOT / "reports" / "er_evaluation_v3.json").read_text(encoding="utf-8"))
     for statement in (
+        "participación registrada",
         "no es una segunda evaluación",
         "Alimentada por B3, la misma agrupación no se distingue",
-        "Un solo anotador",
+        # ADR-021, point 5: version 3's result in its fixed sentence, word for word.
+        record["runs"][-1]["reading"]["sentence_es"],
+        # The domain review of 2026-12-17: the precision fall beside the sentence, what the
+        # figures count, who reviewed the labels, and what the list is for.
+        "su precisión era 1,000; en nombres nuevos es 0,702",
+        "Se cuentan pares de nombres, no ensayos",
+        "Etiquetas revisadas por una sola persona",
+        "no una selección",
         "Nadie ha usado todavía el producto",
         "tráfico simulado",
     ):
         assert statement in said, statement
+    # The retired wording and mark are not presented as the product's.
+    assert "acredit" not in said and "experiencia demostrable" not in said
+    assert "Puede incluir otro hospital" not in said
 
 
 @pytest.mark.parametrize(
@@ -980,7 +992,8 @@ def test_every_figure_of_the_presentation_is_in_a_committed_record(
     prose.write_text(_CITED_YEAR.sub("", text), encoding="utf-8")
     quoted = _numbers(prose, thousands=".", decimal=",")
     figures = {n for n in quoted if "." in n or int(n) > 100}
-    assert figures - _all_figures() == set()
+    # The regulation and the ICH section the intended use cites are sources, not figures.
+    assert figures - _all_figures() - CITED_SOURCES == set()
 
 
 def test_every_figure_of_the_videos_script_is_in_a_committed_record(tmp_path: Path) -> None:
