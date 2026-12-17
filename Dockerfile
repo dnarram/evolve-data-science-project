@@ -4,8 +4,9 @@
 #   docker build -t siteforge .
 #   docker run --rm -p 8000:8000 siteforge        # then open http://localhost:8000
 #
-# The build runs the product's own steps on the 25 committed trials and stops at the first
-# that does not reproduce its committed record. No cohort data ever enters an image.
+# The build runs the product's own steps on the committed samples and stops at the first
+# that does not reproduce its committed record. No cohort data ever enters an image. It
+# serves version 3 (phase 335); version 2's steps still run, as a check that it reproduces.
 
 # ---- build: the tables, the model and the resolution, each checked -----------------------
 FROM python:3.12-slim AS build
@@ -21,11 +22,17 @@ RUN uv sync --locked --no-dev --no-editable
 
 COPY scripts ./scripts
 COPY data/sample ./data/sample
+COPY data/sample_v3 ./data/sample_v3
 COPY data/annotations ./data/annotations
+COPY data/curation ./data/curation
+COPY data/reference ./data/reference
 COPY data/manifests ./data/manifests
 COPY models/registry.json ./models/registry.json
+COPY models/v3/registry.json ./models/v3/registry.json
 COPY reports/model_selection.json reports/training.json reports/er_evaluation.json \
-     reports/clustering_selection.json ./reports/
+     reports/clustering_selection.json reports/version_3_selection.json \
+     reports/er_evaluation_v3.json ./reports/
+COPY reports/v3/cohort.json ./reports/v3/cohort.json
 COPY tests/fixtures/er_cases.json ./tests/fixtures/er_cases.json
 
 # 2. Bronze to Gold on the committed sample.
@@ -47,15 +54,27 @@ RUN uv run --no-sync python scripts/promote_model.py --promote \
 #    data/manifests/resolution_sample.json.
 RUN uv run --no-sync python scripts/build_experience_profile.py --source sample
 
-# 6. What will be served is what the manifests pin, with the registry's model.
+# 6. Version 2 would serve what its manifests pin, with its registry's model.
 RUN SITEFORGE_DATASET=sample SITEFORGE_DATA_DIR=data/sample_run \
+    uv run --no-sync siteforge serve --check
+
+# 7. Version 3's classifier, trained from the committed files as phase 320 registered it. If it
+#    is not registry version 3 (models/v3/registry.json), the build fails.
+RUN uv run --no-sync python scripts/register_version_3.py \
+        --save-model models/v3/pair_classifier.joblib
+
+# 8. Version 3's product on its committed sample, compared with data/manifests/v3/.
+RUN uv run --no-sync python scripts/build_experience_profile.py --version 3 --source sample
+
+# 9. What will be served: version 3, as its manifests pin it, with its registry's model.
+RUN SITEFORGE_VERSION=3 SITEFORGE_DATASET=sample SITEFORGE_DATA_DIR=data/sample_v3_run \
     uv run --no-sync siteforge serve --check
 
 # ---- run: the application, what it serves, the licence and the notice --------------------
 FROM python:3.12-slim
 
 LABEL org.opencontainers.image.title="SiteForge" \
-      org.opencontainers.image.description="Which Spanish hospital sites have demonstrable experience in similar clinical trials, and which trials prove it. This image serves a demonstration on a sample of 25 trials." \
+      org.opencontainers.image.description="Which Spanish hospital sites have recorded participation in similar clinical trials, and in which trials. This image serves version 3 on a demonstration sample of 25 trials of the registry, 24 of them in the product's cohort." \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.source="https://github.com/dnarram/evolve-data-science-project" \
       org.siteforge.data.attribution="Data: ClinicalTrials.gov, a database of the U.S. National Library of Medicine, used under its Terms and Conditions (https://clinicaltrials.gov/about-site/terms-conditions). A dated sample of 25 trials, restricted to requested fields; no value is changed. See /app/NOTICE."
@@ -64,17 +83,24 @@ RUN useradd --system --uid 10001 --no-create-home siteforge
 WORKDIR /app
 
 COPY --from=build /app/.venv ./.venv
-# Only the tables the application reads. The annotation and the labelled pairs stay behind.
-COPY --from=build /app/data/sample_run/silver/trials.parquet ./data/silver/
-COPY --from=build /app/data/sample_run/gold/site_names.parquet \
-                  /app/data/sample_run/gold/trial_conditions.parquet ./data/gold/
-COPY --from=build /app/data/sample_run/resolved ./data/resolved
+# Only the tables version 3 reads. The annotation and the labelled pairs stay behind.
+COPY --from=build /app/data/sample_v3_run/silver/trials.parquet ./data/silver/
+COPY --from=build /app/data/sample_v3_run/gold/site_names.parquet \
+                  /app/data/sample_v3_run/gold/trial_conditions.parquet ./data/gold/
+COPY --from=build /app/data/sample_v3_run/resolved ./data/resolved
 # Counts and fingerprints, of the sample and of the cohort: a mounted cohort is checked too.
 COPY --from=build /app/data/manifests ./manifests
 COPY --from=build /app/models/pair_classifier.joblib /app/models/registry.json ./models/
+COPY --from=build /app/models/v3/pair_classifier.joblib /app/models/v3/registry.json ./models/v3/
+# Version 3's lists, which mask the names of a pair: patterns, and persons' names by digest.
+COPY --from=build /app/data/curation/placeholder_patterns_v3.csv \
+                  /app/data/curation/placeholder_patterns_v3_draw.csv \
+                  /app/data/curation/person_names_v3.csv ./curation/
 COPY LICENSE NOTICE ./
 
 ENV PATH="/app/.venv/bin:$PATH" \
+    SITEFORGE_VERSION=3 \
+    SITEFORGE_CURATION_DIR=/app/curation \
     SITEFORGE_DATASET=sample \
     SITEFORGE_DATA_DIR=/app/data \
     SITEFORGE_MANIFESTS_DIR=/app/manifests \

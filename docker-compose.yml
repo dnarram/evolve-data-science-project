@@ -1,4 +1,4 @@
-# One service (ADR-019). By default it serves the image's own sample of 25 trials:
+# One service (ADR-019). By default it serves version 3 on the image's own sample:
 #
 #   docker compose up --build            # then open http://localhost:8000
 #
@@ -13,6 +13,7 @@ services:
     ports:
       - "127.0.0.1:8000:8000"
     environment:
+      SITEFORGE_VERSION: ${SITEFORGE_VERSION:-3}
       SITEFORGE_DATASET: ${SITEFORGE_DATASET:-sample}
       SITEFORGE_DATA_DIR: ${SITEFORGE_DATA_DIR:-/app/data}
     read_only: true

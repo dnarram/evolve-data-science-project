@@ -16,7 +16,7 @@ DOCKERFILE = (ROOT / "Dockerfile").read_text(encoding="utf-8")
 # The last stage: what the image is, as opposed to what its build used.
 BUILD, RUN = DOCKERFILE.split("\nFROM python:3.12-slim\n")
 # Local data that never enters an image: extracts and the cohort's tables.
-COHORT = ("data/bronze", "data/silver", "data/gold", "data/resolved", "data/drift")
+COHORT = ("data/bronze", "data/silver", "data/gold", "data/resolved", "data/drift", "data/v3")
 SOURCES = sorted((ROOT / "src" / "siteforge").rglob("*.py"))
 
 
@@ -58,8 +58,17 @@ def test_no_cohort_data_and_no_annotation_enters_the_image() -> None:
     for copy in _instructions(BUILD, "COPY"):
         if "--from=" not in copy:
             assert not any(path in copy for path in COHORT), copy
-    # The image itself takes what the build made from the sample, and nothing else.
-    made = ("/app/.venv", "/app/data/sample_run/", "/app/data/manifests", "/app/models/")
+    # The image itself takes what the build made from the sample, and nothing else; and
+    # version 3's committed lists that mask a pair's names: patterns, and persons by digest.
+    made = (
+        "/app/.venv",
+        "/app/data/sample_run/",
+        "/app/data/sample_v3_run/",
+        "/app/data/manifests",
+        "/app/models/",
+        "/app/data/curation/placeholder_patterns_v3",
+        "/app/data/curation/person_names_v3.csv",
+    )
     for copy in _instructions(RUN, "COPY"):
         if copy == "COPY LICENSE NOTICE ./":
             continue
@@ -67,7 +76,7 @@ def test_no_cohort_data_and_no_annotation_enters_the_image() -> None:
         for source in copy.split()[2:-1]:
             assert source.startswith(made), source
         assert "annotations" not in copy and "name_pairs" not in copy, copy
-    assert "SITEFORGE_DATASET=sample" in RUN
+    assert "SITEFORGE_DATASET=sample" in RUN and "SITEFORGE_VERSION=3" in RUN
 
 
 def test_the_image_carries_the_licence_and_the_attribution() -> None:
@@ -115,9 +124,10 @@ def test_the_cohort_mounts_only_its_tables_and_read_only() -> None:
     assert re.findall(r"^  (\w+):$", cohort, flags=re.MULTILINE) == ["siteforge"]
     # Never the annotation, never the Bronze extract: the three folders the store reads.
     sources = re.findall(r"source: (\S+)", cohort)
-    assert sources == ["./data/silver", "./data/gold", "./data/resolved"]
+    assert sources == ["./data/v3/silver", "./data/v3/gold", "./data/v3/resolved"]
     assert cohort.count("read_only: true") == cohort.count("create_host_path: false") == 3
     assert "SITEFORGE_DATASET: cohort" in cohort and "SITEFORGE_DATA_DIR: /cohort" in cohort
+    assert "SITEFORGE_VERSION: 3" in cohort
 
 
 def test_the_package_runs_as_a_module() -> None:

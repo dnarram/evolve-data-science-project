@@ -80,8 +80,8 @@ jobs:
       - name: It says what it serves, and runs unprivileged
         run: |
           curl --silent --fail http://127.0.0.1:8000/health | tee health.json
-          python3 -c "import json; health = json.load(open('health.json')); assert health['status'] == 'ok' and health['dataset'] == 'sample', health"
-          curl --silent --fail http://127.0.0.1:8000/ | grep --quiet "muestra de 25 ensayos"
+          python3 -c "import json; health = json.load(open('health.json')); assert health['status'] == 'ok' and health['dataset'] == 'sample' and health['model_version'] == 3, health"
+          curl --silent --fail http://127.0.0.1:8000/ | grep --quiet "muestra de 24 ensayos"
           [ "$(docker exec siteforge id -u)" != "0" ]
 
       # The first screen's links are what a visitor clicks first: each must answer.

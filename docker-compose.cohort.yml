@@ -3,30 +3,32 @@
 #
 #   docker compose -f docker-compose.yml -f docker-compose.cohort.yml up
 #
-# Only the three folders of tables the application reads are mounted, read-only; the
-# annotation and the Bronze extract stay on the host. A folder that does not exist is an
+# Only the three folders of version 3's tables the application reads are mounted, read-only;
+# the annotation and the Bronze extract stay on the host. Version 3's cohort is built first:
+# `uv run python scripts/build_experience_profile.py --version 3` (phase 335). A folder that does not exist is an
 # error, not an empty folder created on the host. The application checks every table
 # against the committed manifests and refuses to start on one that does not match.
 services:
   siteforge:
     environment:
+      SITEFORGE_VERSION: 3
       SITEFORGE_DATASET: cohort
       SITEFORGE_DATA_DIR: /cohort
     volumes:
       - type: bind
-        source: ./data/silver
+        source: ./data/v3/silver
         target: /cohort/silver
         read_only: true
         bind:
           create_host_path: false
       - type: bind
-        source: ./data/gold
+        source: ./data/v3/gold
         target: /cohort/gold
         read_only: true
         bind:
           create_host_path: false
       - type: bind
-        source: ./data/resolved
+        source: ./data/v3/resolved
         target: /cohort/resolved
         read_only: true
         bind:
