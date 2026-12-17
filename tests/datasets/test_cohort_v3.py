@@ -173,3 +173,22 @@ def test_the_product_trials_are_those_the_record_counts() -> None:
     trials = product_trials(RECORDS, REFERENCE, NAMES, set(), exclusions, PHRASES, CHECKS, marks)
     assert len(trials) == record["product_trials"]
     assert "NCT201" not in trials and "NCT399" not in trials
+
+
+@pytest.mark.data
+def test_each_product_trial_carries_the_terms_the_catalogue_counts() -> None:
+    import json
+    from pathlib import Path
+
+    from siteforge.datasets.cohort_v3 import load_product_trials, load_trial_terms
+    from siteforge.ingestion.bronze import read_jsonl
+
+    root = Path(__file__).resolve().parents[2]
+    records = read_jsonl(root / "data" / "v3" / "bronze" / "studies.jsonl")
+    terms = load_trial_terms(root, records)
+    assert set(terms) == set(load_product_trials(root, records))
+    assert all(terms.values())
+    recorded = json.loads((root / "reports" / "v3" / "cohort.json").read_text(encoding="utf-8"))
+    for screen in recorded["first_screen"]:
+        carrying = sum(screen["mesh_id"] in carried for carried in terms.values())
+        assert carrying >= screen["own_trials"]  # own terms, plus ancestors and assignments

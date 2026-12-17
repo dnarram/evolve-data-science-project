@@ -398,21 +398,11 @@ def render_cohort_record(record: Mapping[str, Any]) -> str:
     return "\n".join(lines)
 
 
-def load_product_trials(root: Path, records: Sequence[Mapping[str, Any]]) -> list[str]:
-    """Return the product's trials of version 3's extract, read from the repository's lists.
-
-    The same inputs as ``scripts/cohort_v3.py``; the count must equal the one its record
-    holds, ``reports/v3/cohort.json``.
-
-    Args:
-        root: The repository's root.
-        records: Version 3's extract, already checked against its manifest.
-
-    Returns:
-        Output of :func:`product_trials`.
+def _product_parts(root: Path, records: Sequence[Mapping[str, Any]]) -> _CohortParts:
+    """Return phase 305's parts of version 3's extract, read from the repository's lists.
 
     Raises:
-        ValueError: if a list is malformed, or the count differs from the record's.
+        ValueError: if a list is malformed, or the product's count differs from the record's.
     """
     curation = root / "data" / "curation"
     table = read_reference(root / "data" / "reference" / "mesh_2025_trees.csv")
@@ -433,11 +423,56 @@ def load_product_trials(root: Path, records: Sequence[Mapping[str, Any]]) -> lis
         and nct(r) not in excluded
     ]
     checks = validate(phrases, indexed, reference, extra)
-    trials = product_trials(records, reference, names, extra, exclusions, phrases, checks, marks)
+    parts = _cohort_parts(records, reference, names, extra, exclusions, phrases, checks, marks)
     recorded = json.loads((root / "reports" / "v3" / "cohort.json").read_text(encoding="utf-8"))
-    if len(trials) != recorded["product_trials"]:
+    if len(parts.product) != recorded["product_trials"]:
         raise ValueError(
-            f"{len(trials)} product trials, but the cohort's record holds "
+            f"{len(parts.product)} product trials, but the cohort's record holds "
             f"{recorded['product_trials']}"
         )
-    return trials
+    return parts
+
+
+def load_product_trials(root: Path, records: Sequence[Mapping[str, Any]]) -> list[str]:
+    """Return the product's trials of version 3's extract, read from the repository's lists.
+
+    The same inputs as ``scripts/cohort_v3.py``; the count must equal the one its record
+    holds, ``reports/v3/cohort.json``.
+
+    Args:
+        root: The repository's root.
+        records: Version 3's extract, already checked against its manifest.
+
+    Returns:
+        Output of :func:`product_trials`.
+
+    Raises:
+        ValueError: if a list is malformed, or the count differs from the record's.
+    """
+    return _product_parts(root, records).product
+
+
+def load_trial_terms(root: Path, records: Sequence[Mapping[str, Any]]) -> dict[str, frozenset[str]]:
+    """Return each product trial's indication terms, as version 3's catalogue carries them.
+
+    As phase 305's record counts the catalogue: an indexed trial carries its own MeSH terms
+    and the ancestors the registry gives them, as version 2's catalogue does; a trial the
+    condition-text table admits carries the descriptors the table assigns it.
+
+    Args:
+        root: The repository's root.
+        records: Version 3's extract, already checked against its manifest.
+
+    Returns:
+        Each product trial's identifier to its MeSH identifiers.
+
+    Raises:
+        ValueError: if a list is malformed, or the count differs from the record's.
+    """
+    parts = _product_parts(root, records)
+    terms = {
+        nct(record): frozenset(own_terms(record) + ancestor_terms(record))
+        for record in parts.kept_indexed
+    }
+    terms.update({trial: frozenset(assigned) for trial, assigned in parts.admitted.items()})
+    return terms
