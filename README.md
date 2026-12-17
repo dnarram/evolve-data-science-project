@@ -11,7 +11,7 @@ and shows the registry's trials behind every count.
 
 **MSc in Data Science & AI — Evolve Academy** · David Naranjo Ramírez
 
-![The search page: the Spanish sites with trials in one indication, each with the trials behind its count](docs/entregas/img/05_resultados.png)
+![The search page under version 3: the cautions, then the Spanish sites with recorded participation in one indication, each with its registry names, its municipalities and the trials behind its count](docs/entregas/img/05_resultados.png)
 
 Activating a site has a fixed cost (the contract, the ethics approval, the training, the
 initiation visit), and it is lost when the site recruits nobody. In a study of nearly 16,000

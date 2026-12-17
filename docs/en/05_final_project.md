@@ -28,7 +28,7 @@ This deliverable turns the design of [Deliverable 4](04_frontend_design_ux.md) i
 3. Open a site and check which registry names it gathers and in which municipalities they were registered.
 4. Download the list.
 
-![The results page: the sites of an indication, each with the trials behind its count](../entregas/img/05_resultados.png)
+![The results page under version 3: the cautions and the sites of an indication, with their registry names, their municipalities and their trials](../entregas/img/05_resultados.png)
 
 A JSON API gives the same answers to another program and scores whether two names are the same site.
 
@@ -69,7 +69,7 @@ The figures count pairs of names, not trials. The most frequent names, those of 
 - The mark ≈ lists other sites of the same province with a similar name, whose trials are not added.
 - The mark △ is no longer shown: on development data it flagged 38 sites and none mixed hospitals.
 
-![A site's detail: the registry names it gathers and its trials](../entregas/img/05_detalle_de_centro.png)
+![A site's detail: its municipalities and the registry names it gathers, with their trials](../entregas/img/05_detalle_de_centro.png)
 
 **What is checked automatically.**
 
