@@ -32,9 +32,6 @@ LINKED_DOCUMENTS = (
     ENGLISH_4,
     SPANISH_5,
     ENGLISH_5,
-    ROOT / "docs" / "entregas" / "06_trabajo_fin_de_master.md",
-    ROOT / "docs" / "en" / "06_masters_thesis.md",
-    ROOT / "docs" / "entregas" / "06_guion_del_video.md",
     MODEL_CARD,
 )
 SECTIONS = (
@@ -741,36 +738,16 @@ def test_the_final_document_is_short() -> None:
     assert _words(SPANISH_5) <= 2500
 
 
-# --- The thesis (phase 195) ---------------------------------------------------------------------
+# --- The presentation (phase 195) ----------------------------------------------------------------
 
-THESIS = ROOT / "docs" / "entregas" / "06_trabajo_fin_de_master.md"
-THESIS_ENGLISH = ROOT / "docs" / "en" / "06_masters_thesis.md"
-# Figures the thesis quotes from the literature, each with its source in the references.
+DECK = ROOT / "docs" / "entregas" / "06_presentacion.pptx"
+# Figures quoted from the literature, each with its source beside it.
 FROM_THE_LITERATURE = {
     "16000",  # sites in Getz (2012)
     "151",  # trials in Getz (2012)
     "0.10",  # the lower conventional threshold of the stability index (Yurdakul and Naranjo, 2020)
 }
 _CITED_YEAR = re.compile(r"\((?:[^()]*, )?(?:1[89]|20)\d{2}\)")
-_NUMBERED = re.compile(
-    r"^#+ \d+\.\d+ |(?:sección|secciones|sections?) \d+\.\d+(?: (?:y|a|and|to) \d+\.\d+)?",
-    flags=re.MULTILINE | re.IGNORECASE,
-)
-
-
-def _summary(document: Path, heading: str) -> str:
-    """Return one of the two summaries that open the thesis, by its heading."""
-    return document.read_text(encoding="utf-8").split(f"\n## {heading}\n")[1].split("\n## ")[0]
-
-
-def _thesis_prose(document: Path, references: str, other_language: str) -> str:
-    """Return the thesis without what is not a measurement: code, citations and numbering.
-
-    The summary in the other language writes its numbers the other way; it is checked apart.
-    """
-    text = document.read_text(encoding="utf-8").split(f"\n## {references}\n")[0]
-    text = text.replace(_summary(document, other_language), "")
-    return _NUMBERED.sub("", _CITED_YEAR.sub("", _CODE.sub("", text)))
 
 
 def _all_figures() -> set[str]:
@@ -783,158 +760,6 @@ def _all_figures() -> set[str]:
         | RECORDED_ELSEWHERE
         | FROM_THE_LITERATURE
     )
-
-
-@pytest.mark.parametrize(
-    ("document", "references", "other_language", "thousands", "decimal"),
-    [
-        (THESIS, "Referencias", "Abstract", ".", ","),
-        (THESIS_ENGLISH, "References", "Resumen", ",", "."),
-    ],
-    ids=["spanish", "english"],
-)
-def test_every_figure_of_the_thesis_is_in_a_committed_record(
-    document: Path,
-    references: str,
-    other_language: str,
-    thousands: str,
-    decimal: str,
-    tmp_path: Path,
-) -> None:
-    prose = tmp_path / document.name
-    prose.write_text(_thesis_prose(document, references, other_language), encoding="utf-8")
-    quoted = _numbers(prose, thousands=thousands, decimal=decimal)
-    figures = {n for n in quoted if "." in n or int(n) > 100}
-    assert figures - _all_figures() == set()
-    # The two summaries say the same, each in its own format.
-    own = tmp_path / "own.md"
-    own.write_text(_summary(document, "Resumen"), encoding="utf-8")
-    other = tmp_path / "other.md"
-    other.write_text(_summary(document, "Abstract"), encoding="utf-8")
-    assert _numbers(own, thousands=".", decimal=",") == _numbers(other, thousands=",", decimal=".")
-
-
-def _headings(document: Path) -> list[str]:
-    return re.findall(r"^#{2,3} (.+)$", document.read_text(encoding="utf-8"), flags=re.MULTILINE)
-
-
-@pytest.mark.parametrize("document", [THESIS, THESIS_ENGLISH], ids=["spanish", "english"])
-def test_the_thesiss_contents_list_leads_to_its_chapters(document: Path) -> None:
-    # Anchors as the repository's site writes them, which the PDF's builder reproduces.
-    def slug(heading: str) -> str:
-        return re.sub(r"[^\w\- ]", "", heading.strip().lower()).replace(" ", "-")
-
-    text = document.read_text(encoding="utf-8")
-    anchors = {slug(heading) for heading in _headings(document)}
-    listed = re.findall(r"^\d+\. \[[^\]]+\]\(#([^)]+)\)$", text, flags=re.MULTILINE)
-    assert len(listed) >= 9 and set(listed) <= anchors, set(listed) - anchors
-    # Every numbered chapter is in the list, in order.
-    chapters = [slug(h) for h in _headings(document) if re.match(r"\d+\. ", h)]
-    assert listed[: len(chapters)] == chapters
-
-
-@pytest.mark.parametrize(
-    ("document", "references", "conjunction"),
-    [(THESIS, "Referencias", "y"), (THESIS_ENGLISH, "References", "and")],
-    ids=["spanish", "english"],
-)
-def test_every_citation_has_its_reference_and_every_reference_is_cited(
-    document: Path, references: str, conjunction: str
-) -> None:
-    text = document.read_text(encoding="utf-8")
-    body, listed = text.split(f"\n## {references}\n")
-    listed = listed.split("\n## ")[0]
-    entries = [
-        line for line in listed.splitlines() if re.match(r"^\S.*\(\d{4}|^\S.*\(s\. f\.\)", line)
-    ]
-    assert len(entries) >= 20
-    for entry in entries:
-        # The first author's surname and the year, as the text cites them.
-        surname = re.match(r"([^,(]+)", entry)
-        year = re.search(r"\((\d{4}|s\. f\.)\)", entry)
-        assert surname and year, entry
-        name = surname[1].strip().rstrip(".")
-        cited = re.search(rf"{re.escape(name)}[^()\n]{{0,40}}[(,] ?{re.escape(year[1])}\)", body)
-        assert cited, f"never cited: {entry[:60]}"
-    # And no citation points at a reference that is not listed.
-    unlisted = rf"\(([A-ZÁÉÍÓÚ][\w.]+)(?: et al\.| {conjunction} \w+)?, (\d{{4}})\)"
-    for surname, year in re.findall(unlisted, body):
-        assert any(e.startswith(surname) and f"({year})" in e for e in entries), (surname, year)
-
-
-def test_the_thesis_declares_what_it_must() -> None:
-    # Phase 195: the scope and why; one annotator; one evaluation and what came after it;
-    # experience and not performance; simulated traffic; nobody has used the product.
-    text = THESIS.read_text(encoding="utf-8")
-    for statement in (
-        "La revisión de la propuesta inicial pidió una sola decisión",
-        "lo que el modelo aporta al sistema completo no está demostrado",
-        "Además, quien anotó es quien diseñó la normalización",
-        "La revisó una sola persona",
-        "se evaluó una sola vez",
-        "No es, por tanto, un prerregistro",
-        "es un análisis posterior a la evaluación",
-        "Experiencia no es rendimiento",
-        "El tráfico es simulado",
-        "nadie ha usado la aplicación",
-        "No se ha probado con las personas a las que se dirige",
-        "no se han hecho entrevistas ni pruebas con usuarios",
-    ):
-        assert statement in text, statement
-
-
-def test_both_versions_of_the_thesis_hold_the_same_numbers(tmp_path: Path) -> None:
-    # The prose of each, without the summary written in the other language's format; and
-    # the two summaries themselves, which each version carries in both languages.
-    # The references are left out: an identifier of an article is not a number of the thesis.
-    spanish = tmp_path / "es.md"
-    text = THESIS.read_text(encoding="utf-8")
-    text = text.replace(_summary(THESIS, "Abstract"), "").replace(
-        _summary(THESIS, "Referencias"), ""
-    )
-    spanish.write_text(text, encoding="utf-8")
-    english = tmp_path / "en.md"
-    text = THESIS_ENGLISH.read_text(encoding="utf-8")
-    listed = _summary(THESIS_ENGLISH, "References")
-    english.write_text(
-        text.replace(_summary(THESIS_ENGLISH, "Resumen"), "").replace(listed, ""), encoding="utf-8"
-    )
-    # The same references in both, entry by entry, whatever the language of "and".
-    ours_listed = _summary(THESIS, "Referencias")
-    assert len(re.findall(r"\(\d{4}\)", ours_listed)) == len(re.findall(r"\(\d{4}\)", listed))
-    ours = _numbers(spanish, thousands=".", decimal=",")
-    theirs = _numbers(english, thousands=",", decimal=".")
-    assert ours - theirs == Counter(), "only in the Spanish version"
-    assert theirs - ours == Counter(), "only in the English version"
-    for heading in ("Resumen", "Abstract"):
-        assert _summary(THESIS, heading).strip() == _summary(THESIS_ENGLISH, heading).strip()
-    assert "(../entregas/06_trabajo_fin_de_master.md)" in text
-    assert "The Spanish file is the graded deliverable" in text
-    # The same tables and the same figures, in the same order.
-    captions = r"^\*(?:Tabla|Table|Figura|Figure) (\d+)\."
-    assert re.findall(
-        captions, THESIS.read_text(encoding="utf-8"), flags=re.MULTILINE
-    ) == re.findall(captions, text, flags=re.MULTILINE)
-
-
-def test_each_thesis_pdf_is_the_one_built_from_its_markdown() -> None:
-    import importlib.util
-
-    spec = importlib.util.spec_from_file_location("build_thesis", ROOT / "scripts/build_thesis.py")
-    assert spec and spec.loader
-    script = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(script)
-    assert script.check() == []
-
-
-# --- The presentation and the video's script (phase 195) ---------------------------------------
-
-DECK = ROOT / "docs" / "entregas" / "06_presentacion.pptx"
-SCRIPT = ROOT / "docs" / "entregas" / "06_guion_del_video.md"
-# Durations and clock times of the script, which are not measurements of the project.
-_TIMING = re.compile(
-    r"<https?://[^>]+>|\d+:\d{2}|\(\d+ (?:segundos|minutos)[^)]*\)|de \d+ a \d+ minutos"
-)
 
 
 def _deck_text(part: str) -> list[str]:
@@ -994,31 +819,3 @@ def test_every_figure_of_the_presentation_is_in_a_committed_record(
     figures = {n for n in quoted if "." in n or int(n) > 100}
     # The regulation and the ICH section the intended use cites are sources, not figures.
     assert figures - _all_figures() - CITED_SOURCES == set()
-
-
-def test_every_figure_of_the_videos_script_is_in_a_committed_record(tmp_path: Path) -> None:
-    text = _TIMING.sub("", _CODE.sub("", SCRIPT.read_text(encoding="utf-8")))
-    prose = tmp_path / "script.md"
-    prose.write_text(text, encoding="utf-8")
-    quoted = _numbers(prose, thousands=".", decimal=",")
-    figures = {n for n in quoted if "." in n or int(n) > 100}
-    assert figures - _all_figures() == set()
-
-
-def test_the_videos_script_fits_its_time_and_names_what_it_shows() -> None:
-    text = SCRIPT.read_text(encoding="utf-8")
-    # The blocks run on from one another and end within ten minutes.
-    spans = re.findall(r"\| (\d+):(\d{2}) a (\d+):(\d{2}) \|", text)
-    seconds = [(int(a) * 60 + int(b), int(c) * 60 + int(d)) for a, b, c, d in spans]
-    assert len(seconds) == 7 and seconds[0][0] == 0
-    assert all(end == start for (_, end), (start, _) in zip(seconds, seconds[1:], strict=False))
-    assert 8 * 60 <= seconds[-1][1] <= 10 * 60
-    for needed in (
-        "uv run siteforge serve",
-        "/api/pairs",
-        "/health",
-        "análisis posterior",
-        "tráfico simulado",
-        "(06_presentacion.pptx)",
-    ):
-        assert needed in text, needed

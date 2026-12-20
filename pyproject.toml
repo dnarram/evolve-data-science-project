@@ -89,7 +89,6 @@ testpaths = ["tests"]
 dev = [
     "hatchling==1.33.0",
     "ipykernel==7.4.0",
-    "markdown==3.11.4",
     "mypy==2.4.1",
     "nbmake==1.5.5",
     "openpyxl==3.1.5",
