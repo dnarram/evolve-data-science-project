@@ -28,7 +28,7 @@ Esta entrega convierte el diseño de la [Entrega 4](04_diseno_frontal_ux.md) en 
 3. Abrir un centro y comprobar qué nombres del registro reúne y en qué municipios se registraron.
 4. Descargar la lista.
 
-![La página de resultados: los centros de una indicación, cada uno con los ensayos que hay detrás de su cifra](img/05_resultados.png)
+![La página de resultados con la versión 3: los avisos y los centros de una indicación, con sus nombres del registro, sus municipios y sus ensayos](img/05_resultados.png)
 
 Una API JSON da las mismas respuestas a otro programa y puntúa si dos nombres son el mismo centro.
 
@@ -69,7 +69,7 @@ Las cifras cuentan pares de nombres, no ensayos. Los nombres más frecuentes, lo
 - La marca ≈ lista otros centros de la misma provincia con nombre parecido, cuyos ensayos no se suman.
 - La marca △ ya no se muestra: en los datos de desarrollo señaló 38 centros y ninguno mezclaba hospitales.
 
-![El detalle de un centro: los nombres del registro que reúne y sus ensayos](img/05_detalle_de_centro.png)
+![El detalle de un centro: sus municipios y los nombres del registro que reúne, con sus ensayos](img/05_detalle_de_centro.png)
 
 **Qué se comprueba automáticamente.**
 
