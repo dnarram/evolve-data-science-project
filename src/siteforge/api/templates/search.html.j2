@@ -2,7 +2,7 @@
    count; then the sites with the trials they figure in. The table has no rank column
    (ADR-013), and each row says what it is made of (the domain review of 2026-12-17). #}
 {% extends "base.html.j2" %}
-{% from "_words.txt.j2" import phase_name, phase_filter, purpose_name, period, withheld_name, places, similar %}
+{% from "_words.txt.j2" import phase_name, phase_filter, purpose_name, period, withheld_name, places, similar, counted %}
 {% from "_macros.html.j2" import term, mark %}
 {% set query = result.query %}
 {% set purposes = result.get("purposes", []) %}
@@ -21,7 +21,7 @@
 <input id="indicacion" name="indicacion" type="text" list="indicaciones" value="{{ query.mesh_term }}" autocomplete="off" required aria-describedby="indicacion-ayuda{% if result.state == "unknown_term" %} indicacion-error{% endif %}"{% if result.state == "unknown_term" %} aria-invalid="true"{% endif %}>
 <datalist id="indicaciones">
 {% for entry in catalogue %}
-<option value="{{ entry.mesh_term }}" lang="en">{{ entry.trials | thousands }} ensayos</option>
+<option value="{{ entry.mesh_term }}" lang="en">{{ counted(entry.trials, "ensayo", "ensayos") }}</option>
 {% endfor %}
 </datalist>
 <p class="hint" id="indicacion-ayuda">Empiece a escribir y elija un término de la lista. Son los términos MeSH del registro.</p>
@@ -83,7 +83,7 @@ Pruebe con una sola palabra en inglés, como «lung» o «breast».
 {% if query.phase and result.sites_without_phase %}
 <h2 id="sin-resultados">Ningún centro con ensayos de {{ phase_name(query.phase) | lower }} en {{ term(query.mesh_term) }}</h2>
 {% set url = links.search(query.mesh_term, none, purposes) %}
-<p>Sin el filtro de fase hay {{ result.sites_without_phase | thousands }} centros.{% if url %} <a href="{{ url }}">Ver todas las fases</a>{% endif %}</p>
+<p>Sin el filtro de fase hay {{ counted(result.sites_without_phase, "centro", "centros") }}.{% if url %} <a href="{{ url }}">Ver todas las fases</a>{% endif %}</p>
 {% else %}
 {# The term is in the registry, but no site of its trials can be named or counted. #}
 <h2 id="sin-resultados">Ningún centro identificable en {{ term(query.mesh_term) }}{% if query.phase %}, {{ phase_name(query.phase) | lower }}{% endif %}</h2>
@@ -96,12 +96,13 @@ Pruebe con una sola palabra en inglés, como «lung» o «breast».
 </section>
 {% elif result.state == "results" %}
 <section aria-labelledby="resultados">
-<h2 id="resultados">{{ result.sites | thousands }} centros con participación registrada en {{ term(query.mesh_term) }}{% if query.phase %}, {{ phase_name(query.phase) | lower }}{% endif %}</h2>
+<h2 id="resultados">{{ counted(result.sites, "centro", "centros") }} con participación registrada en {{ term(query.mesh_term) }}{% if query.phase %}, {{ phase_name(query.phase) | lower }}{% endif %}</h2>
 <p class="summary">
+{% set figure = "Figura" if result.sites == 1 else "Figuran" %}
 {% if result.trials < result.indication_trials %}
-Figuran en {{ result.trials | thousands }} de los {{ result.indication_trials | thousands }} ensayos analizados en esta indicación{% if query.phase %} y fase{% endif %}; los demás no tienen ningún centro con nombre identificable{% if outside is not none %}, quedan fuera del recuento por su propósito{% endif %} o se retiraron antes de incluir al primer participante.
+{{ figure }} en {{ result.trials | thousands }} de los {{ result.indication_trials | thousands }} ensayos analizados en esta indicación{% if query.phase %} y fase{% endif %}; los demás no tienen ningún centro con nombre identificable{% if outside is not none %}, quedan fuera del recuento por su propósito{% endif %} o se retiraron antes de incluir al primer participante.
 {% else %}
-Figuran en los {{ result.trials | thousands }} ensayos analizados en esta indicación{% if query.phase %} y fase{% endif %}.
+{{ figure }} en {% if result.trials == 1 %}el único ensayo analizado{% else %}los {{ result.trials | thousands }} ensayos analizados{% endif %} en esta indicación{% if query.phase %} y fase{% endif %}.
 {% endif %}
 Cada centro es un grupo de nombres del registro. Ordenados por número de ensayos. No es una clasificación de centros: el orden no mide calidad ni capacidad de reclutamiento. Una fila que reúne varios hospitales sube en el orden.
 {% if result.rows | length < result.sites %}Se muestran los {{ result.rows | length }} primeros. {% endif %}

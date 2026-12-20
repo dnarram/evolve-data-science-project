@@ -2,7 +2,7 @@
    gathers), the sites with a similar name left apart, and its trials, so that a reader who
    knows the hospitals can judge it (the domain review of 2026-12-17). #}
 {% extends "base.html.j2" %}
-{% from "_words.txt.j2" import phase_name, status_name, purpose_name, counts, period, withheld_name, similar %}
+{% from "_words.txt.j2" import phase_name, status_name, purpose_name, counts, period, withheld_name, similar, counted %}
 {% from "_macros.html.j2" import term, searched, mark %}
 {% set search = detail.search %}
 {% set purposes = detail.get("purposes", []) %}
@@ -14,9 +14,9 @@
 <h1>{{ detail.name }}</h1>
 <p class="summary">
 {% if search %}
-{% if detail.lower_bounds %}Al menos {% endif %}{{ search.n_trials | thousands }} ensayos en {{ searched(search) }}. Sumando todas las indicaciones de los ensayos analizados, {{ detail.n_trials | thousands }} ensayos, {{ period(detail.first_year, detail.last_year) }}.
+{% if detail.lower_bounds %}Al menos {% endif %}{{ counted(search.n_trials, "ensayo", "ensayos") }} en {{ searched(search) }}. Sumando todas las indicaciones de los ensayos analizados, {{ counted(detail.n_trials, "ensayo", "ensayos") }}, {{ period(detail.first_year, detail.last_year) }}.
 {% else %}
-{% if detail.lower_bounds %}Al menos {% endif %}{{ detail.n_trials | thousands }} ensayos entre los analizados, {{ period(detail.first_year, detail.last_year) }}.
+{% if detail.lower_bounds %}Al menos {% endif %}{{ counted(detail.n_trials, "ensayo", "ensayos") }} entre los analizados, {{ period(detail.first_year, detail.last_year) }}.
 {% endif %}
 Este centro es un grupo de nombres del registro que el modelo ha unido: revise sus nombres y sus municipios antes de usar una cifra.
 {% if detail.placeholder %}<span class="flag">{{ mark("†") }} Nombre genérico: no identifica un hospital</span>{% endif %}
@@ -100,7 +100,7 @@ Este centro es un grupo de nombres del registro que el modelo ha unido: revise s
 </section>
 {% endif %}
 <section aria-labelledby="ensayos">
-<h2 id="ensayos">{% if search %}{{ search.n_trials | thousands }} ensayos en {{ searched(search) }}{% else %}Ensayos{% endif %}</h2>
+<h2 id="ensayos">{% if search %}{{ counted(search.n_trials, "ensayo", "ensayos") }} en {{ searched(search) }}{% else %}Ensayos{% endif %}</h2>
 {% if search and version_3 %}<p>Son los que cuenta la fila de la tabla y los que quedan fuera del recuento por su propósito, del inicio más reciente al más antiguo.</p>
 {% elif search %}<p>Son los que cuenta la fila de la tabla, del inicio más reciente al más antiguo.</p>
 {% elif version_3 %}<p>Todos los ensayos en que figura el centro, también los que no cuentan por su propósito, del inicio más reciente al más antiguo.</p>{% endif %}

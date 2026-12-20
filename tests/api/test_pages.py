@@ -277,6 +277,53 @@ def test_the_summary_says_how_many_trials_have_a_site() -> None:
     assert "<title>Breast Neoplasms, fase 3: SiteForge</title>" in html
 
 
+def test_one_trial_and_one_site_are_said_in_the_singular() -> None:
+    # One trial carries the term, and two sites figure in it.
+    lung = _Page(_search("Lung Neoplasms")).text
+    assert "2 centros con participación registrada en Lung Neoplasms" in lung
+    assert "Figuran en el único ensayo analizado en esta indicación." in lung
+    # One site figures in the one trial with no phase.
+    one = _Page(_search("Breast Neoplasms", "NA")).text
+    assert "1 centro con participación registrada en Breast Neoplasms" in one
+    assert "Figura en el único ensayo analizado en esta indicación y fase." in one
+    # The detail of a site with one trial in the search.
+    site = _Page(_site(NORTE, "c1", "Lung Neoplasms")).text
+    assert "1 ensayo en Lung Neoplasms. Sumando todas las indicaciones" in site
+    assert site.count("1 ensayo en Lung Neoplasms") == 2  # the summary and the table's heading
+    alone = _Page(_site("instituto-oncologico-norte", "c1")).text
+    assert "1 ensayo entre los analizados" in alone
+    for text in (lung, one, site, alone):
+        assert not re.search(r"\b1 (ensayos|centros)\b", text)
+    # The count with its noun, as every page writes it.
+    words = pages.environment().get_template("_words.txt.j2").module
+    assert str(words.counted(1, "centro", "centros")) == "1 centro"
+    assert str(words.counted(1234, "ensayo", "ensayos")) == "1.234 ensayos"
+
+
+def test_the_reading_guide_uses_the_regulations_words() -> None:
+    text = _Page(_search_v3("Breast Neoplasms")).text
+    # Who assesses suitability, and with what (Regulation (EU) No 536/2014, annex I).
+    assert "eso lo valora cada Estado miembro implicado con la documentación del promotor" in text
+    assert (
+        "que incluye el currículum de cada investigador y una declaración sobre la idoneidad de"
+        " cada centro emitida por su dirección u otra persona responsable" in text
+    )
+    # What the other two public registries hold, and what they do not.
+    assert (
+        "ensayos clínicos con medicamentos autorizados por la AEMPS desde 2013, aunque por"
+        " defecto no publica los de fase 1 sin población pediátrica" in text
+    )
+    assert (
+        "el portal público de CTIS da los centros de los ensayos autorizados o transferidos al"
+        " amparo del Reglamento (UE) n.º 536/2014, no los de los ensayos que terminaron antes"
+        " bajo la Directiva 2001/20/CE" in text
+    )
+    assert "Los datos son los estudios de intervención de oncología" in text
+    # One vocabulary: sites are «centros», and a phase is written as the filter writes it.
+    assert "lugares" not in text and "intervencionales" not in text
+    assert not re.search(r"\bfase (I|II|III|IV)\b", text, flags=re.IGNORECASE)
+
+
 def test_the_caution_on_withdrawn_trials_gives_the_manifests_number() -> None:
     data = tables()
     one = pages.render_search(
