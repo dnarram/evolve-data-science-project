@@ -17,3 +17,8 @@ services:
       SITEFORGE_DATASET: ${SITEFORGE_DATASET:-sample}
       SITEFORGE_DATA_DIR: ${SITEFORGE_DATA_DIR:-/app/data}
     read_only: true
+    # The service needs no privilege: it gains none, and holds no capability.
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL

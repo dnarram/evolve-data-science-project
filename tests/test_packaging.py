@@ -126,6 +126,9 @@ def test_compose_runs_the_one_service_on_the_sample_by_default() -> None:
     assert "SITEFORGE_DATASET: ${SITEFORGE_DATASET:-sample}" in compose
     assert "read_only: true" in compose and "volumes:" not in compose  # nothing from the host
     assert '"127.0.0.1:8000:8000"' in compose  # not published beyond the machine
+    # It gains no privilege and holds no capability.
+    assert "security_opt:\n      - no-new-privileges:true\n" in compose
+    assert "cap_drop:\n      - ALL\n" in compose
 
 
 def test_the_cohort_mounts_only_its_tables_and_read_only() -> None:
@@ -302,6 +305,21 @@ def test_publication_runs_only_on_a_tag_the_author_creates() -> None:
     assert "needs: [check, pypi]" in jobs["image"]  # never an image without its package
     # The wheel's smoke test reaches the application and its templates, not only the command.
     assert "from siteforge.api.app import create_app" in jobs["check"]
+
+
+@pytest.mark.parametrize("name", ["ci.yml", "publish.yml"])
+def test_every_action_is_pinned_by_commit_and_uv_by_the_images_version(name: str) -> None:
+    workflow = (ROOT / ".github" / "workflows" / name).read_text(encoding="utf-8")
+    used = re.findall(r"uses: (\S+)@(\S+)(.*)", workflow)
+    assert used
+    for action, reference, comment in used:
+        # A tag can be moved; a commit cannot. The tag stays beside it, for a reader.
+        assert re.fullmatch(r"[0-9a-f]{40}", reference), action
+        assert re.fullmatch(r"\s+# v\d+(\.\d+)*", comment), action
+    # The workflows install the uv the image is built with, not whichever is latest.
+    (pinned,) = re.findall(r"ghcr\.io/astral-sh/uv:(\S+)", DOCKERFILE)
+    installs = workflow.count("astral-sh/setup-uv@")
+    assert installs >= 1 and workflow.count(f'version: "{pinned}"') == installs
 
 
 def test_publication_stores_no_secret() -> None:

@@ -2,7 +2,7 @@
 # SiteForge: one service in one image, self-sufficient with the committed sample (ADR-019).
 #
 #   docker build -t siteforge .
-#   docker run --rm -p 8000:8000 siteforge        # then open http://localhost:8000
+#   docker run --rm -p 127.0.0.1:8000:8000 siteforge   # then open http://localhost:8000
 #
 # The build runs the product's own steps on the committed samples and stops at the first
 # that does not reproduce its committed record. No cohort data ever enters an image. It
