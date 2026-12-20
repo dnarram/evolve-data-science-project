@@ -174,6 +174,26 @@ def test_the_script_scores_the_example_input(store: str, tmp_path: Path) -> None
     assert set(written["same_site"]) <= {"True", "False", ""}
 
 
+def test_the_script_writes_no_cell_a_spreadsheet_would_run(store: str, tmp_path: Path) -> None:
+    source, out = tmp_path / "pairs.csv", tmp_path / "predictions.csv"
+    source.write_text(
+        'name_a,name_b\n"=HYPERLINK(""http://x"",""a"")",Hospital del Mar\n'
+        "@SUM(1+1),+cmd\nHospital del Mar,Hospital Clinic\n",
+        encoding="utf-8",
+    )
+    result = _run(store, source, out)
+    assert result.returncode == 0, result.stderr
+    written: Any = pd.read_csv(out, dtype="string", keep_default_na=False)
+    assert list(written["name_a"]) == [
+        '\'=HYPERLINK("http://x","a")',
+        "'@SUM(1+1)",
+        "Hospital del Mar",
+    ]
+    assert list(written["name_b"]) == ["Hospital del Mar", "'+cmd", "Hospital Clinic"]
+    cells = written[["name_a", "name_b", "name_a_normalized", "name_b_normalized"]]
+    assert not any(str(cell).startswith(("=", "+", "-", "@")) for cell in cells.to_numpy().ravel())
+
+
 @pytest.mark.parametrize(
     ("content", "message"),
     [
