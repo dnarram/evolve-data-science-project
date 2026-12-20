@@ -6,10 +6,10 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import TYPE_CHECKING, Final
 
+from siteforge import __version__
+
 if TYPE_CHECKING:
     from siteforge.config import Settings
-
-from siteforge import __version__
 
 DESCRIPTION = (
     "SiteForge identifies and profiles clinical trial sites from the ClinicalTrials.gov registry. "
