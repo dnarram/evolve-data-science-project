@@ -40,6 +40,9 @@ def main() -> None:
     parser.add_argument("--tail-size", type=int, default=TAIL_SIZE)
     parser.add_argument("--seed", type=int, default=settings.random_seed)
     args = parser.parse_args()
+    for path in (args.bronze, args.manifest):
+        if not path.exists():
+            sys.exit(f"Blocked: {path} not found; extract the cohort first (README)")
 
     records = load_bronze(args.bronze)
     manifest = json.loads(args.manifest.read_text(encoding="utf-8"))

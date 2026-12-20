@@ -50,6 +50,7 @@ TEMPLATE = ANNOTATIONS / "test_v3_template.csv"
 ANNOTATED = ANNOTATIONS / "test_v3_annotated.csv"
 SEEN = ANNOTATIONS / "test_v3_seen.csv"
 RECORD = ROOT / "reports" / "test_v3_draw.json"
+EXTRACT = ROOT / "data" / "v3" / "bronze" / "studies.jsonl"
 # ADR-006, amended 2026-12-16: the inputs whose digests the draw record pins.
 PINNED = (
     "data/v3/bronze/studies.jsonl",
@@ -105,7 +106,9 @@ def main() -> None:
         sys.exit("Refused: the sample is drawn once and never redrawn (ADR-006)")
     if not SEEN.exists():
         sys.exit(f"Blocked: {SEEN} not found; list the seen names first")
-    records = read_jsonl(ROOT / "data" / "v3" / "bronze" / "studies.jsonl")
+    if not EXTRACT.exists():
+        sys.exit(f"Blocked: {EXTRACT} not found; extract it first (phase 302)")
+    records = read_jsonl(EXTRACT)
     try:
         manifest = read_record(ROOT / "data" / "manifests" / "v3" / "bronze.json")
         verify_pinned(records, manifest)

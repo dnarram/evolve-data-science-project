@@ -38,6 +38,13 @@ WORK = ROOT / "data" / "reviews" / "human-03"
 TEMPLATE = ROOT / "data" / "annotations" / "test_v3_template.csv"
 PROPOSAL = ROOT / "data" / "annotations" / "test_v3_proposal.csv"
 RECORD = ROOT / "reports" / "test_v3_labels.json"
+# The annotators' files, which are not versioned.
+LOCAL = (
+    WORK / "annotator_a" / "labels.csv",
+    WORK / "annotator_b" / "labels.csv",
+    WORK / "adjudication.csv",
+    WORK / "slugs.csv",
+)
 
 
 def _read(path: Path) -> pd.DataFrame:
@@ -52,14 +59,19 @@ def main() -> None:
     args = parser.parse_args()
     if args.record and (PROPOSAL.exists() or RECORD.exists()):
         sys.exit("Refused: the proposal is written once (ADR-006)")
+    for path in LOCAL:
+        if not path.exists():
+            sys.exit(
+                f"Blocked: {path} not found; the annotators' files are kept outside the "
+                "repository, and without them the proposal cannot be assembled again"
+            )
     template = _read(TEMPLATE)
-    first = _read(WORK / "annotator_a" / "labels.csv")
-    second = _read(WORK / "annotator_b" / "labels.csv")
+    first, second, adjudication, renamed = (_read(path) for path in LOCAL)
     for label, table in (("A", first), ("B", second)):
         if list(table["name"]) != list(template["name"]):
             sys.exit(f"Refused: annotator {label}'s names differ from the template's")
-    adjudicated = _read(WORK / "adjudication.csv").set_index("name")
-    slugs = dict(_read(WORK / "slugs.csv")[["from_slug", "to_slug"]].itertuples(index=False))
+    adjudicated = adjudication.set_index("name")
+    slugs = dict(renamed[["from_slug", "to_slug"]].itertuples(index=False))
     development = set(
         _read(ROOT / "data" / "annotations" / "site_gold_standard.csv")["site_id"]
     ) - {"", *RESERVED}
