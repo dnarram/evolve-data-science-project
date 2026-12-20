@@ -4,7 +4,10 @@ import argparse
 import sys
 from collections.abc import Sequence
 from pathlib import Path
-from typing import Final
+from typing import TYPE_CHECKING, Final
+
+if TYPE_CHECKING:
+    from siteforge.config import Settings
 
 from siteforge import __version__
 
@@ -31,6 +34,19 @@ ANNOTATIONS: Final[Path] = Path("data/annotations")
 # The names the system is developed against (phase 30); the pipeline keeps those that sit on
 # a test-side site out of the pairs (ADR-006).
 FIXTURE: Final[Path] = Path("tests/fixtures/er_cases.json")
+# The ports a service can listen on.
+PORTS: Final[range] = range(1, 65536)
+
+
+def _port(text: str) -> int:
+    """Return a port given on the command line, or refuse one no service can listen on."""
+    try:
+        port = int(text)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"{text!r} is not a number") from None
+    if port not in PORTS:
+        raise argparse.ArgumentTypeError(f"{port} is not between {PORTS[0]} and {PORTS[-1]}")
+    return port
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -58,7 +74,7 @@ def build_parser() -> argparse.ArgumentParser:
         "serve", help="serve the pages and the API from the verified tables (ADR-019)"
     )
     serve.add_argument("--host", help="the address to listen on; default from SITEFORGE_HOST")
-    serve.add_argument("--port", type=int, help="the port; default from SITEFORGE_PORT")
+    serve.add_argument("--port", type=_port, help="the port; default from SITEFORGE_PORT")
     serve.add_argument(
         "--check",
         action="store_true",
@@ -67,20 +83,34 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _settings(refusal: str) -> "Settings | None":
+    """Return the settings, or say in one line which one is not valid and return ``None``.
+
+    A setting comes from the environment or from ``.env``, typed by whoever runs the
+    command: a value the product does not know, such as a data set, a port or a date, is
+    answered with its name and what is wrong, never with a traceback.
+    """
+    from pydantic import ValidationError
+
+    from siteforge.config import get_settings
+
+    try:
+        return get_settings()
+    except ValidationError as error:
+        wrong = "; ".join(f"{'.'.join(map(str, e['loc']))}: {e['msg']}" for e in error.errors())
+        print(f"{refusal}: a setting is not valid: {wrong}", file=sys.stderr)
+        return None
+
+
 def _serve(host: str | None, port: int | None, check: bool = False) -> int:
     import uvicorn
-    from pydantic import ValidationError
 
     from siteforge.api.app import create_app
     from siteforge.api.logs import configure_logging
     from siteforge.api.store import StoreError, load_store
-    from siteforge.config import get_settings
 
-    try:
-        settings = get_settings()
-    except ValidationError as error:  # a setting the service does not know, such as a data set
-        wrong = "; ".join(f"{'.'.join(map(str, e['loc']))}: {e['msg']}" for e in error.errors())
-        print(f"Refused to start: a setting is not valid: {wrong}", file=sys.stderr)
+    settings = _settings("Refused to start")
+    if settings is None:
         return 1
     try:
         store = load_store(
@@ -99,7 +129,7 @@ def _serve(host: str | None, port: int | None, check: bool = False) -> int:
     try:
         # What serving reads from the manifests at start, the check reads too.
         application = create_app(store)
-    except (KeyError, ValueError) as error:
+    except (KeyError, TypeError, ValueError) as error:
         print(f"Refused to start: the manifests lack what the pages need: {error}", file=sys.stderr)
         return 1
     identity = store.identity
@@ -121,7 +151,6 @@ def _serve(host: str | None, port: int | None, check: bool = False) -> int:
 
 
 def _pipeline(source: str, out: Path | None) -> int:
-    from siteforge.config import get_settings
     from siteforge.entity_resolution.annotation import read_development_names
     from siteforge.pipeline import run_pipeline
 
@@ -129,13 +158,16 @@ def _pipeline(source: str, out: Path | None) -> int:
     if not records.exists():
         print(f"{records} not found; run scripts/extract_bronze.py first")
         return 1
+    settings = _settings("Blocked")
+    if settings is None:
+        return 1
     destination = out or default_out
     manifest = run_pipeline(
         records,
         manifest_path,
         ANNOTATIONS,
         destination,
-        get_settings(),
+        settings,
         read_development_names(FIXTURE),
     )
     print(f"Wrote Silver and Gold tables and manifest.json to {destination}")

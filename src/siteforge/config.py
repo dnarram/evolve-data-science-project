@@ -31,7 +31,7 @@ class Settings(BaseSettings):
     manifests_dir: Path = Path("data/manifests")
     models_dir: Path = Path("models")
     host: str = "127.0.0.1"
-    port: int = 8000
+    port: Annotated[int, Field(ge=1, le=65535)] = 8000
     # Which version is served (ADR-017, amended; phase 335). Version 3 reads its manifests
     # under ``manifests_dir/v3`` and its model under ``models_dir/v3``, and masks names with
     # the lists under ``curation_dir``. The default stays version 2's; the image, Compose and
