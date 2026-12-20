@@ -17,10 +17,16 @@ ADR-006 and ADR-021 (point 5), as amended on 2026-12-15 and 2026-12-16:
   names, and version 3 without its campus rules.
 
 The test side decides nothing (ADR-017). The record holds figures and counts, never a name.
+
+:func:`evaluate` assembles one run from a repository's files: :func:`read_inputs` checks them
+before anything is computed, :func:`system_decisions` reads every system on the pairs, and
+:func:`evaluation_run` gives the figures. ``scripts/run_er_evaluation_v3.py`` only records
+the run, or compares it with the record.
 """
 
 import math
 from collections.abc import Callable, Collection, Mapping, Sequence
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Final
 
@@ -28,25 +34,62 @@ import numpy as np
 import pandas as pd
 
 from siteforge.datasets.io import table_fingerprint
+from siteforge.datasets.masked import is_masked
 from siteforge.datasets.masked_v3 import name_status_v3, patterns_v3, read_pattern_files
 from siteforge.datasets.pairs import PAIR_STRATA, pair_stratum
 from siteforge.datasets.province import read_shared_names
+from siteforge.entity_resolution.annotation import load_gold_standard, read_split
+from siteforge.entity_resolution.campus_aliases import load_campus_dictionary
+from siteforge.entity_resolution.campus_v3 import CampusRule, read_campus_rules
 from siteforge.entity_resolution.classifier import PairClassifier
+from siteforge.entity_resolution.classifier_v3 import FeatureModel, train_features
 from siteforge.entity_resolution.cluster import C2, Scorer, resolve, score_candidates
+from siteforge.entity_resolution.cluster_v3 import name_units
+from siteforge.entity_resolution.clustering_selection import champion_scorer
 from siteforge.entity_resolution.evaluate import evaluate_by_stratum, site_bootstrap
-from siteforge.ingestion.manifest import file_sha256
+from siteforge.entity_resolution.normalize import normalize_name
+from siteforge.entity_resolution.records import read_record
+from siteforge.entity_resolution.registry import BASELINE
+from siteforge.entity_resolution.similarity import FEATURE_NAMES, BaselineScorer
+from siteforge.entity_resolution.similarity_v3 import (
+    TokenRarity,
+    add_features_v3,
+    read_token_table,
+)
+from siteforge.ingestion.bronze import read_jsonl
+from siteforge.ingestion.manifest import file_sha256, verify_pinned
 from siteforge.ingestion.report import markdown_table
 from siteforge.test_sample import (
     MID_SIZE,
     SEED,
     TAIL_SIZE,
+    align_to_template,
+    annotation_problems,
     build_frame,
     draw,
     pool_reasons,
+    read_annotation,
     read_digests,
     read_names,
 )
-from siteforge.version_3 import version_2_records
+from siteforge.version_3 import (
+    NORMALIZATIONS,
+    RECIPE,
+    Cohort,
+    CohortView,
+    System,
+    cohort_view,
+    development_folds,
+    development_names,
+    development_pairs,
+    is_shared_name,
+    load_cohort,
+    read_corrections,
+    resolve_system,
+    shared_units,
+    version_2_records,
+)
+from siteforge.version_3 import SYSTEMS as CANDIDATES
 
 LABEL: Final[str] = "version 3's single evaluation, on new names"
 RESAMPLES: Final[int] = 1000
@@ -135,6 +178,53 @@ LABELS_MADE: Final[str] = (
     "they read differently and gave each new site one identifier; the author then reviewed "
     "every label (ADR-006, amended after the draw)."
 )
+# The label corrections ADR-006 allows after the evaluation; the file is absent until one is
+# made.
+CORRECTIONS: Final[str] = "data/annotations/label_corrections_v3.csv"
+# What a run needs on disk before it starts, in the order it is asked for. Git ignores the
+# models, version 2's Silver rows and version 3's extract.
+NEEDED: Final[tuple[str, ...]] = (
+    "data/annotations/test_v3_annotated.csv",
+    "models/v3/registry.json",
+    "models/v3/pair_classifier.joblib",
+    "models/pair_classifier.joblib",
+    "data/silver/facility_rows.parquet",
+    "data/v3/bronze/studies.jsonl",
+)
+# The inputs whose digests each run holds. The joblib files are not pinned: git ignores
+# them, and the registry snapshots' training fingerprints say which model they are.
+PINNED: Final[tuple[str, ...]] = (
+    "data/v3/bronze/studies.jsonl",
+    "data/annotations/test_v3_template.csv",
+    "data/annotations/test_v3_annotated.csv",
+    "data/annotations/site_gold_standard.csv",
+    "data/annotations/site_split.csv",
+    "data/annotations/campus_dictionary.csv",
+    "data/curation/campus_rules_v3.csv",
+    "data/curation/shared_names.csv",
+    "data/curation/placeholder_patterns_v3.csv",
+    "data/curation/placeholder_patterns_v3_draw.csv",
+    "data/curation/person_names_v3.csv",
+    "data/reference/token_document_frequency_v3.csv",
+    "data/manifests/resolution_bronze.json",
+    "reports/test_v3_draw.json",
+    "reports/test_v3_labels.json",
+    "reports/test_v3_review.json",
+    "reports/version_3_selection.json",
+    "models/v3/registry.json",
+    "models/registry.json",
+)
+# What the registry snapshots say of each version's classifier, as a run states it.
+REGISTERED: Final[tuple[str, ...]] = (
+    "version",
+    "training_fingerprint",
+    "threshold",
+    "strict_threshold",
+)
+
+
+class RefusedError(ValueError):
+    """A check before the evaluation failed: nothing is computed and nothing is written."""
 
 
 def labelled_test_names(annotated: pd.DataFrame) -> pd.DataFrame:
@@ -645,6 +735,391 @@ def evaluation_run(
         "reading": reading(on_all, found),
         "groups": group_figures(pairs, n_resamples, seed),
     }
+
+
+# --- The assembly: from the files of a repository to one run ----------------------------------
+
+
+def complete_annotation(copy: pd.DataFrame, template: pd.DataFrame) -> pd.DataFrame:
+    """Return the author's copy in the template's order, or refuse one that cannot be read.
+
+    Args:
+        copy: ``test_v3_annotated.csv``, every cell as text.
+        template: ``test_v3_template.csv``, every cell as text.
+
+    Returns:
+        The copy aligned to the template, its labels without surrounding spaces.
+
+    Raises:
+        RefusedError: if the copy has problems, its rows are not the template's, or a name
+            is not annotated.
+    """
+    problems = annotation_problems(copy, template)
+    if problems:
+        raise RefusedError(
+            f"the annotation has {len(problems)} problems; check it with review_test_labels.py"
+        )
+    aligned = align_to_template(copy, template)
+    if aligned is None:
+        raise RefusedError("the annotation's rows are not the template's")
+    aligned = aligned.assign(site_id=aligned["site_id"].str.strip())
+    if (aligned["site_id"] == "").any():
+        raise RefusedError(f"{int((aligned['site_id'] == '').sum())} names are not annotated")
+    return aligned
+
+
+def registered_system(
+    selection: Mapping[str, Any], snapshot: Mapping[str, Any]
+) -> tuple[System, dict[str, Any]]:
+    """Return the system phase 320 chose and its entry in version 3's registry.
+
+    Args:
+        selection: ``reports/version_3_selection.json``.
+        snapshot: ``models/v3/registry.json``.
+
+    Returns:
+        The chosen system, and registry version 3's entry.
+
+    Raises:
+        RefusedError: if the registry names another system than the record chose.
+    """
+    label = selection["chosen"]["system"]
+    if snapshot["version_3"]["system"] != label:
+        raise RefusedError("version 3's registry does not name the system phase 320 chose")
+    chosen = next(system for system in CANDIDATES if system.label == label)
+    entry = next(item for item in snapshot["versions"] if int(item["version"]) == 3)
+    return chosen, dict(entry)
+
+
+def version_2_site(clusters: Mapping[str, str]) -> Callable[[str], str | None]:
+    """Return version 2's site of a raw name: its placeholders, its normalization, its clusters.
+
+    Args:
+        clusters: Normalized name to site, as version 2's resolution gives them.
+
+    Returns:
+        The site of a raw name, ``None`` for a blank name, a placeholder or a name the
+        resolution does not hold.
+    """
+
+    def site_of(raw: str) -> str | None:
+        if not raw.strip() or is_masked(raw):
+            return None
+        key = normalize_name(raw)
+        return clusters.get(key) if key else None
+
+    return site_of
+
+
+def version_3_site(view: CohortView, sites: Sequence[str]) -> Callable[[str], str | None]:
+    """Return a version 3 system's site of a raw name, from its view's keys.
+
+    Args:
+        view: The cohort as the system's normalization reads it.
+        sites: The system's site of each of the view's records, in their order.
+
+    Returns:
+        The site of a raw name, ``None`` for a name the view does not hold.
+    """
+    position = {key: index for index, key in enumerate(view.units.records["key"])}
+
+    def site_of(raw: str) -> str | None:
+        key = view.units.raw_keys.get(raw)
+        return None if key is None or key not in position else sites[position[key]]
+
+    return site_of
+
+
+def _silent(line: str) -> None:
+    """Show no progress: the default of the functions that can report it."""
+
+
+@dataclass(frozen=True)
+class EvaluationInputs:
+    """What the evaluation reads, already checked, and what a run states of those checks.
+
+    Attributes:
+        annotated: The author's copy of the template, aligned to it, every name labelled.
+        development: The development names that enter pairs.
+        split: Version 2's split of the development sites.
+        cohort: Version 3's cohort.
+        chosen: The system phase 320 chose.
+        classifier_v2: Registry version 2's classifier.
+        classifier_v3: Registry version 3's classifier.
+        b3: Baseline B3, at the registry's strict threshold.
+        aliases: Version 2's campus dictionary.
+        rules: Version 3's campus rules.
+        rarity: Each normalization's token table.
+        shared: The names two sites share.
+        checks: The checks that passed before anything was computed, as a run states them.
+        registry: What the registry snapshots say of each version's classifier.
+        bias: Output of :func:`declared_bias`.
+    """
+
+    annotated: pd.DataFrame
+    development: pd.DataFrame
+    split: pd.DataFrame
+    cohort: Cohort
+    chosen: System
+    classifier_v2: PairClassifier
+    classifier_v3: PairClassifier
+    b3: BaselineScorer
+    aliases: Mapping[str, str]
+    rules: Sequence[CampusRule]
+    rarity: Mapping[str, TokenRarity]
+    shared: pd.DataFrame
+    checks: tuple[str, ...] = ()
+    registry: dict[str, dict[str, Any]] = field(default_factory=dict)
+    bias: dict[str, Any] = field(default_factory=dict)
+
+
+def read_inputs(root: Path, show: Callable[[str], None] = _silent) -> EvaluationInputs:
+    """Read what the evaluation needs from a repository, checking it before anything is computed.
+
+    The checks, in the order a run states them: every input the draw record pins has its
+    digest; the annotation is complete and valid against the template; phase 320's record
+    and version 3's registry name the same system, and the classifier on disk is registry
+    version 3; the draw, repeated, gives the template's names in their order; and version
+    2's own path reproduces its resolution of the extract of 2026-12-09.
+
+    Args:
+        root: The repository's root, with the files of :data:`NEEDED` in place.
+        show: Where progress lines go; they show no name.
+
+    Returns:
+        The inputs, with the checks that passed.
+
+    Raises:
+        RefusedError: on any mismatch.
+    """
+    reports, annotations = root / "reports", root / "data" / "annotations"
+    curation, models = root / "data" / "curation", root / "models"
+    checks = []
+
+    draw_record = read_record(reports / "test_v3_draw.json")
+    changed = draw_input_changes(draw_record, root)
+    if changed:
+        raise RefusedError("inputs pinned by the draw record changed: " + ", ".join(changed))
+    checks.append(
+        f"Every input the draw record pins has its digest ({len(draw_record['inputs'])})."
+    )
+
+    template = read_annotation(annotations / "test_v3_template.csv")
+    try:
+        copy = read_annotation(annotations / "test_v3_annotated.csv")
+    except ValueError as error:
+        raise RefusedError(str(error)) from error
+    annotated = complete_annotation(copy, template)
+    checks.append(f"The annotation is complete and valid against the template ({len(annotated)}).")
+
+    chosen, entry = registered_system(
+        read_record(reports / "version_3_selection.json"),
+        read_record(models / "v3" / "registry.json"),
+    )
+    model_v3 = models / "v3" / "pair_classifier.joblib"
+    classifier_v3 = PairClassifier.load(model_v3)
+    if classifier_v3.training_fingerprint != entry["training_fingerprint"]:
+        raise RefusedError(f"{model_v3} is not registry version 3")
+    checks.append("Phase 320's record and version 3's registry name the same system.")
+
+    records = read_jsonl(root / "data" / "v3" / "bronze" / "studies.jsonl")
+    verify_pinned(records, read_record(root / "data" / "manifests" / "v3" / "bronze.json"))
+    if redrawn_names(root, records) != list(template["name"]):
+        raise RefusedError("the draw, repeated, does not give the template's names")
+    checks.append("The draw, repeated, gives the template's names in their order.")
+    show("the draw repeated")
+
+    registry_v2 = read_record(models / "registry.json")
+    _, classifier_v2 = champion_scorer(registry_v2, models / "pair_classifier.joblib")
+    if not isinstance(classifier_v2, PairClassifier):
+        raise RefusedError("registry version 2's champion is not its trained classifier")
+    aliases = load_campus_dictionary(annotations / "campus_dictionary.csv")
+    manifest = read_record(root / "data" / "manifests" / "resolution_bronze.json")
+    rows = pd.read_parquet(root / "data" / "silver" / "facility_rows.parquet")
+    if version_2_path_changes(rows, classifier_v2, aliases, manifest):
+        raise RefusedError("version 2's own path does not reproduce its resolution of 2026-12-09")
+    checks.append(
+        "Version 2's own path reproduces `data/manifests/resolution_bronze.json` on the extract "
+        "of 2026-12-09: its site resolution and its links."
+    )
+    show("version 2's path checked on the extract of 2026-12-09")
+
+    shared = read_shared_names(curation / "shared_names.csv")
+    split = read_split(annotations / "site_split.csv")
+    development = development_names(
+        load_gold_standard(annotations / "site_gold_standard.csv"),
+        split,
+        read_corrections(root / CORRECTIONS),
+        is_shared_name(shared),
+    )
+    baseline = next(item for item in registry_v2["versions"] if item["role"] == BASELINE)
+    version_2 = next(item for item in registry_v2["versions"] if item["role"] != BASELINE)
+    return EvaluationInputs(
+        annotated=annotated,
+        development=development,
+        split=split,
+        cohort=load_cohort(root),
+        chosen=chosen,
+        classifier_v2=classifier_v2,
+        classifier_v3=classifier_v3,
+        b3=BaselineScorer(strict_threshold=baseline["strict_threshold"]),
+        aliases=aliases,
+        rules=read_campus_rules(curation / "campus_rules_v3.csv"),
+        rarity=read_token_table(root / "data" / "reference" / "token_document_frequency_v3.csv"),
+        shared=shared,
+        checks=tuple(checks),
+        registry={
+            "version_3": {key: entry[key] for key in REGISTERED},
+            "version_2": {key: version_2[key] for key in REGISTERED},
+        },
+        bias=declared_bias(draw_record),
+    )
+
+
+def system_decisions(
+    inputs: EvaluationInputs, show: Callable[[str], None] = _silent
+) -> tuple[pd.DataFrame, FeatureModel]:
+    """Return the new test's pairs with every system's decision on each.
+
+    Version 2 runs on every part of its own and key C2 is fed by baseline B3, both on
+    version 3's cohort; version 3 runs as chosen, and again without its campus rules;
+    version 2's recipe is trained on all development names; and classifiers v2 and v3 are
+    read pairwise, each in its own normalization.
+
+    Args:
+        inputs: Output of :func:`read_inputs`.
+        show: Where progress lines go; they show no name.
+
+    Returns:
+        Output of :func:`evaluation_pairs` with one boolean column per system of
+        :data:`SYSTEMS`; and the recipe's model, whose thresholds a run states.
+    """
+    cohort, chosen, rules = inputs.cohort, inputs.chosen, inputs.rules
+    sides = development_sides(inputs.development, inputs.split)
+    pairs = evaluation_pairs(labelled_test_names(inputs.annotated), inputs.development, sides)
+    show(f"{len(pairs):,} pairs, {int(pairs['same_site'].sum()):,} positive")
+
+    # Version 2 on every part of its own, and C2 fed by B3, on version 3's extract.
+    raw_all = [name if isinstance(name, str) else "" for name in cohort.rows["name"]]
+    records_2 = version_2_records(raw_all, list(cohort.rows["city"]))
+    scorers: dict[str, Scorer] = {VERSION_2: inputs.classifier_v2, B3_C2: inputs.b3}
+    clusters = {
+        system: resolve(
+            records_2, score_candidates(records_2, scorer), scorer, inputs.aliases, linkage=C2
+        ).clusters
+        for system, scorer in scorers.items()
+    }
+    for system, found in clusters.items():
+        pairs[system] = same_site(pairs, version_2_site(found))
+    show("version 2 and C2 fed by B3 resolved")
+
+    # Version 3, and the two analyses.
+    named = [str(name) for name in cohort.named["name"]]
+    views: dict[str, CohortView] = {}
+    for label in sorted({chosen.normalization_label, RECIPE.normalization_label}):
+        units = name_units(
+            named,
+            list(cohort.named["city"]),
+            cohort.placed,
+            NORMALIZATIONS[label],
+            shared_units(inputs.shared, label),
+        )
+        views[label] = cohort_view(units, inputs.rarity[label], rules)
+    model_3 = FeatureModel(
+        model=inputs.classifier_v3.model,
+        feature_names=tuple(inputs.classifier_v3.feature_names),
+        threshold=inputs.classifier_v3.threshold,
+        strict_threshold=inputs.classifier_v3.strict_threshold,
+    )
+    view_3 = views[chosen.normalization_label]
+    for system, dictionary in ((VERSION_3, "v3_rules"), (WITHOUT_RULES, "none")):
+        resolution = resolve_system(chosen, view_3, model_3, rules, dictionary)
+        pairs[system] = same_site(pairs, version_3_site(view_3, resolution.sites))
+    show("version 3 resolved, with and without its campus rules")
+
+    development = inputs.development
+    folds = development_folds(
+        dict(zip(development["site_id"], development["site_stratum"], strict=True))
+    )
+    label = RECIPE.normalization_label
+    training = add_features_v3(
+        development_pairs(development, folds, NORMALIZATIONS[label]),
+        "name_a_normalized",
+        "name_b_normalized",
+        inputs.rarity[label],
+    )
+    recipe = train_features(training, FEATURE_NAMES, SEED)
+    resolution = resolve_system(RECIPE, views[label], recipe, rules)
+    pairs[RECIPE_ALL] = same_site(pairs, version_3_site(views[label], resolution.sites))
+    show("version 2's recipe, trained on all development names, resolved")
+
+    pairs[CLASSIFIER_V2] = pairwise(pairs, inputs.classifier_v2, normalize_name)
+    pairs[CLASSIFIER_V3] = pairwise(
+        pairs, inputs.classifier_v3, NORMALIZATIONS[chosen.normalization_label]
+    )
+    show("classifiers v2 and v3 read pairwise")
+    return pairs, recipe
+
+
+def pinned_digests(root: Path) -> dict[str, str]:
+    """Return the SHA-256 of every input a run pins, and of the corrections if there are any.
+
+    Args:
+        root: The repository's root.
+
+    Returns:
+        Each path of :data:`PINNED` to its digest, and :data:`CORRECTIONS` to its digest or
+        to ``absent``.
+    """
+    digests = {path: file_sha256(root / path) for path in PINNED}
+    corrections = root / CORRECTIONS
+    digests[CORRECTIONS] = file_sha256(corrections) if corrections.exists() else "absent"
+    return digests
+
+
+def evaluate(
+    root: Path, rerun_reason: str | None = None, show: Callable[[str], None] = _silent
+) -> dict[str, Any]:
+    """Check the inputs, read every system on the new names, and return the run.
+
+    Args:
+        root: The repository's root, with the files of :data:`NEEDED` in place.
+        rerun_reason: Why the evaluation runs again, or ``None`` for the single run.
+        show: Where progress lines go; they show no name.
+
+    Returns:
+        Output of :func:`evaluation_run`, with what the run states of its inputs. It writes
+        nothing.
+
+    Raises:
+        RefusedError: if a check before the evaluation fails.
+    """
+    inputs = read_inputs(root, show)
+    pairs, recipe = system_decisions(inputs, show)
+    reports = root / "reports"
+    context = {
+        "rerun_reason": rerun_reason,
+        "labels": labels_made(
+            read_record(reports / "test_v3_labels.json"),
+            read_record(reports / "test_v3_review.json"),
+        ),
+        "names": name_counts(
+            inputs.annotated,
+            labelled_test_names(inputs.annotated),
+            inputs.development,
+            development_sides(inputs.development, inputs.split),
+        ),
+        "bias": inputs.bias,
+        "checks": list(inputs.checks),
+        "chosen": inputs.chosen.label,
+        "registry": inputs.registry,
+        "recipe": {"threshold": recipe.threshold, "strict_threshold": recipe.strict_threshold},
+        "inputs": pinned_digests(root),
+        "snapshot_id": inputs.cohort.snapshot_id,
+    }
+    run = evaluation_run(pairs, context)
+    show("figures and intervals computed")
+    return run
 
 
 def _figure(value: Any) -> str:

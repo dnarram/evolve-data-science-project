@@ -1,35 +1,60 @@
 """Tests for version 3's single evaluation (phase 330), on synthetic annotations only."""
 
 import hashlib
+import json
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 import pytest
 
+from siteforge import version_3 as v
 from siteforge.datasets.io import table_fingerprint
+from siteforge.datasets.province import Placed
+from siteforge.entity_resolution.campus_v3 import NameRow
+from siteforge.entity_resolution.classifier_v3 import (
+    FeatureModel,
+    as_pair_classifier,
+    train_features,
+)
 from siteforge.entity_resolution.cluster import C2, resolve, score_candidates
-from siteforge.entity_resolution.records import canonical
-from siteforge.entity_resolution.similarity import BaselineScorer
+from siteforge.entity_resolution.cluster_v3 import V1, name_units
+from siteforge.entity_resolution.records import canonical, differences, read_record
+from siteforge.entity_resolution.similarity import FEATURE_NAMES, BaselineScorer
+from siteforge.entity_resolution.similarity_v3 import (
+    TokenRarity,
+    add_features_v3,
+    document_frequencies,
+)
 from siteforge.ingestion.manifest import file_sha256
+from siteforge.test_sample import TEMPLATE_COLUMNS
 from siteforge.version_3 import version_2_records
 from siteforge.version_3_evaluation import (
     ALL,
+    ANALYSES,
+    CORRECTIONS,
     DIFFERENCE,
+    END_TO_END,
     GROUPS,
     HIGHER,
     KNOWN_TRAIN,
     KNOWN_V3,
     LOWER,
     MIXED,
+    NEEDED,
     NEW,
     NOT_DISTINGUISHED,
+    PINNED,
     SYSTEMS,
     VERSION_2,
     VERSION_3,
+    EvaluationInputs,
+    RefusedError,
+    complete_annotation,
     declared_bias,
     development_sides,
     draw_input_changes,
+    evaluate,
     evaluation_pairs,
     evaluation_run,
     labelled_test_names,
@@ -37,10 +62,16 @@ from siteforge.version_3_evaluation import (
     name_counts,
     name_group,
     pairwise,
+    pinned_digests,
+    read_inputs,
     reading,
+    registered_system,
     render_evaluation,
     same_site,
+    system_decisions,
     version_2_path_changes,
+    version_2_site,
+    version_3_site,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -274,3 +305,215 @@ def test_the_draw_repeated_gives_the_templates_names() -> None:
         return hashlib.sha256("\n".join(values).encode("utf-8")).hexdigest()
 
     assert digest(names) == digest(template)
+
+
+# --- the assembly: from the files to one run ----------------------------------------------------
+
+
+def _template() -> pd.DataFrame:
+    rows = [("Hospital Uno", "mid"), ("Hospital Uno Bis", "tail"), ("Sitio 7", "tail")]
+    frame = pd.DataFrame({column: [""] * len(rows) for column in TEMPLATE_COLUMNS})
+    return frame.assign(name=[name for name, _ in rows], stratum=[s for _, s in rows])
+
+
+def test_the_annotation_is_aligned_or_refused() -> None:
+    template = _template()
+    # Sorted another way, as a spreadsheet may leave it: harmless.
+    copy = template.assign(site_id=["uno", "uno", "MASKED"]).iloc[::-1].reset_index(drop=True)
+    aligned = complete_annotation(copy, template)
+    assert list(aligned["name"]) == list(template["name"])
+    assert list(aligned["site_id"]) == ["uno", "uno", "MASKED"]
+    with pytest.raises(RefusedError, match="1 names are not annotated"):
+        complete_annotation(template.assign(site_id=["uno", "", "MASKED"]), template)
+    with pytest.raises(RefusedError, match="the annotation has 1 problems"):
+        complete_annotation(template.assign(site_id=["uno", "Not A Slug", "MASKED"]), template)
+    with pytest.raises(RefusedError, match="the annotation has 1 problems"):
+        complete_annotation(template.iloc[:2].assign(site_id=["uno", "uno"]), template)
+
+
+def test_the_registry_must_name_the_system_the_record_chose() -> None:
+    chosen = v.System(True, True, V1, 10)
+    selection = {"chosen": {"system": chosen.label}}
+    snapshot = {
+        "version_3": {"system": chosen.label},
+        "versions": [{"version": 2}, {"version": 3, "training_fingerprint": "f"}],
+    }
+    assert registered_system(selection, snapshot) == (
+        chosen,
+        {"version": 3, "training_fingerprint": "f"},
+    )
+    with pytest.raises(RefusedError, match="does not name the system phase 320 chose"):
+        registered_system(selection, snapshot | {"version_3": {"system": "recipe"}})
+
+
+def test_version_2s_site_of_a_name_uses_its_placeholders_and_normalization() -> None:
+    site_of = version_2_site({"hospital uno": "uno"})
+    assert site_of("Hospital Uno") == "uno" and site_of("HOSPITAL UNO") == "uno"
+    assert site_of("Centro Dos") is None  # the resolution does not hold it
+    assert site_of("Research Site") is None and site_of("  ") is None  # a placeholder, a blank
+
+
+def test_every_pinned_input_has_its_digest_and_the_corrections_say_if_absent(
+    tmp_path: Path,
+) -> None:
+    for path in PINNED:
+        (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / path).write_text(path, encoding="utf-8")
+    digests = pinned_digests(tmp_path)
+    assert list(digests) == [*PINNED, CORRECTIONS] and digests[CORRECTIONS] == "absent"
+    assert digests[PINNED[0]] == file_sha256(tmp_path / PINNED[0])
+    (tmp_path / CORRECTIONS).write_text("name,site_id,reason\n", encoding="utf-8")
+    assert pinned_digests(tmp_path)[CORRECTIONS] == file_sha256(tmp_path / CORRECTIONS)
+    # What a run needs on disk is asked for before anything is read.
+    assert {"models/v3/pair_classifier.joblib", "data/v3/bronze/studies.jsonl"} <= set(NEEDED)
+
+
+def test_a_changed_input_of_the_draw_refuses_the_evaluation_before_it_reads_more(
+    tmp_path: Path,
+) -> None:
+    (tmp_path / "reports").mkdir()
+    record = {"inputs": {"data/curation/shared_names.csv": "0" * 64}}
+    (tmp_path / "reports" / "test_v3_draw.json").write_text(json.dumps(record), encoding="utf-8")
+    with pytest.raises(RefusedError, match="inputs pinned by the draw record changed: data/cur"):
+        read_inputs(tmp_path)
+    with pytest.raises(RefusedError):
+        evaluate(tmp_path)
+
+
+WORDS = ("alcantara", "bellvitge", "cruces", "donostia", "esperanza", "fuenlabrada", "galdakao",
+         "hierro", "insular", "jerez", "lozano", "macarena")  # fmt: skip
+PROVINCES = ("08", "28", "46")
+
+
+@pytest.fixture(scope="module")
+def synthetic() -> EvaluationInputs:
+    """Twelve invented sites: three spellings each in development, a fourth in the new test."""
+    names, cities, placed, gold, annotated = [], [], [], [], []
+    for index, word in enumerate(WORDS):
+        province, title = PROVINCES[index % 3], word.capitalize()
+        spellings = [f"Hospital {title}", f"Hospital {title} Sur", f"{title}e"]
+        gold += [{"name": spelling, "stratum": "mid", "site_id": word} for spelling in spellings]
+        annotated.append({"name": f"Hospital {title} Norte", "stratum": "tail", "site_id": word})
+        for spelling in (*spellings, f"Hospital {title} Norte"):
+            names += [spelling] * 2
+            cities += [f"City {province}"] * 2
+            placed += [NameRow(Placed(province, "postal_code"), f"{province}001")] * 2
+    # A new site with two names, a placeholder, and a name the cohort does not hold.
+    for name in ("Clinica Nueva", "Clinica Nueva Centro"):
+        names += [name] * 2
+        cities += ["City 28"] * 2
+        placed += [NameRow(Placed("28", "postal_code"), "28001")] * 2
+        annotated.append({"name": name, "stratum": "tail", "site_id": "clinica-nueva"})
+    annotated += [
+        {"name": "Research Site", "stratum": "tail", "site_id": "MASKED"},
+        {"name": "Hospital Ausente", "stratum": "mid", "site_id": "ausente"},
+    ]
+    split = pd.DataFrame(
+        {
+            "site_id": list(WORDS),
+            "split": ["train" if i % 2 else "test" for i in range(len(WORDS))],
+            "round": [1] * len(WORDS),
+            "stratum": [("tail", "mid", "head")[i % 3] for i in range(len(WORDS))],
+        }
+    )
+    shared = pd.DataFrame(columns=["normalization", "name", "province", "rows", "unit"])
+    rarity = {
+        label: TokenRarity(*document_frequencies(normalize(name) for name in names))
+        for label, normalize in v.NORMALIZATIONS.items()
+    }
+    development = v.development_names(pd.DataFrame(gold), split, {}, v.is_shared_name(shared))
+    folds = v.development_folds(
+        dict(zip(development["site_id"], development["site_stratum"], strict=True))
+    )
+    chosen = v.System(True, True, V1, 10)
+
+    def trained(label: str, features: tuple[str, ...]) -> FeatureModel:
+        pairs = v.development_pairs(development, folds, v.NORMALIZATIONS[label])
+        table = add_features_v3(pairs, "name_a_normalized", "name_b_normalized", rarity[label])
+        return train_features(table, features, 42)
+
+    rows = pd.DataFrame({"name": [*names, None], "city": [*cities, "City 08"]})
+    cohort = v.Cohort(
+        snapshot_id="2026-12-15T10:00:05",
+        product_trials=1,
+        rows=rows,
+        named=pd.DataFrame({"name": names, "city": cities}),
+        placed=placed,
+        persons=frozenset(),
+    )
+    label = chosen.normalization_label
+    return EvaluationInputs(
+        annotated=pd.DataFrame(annotated),
+        development=development,
+        split=split,
+        cohort=cohort,
+        chosen=chosen,
+        classifier_v2=as_pair_classifier(trained("v2", tuple(FEATURE_NAMES)), "two", {}),
+        classifier_v3=as_pair_classifier(
+            trained(label, chosen.feature_names), "three", {}, rarity[label]
+        ),
+        b3=BaselineScorer(),
+        aliases={},
+        rules=(),
+        rarity=rarity,
+        shared=shared,
+    )
+
+
+def test_every_system_decides_every_pair_of_the_new_test(synthetic: EvaluationInputs) -> None:
+    said: list[str] = []
+    pairs, recipe = system_decisions(synthetic, said.append)
+    test_names, development = len(WORDS) + 3, 3 * len(WORDS)  # the placeholder is in no pair
+    assert len(pairs) == test_names * (test_names - 1) // 2 + test_names * development
+    for system in SYSTEMS:
+        assert pairs[system].dtype == bool, system
+    # A name the cohort does not hold has no site, so no system puts it in one end to end.
+    absent = (pairs["name_a"] == "Hospital Ausente") | (pairs["name_b"] == "Hospital Ausente")
+    assert absent.sum() == test_names - 1 + development
+    assert not pairs.loc[absent, [*END_TO_END, *ANALYSES]].to_numpy().any()
+    # The new spelling of a development site joins that site's names, in both versions.
+    held = pairs.loc[pairs["same_site"] & ~absent]
+    assert held[VERSION_2].mean() > 0.5 and held[VERSION_3].mean() > 0.5
+    # The two names of the new site are one pair, and it is positive.
+    new = pairs.loc[(pairs["site_a"] == "clinica-nueva") & (pairs["site_b"] == "clinica-nueva")]
+    assert len(new) == 1 and bool(new["same_site"].iloc[0]) and new["group"].iloc[0] == "new"
+    assert 0.0 < recipe.threshold <= 1.0 and tuple(recipe.feature_names) == tuple(FEATURE_NAMES)
+    # Progress is said in the order of the steps, and shows no name.
+    assert [line.split(",")[0].split(" ")[0] for line in said[1:]] == ["version"] * 3 + [
+        "classifiers"
+    ]
+    assert said[0] == f"{len(pairs):,} pairs, {int(pairs['same_site'].sum()):,} positive"
+    assert not any("Hospital" in line or "Clinica" in line for line in said)
+    # The pairs are what a run reads.
+    context = {**_context(), "names": {}}
+    run = evaluation_run(pairs, context, n_resamples=20, seed=42)
+    assert {row["system"] for row in run["systems"]} == set(SYSTEMS)
+
+
+def test_a_version_3_systems_site_of_a_name_comes_from_its_views_keys(
+    synthetic: EvaluationInputs,
+) -> None:
+    cohort = synthetic.cohort
+    units = name_units(
+        [str(name) for name in cohort.named["name"]],
+        list(cohort.named["city"]),
+        cohort.placed,
+        v.NORMALIZATIONS["v3"],
+        {},
+    )
+    view = v.cohort_view(units, synthetic.rarity["v3"], ())
+    sites = [f"site-{index}" for index in range(len(units.records))]
+    site_of = version_3_site(view, sites)
+    key = units.raw_keys["Hospital Cruces"]
+    assert site_of("Hospital Cruces") == sites[list(units.records["key"]).index(key)]
+    assert site_of("Hospital Ausente") is None
+
+
+@pytest.mark.data
+def test_the_evaluation_assembled_from_the_files_is_the_recorded_one() -> None:
+    missing = [path for path in NEEDED if not (ROOT / path).exists()]
+    if missing:
+        pytest.skip(f"needs the local files {missing}")
+    record = read_record(ROOT / "reports" / "er_evaluation_v3.json")["runs"][-1]
+    run = canonical(evaluate(ROOT, record["rerun_reason"]))
+    assert differences(record, run) == []
