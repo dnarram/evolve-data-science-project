@@ -134,7 +134,7 @@ Cada centro es un grupo de nombres del registro. Ordenados por número de ensayo
 {% endif %}
 <span class="notes">
 {% if row.n_spellings > 1 %}<span>{{ row.n_spellings | thousands }} nombres del registro</span>{% endif %}
-{% if row.get("places_shown") %}<span class="places">Registrado en {{ places(row) }}</span>{% endif %}
+{% if row.get("places_shown") %}<span class="places">{% if row.municipalities %}Registrado en {{ places(row) }}{% else %}Sin municipio reconocido{% endif %}</span>{% endif %}
 {% if row.placeholder %}<span class="flag">{{ mark("†") }} Nombre genérico: no identifica un hospital</span>{% endif %}
 {% if row.unmerged_variants %}<span class="flag">{{ mark("≈") }} {{ similar(row.unmerged_variants, result.key, provenance.product_version) }}</span>{% endif %}
 </span>

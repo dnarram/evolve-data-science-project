@@ -10,6 +10,7 @@ import json
 from collections import Counter
 from collections.abc import Collection, Mapping
 from dataclasses import dataclass
+from functools import cached_property
 from typing import Any, Final
 
 import pandas as pd
@@ -87,6 +88,70 @@ class Tables:
     site_municipalities: pd.DataFrame | None = None
     site_registered_names: pd.DataFrame | None = None
 
+    @cached_property
+    def spellings(self) -> dict[str, list[tuple[str, int]]]:
+        """Each site's raw spellings with their occurrences, the most frequent first.
+
+        Built once for the tables and kept: a search reads it for every row it shows.
+        """
+        occurrences = dict(
+            zip(self.site_names["name"], self.site_names["occurrences"], strict=True)
+        )
+        return {
+            str(site_id): sorted(
+                ((str(raw), int(occurrences.get(raw, 0))) for raw in json.loads(variants)),
+                key=lambda item: (-item[1], item[0]),
+            )
+            for site_id, variants in zip(self.sites["site_id"], self.sites["variants"], strict=True)
+        }
+
+    @cached_property
+    def places(self) -> dict[str, tuple[tuple[dict[str, Any], ...], int]] | None:
+        """Each site's recognised municipalities, most rows first, and its rows with none.
+
+        Version 3's; ``None`` for version 2. Built once for the tables and kept, as
+        :attr:`spellings` is.
+        """
+        if self.site_municipalities is None:
+            return None
+        known: dict[str, list[tuple[str, int]]] = {}
+        unknown: Counter[str] = Counter()
+        table = self.site_municipalities
+        columns = ("site_id", "municipality_code", "municipality", "rows")
+        for site_id, code, name, rows in zip(*(table[column] for column in columns), strict=True):
+            if code == "":
+                unknown[str(site_id)] += int(rows)
+            else:
+                known.setdefault(str(site_id), []).append((str(name), int(rows)))
+        return {
+            site_id: (
+                tuple(
+                    {"name": name, "rows": rows}
+                    for name, rows in sorted(
+                        known.get(site_id, []), key=lambda item: (-item[1], item[0])
+                    )
+                ),
+                unknown[site_id],
+            )
+            for site_id in {*known, *unknown}
+        }
+
+    @cached_property
+    def withheld(self) -> frozenset[str]:
+        """The sites that are withheld: the name or the identifier carries a title (ADR-015).
+
+        Built once for the tables and kept, as :attr:`spellings` is.
+        """
+        canonical = dict(zip(self.sites["site_id"], self.sites["canonical_name"], strict=True))
+        return frozenset(
+            site_id
+            for site_id, spellings in self.spellings.items()
+            if any(
+                has_person_title(text)
+                for text in (spellings[0][0], str(canonical[site_id]), site_id.replace("-", " "))
+            )
+        )
+
 
 def check_purposes(purposes: Collection[str] | None) -> tuple[str, ...]:
     """Return the purposes a reader added to the count, in a fixed order, or refuse others.
@@ -141,19 +206,10 @@ def _places(tables: Tables, site_id: str) -> tuple[list[dict[str, Any]] | None, 
 
     Version 3 only (phase 335): ``(None, None)`` for a store with no such table.
     """
-    if tables.site_municipalities is None:
+    if tables.places is None:
         return None, None
-    table = tables.site_municipalities
-    mine = table.loc[table["site_id"] == site_id]
-    known = mine.loc[mine["municipality_code"] != ""]
-    places = [
-        {"name": str(name), "rows": int(rows)}
-        for name, rows in sorted(
-            zip(known["municipality"], known["rows"], strict=True),
-            key=lambda item: (-int(item[1]), str(item[0])),
-        )
-    ]
-    return places, int(mine.loc[mine["municipality_code"] == "", "rows"].sum())
+    places, unknown = tables.places.get(site_id, ((), 0))
+    return [dict(place) for place in places], unknown
 
 
 def _main_municipality(tables: Tables, site_id: str) -> str | None:
@@ -168,7 +224,7 @@ def _registry_names(
     """Return a site's names as registered, the most trials first; titled ones withheld.
 
     Given ``carried``, the trials of a search under each name, each entry also gives its
-    ``trials_in_search``, and those come first (the domain review of 2026-12-17, SHOULD 4.6).
+    ``trials_in_search``, and those come first (the domain review of 2026-12-17).
     """
     if tables.site_registered_names is None:
         return None
@@ -262,22 +318,6 @@ def popular_indications(
     ]
     offered.sort(key=lambda entry: (-int(own[entry["mesh_term"]]), entry["mesh_term"]))
     return offered[:n]
-
-
-def _spellings(tables: Tables, site_id: str) -> list[tuple[str, int]]:
-    """Return a site's raw spellings with their occurrences, the most frequent first."""
-    row = tables.sites.loc[tables.sites["site_id"] == site_id].iloc[0]
-    occurrences = tables.site_names.set_index("name")["occurrences"]
-    spellings = [(str(raw), int(occurrences.get(raw, 0))) for raw in json.loads(row["variants"])]
-    return sorted(spellings, key=lambda item: (-item[1], item[0]))
-
-
-def _withheld(tables: Tables, site_id: str) -> bool:
-    """Return whether a site is withheld: its name or its identifier carries a title."""
-    row = tables.sites.loc[tables.sites["site_id"] == site_id].iloc[0]
-    shown = _spellings(tables, site_id)[0][0]
-    candidates = (shown, str(row["canonical_name"]), site_id.replace("-", " "))
-    return any(has_person_title(text) for text in candidates)
 
 
 def _variant_counts(site_links: pd.DataFrame) -> pd.Series:
@@ -377,7 +417,8 @@ def site_rows(
         ``n_spellings``; ``placeholder``; and ``unmerged_variants``. Version 3 adds
         ``tiers``, ``purposes``, ``outside_count`` (the trials at identified sites that do
         not count, by tier) and ``first_screen_term``; and to each row its
-        ``municipalities``, ``rows_without_municipality``, ``places_shown`` and
+        ``municipalities``, ``rows_without_municipality``, ``places_shown`` (also true for
+        the rows that share a name with another row, so that they can be told apart) and
         ``trial_details``.
 
     Raises:
@@ -431,10 +472,13 @@ def site_rows(
     spellings = tables.sites.set_index("site_id")["n_variants"]
     variants = _variant_counts(tables.site_links)
     placeholders = set(placeholder_shaped_sites(tables.sites))
+    every = tables.site_experience
+    # The trials of the search each site holds, counted or not: read once, not once per row.
+    held = every.loc[every["nct_id"].isin(list(searched))] if tiers else every
     rows: list[dict[str, Any]] = []
     for row in profile.to_dict(orient="records"):
         site_id = str(row["site_id"])
-        withheld = _withheld(tables, site_id)
+        withheld = site_id in tables.withheld
         mine = in_term[(in_term["site_id"] == site_id) & in_term["nct_id"].isin(row["nct_ids"])]
         recent = mine.sort_values(
             ["start_date", "nct_id"], ascending=[False, True], na_position="last"
@@ -443,7 +487,7 @@ def site_rows(
         nct_ids = [str(nct_id) for nct_id in recent["nct_id"]]
         entry = {
             "site_id": None if withheld else site_id,
-            "name": None if withheld else _spellings(tables, site_id)[0][0],
+            "name": None if withheld else tables.spellings[site_id][0][0],
             "withheld": withheld,
             "n_trials": int(row["n_trials"]),
             "first_year": first_year,
@@ -455,8 +499,9 @@ def site_rows(
             **_composition(tables, site_id),
         }
         if tiers:
-            entry["trial_details"] = _trial_details(tables, site_id, searched, set(nct_ids))
+            entry["trial_details"] = _trial_details(held, site_id, set(nct_ids))
         rows.append(entry)
+    _tell_apart(rows)
     return result | {
         "state": RESULTS,
         "sites": len(rows),
@@ -464,6 +509,23 @@ def site_rows(
         "largest": max(row["n_trials"] for row in rows),
         "rows": rows,
     }
+
+
+def _tell_apart(rows: list[dict[str, Any]]) -> None:
+    """Show the municipalities of the rows that share a name with another row of the result.
+
+    Two campuses of one institution may carry the same name and read as a duplicate; their
+    municipalities tell them apart. Version 3 only: version 2's rows have no municipalities.
+    A withheld row shows no name, and is left as it is.
+    """
+    shown = Counter(str(row["name"]).casefold() for row in rows if row["name"] is not None)
+    for row in rows:
+        if (
+            "places_shown" in row
+            and row["name"] is not None
+            and shown[str(row["name"]).casefold()] > 1
+        ):
+            row["places_shown"] = True
 
 
 def _outside_count(
@@ -480,16 +542,16 @@ def _outside_count(
 
 
 def _trial_details(
-    tables: Tables, site_id: str, searched: Collection[str], counted: Collection[str]
+    held: pd.DataFrame, site_id: str, counted: Collection[str]
 ) -> list[dict[str, Any]]:
     """Return each trial of a search a site holds, counted or not: purpose and names.
 
-    The registered names are those the site carries in that trial, withheld when titled.
+    ``held`` is the experience in the trials of the search. The registered names are those
+    the site carries in that trial, withheld when titled.
     """
-    experience = tables.site_experience
-    mine = experience.loc[
-        (experience["site_id"] == site_id) & experience["nct_id"].isin(list(searched))
-    ].sort_values(["start_date", "nct_id"], ascending=[False, True], na_position="last")
+    mine = held.loc[held["site_id"] == site_id].sort_values(
+        ["start_date", "nct_id"], ascending=[False, True], na_position="last"
+    )
     return [
         {
             "nct_id": str(nct_id),
@@ -514,7 +576,8 @@ def _composition(tables: Tables, site_id: str) -> dict[str, Any]:
 
     ``places_shown`` is true when a second municipality holds :data:`SECOND_PLACE_SHARE` or
     more of the row's located rows: the results table then names them (the domain review of
-    2026-12-17, MUST 4.1). The site page and the download name them always.
+    2026-12-17). A search also sets it for the rows that share a name. The site page and the
+    download name them always.
     """
     if tables.site_municipalities is None:
         return {}
@@ -609,10 +672,10 @@ def site_detail(
     term = None if mesh_term is None else _known_term(tables, mesh_term)
     if mesh_term is not None and term is None:
         raise ValueError(f"unknown indication {mesh_term!r}")
-    if site_id not in set(tables.sites["site_id"]) or _withheld(tables, site_id):
+    if site_id not in tables.spellings or site_id in tables.withheld:
         raise KeyError(site_id)
     row = tables.sites.loc[tables.sites["site_id"] == site_id].iloc[0]
-    spellings = _spellings(tables, site_id)
+    spellings = tables.spellings[site_id]
     every = tables.site_experience
     experience = counted_experience(every, selected)
     counted_ids = set(experience.loc[experience["site_id"] == site_id, "nct_id"])
@@ -634,12 +697,12 @@ def site_detail(
     joined = links[(links["site_a"] == site_id) | (links["site_b"] == site_id)]
     for link in joined.to_dict(orient="records"):
         other = str(link["site_b"] if link["site_a"] == site_id else link["site_a"])
-        withheld = _withheld(tables, other)
+        withheld = other in tables.withheld
         theirs = experience.loc[experience["site_id"] == other, "nct_id"]
         variants.append(
             {
                 "site_id": None if withheld else other,
-                "name": None if withheld else _spellings(tables, other)[0][0],
+                "name": None if withheld else tables.spellings[other][0][0],
                 "withheld": withheld,
                 "max_score": float(link["max_score"]),
                 "n_links": int(link["n_links"]),
@@ -722,7 +785,7 @@ def cautions(
 
     ADR-018's four, the cautions of phase 335's A2, and version 3's purpose tiers; the
     grouping comes first, with the served version's rates on new names when they are known
-    (the domain review of 2026-12-17, MUST 1.1 and SHOULD 1.6 and 1.7).
+    (the domain review of 2026-12-17).
 
     Args:
         pipeline_manifest: The manifest of the Bronze pipeline run.
