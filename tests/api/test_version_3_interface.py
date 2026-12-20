@@ -112,7 +112,7 @@ def test_the_detail_shows_every_trial_and_says_which_count() -> None:
     assert "Sin municipio reconocido 4 filas" in page
     assert "3 nombres del registro unidos en este centro" in page
     assert "Madrid, 2 en esta búsqueda, 5 ensayos en total" in page
-    # ≈ in version 3: other sites of the province, with their municipality (MUST 3.1, 3.3).
+    # ≈ in version 3: other sites of the province, with their municipality.
     assert "≈ 2 centros de la provincia con nombre parecido, sin sumar" in page
     assert "entre los hospitales grandes de una ciudad, a menudo es lo segundo" in page
     assert "Instituto Oncológico Norte Madrid, 1 en esta indicación" in page

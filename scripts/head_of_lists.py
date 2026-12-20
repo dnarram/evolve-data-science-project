@@ -131,7 +131,7 @@ def _version_3_classifier(snapshot: dict[str, Any]) -> PairClassifier:
     return classifier
 
 
-def main() -> None:  # noqa: PLR0915 - one straight reading, step by step
+def main() -> None:
     """Read both versions' heads of the lists, and record once or compare."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--record", action="store_true", help="write the record; only once")
