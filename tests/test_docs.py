@@ -666,10 +666,106 @@ def test_the_final_document_declares_what_it_must() -> None:
         "La marca △ ya no se muestra",
         "*Una ilustración, no un resultado*",
         "Las reglas de campus no mostraron efecto",
+        # The final audit of 2026-12-20 (phase 340): the precision difference has no
+        # recorded interval; version 3's extract is not yet published; △ could not be
+        # tested; the head-of-lists count holds by construction; the rule is no strict
+        # pre-registration; and what the model adds to version 2, in ADR-013's sentence.
+        "El intervalo de la diferencia de precisión no se registró",
+        "aún no está publicado",
+        "no se pudo probar en los datos de desarrollo",
+        "Es así por construcción",
+        "No es un prerregistro en sentido estricto",
+        "La frase habla del F1, que pesa igual los dos errores",
     ):
         assert statement in text, statement
     for document, draft in ((SPANISH_5, "Borrador"), (ENGLISH_5, "Draft")):
         assert draft not in document.read_text(encoding="utf-8")
+
+
+# Statements the final audit of 2026-12-20 found false (phase 340). No live document says
+# them again: the record does hold precision intervals; △ was not shown to fail, it could not
+# be tested; the project is not reproducible end to end while version 3's extract is
+# unpublished; and the campus rules' sources are public, not all official.
+RETIRED_STATEMENTS = (
+    "gives intervals for F1, not for precision",
+    "gives intervals for F1 only",
+    "give intervals for F1 only",
+    "solo dan intervalos para el F1",
+    "has never caught a mixture",
+    "none mixed hospitals",
+    "ninguno mezclaba hospitales",
+    "with a method anyone can reproduce",
+    "each with an official source",
+    "con fuente oficial",
+    "the ethics approval",
+)
+LIVE_DOCUMENTS = (
+    ROOT / "README.md",
+    MODEL_CARD,
+    SPANISH_5,
+    ENGLISH_5,
+    ROOT / "CHANGELOG.md",
+    ROOT / "SECURITY.md",
+    ROOT / "data" / "README.md",
+    ROOT / "docs" / "retraining.md",
+)
+
+
+@pytest.mark.parametrize("document", LIVE_DOCUMENTS, ids=lambda p: str(p.relative_to(ROOT)))
+def test_no_live_document_repeats_a_retired_statement(document: Path) -> None:
+    text = _prose(document)
+    assert [statement for statement in RETIRED_STATEMENTS if statement in text] == []
+
+
+@pytest.mark.parametrize(
+    "document",
+    [ROOT / "README.md", MODEL_CARD, ENGLISH_5, SPANISH_5],
+    ids=["readme", "model_card", "english", "spanish"],
+)
+def test_both_precision_intervals_are_quoted_from_the_record(document: Path) -> None:
+    # Phase 340: the record's JSON holds the precision intervals its rendering leaves out.
+    record = json.loads((ROOT / "reports" / "er_evaluation_v3.json").read_text(encoding="utf-8"))
+    intervals = {
+        row["quantity"]: (row["low"], row["high"])
+        for row in record["runs"][-1]["intervals"]
+        if row["stratum"] == "all"
+    }
+    text = _prose(document)
+    for quantity in ("model_precision", "version_2_precision"):
+        low, high = intervals[quantity]
+        quoted = f"{low:.3f} to {high:.3f}"
+        if document == SPANISH_5:
+            quoted = quoted.replace(" to ", " a ").replace(".", ",")
+        assert quoted in text, quantity
+
+
+@pytest.mark.parametrize(
+    ("document", "language"),
+    [
+        (SPANISH_5, "es"),
+        (ENGLISH_5, "en"),
+        (ROOT / "README.md", "en"),
+        (MODEL_CARD, "en"),
+    ],
+    ids=["spanish", "english", "readme", "model_card"],
+)
+def test_what_the_model_adds_to_version_2_is_given_with_its_fixed_sentence(
+    document: Path, language: str
+) -> None:
+    # ADR-013, amended 2026-12-15: the sentence goes into every document that discusses what
+    # the model adds, word for word from the record (restored by phase 340).
+    path = ROOT / "reports" / "baseline_clustering.json"
+    record = json.loads(path.read_text(encoding="utf-8"))
+    assert record["reading"][f"sentence_{language}"] in _prose(document)
+
+
+def test_the_documents_say_what_the_startup_check_compares() -> None:
+    # Phase 340: the check compares what the model file declares; it does not verify weights.
+    readme = _prose(ROOT / "README.md")
+    security = _prose(ROOT / "SECURITY.md")
+    assert "It does not compare the coefficients" in readme
+    assert "It does not detect altered coefficients" in security
+    assert "the model against the registry snapshot" not in readme
 
 
 def _prose(document: Path) -> str:
@@ -794,6 +890,12 @@ def test_the_presentation_has_its_slides_and_every_slide_its_notes() -> None:
         # The domain review of 2026-12-17: the precision fall beside the sentence, what the
         # figures count, who reviewed the labels, and what the list is for.
         "su precisión era 1,000; en nombres nuevos es 0,702",
+        # The final audit of 2026-12-20 (phase 340): precision has an interval; what is
+        # reproduced and what is not; and why △ left.
+        "0,702 (de 0,413 a 0,974)",
+        "El intervalo de la diferencia no se registró",
+        "Qué se reproduce, y qué no",
+        "No se pudo probar",
         "Se cuentan pares de nombres, no ensayos",
         "Etiquetas revisadas por una sola persona",
         "no una selección",
@@ -804,6 +906,15 @@ def test_the_presentation_has_its_slides_and_every_slide_its_notes() -> None:
     # The retired wording and mark are not presented as the product's.
     assert "acredit" not in said and "experiencia demostrable" not in said
     assert "Puede incluir otro hospital" not in said
+    # Nor what the final audit found false, on the slides or in their notes.
+    spoken = said + " " + " ".join(notes)
+    for retired in (
+        "Reproducible de punta a punta",
+        "Todo el proyecto se reproduce",
+        "cualquiera puede reproducir",
+        "ninguno era una mezcla real",
+    ):
+        assert retired not in spoken, retired
 
 
 @pytest.mark.parametrize(
