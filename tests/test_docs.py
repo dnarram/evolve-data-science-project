@@ -698,6 +698,22 @@ RETIRED_STATEMENTS = (
     "each with an official source",
     "con fuente oficial",
     "the ethics approval",
+    # The author's decisions of 2026-12-21. The review of the test labels was an acceptance;
+    # it is the product, not the project, that calls no language model; the proposal of the
+    # test labels can be assembled again; a listed hospital's titled name is shown; and the
+    # author's training is stated without a version.
+    "reviewed all 375 labels and changed none",
+    "reviewed the 375 labels and changed none",
+    "he reviewed all 375 and changed none",
+    "revisó las 375 etiquetas y no cambió ninguna",
+    "The project calls no language model",
+    "the project uses no language model",
+    "el proyecto no usa ningún modelo de lenguaje",
+    "so the agreement figures cannot be recomputed",
+    "the agreement of 95.7 % cannot be recomputed",
+    "is not shown on the pages, in the API or in the logs",
+    "no se muestra en las páginas, la API ni los logs",
+    "certified in ICH GCP",
 )
 LIVE_DOCUMENTS = (
     ROOT / "README.md",
@@ -708,6 +724,8 @@ LIVE_DOCUMENTS = (
     ROOT / "SECURITY.md",
     ROOT / "data" / "README.md",
     ROOT / "docs" / "retraining.md",
+    ROOT / "docs" / "plan" / "rubric-checklist.md",
+    ROOT / "data" / "annotations" / "test_v3_guide.md",
 )
 
 
@@ -766,6 +784,128 @@ def test_the_documents_say_what_the_startup_check_compares() -> None:
     assert "It does not compare the coefficients" in readme
     assert "It does not detect altered coefficients" in security
     assert "the model against the registry snapshot" not in readme
+
+
+def test_the_documents_say_how_the_repository_was_built() -> None:
+    # The final audit's finding B1, and the author's decision of 2026-12-21 (ADR-021).
+    readme = _prose(ROOT / "README.md")
+    assert "## How it was built" in readme
+    for statement in (
+        "written with an AI coding assistant, a large language model, directed by the author",
+        'The reviews the repository calls "automated" were made with that assistant',
+        "each by an instance with no access to the others' output",
+        "The proposals of labels were made with it too",
+        "What is the author's",
+        'Decisions the records mark "by the author\'s delegation" were taken by an automated',
+        "No figure was written by hand.",
+        "The product itself calls no language model at run time.",
+        "He is trained in ICH Good Clinical Practice.",
+    ):
+        assert statement in readme, statement
+    # The same, in short, where a reader may arrive first.
+    said = "written with an AI coding assistant, a large language model"
+    assert said in _prose(MODEL_CARD) and said in _prose(ENGLISH_5)
+    assert "con un asistente de programación de IA, un modelo de lenguaje grande" in _prose(
+        SPANISH_5
+    )
+    scoped = "calls no language model at run time"
+    for document in (ENGLISH_5, ROOT / "docs" / "plan" / "rubric-checklist.md"):
+        assert f"the product {scoped}" in _prose(document) or f"The product {scoped}" in _prose(
+            document
+        )
+    assert "el producto no llama a ningún modelo de lenguaje al ejecutarse" in _prose(SPANISH_5)
+
+
+@pytest.mark.parametrize(
+    ("document", "statements"),
+    [
+        (
+            ROOT / "README.md",
+            (
+                "accepted all 375 labels after a review of under an hour, and changed none",
+                "an acceptance of an automated proposal, not an independent annotation",
+                "measures agreement with automated labels",
+            ),
+        ),
+        (
+            MODEL_CARD,
+            (
+                "accepted all 375 labels after a review of under an hour, and changed none",
+                "an acceptance of an automated proposal, not an independent annotation",
+                "measures agreement with automated labels",
+            ),
+        ),
+        (
+            ENGLISH_5,
+            (
+                "accepted all 375 labels after a review of under an hour, and changed none",
+                "an acceptance of an automated proposal, not an independent annotation",
+                "measures agreement with automated labels",
+            ),
+        ),
+        (
+            SPANISH_5,
+            (
+                "aceptó las 375 etiquetas tras una revisión de menos de una hora y no cambió",
+                "la aceptación de una propuesta automática, no una anotación independiente",
+                "el acuerdo con etiquetas automáticas",
+            ),
+        ),
+        (
+            ROOT / "data" / "annotations" / "test_v3_guide.md",
+            (
+                "he accepted all 375 after a review of under an hour, and changed none",
+                "an acceptance of an automated proposal, not an independent annotation",
+                "measures agreement with automated labels",
+            ),
+        ),
+    ],
+    ids=["readme", "model_card", "english", "spanish", "guide"],
+)
+def test_the_review_of_the_test_labels_is_called_an_acceptance(
+    document: Path, statements: tuple[str, ...]
+) -> None:
+    # The final audit's finding B2, and the author's decision of 2026-12-21 (ADR-006).
+    text = _prose(document)
+    for statement in statements:
+        assert statement in text, statement
+
+
+def test_the_documents_say_which_titled_names_are_shown() -> None:
+    # ADR-015, amended 2026-12-21: a listed hospital's name is shown, every other is withheld.
+    listed = "data/curation/titled_hospital_names.csv"
+    readme = _prose(ROOT / "README.md")
+    assert "A name with a physician's title is shown only for a listed hospital." in readme
+    assert "The logs make no exception" in readme and listed in readme
+    assert "It withholds every other titled name." in _prose(MODEL_CARD)
+    assert "titled_hospital_names.csv" in _prose(ROOT / "data" / "README.md")
+    rule = _prose(ROOT / "CONTRIBUTING.md")
+    assert "reviewed by eye before any file that contains it is committed" in rule
+    assert listed in rule and "withheld from generated reports and from the logs" in rule
+    assert "solo se muestra si es el oficial de un hospital del Catálogo Nacional" in _prose(
+        SPANISH_5
+    )
+    decisions = _prose(ROOT / "docs" / "plan" / "decisions.md")
+    for note in (
+        "Amended 2026-12-21 — what the author's review of the test labels was",
+        "Amended 2026-12-21 — the application shows a titled name that is a catalogue hospital's",
+        "Amended 2026-12-21 — how the repository was built, said in public",
+    ):
+        assert note in decisions, note
+
+
+def test_the_documents_say_the_proposal_of_the_test_labels_can_be_assembled_again() -> None:
+    # The final audit's finding C14: the annotators' files are committed (2026-12-21).
+    folder = ROOT / "data" / "annotations" / "test_v3_labelling"
+    assert sorted(path.name for path in folder.iterdir()) == [
+        "adjudication.csv",
+        "annotator_a_labels.csv",
+        "annotator_b_labels.csv",
+        "slugs.csv",
+    ]
+    for document in (ROOT / "README.md", MODEL_CARD, folder.parent / "test_v3_guide.md"):
+        assert "test_v3_labelling/" in _prose(document), document.name
+    assert "`propose_test_labels.py` needs the annotators' files" not in _prose(ROOT / "README.md")
 
 
 def _prose(document: Path) -> str:
@@ -897,7 +1037,10 @@ def test_the_presentation_has_its_slides_and_every_slide_its_notes() -> None:
         "Qué se reproduce, y qué no",
         "No se pudo probar",
         "Se cuentan pares de nombres, no ensayos",
-        "Etiquetas revisadas por una sola persona",
+        # The author's decision of 2026-12-21: the review of the test labels was an
+        # acceptance of an automated proposal, and the slides say how long it took.
+        "aceptados por el autor tras una revisión de menos de una hora",
+        "Etiquetas automáticas, aceptadas por el autor tras menos de una hora de revisión",
         "no una selección",
         "Nadie ha usado todavía el producto",
         "tráfico simulado",
@@ -909,6 +1052,8 @@ def test_the_presentation_has_its_slides_and_every_slide_its_notes() -> None:
     # Nor what the final audit found false, on the slides or in their notes.
     spoken = said + " " + " ".join(notes)
     for retired in (
+        "Etiquetas revisadas por una sola persona",
+        "yo revisé las 375 etiquetas",
         "Reproducible de punta a punta",
         "Todo el proyecto se reproduce",
         "cualquiera puede reproducir",

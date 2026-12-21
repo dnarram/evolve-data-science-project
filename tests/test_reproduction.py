@@ -153,3 +153,16 @@ def test_the_effect_script_names_what_it_lacks(tmp_path: Path) -> None:
     source = (ROOT / "scripts" / "withdrawn_effect.py").read_text(encoding="utf-8")
     code = source.split('"""', 2)[2]
     assert "annotations" not in code and "site_gold_standard" not in code
+
+
+def test_the_proposal_of_the_test_labels_reproduces_from_the_committed_files() -> None:
+    # The final audit's finding C14 (phase 340). The annotators' files are committed since
+    # 2026-12-21, so the proposal and the agreement of its record are assembled again from
+    # the repository alone. Nothing is fitted or scored: labels are compared with labels.
+    done = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "propose_test_labels.py")],
+        capture_output=True,
+        text=True,
+    )
+    assert done.returncode == 0, done.stderr
+    assert "Reproduced" in done.stdout and "nothing written" in done.stdout
