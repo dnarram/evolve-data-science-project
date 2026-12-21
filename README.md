@@ -2,6 +2,9 @@
 
 <img src="docs/img/dnr.png" alt="DNR, the author's mark" width="140" align="right">
 
+**Try it online: [siteforge-hjlf.onrender.com](https://siteforge-hjlf.onrender.com)**, on the full cohort. The service is a free
+one that stops when idle, so the first visit waits about a minute.
+
 [![CI](https://github.com/dnarram/evolve-data-science-project/actions/workflows/ci.yml/badge.svg)](https://github.com/dnarram/evolve-data-science-project/actions/workflows/ci.yml)
 
 SiteForge reads the public trial registry, ClinicalTrials.gov, and answers one question for
@@ -521,6 +524,8 @@ without installing anything (ADR-019, amended 2026-12-21).
   first, and compares the tables with the committed manifests.
 - **Where.** One free web service, described by [`render.yaml`](render.yaml). Nothing is
   built on the host and it holds no secret.
+- **Address.** <https://siteforge-hjlf.onrender.com>. A search can take several seconds: the free plan gives
+  the service a tenth of a processor.
 - **What it is not.** A service in operation. The free plan stops it after 15 minutes
   without a visit, and the next visit waits about a minute while it starts. There are no
   accounts, no orchestrator and no scheduled job.

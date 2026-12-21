@@ -5,6 +5,11 @@ not package versions: each tag freezes the code, the records and the documents o
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); each `#NN` is
 the pull request that made the change.
 
+## [Unreleased]
+
+- The address of the online demonstration, <https://siteforge-hjlf.onrender.com>, in the README, the
+  package's page, the final summary and the presentation's last slide.
+
 ## [1.0.1] — 2026-12-21
 
 The author's identity, DNR, and a public demonstration. No figure, record or model changes.

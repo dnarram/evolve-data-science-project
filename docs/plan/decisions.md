@@ -2308,7 +2308,8 @@ the two it is serving.
   the `v1.0.0` release, whose SHA-256 it checks before reading it, and the build compares
   them with the committed manifests. The publication workflow builds it on a version tag,
   checks that it serves the cohort and pushes it as `cohort` and `<version>-cohort`.
-- **The host.** One free web service that runs that image, described by `render.yaml`.
+- **The host.** One free web service that runs that image, described by `render.yaml`,
+  at <https://siteforge-hjlf.onrender.com> since 2026-12-21.
   Nothing is built there and no secret is stored there. The application needed about
   330 MB of memory on the cohort, measured locally, against the plan's 512 MB.
 - **What it is not.** The plan stops the service after 15 minutes without a visit and
