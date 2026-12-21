@@ -10,8 +10,9 @@ words, in a tracked text file or in the local reviews of 2026-12-15 and 2026-12-
 HUMAN-01's notes (``data/reviews/``, not versioned). The list,
 ``data/annotations/test_v3_seen.csv``, gives each name with the first text that shows it; a
 name with a personal title, or one that is only a person's name, appears as its digest
-(ADR-015). The list itself, the draw's template and its record are not read. All logic lives
-in ``siteforge.test_sample``.
+(ADR-015). The list itself, the draw's template and its record are not read, nor is any file
+written after the draw that quotes names (``NOT_READ``). All logic lives in
+``siteforge.test_sample``.
 """
 
 import argparse
@@ -52,6 +53,16 @@ NOT_READ = {
     "reports/version_3_selection.md",
     "reports/head_of_lists.json",
     "reports/head_of_lists.md",
+    # The annotators' files of HUMAN-03, committed on 2026-12-21 (phase 340): they hold the
+    # drawn names and what was written about them after the draw.
+    "data/annotations/test_v3_labelling/annotator_a_labels.csv",
+    "data/annotations/test_v3_labelling/annotator_b_labels.csv",
+    "data/annotations/test_v3_labelling/adjudication.csv",
+    "data/annotations/test_v3_labelling/slugs.csv",
+    # Written after the evaluation, and they quote hospitals' official names: the list of
+    # titled hospital names and its test (ADR-015, amended 2026-12-21).
+    "data/curation/titled_hospital_names.csv",
+    "tests/api/test_titled.py",
 }
 
 

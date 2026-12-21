@@ -1,7 +1,7 @@
 """Which titled names the application shows (ADR-015, amended 2026-12-21).
 
 A facility name that carries a physician's title is withheld. That hid whole hospitals whose
-official name is a physician's, such as Hospital Universitario Dr. Peset Aleixandre. So the
+official name is a physician's, such as Hospital Universitario Doctor Peset. So the
 application shows a titled name when it is the name of a hospital that the Ministry of
 Health's Catálogo Nacional de Hospitales lists under a title, and keeps withholding every
 other one.
