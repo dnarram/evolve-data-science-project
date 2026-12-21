@@ -18,7 +18,8 @@ Version 3 of the system: the head of the lists corrected, and evaluated once on 
   table of condition phrases for the trials the registry indexes with no MeSH term (#93).
 - The province of every facility row, from its postal code, the INE municipality register or
   a short table, with a tie-break; the names two sites share, split by province (#94).
-- Campus rules bounded to a name, each with its official source, and their record (#95, #96).
+- Campus rules bounded to a name, each with a public source and approved by an automated
+  review that the author delegated, and their record (#95, #96).
 - A new test sample of 375 names never seen during design, drawn once (#97, #98). Its labels:
   an automated proposal by two independent annotators and a third, reviewed by the author
   (#99, #100, #101).
@@ -30,7 +31,9 @@ Version 3 of the system: the head of the lists corrected, and evaluated once on 
   version 3, and version 3's product is built on the full extract, with each site's
   municipalities and registry names (#108, #109).
 - The measurement of key C2 fed by baseline B3 beside the trained model, decided before the
-  run, its record and its sentence in the documents (#83, #84, #88, #89).
+  run, its record and its sentence in the documents (#83, #84, #88, #89). The sentence left
+  the README, the model card and the final summary when they were rewritten for version 3
+  (#111); it is restored there (see Fixed, below). Version 3 has no such measurement.
 - The package's own page for the index, `PYPI.md`: a short description with absolute links,
   checked by a test (#77).
 - The project's presentation, in Spanish, with speaker notes on every slide (#82).
@@ -40,12 +43,35 @@ Version 3 of the system: the head of the lists corrected, and evaluated once on 
 
 - The README, the model card and the final project's summary describe version 3 as the
   product, with its single evaluation and its limits; versions 1 and 2 stay as history.
+- `docs/retraining.md` gives the steps of version 3 and of version 2 apart, and says what
+  each step retrains. The rubric's checklist is dated and names version 3's evidence.
+- `CONTRIBUTING.md` explains why version 3 lives in `*_v3` modules, and the README has a
+  glossary of six terms.
 
 ### Fixed
 
 - What a review of the service found, each with a test that failed before the fix (#85).
 - Compose mounts only the cohort's tables, and publication checks the application (#86).
 - The seen-names list reproduces after the draw (#101, #108).
+- What the final audit of 2026-12-20 found false or contradictory in the documents:
+  - the record does give intervals for precision, and the documents now quote them; the
+    interval of the precision difference was not recorded;
+  - the project is no longer described as reproducible end to end: version 3's records need
+    its extract of 2026-12-15, to be attached to the final release, and the list of names
+    seen during design and the first exploration cannot be rerun from the repository;
+  - the mark △ was withdrawn because it could not be tested on development data, not
+    because it "never caught a mixture" (ADR-013, amended 2026-12-20);
+  - the fixed sentence on what the trained model adds to version 2 is back in the README,
+    the model card and the final summary;
+  - beside version 3's fixed sentence, the documents say that it is a statement about F1 and
+    that by precision version 3 is worse than version 2 on new names;
+  - the second row of the lists is named as two centres of the Institut Català d'Oncologia;
+  - the startup check is described as what it is: it compares the fingerprint, family and
+    threshold a model file declares, and does not detect altered coefficients;
+  - commands of the README that did not work as written, the published port, and the
+    notice's count of trials.
+- The limits of the evaluation that the same audit asked to declare are in the model card,
+  under "Limits of the evaluation", and in short in the README and the final summary.
 
 ## [rehearsal-1] — 2026-12-15
 
