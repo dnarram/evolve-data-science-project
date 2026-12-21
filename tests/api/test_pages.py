@@ -140,7 +140,7 @@ def test_every_page_states_the_cautions_and_the_attribution(name: str) -> None:
     assert "La lista de centros de cada ensayo la declara el promotor." in page.text
     assert "Similar quiere decir el mismo término y la misma fase." in page.text
     assert "Un ensayo de varios tumores cuenta en cada uno." in page.text
-    # What the list is for (the domain review of 2026-12-17, SHOULD 1.8), with its sources.
+    # What the list is for (the domain review of 2026-12-17), with its sources.
     assert "Para qué sirve esta lista" in page.text
     assert "No selecciona centros ni demuestra que un centro" in page.text
     assert "Reglamento (UE) n.º 536/2014, artículo 7.1, letras e y f" in page.text
@@ -186,7 +186,7 @@ def test_the_caution_about_what_a_site_is_follows_the_key() -> None:
     clustered = _Page(_search("Breast Neoplasms", key="c1")).text
     assert "Un hospital escrito de varias formas aparece en varias filas." in by_name
     assert "Ensayos (al menos)" in by_name and "cada cifra es un mínimo" in by_name
-    # False attribution first (the domain review of 2026-12-17, MUST 1.1), and no △.
+    # False attribution first (the domain review of 2026-12-17), and no △.
     assert "Una fila puede incluir ensayos de otro hospital." in clustered
     assert "Cada centro es un grupo de nombres del registro que forma un modelo" in clustered
     assert "(al menos)" not in clustered and "△" not in clustered
@@ -272,9 +272,56 @@ def test_the_summary_says_how_many_trials_have_a_site() -> None:
         "los demás no tienen ningún centro con nombre identificable o se retiraron antes de"
         " incluir al primer participante." in text
     )
-    # A row that gathers hospitals climbs (the domain review of 2026-12-17, SHOULD 4.10).
+    # A row that gathers hospitals climbs (the domain review of 2026-12-17).
     assert "Una fila que reúne varios hospitales sube en el orden." in text
     assert "<title>Breast Neoplasms, fase 3: SiteForge</title>" in html
+
+
+def test_one_trial_and_one_site_are_said_in_the_singular() -> None:
+    # One trial carries the term, and two sites figure in it.
+    lung = _Page(_search("Lung Neoplasms")).text
+    assert "2 centros con participación registrada en Lung Neoplasms" in lung
+    assert "Figuran en el único ensayo analizado en esta indicación." in lung
+    # One site figures in the one trial with no phase.
+    one = _Page(_search("Breast Neoplasms", "NA")).text
+    assert "1 centro con participación registrada en Breast Neoplasms" in one
+    assert "Figura en el único ensayo analizado en esta indicación y fase." in one
+    # The detail of a site with one trial in the search.
+    site = _Page(_site(NORTE, "c1", "Lung Neoplasms")).text
+    assert "1 ensayo en Lung Neoplasms. Sumando todas las indicaciones" in site
+    assert site.count("1 ensayo en Lung Neoplasms") == 2  # the summary and the table's heading
+    alone = _Page(_site("instituto-oncologico-norte", "c1")).text
+    assert "1 ensayo entre los analizados" in alone
+    for text in (lung, one, site, alone):
+        assert not re.search(r"\b1 (ensayos|centros)\b", text)
+    # The count with its noun, as every page writes it.
+    words = pages.environment().get_template("_words.txt.j2").module
+    assert str(words.counted(1, "centro", "centros")) == "1 centro"
+    assert str(words.counted(1234, "ensayo", "ensayos")) == "1.234 ensayos"
+
+
+def test_the_reading_guide_uses_the_regulations_words() -> None:
+    text = _Page(_search_v3("Breast Neoplasms")).text
+    # Who assesses suitability, and with what (Regulation (EU) No 536/2014, annex I).
+    assert "eso lo valora cada Estado miembro implicado con la documentación del promotor" in text
+    assert (
+        "que incluye el currículum de cada investigador y una declaración sobre la idoneidad de"
+        " cada centro emitida por su dirección u otra persona responsable" in text
+    )
+    # What the other two public registries hold, and what they do not.
+    assert (
+        "ensayos clínicos con medicamentos autorizados por la AEMPS desde 2013, aunque por"
+        " defecto no publica los de fase 1 sin población pediátrica" in text
+    )
+    assert (
+        "el portal público de CTIS da los centros de los ensayos autorizados o transferidos al"
+        " amparo del Reglamento (UE) n.º 536/2014, no los de los ensayos que terminaron antes"
+        " bajo la Directiva 2001/20/CE" in text
+    )
+    assert "Los datos son los estudios de intervención de oncología" in text
+    # One vocabulary: sites are «centros», and a phase is written as the filter writes it.
+    assert "lugares" not in text and "intervencionales" not in text
+    assert not re.search(r"\bfase (I|II|III|IV)\b", text, flags=re.IGNORECASE)
 
 
 def test_the_caution_on_withdrawn_trials_gives_the_manifests_number() -> None:
@@ -472,7 +519,7 @@ def _shortlist(key: str) -> str:
 def test_the_shortlist_is_csv_with_every_trial_behind_each_count() -> None:
     text = _shortlist("b2")
     # A spreadsheet set to Spanish opens it as columns, with its accents. The headers are
-    # phase 335's A1 and the domain review's MUST 5.1, with the model's version (SHOULD 5.5).
+    # phase 335's A1 and the domain review of 2026-12-17, with the model's version.
     assert text.startswith(
         "\ufeffcentro;id_centro_siteforge;indicacion_mesh;fase;fecha_datos_registro;"
     )
@@ -491,7 +538,7 @@ def test_the_shortlist_is_csv_with_every_trial_behind_each_count() -> None:
     assert rows[0]["ensayos_nct"].split() == ["NCT00000004", "NCT00000003", "NCT00000002",
                                               "NCT00000001"]  # fmt: skip
     assert rows[0]["nombres_parecidos_sin_sumar"] == "2" and rows[0]["version_del_modelo"] == "2"
-    assert "puede_incluir_otro_hospital" not in rows[1]  # △ is gone (MUST 2.1)
+    assert "puede_incluir_otro_hospital" not in rows[1]  # △ is gone
     assert "retirados_antes_de_reclutar" not in rows[0]  # withdrawn trials are in no row
     # The file stands on its own: every line says what was searched and of what date.
     assert {(row["indicacion_mesh"], row["fase"], row["fecha_datos_registro"]) for row in rows} == {
@@ -583,6 +630,8 @@ def test_every_site_of_the_synthetic_tables_is_exercised() -> None:
 def test_a_cell_a_spreadsheet_would_run_is_made_text() -> None:
     # The names come from the registry, typed by others (CWE-1236).
     assert pages.csv_cell("=HYPERLINK(1)") == "'=HYPERLINK(1)"
+    # The same guard serves the batch file, which has its own quoting.
+    assert pages.formula_guard("@SUM(1)") == "'@SUM(1)" and pages.formula_guard("a=b") == "a=b"
     for start in ("+", "-", "@", "\t", "\r"):
         assert pages.csv_cell(f"{start}1").lstrip('"').startswith("'")  # a "\r" is quoted too
     assert pages.csv_cell('=A1; "B"') == '"\'=A1; ""B"""'

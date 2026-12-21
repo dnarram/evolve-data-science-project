@@ -301,6 +301,10 @@ def test_a_failure_gets_a_plain_page_and_no_traceback(
     assert answer.status_code == 500 and answer.json() == {"detail": "The service failed."}
     for body in (page.text, answer.text):
         assert "secret detail" not in body and "Traceback" not in body
+    # A failure is answered outside the middleware, and still says what it may load.
+    for failed in (page, answer):
+        for name, value in application.SECURITY_HEADERS.items():
+            assert failed.headers[name] == value
 
 
 # --- latency: a guard, not a claim --------------------------------------------------------------
@@ -503,3 +507,69 @@ def test_a_setting_the_service_does_not_know_is_a_refusal_not_a_traceback(
         assert "Traceback" not in error
     finally:
         get_settings.cache_clear()
+
+
+# --- the fixes of the final audit (2026-12-20) --------------------------------------------------
+
+
+def test_a_body_too_large_is_refused_before_it_is_read(client: TestClient) -> None:
+    names = {"name_a": "Hospital Universitario Norte", "name_b": "x" * application.LARGEST_BODY}
+    large = client.post("/api/pairs", json=names)
+    assert large.status_code == 413 and "larger than" in large.json()["detail"]
+    assert large.headers["x-content-type-options"] == "nosniff"
+    # A body sent in chunks declares no length, so it cannot be bounded: it is refused too.
+    chunked = client.post("/api/pairs", content=iter([b'{"name_a": "a", ', b'"name_b": "b"}']))
+    assert chunked.status_code == 411 and "length" in chunked.json()["detail"]
+    # The longest request the contract allows still fits.
+    longest = {"name_a": "ñ" * 500, "name_b": "ñ" * 500}
+    assert client.post("/api/pairs", json=longest).status_code == 200
+
+
+@pytest.mark.parametrize(
+    ("change", "said"),
+    [
+        (lambda m: m.update(tables=3), "an entry of the wrong type"),
+        (lambda m: m.update(source="2026-12-09"), "an entry of the wrong type"),
+        (lambda m: m["source"].update(snapshot_id="yesterday"), "does not start with a date"),
+    ],
+)
+def test_a_manifest_of_the_wrong_shape_is_a_refusal_not_a_traceback(
+    tmp_path: Path, change: Any, said: str
+) -> None:
+    data, manifests, models = _directory(tmp_path)
+    path = manifests / "pipeline_bronze.json"
+    pipeline = json.loads(path.read_text(encoding="utf-8"))
+    change(pipeline)
+    path.write_text(json.dumps(pipeline), encoding="utf-8")
+    with pytest.raises(StoreError, match=said):
+        load_store(data, manifests, models, "cohort")
+
+
+def test_a_champion_that_is_not_an_entry_is_a_refusal(tmp_path: Path) -> None:
+    data, manifests, models = _directory(tmp_path)
+    path = manifests / "resolution_bronze.json"
+    resolution = json.loads(path.read_text(encoding="utf-8")) | {"champion": "x"}
+    path.write_text(json.dumps(resolution), encoding="utf-8")
+    with pytest.raises(StoreError, match="an entry of the wrong type"):
+        load_store(data, manifests, models, "cohort")
+
+
+def test_a_port_no_service_can_listen_on_is_refused_in_one_line(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    from siteforge.config import get_settings
+
+    monkeypatch.setenv("SITEFORGE_PORT", "99999")
+    get_settings.cache_clear()
+    try:
+        assert cli.main(["serve", "--check"]) == 1
+        error = capsys.readouterr().err
+        assert error.startswith("Refused to start: a setting is not valid: port")
+        assert "Traceback" not in error and error.count("\n") == 1
+    finally:
+        get_settings.cache_clear()
+    for port in ("99999", "0", "http"):
+        with pytest.raises(SystemExit) as refused:
+            cli.main(["serve", "--port", port])
+        assert refused.value.code == 2
+        assert "argument --port" in capsys.readouterr().err

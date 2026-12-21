@@ -110,17 +110,30 @@ def day(snapshot_id: str) -> str:
     return f"{date}/{month}/{year}"
 
 
+def formula_guard(text: str) -> str:
+    """Return a text that a spreadsheet reads as text, never as a formula (CWE-1236).
+
+    A spreadsheet reads a cell that starts with ``=``, ``+``, ``-``, ``@``, a tab or a carriage
+    return as a formula. The names come from the registry or from a request, typed by others,
+    so such a text gets a leading apostrophe.
+
+    Args:
+        text: The text of one cell.
+
+    Returns:
+        The text, with a leading apostrophe if it starts as a formula does.
+    """
+    return "'" + text if text.startswith(FORMULA_STARTS) else text
+
+
 def csv_cell(value: Any) -> str:
     """Return a value as one CSV field, quoted if it holds a separator, a quote or a line break.
 
-    A spreadsheet reads a cell that starts with ``=``, ``+``, ``-``, ``@``, a tab or a carriage
-    return as a formula. The names come from the registry, typed by others, so such a cell
-    gets a leading apostrophe and is read as text. No value of the download starts that way
-    by right: names, identifiers, terms, years and counts.
+    A cell that a spreadsheet would read as a formula is made text by :func:`formula_guard`.
+    No value of the download starts that way by right: names, identifiers, terms, years and
+    counts.
     """
-    text = "" if value is None else str(value)
-    if text.startswith(FORMULA_STARTS):
-        text = "'" + text
+    text = formula_guard("" if value is None else str(value))
     special = any(c in text for c in (CSV_SEPARATOR, '"', "\n", "\r"))
     return '"' + text.replace('"', '""') + '"' if special else text
 

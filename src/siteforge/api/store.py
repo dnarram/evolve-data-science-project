@@ -10,6 +10,7 @@ import hashlib
 import json
 from collections.abc import Callable
 from dataclasses import dataclass, field, replace
+from datetime import date
 from pathlib import Path
 from typing import Any, Final
 
@@ -208,6 +209,10 @@ def load_store(
         store = _version_3(store, models_dir, curation_dir) if version == 3 else store
     except KeyError as error:
         raise StoreError(f"a manifest or the registry lacks the entry {error}") from error
+    except TypeError as error:  # an entry of another type, such as a number for the tables
+        raise StoreError(
+            f"a manifest or the registry has an entry of the wrong type: {error}"
+        ) from error
     evaluation = served_evaluation(reports_dir or Path("reports"), version)
     if version == 3 and evaluation is None:
         raise StoreError(f"{(reports_dir or Path('reports')) / EVALUATION_RECORD} not found")
@@ -325,6 +330,22 @@ def _version_3(store: Store, models_dir: Path, curation_dir: Path | None) -> Sto
     )
 
 
+def _snapshot_day(pipeline: dict[str, Any]) -> str:
+    """Return the manifest's snapshot identifier, or refuse one that does not start with a day.
+
+    Every page writes that day, so a manifest without one is refused before anything is
+    served.
+    """
+    snapshot_id = str(pipeline["source"]["snapshot_id"])
+    try:
+        date.fromisoformat(snapshot_id[:10])
+    except ValueError:
+        raise StoreError(
+            f"the pipeline manifest's snapshot_id {snapshot_id!r} does not start with a date"
+        ) from None
+    return snapshot_id
+
+
 def _verified(
     pipeline: dict[str, Any],
     resolution: dict[str, Any],
@@ -367,7 +388,7 @@ def _verified(
         champion=Champion(model, int(entry["version"])),
         identity={
             "dataset": dataset,
-            "snapshot_id": str(pipeline["source"]["snapshot_id"]),
+            "snapshot_id": _snapshot_day(pipeline),
             "manifest_sha256": hashlib.sha256(resolution_path.read_bytes()).hexdigest(),
             "model_version": int(entry["version"]),
             "site_key": str(resolution["key"]),

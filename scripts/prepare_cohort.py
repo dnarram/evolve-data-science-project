@@ -94,10 +94,10 @@ def main() -> None:
             if subprocess.run(command, cwd=ROOT, env=environment, check=False).returncode:
                 sys.exit(f"\nStopped at step {number}, {what}: it did not reproduce; see above.")
     print(
-        "\nThe cohort is ready and every step reproduced its record. Serve it with:\n"
+        "\nVersion 2's cohort is ready and every step reproduced its record. Serve it with:\n"
         "  uv run siteforge serve\n"
-        "or, with Docker:\n"
-        "  docker compose -f docker-compose.yml -f docker-compose.cohort.yml up"
+        "The Docker image and docker-compose.cohort.yml serve version 3, which is built from "
+        'its own extract: see the README, "The full cohort".'
     )
 
 

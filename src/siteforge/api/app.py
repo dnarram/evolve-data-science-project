@@ -37,6 +37,10 @@ READ: Final[list[str]] = ["GET", "HEAD"]
 LONGEST: Final[int] = 200
 Term = Annotated[str | None, Query(max_length=LONGEST)]
 SiteId = Annotated[str, Path(min_length=1, max_length=LONGEST)]
+# The largest body a request may declare, in bytes. The one request with a body carries two
+# names of at most 500 characters each, which fit several times over; a larger body is
+# refused before it is read.
+LARGEST_BODY: Final[int] = 16 * 1024
 # Every answer says what it may load and where it may be framed. The pages run no script and
 # load nothing from another site; the one inline style is the width of a row's bar.
 SECURITY_HEADERS: Final[dict[str, str]] = {
@@ -116,6 +120,22 @@ def _error_page(status: int, title: str, message: str) -> HTMLResponse:
     return HTMLResponse(html, status_code=status)
 
 
+def _refused_body(request: Request) -> Response | None:
+    """Return the refusal of a body that is too large or of unknown length, or ``None``.
+
+    The length is the one the request declares, which the server holds it to. A body sent
+    in chunks declares none, so it is refused too: it could not be bounded before reading.
+    """
+    if "transfer-encoding" in request.headers:
+        detail = "The request must declare its length; a body sent in chunks is refused."
+        return JSONResponse({"detail": detail}, status_code=411)
+    declared = request.headers.get("content-length", "0")
+    if not declared.isdecimal() or int(declared) > LARGEST_BODY:
+        detail = f"The request's body is larger than {LARGEST_BODY} bytes."
+        return JSONResponse({"detail": detail}, status_code=413)
+    return None
+
+
 def create_app(store: Store) -> FastAPI:
     """Return the application that serves a verified store.
 
@@ -144,11 +164,12 @@ def create_app(store: Store) -> FastAPI:
     async def log_each_request(
         request: Request, call_next: Callable[[Request], Awaitable[Response]]
     ) -> Response:
+        """Answer a request with the security headers, and log it; refuse a large body."""
         started = time.perf_counter()
         # A failure the handlers answer never comes back here as a response: it is a 500.
         status = 500
         try:
-            response = await call_next(request)
+            response = _refused_body(request) or await call_next(request)
             status = response.status_code
             for name, value in SECURITY_HEADERS.items():
                 response.headers.setdefault(name, value)
@@ -171,6 +192,7 @@ def create_app(store: Store) -> FastAPI:
 
     @app.exception_handler(StarletteHTTPException)
     async def http_error(request: Request, error: StarletteHTTPException) -> Response:
+        """Answer a refusal: JSON under the interface, a page in Spanish elsewhere."""
         headers = dict(error.headers or {})  # a 405 says which methods are allowed
         if request.url.path.startswith(API):
             body = {"detail": error.detail}
@@ -185,6 +207,7 @@ def create_app(store: Store) -> FastAPI:
 
     @app.exception_handler(RequestValidationError)
     async def invalid_input(request: Request, error: RequestValidationError) -> Response:
+        """Answer input that breaks its contract, naming each field under the interface."""
         if request.url.path.startswith(API):
             problems = [
                 {"field": ".".join(str(part) for part in item["loc"]), "problem": item["msg"]}
@@ -195,10 +218,18 @@ def create_app(store: Store) -> FastAPI:
 
     @app.exception_handler(Exception)
     async def failure(request: Request, error: Exception) -> Response:
+        """Answer a failure of the service itself, with no detail of it.
+
+        This answer is written outside the middleware, so it sets the security headers itself.
+        """
         if request.url.path.startswith(API):
-            return JSONResponse({"detail": "The service failed."}, status_code=500)
+            return JSONResponse(
+                {"detail": "The service failed."}, status_code=500, headers=SECURITY_HEADERS
+            )
         message = "El servicio ha fallado. Vuelva a intentarlo; si se repite, el fallo es nuestro."
-        return _error_page(500, "El servicio ha fallado", message)
+        page = _error_page(500, "El servicio ha fallado", message)
+        page.headers.update(SECURITY_HEADERS)
+        return page
 
     @app.api_route("/health", methods=READ, response_model=schemas.Health)
     def health() -> dict[str, Any]:
@@ -207,10 +238,12 @@ def create_app(store: Store) -> FastAPI:
 
     @app.get(STYLESHEET, include_in_schema=False)
     def style() -> Response:
+        """Return the style sheet of the pages."""
         return Response(stylesheet, media_type="text/css")
 
     @app.api_route("/", methods=READ, response_class=HTMLResponse, include_in_schema=False)
     def search_page(indicacion: Term = None, fase: str | None = None, incluir: Added = None) -> str:
+        """Return the main screen: the search and, once asked, its rows of sites."""
         purposes = _purposes(incluir)
         result = views.site_rows(tables, indicacion, _phase(fase), key, purposes, first_screen)
         return pages.render_search(result, catalogue, cautions, provenance, LINKS)
@@ -221,6 +254,7 @@ def create_app(store: Store) -> FastAPI:
     def site_page(
         site_id: SiteId, indicacion: Term = None, fase: str | None = None, incluir: Added = None
     ) -> str:
+        """Return the detail of one site, with the trials of the search it was opened from."""
         purposes = _purposes(incluir)
         detail = _detail(site_id, indicacion or None, _phase(fase), purposes, api=False)
         return pages.render_site(detail, cautions, provenance, LINKS)
@@ -231,6 +265,7 @@ def create_app(store: Store) -> FastAPI:
         fase: str | None = None,
         incluir: Added = None,
     ) -> Response:
+        """Return the rows of a search as a CSV file, with every trial behind each count."""
         purposes = _purposes(incluir)
         result = views.site_rows(tables, indicacion, _phase(fase), key, purposes, first_screen)
         if result["state"] != views.RESULTS:

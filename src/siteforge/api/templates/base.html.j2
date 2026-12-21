@@ -52,7 +52,7 @@
 <section class="reading" aria-labelledby="lectura">
 <h2 id="lectura">Cómo leer los resultados</h2>
 <h3 id="lectura-uso">Para qué sirve esta lista</h3>
-<p>Esta lista es un punto de partida para la viabilidad: dice en qué ensayos del registro figuran los nombres que reúne cada centro. No selecciona centros ni demuestra que un centro o sus investigadores sean idóneos. En la Unión Europea, eso lo valora cada Estado miembro con la documentación del promotor, que incluye una declaración sobre la idoneidad de cada centro emitida por su dirección (Reglamento (UE) n.º 536/2014, artículo 7.1, letras e y f, artículos 49 y 50, y anexo I, puntos 65 y 67). Confirme con cada centro su experiencia.</p>
+<p>Esta lista es un punto de partida para la viabilidad: dice en qué ensayos del registro figuran los nombres que reúne cada centro. No selecciona centros ni demuestra que un centro o sus investigadores sean idóneos. En la Unión Europea, eso lo valora cada Estado miembro implicado con la documentación del promotor, que incluye el currículum de cada investigador y una declaración sobre la idoneidad de cada centro emitida por su dirección u otra persona responsable (Reglamento (UE) n.º 536/2014, artículo 7.1, letras e y f, artículos 49 y 50, y anexo I, puntos 65 y 67). Confirme con cada centro su experiencia.</p>
 {% for caution in cautions %}
 {% if caution.code == "site_key" and caution.key == "b2" %}
 <h3 id="lectura-centro">Qué es un centro en esta tabla</h3>
@@ -91,7 +91,7 @@
 <p>Cada ensayo declara su propósito principal. Cuentan siempre los de tratamiento, ciencia básica, otro y sin propósito declarado; en los ensayos analizados son sobre todo estudios con medicamentos en pacientes. Los de cuidados de soporte, prevención y diagnóstico cuentan solo si los añade en la búsqueda. Los de cribado, investigación de servicios sanitarios, viabilidad de un dispositivo y formación no cuentan nunca, y figuran en el detalle de cada centro. Cada búsqueda dice cuántos ensayos quedan fuera del recuento.</p>
 {% elif caution.code == "cohort" %}
 <h3 id="lectura-cohorte">Qué datos hay y cuáles faltan</h3>
-<p>Los datos son los estudios intervencionales de oncología con centros en España (en la clasificación de ClinicalTrials.gov: ensayos con medicamentos y otros estudios con intervención, como cirugía o radioterapia), iniciados desde 2010 y con el número real de pacientes incluidos (no el previsto) y la fecha de finalización primaria publicados, tal como ClinicalTrials.gov los procesó el {{ caution.snapshot_id | day }}. Faltan los ensayos sin número real de pacientes publicado: en curso, no iniciados o sin actualizar.</p>
+<p>Los datos son los estudios de intervención de oncología con centros en España (en la clasificación de ClinicalTrials.gov: ensayos con medicamentos y otros estudios con intervención, como cirugía o radioterapia), iniciados desde 2010 y con el número real de pacientes incluidos (no el previsto) y la fecha de finalización primaria publicados, tal como ClinicalTrials.gov los procesó el {{ caution.snapshot_id | day }}. Faltan los ensayos sin número real de pacientes publicado: en curso, no iniciados o sin actualizar.</p>
 {% elif caution.code == "withdrawn" %}
 <h3 id="lectura-retirados">Qué ensayos cuentan</h3>
 <p>Cuenta todo ensayo en que figura el centro, también los de finalización anticipada: el ensayo llegó a incluir pacientes, no necesariamente en este centro. No cuentan los que el registro da como retirados (<span lang="en">withdrawn</span>), porque se detuvieron antes de incluir al primer participante: {% if caution.excluded == 1 %}es 1 ensayo{% else %}son {{ caution.excluded | thousands }} ensayos{% endif %} con algún centro identificado. La regla lee el estado que publica el registro.</p>
@@ -100,14 +100,14 @@
 {% if provenance.product_version >= 3 %}
 <h3 id="lectura-municipios">Los municipios de un centro</h3>
 <p>Bajo cada centro figuran los municipios con que los promotores registraron sus filas. Un mismo hospital puede figurar con la ciudad vecina, como un hospital de Majadahonda registrado como Madrid. Pero si los municipios son de hospitales distintos, la fila los mezcla: Alcorcón, Badalona o L'Hospitalet de Llobregat tienen hospitales propios. El municipio no separa dos hospitales de una misma ciudad; para eso, mire los nombres.</p>
-<p>La tabla los muestra cuando un segundo municipio reúne el 5 % o más de las filas del centro; el detalle de cada centro y la descarga los muestran siempre. Las filas cuya ciudad no reconoce el registro de municipios del INE figuran como «sin municipio reconocido».</p>
+<p>La tabla los muestra cuando un segundo municipio reúne el 5 % o más de las filas del centro, y también cuando dos filas llevan el mismo nombre, para distinguirlas; el detalle de cada centro y la descarga los muestran siempre. Las filas cuya ciudad no reconoce el registro de municipios del INE figuran como «sin municipio reconocido».</p>
 {% endif %}
 <h3 id="lectura-generico">Nombres que no son un hospital</h3>
 <p>La marca «† Nombre genérico» señala un nombre que no identifica ningún hospital, como «Facility 1». Un nombre que lleva «Dr.» o «Doctor» no se muestra.</p>
 <h3 id="lectura-indicacion">Las indicaciones están en inglés</h3>
 <p>La indicación se elige entre los términos MeSH, el vocabulario médico que el registro deduce automáticamente de las condiciones que declara el promotor y publica en inglés; algunos términos son erróneos. Un ensayo cuenta para un término si lo lleva como propio o si lleva uno más específico.{% if provenance.product_version >= 3 %} Un ensayo sin término MeSH recibe el suyo de una tabla revisada que lee sus condiciones.{% endif %} Los nombres de los centros se muestran como los escribe el registro.</p>
 <h3 id="lectura-comprobar">Dónde comprobar la participación de un centro</h3>
-<p>Cada ensayo enlaza a su página en ClinicalTrials.gov, que lista sus centros. Otros dos registros públicos también los dan: el Registro Español de Estudios Clínicos (REec) publica los centros participantes de los ensayos autorizados en España que publica, aunque por defecto no publica los de fase I sin población pediátrica; y el portal público de CTIS da los lugares de cada ensayo de la Unión Europea. Confirme siempre con el centro.</p>
+<p>Cada ensayo enlaza a su página en ClinicalTrials.gov, que lista sus centros. Otros dos registros públicos también los dan: el Registro Español de Estudios Clínicos (REec) publica los centros participantes de los ensayos clínicos con medicamentos autorizados por la AEMPS desde 2013, aunque por defecto no publica los de fase 1 sin población pediátrica; y el portal público de CTIS da los centros de los ensayos autorizados o transferidos al amparo del Reglamento (UE) n.º 536/2014, no los de los ensayos que terminaron antes bajo la Directiva 2001/20/CE. Confirme siempre con el centro.</p>
 </section>
 </main>
 <footer class="attribution">

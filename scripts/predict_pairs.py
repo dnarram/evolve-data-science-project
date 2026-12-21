@@ -14,7 +14,8 @@ names are one site, the decision ``same_site`` at the model's threshold, and the
 Read the score with care. It is a probability under the class balance of the annotated train
 pairs, not of arbitrary pairs. A link between two names is not yet a site: links are not
 transitive, and clustering decides. A sponsor placeholder such as "Research Site" states no
-institution and gets no prediction (``status`` is ``masked``).
+institution and gets no prediction (``status`` is ``masked``). A name that starts as a
+spreadsheet formula does is written with a leading apostrophe, as the web download writes it.
 
 With ``--version 3`` the model is version 3's champion, from version 3's own store,
 ``mlflow_v3.db`` (ADR-017, amended 2026-12-17); the names are normalized and masked with version
@@ -28,6 +29,7 @@ import argparse
 import sys
 from pathlib import Path
 
+from siteforge.api.pages import formula_guard
 from siteforge.datasets.masked_v3 import name_status_v3, patterns_v3, read_pattern_files
 from siteforge.entity_resolution.inference import (
     DEFAULT_MODEL_URI,
@@ -46,6 +48,8 @@ ROOT = Path(__file__).resolve().parents[1]
 CURATION = ROOT / "data" / "curation"
 # Each version's store, when --tracking-uri does not name one.
 STORES = {2: "sqlite:///mlflow.db", 3: "sqlite:///mlflow_v3.db"}
+# The columns of the output that hold text typed by others.
+TEXT_COLUMNS = ("name_a", "name_b", "name_a_normalized", "name_b_normalized")
 
 
 def main() -> None:
@@ -95,7 +99,10 @@ def main() -> None:
     else:
         predictions = score_pairs(requests, model, version)
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    predictions.to_csv(args.out, index=False, lineterminator="\n")
+    written = predictions.assign(
+        **{column: predictions[column].map(formula_guard) for column in TEXT_COLUMNS}
+    )
+    written.to_csv(args.out, index=False, lineterminator="\n")
     counts = predictions["status"].value_counts()
     linked = int(predictions["same_site"].fillna(False).sum())
     print(

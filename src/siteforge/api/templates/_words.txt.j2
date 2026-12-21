@@ -43,9 +43,13 @@
 {%- if first is none -%}Sin fecha{%- elif first == last -%}{{ first }}{%- else -%}{{ first }}–{{ last }}{%- endif -%}
 {%- endmacro %}
 {% macro withheld_name() -%}Nombre con «Dr.» o «Doctor», no mostrado{%- endmacro %}
-{# A row's municipalities as the domain review of 2026-12-17 words them (MUST 4.1): the first
-   three and how many more, with their rows, as the view counted them; or, for the download,
-   every one. Then the rows with none recognised. #}
+{# A count with its noun, which is singular for one: «1 ensayo», «1.234 ensayos». #}
+{% macro counted(count, one, many) -%}
+{{ count | thousands }} {% if count == 1 %}{{ one }}{% else %}{{ many }}{% endif %}
+{%- endmacro %}
+{# A row's municipalities as the domain review of 2026-12-17 words them: the first three and
+   how many more, with their rows, as the view counted them; or, for the download, every
+   one. Then the rows with none recognised. #}
 {% macro places(row, every=false) -%}
 {%- set listed = row.municipalities if every else row.municipalities[:3] -%}
 {%- set more = 0 if every else row.more_municipalities -%}

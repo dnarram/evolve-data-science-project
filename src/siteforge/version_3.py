@@ -117,7 +117,6 @@ _LINK_ORDER: Final[dict[int, int]] = {20: 0, 15: 1, 10: 2, 0: 3}
 # The signals of uncertainty and their two versions: version 2's, and version 3's switch.
 MIXTURE: Final[str] = "possible_mixture"
 VARIANTS: Final[str] = "unmerged_variants"
-SIGNALS: Final[tuple[str, ...]] = (MIXTURE, VARIANTS)
 SIGNAL_VERSIONS: Final[tuple[str, ...]] = ("v2", "v3")
 # The three campus dictionaries the chosen system is also measured with.
 DICTIONARIES: Final[tuple[str, ...]] = ("v3_rules", "v2_file", "none")

@@ -33,6 +33,23 @@ def test_pipeline_without_the_records_fails(
     assert "extract_bronze.py" in capsys.readouterr().out
 
 
+def test_pipeline_with_a_setting_that_is_not_valid_says_which_in_one_line(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    from siteforge.config import get_settings
+
+    monkeypatch.setenv("SITEFORGE_START_DATE_MIN", "notadate")
+    get_settings.cache_clear()
+    try:
+        assert main(["pipeline", "--source", "sample", "--out", str(tmp_path)]) == 1
+        error = capsys.readouterr().err
+        assert error.startswith("Blocked: a setting is not valid: start_date_min")
+        assert "Traceback" not in error and error.count("\n") == 1
+        assert not (tmp_path / "manifest.json").exists()
+    finally:
+        get_settings.cache_clear()
+
+
 def test_importing_the_package_switches_mlflow_telemetry_off() -> None:
     # The suite and the scripts need no network (CONTRIBUTING.md): MLflow must not report
     # usage. MLflow also stays quiet under a test runner or in CI, so those markers are

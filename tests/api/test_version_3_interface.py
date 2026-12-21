@@ -2,7 +2,9 @@
 domain review of 2026-12-17's wording (phase 335, T335.2). Invented hospitals only."""
 
 import csv
+import dataclasses
 import io
+import json
 import re
 from pathlib import Path
 
@@ -110,7 +112,7 @@ def test_the_detail_shows_every_trial_and_says_which_count() -> None:
     assert "Sin municipio reconocido 4 filas" in page
     assert "3 nombres del registro unidos en este centro" in page
     assert "Madrid, 2 en esta búsqueda, 5 ensayos en total" in page
-    # ≈ in version 3: other sites of the province, with their municipality (MUST 3.1, 3.3).
+    # ≈ in version 3: other sites of the province, with their municipality.
     assert "≈ 2 centros de la provincia con nombre parecido, sin sumar" in page
     assert "entre los hospitales grandes de una ciudad, a menudo es lo segundo" in page
     assert "Instituto Oncológico Norte Madrid, 1 en esta indicación" in page
@@ -146,6 +148,53 @@ def test_a_row_names_its_municipalities_when_a_second_holds_five_percent() -> No
     assert "Registrado en Madrid (60) y Alcorcón (30); sin municipio reconocido (4)" in page
     assert "L'Hospitalet de Llobregat (1)" not in page.split("Cómo leer")[0]
     assert "Los municipios de un centro" in page
+
+
+def test_rows_that_share_a_name_show_their_municipalities() -> None:
+    # Two campuses registered under one name read as a duplicate; the municipality of each
+    # tells them apart, whatever the share of its second one.
+    data = tables_v3()
+    sites = data.sites.copy()
+    twin = sites["site_id"] == "instituto-oncologico-norte"
+    sites.loc[twin, "variants"] = json.dumps(["CLÍNICA DEL MAR FICTICIA"], ensure_ascii=False)
+    twins = dataclasses.replace(data, sites=sites)
+    result = views.site_rows(twins, "Breast Neoplasms", None, "c3", (), FIRST)
+    rows = {row["site_id"]: row for row in result["rows"] if row["site_id"]}
+    assert rows["clinica-del-mar-ficticia"]["places_shown"]
+    assert rows["instituto-oncologico-norte"]["places_shown"]
+    page = _text(_search(result)).split("Cómo leer")[0]
+    assert "Registrado en Barcelona (40) y L'Hospitalet de Llobregat (1)" in page
+    assert "Registrado en Madrid (3)" in page
+    # A row with no recognised municipality says so instead.
+    places = data.site_municipalities
+    assert places is not None
+    unknown = places.loc[places["site_id"] != "instituto-oncologico-norte"]
+    nowhere = pd.DataFrame(
+        [{"site_id": "instituto-oncologico-norte", "municipality_code": "", "municipality": "",
+          "rows": 3}]
+    )  # fmt: skip
+    lost = dataclasses.replace(twins, site_municipalities=pd.concat([unknown, nowhere]))
+    page = _text(_search(views.site_rows(lost, "Breast Neoplasms", None, "c3", (), FIRST)))
+    assert "CLÍNICA DEL MAR FICTICIA Sin municipio reconocido" in page.split("Cómo leer")[0]
+    # Rows with names of their own are left as the five per cent rule leaves them.
+    assert not {row["site_id"]: row for row in _rows()["rows"]}["clinica-del-mar-ficticia"][
+        "places_shown"
+    ]
+    # Version 2's rows have no municipalities, and nothing is added to them.
+    old = dataclasses.replace(twins, site_municipalities=None, site_registered_names=None)
+    assert all(
+        "places_shown" not in row
+        for row in views.site_rows(old, "Breast Neoplasms", None, "c3")["rows"]
+    )
+    assert "y también cuando dos filas llevan el mismo nombre" in _text(_search(result))
+
+
+def test_the_lookups_of_each_site_are_built_once_for_the_tables() -> None:
+    data = tables_v3()
+    assert data.spellings is data.spellings and data.withheld is data.withheld
+    assert data.spellings[NORTE][0] == ("Hospital Universitario Norte", 9)
+    # Withheld by its own name, and never by a titled spelling among others.
+    assert data.withheld == {"hospital-dr-ficticio"}
 
 
 def test_more_municipalities_are_counted_not_listed() -> None:
