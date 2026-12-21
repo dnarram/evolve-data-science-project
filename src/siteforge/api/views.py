@@ -3,7 +3,7 @@
 Every function here is pure. It reads tables and returns dictionaries, lists, numbers and
 codes; it writes no sentence a user reads, which is the templates' work. What a page may
 show is decided here, so that it is decided once and tested: the order of the sites, what
-counts as uncertain, and which names are withheld (ADR-015).
+counts as uncertain, and which names are withheld (ADR-015, amended 2026-12-21).
 """
 
 import json
@@ -15,11 +15,11 @@ from typing import Any, Final
 
 import pandas as pd
 
+from siteforge.api.titled import Phrases, is_withheld
 from siteforge.datasets.contracts import PURPOSE_TIERS
 from siteforge.datasets.experience import experience_profile, placeholder_shaped_sites
 from siteforge.entity_resolution.cluster import B2, LINKAGES
 from siteforge.entity_resolution.cluster_v3 import C3
-from siteforge.ingestion.quality import has_person_title
 
 # The site keys a store may have been built with: version 2's four, and version 3's.
 SITE_KEYS: Final[tuple[str, ...]] = (*LINKAGES, C3)
@@ -77,6 +77,8 @@ class Tables:
             ``""`` for the rows whose city names none; ``None`` for version 2.
         site_registered_names: Version 3's: each site's names as registered, with their
             rows, trials and main municipality; ``None`` for version 2.
+        titled_hospitals: The phrases of the hospitals whose official name carries a title,
+            which are shown (ADR-015, amended 2026-12-21); empty withholds every titled name.
     """
 
     sites: pd.DataFrame
@@ -87,6 +89,7 @@ class Tables:
     site_names: pd.DataFrame
     site_municipalities: pd.DataFrame | None = None
     site_registered_names: pd.DataFrame | None = None
+    titled_hospitals: Phrases = frozenset()
 
     @cached_property
     def spellings(self) -> dict[str, list[tuple[str, int]]]:
@@ -140,6 +143,7 @@ class Tables:
     def withheld(self) -> frozenset[str]:
         """The sites that are withheld: the name or the identifier carries a title (ADR-015).
 
+        A listed hospital's name is not withheld (:func:`siteforge.api.titled.is_withheld`).
         Built once for the tables and kept, as :attr:`spellings` is.
         """
         canonical = dict(zip(self.sites["site_id"], self.sites["canonical_name"], strict=True))
@@ -147,7 +151,7 @@ class Tables:
             site_id
             for site_id, spellings in self.spellings.items()
             if any(
-                has_person_title(text)
+                is_withheld(text, self.titled_hospitals)
                 for text in (spellings[0][0], str(canonical[site_id]), site_id.replace("-", " "))
             )
         )
@@ -235,7 +239,7 @@ def _registry_names(
         mine["name"], mine["municipality"], mine["trials"], mine["rows"], strict=True
     ):
         entry: dict[str, Any] = {
-            "name": None if has_person_title(str(name)) else str(name),
+            "name": None if is_withheld(str(name), tables.titled_hospitals) else str(name),
             "municipality": str(place) if place else None,
             "trials": int(trials),
             "rows": int(rows),
@@ -499,7 +503,9 @@ def site_rows(
             **_composition(tables, site_id),
         }
         if tiers:
-            entry["trial_details"] = _trial_details(held, site_id, set(nct_ids))
+            entry["trial_details"] = _trial_details(
+                held, site_id, set(nct_ids), tables.titled_hospitals
+            )
         rows.append(entry)
     _tell_apart(rows)
     return result | {
@@ -542,7 +548,7 @@ def _outside_count(
 
 
 def _trial_details(
-    held: pd.DataFrame, site_id: str, counted: Collection[str]
+    held: pd.DataFrame, site_id: str, counted: Collection[str], listed: Phrases
 ) -> list[dict[str, Any]]:
     """Return each trial of a search a site holds, counted or not: purpose and names.
 
@@ -558,7 +564,7 @@ def _trial_details(
             "purpose": None if pd.isna(purpose) else str(purpose),
             "tier": str(tier),
             "counted": str(nct_id) in counted,
-            "names": _shown_names(names),
+            "names": _shown_names(names, listed),
         }
         for nct_id, purpose, tier, names in zip(
             mine["nct_id"], mine["purpose"], mine["tier"], mine["names"], strict=True
@@ -566,9 +572,9 @@ def _trial_details(
     ]
 
 
-def _shown_names(names: str) -> list[str | None]:
-    """Return the names a site carries in a trial, a titled one as ``None`` (ADR-015)."""
-    return [None if has_person_title(str(name)) else str(name) for name in json.loads(names)]
+def _shown_names(names: str, listed: Phrases) -> list[str | None]:
+    """Return the names a site carries in a trial, a withheld one as ``None`` (ADR-015)."""
+    return [None if is_withheld(str(name), listed) else str(name) for name in json.loads(names)]
 
 
 def _composition(tables: Tables, site_id: str) -> dict[str, Any]:
@@ -632,8 +638,9 @@ def site_detail(
 
     A reader who knows the hospitals judges the site from its names, so they are all
     listed, each with its occurrences; a name that carries a physician's title is listed
-    with ``name`` set to ``None``. The sites with a similar name that were left apart are
-    listed with their own trials, which are never added to the site's.
+    with ``name`` set to ``None``, unless it is a listed hospital's official name. The sites
+    with a similar name that were left apart are listed with their own trials, which are
+    never added to the site's.
 
     Opened from a search, the detail lists the trials of that search; opened on its own,
     every trial of the site. With version 3's tiers, each trial says whether it counts, and
@@ -726,7 +733,7 @@ def site_detail(
             "phase": str(trial_phase),
             "start_year": None if pd.isna(year) else int(year),
             "status": None if pd.isna(status) else str(status),
-            **_trial_extras(mine, index, counted_ids),
+            **_trial_extras(mine, index, counted_ids, tables.titled_hospitals),
         }
         for index, nct_id, title, trial_phase, year, status in zip(
             mine.index,
@@ -750,7 +757,10 @@ def site_detail(
         "strict_groups": int(row["strict_groups"]),
         "n_spellings": len(spellings),
         "spellings": [
-            {"name": None if has_person_title(name) else name, "occurrences": occurrences}
+            {
+                "name": None if is_withheld(name, tables.titled_hospitals) else name,
+                "occurrences": occurrences,
+            }
             for name, occurrences in spellings
         ],
         "n_trials": n_trials,
@@ -762,7 +772,9 @@ def site_detail(
     }
 
 
-def _trial_extras(experience: pd.DataFrame, index: Any, counted: Collection[str]) -> dict[str, Any]:
+def _trial_extras(
+    experience: pd.DataFrame, index: Any, counted: Collection[str], listed: Phrases
+) -> dict[str, Any]:
     """Return a trial's purpose, tier, whether it counts and the site's names in it (v3)."""
     if "tier" not in experience.columns:
         return {}
@@ -772,7 +784,7 @@ def _trial_extras(experience: pd.DataFrame, index: Any, counted: Collection[str]
         "purpose": None if pd.isna(purpose) else str(purpose),
         "tier": str(row["tier"]),
         "counted": str(row["nct_id"]) in counted,
-        "names": _shown_names(row["names"]),
+        "names": _shown_names(row["names"], listed),
     }
 
 

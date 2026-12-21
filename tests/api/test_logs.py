@@ -173,6 +173,30 @@ def test_a_long_search_is_logged_cut_and_still_one_line(
     assert line["status"] == 422
 
 
+def test_a_listed_hospital_is_answered_in_clear_and_logged_withheld(
+    written: tuple[TestClient, io.StringIO],
+) -> None:
+    # ADR-015, amended 2026-12-21: the answer shows a hospital the national catalogue lists
+    # under its title; the log, which is kept, withholds every titled name.
+    client, stream = written
+    listed, other = "Hospital Universitario Dr. Peset", "Hospital Universitario Doctor Peset"
+    answer = client.post("/api/pairs", json={"name_a": listed, "name_b": other})
+    assert answer.status_code == 200 and answer.json()["status"] == "scored"
+    assert "peset" in answer.json()["name_a_normalized"]
+    assert "peset" in answer.json()["name_b_normalized"]
+    pair, _request = _lines(stream)
+    assert pair["name_a"] == pair["name_b"] == "[name with a personal title, withheld]"
+    assert "peset" not in stream.getvalue().lower()
+    # A practice named after a physician, and a person's name, are withheld in both.
+    stream.truncate(0)
+    stream.seek(0)
+    practice = {"name_a": "Clínica Dental Dr. Ficticio", "name_b": "Dra. Inventada Ficticia"}
+    answer = client.post("/api/pairs", json=practice)
+    assert "ficticio" not in answer.text.lower() and "inventada" not in answer.text.lower()
+    assert answer.json()["name_a_normalized"] == "[name with a personal title, withheld]"
+    assert "ficticio" not in stream.getvalue().lower()
+
+
 def test_a_title_the_normalization_reveals_is_withheld_too() -> None:
     # "Drª" is a title once folded to "dra", as the interface's answer already withholds it.
     assert logs.withheld("Clinica Drª Inventada") == "[name with a personal title, withheld]"

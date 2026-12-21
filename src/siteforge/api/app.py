@@ -19,8 +19,9 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from siteforge import __version__
 from siteforge.api import logs, pages, schemas, views
 from siteforge.api.store import Store
+from siteforge.api.titled import is_withheld
 from siteforge.entity_resolution.inference import score_pairs
-from siteforge.ingestion.quality import PERSON_NAME_PLACEHOLDER, has_person_title
+from siteforge.ingestion.quality import PERSON_NAME_PLACEHOLDER
 
 API: Final[str] = "/api/"
 STYLESHEET: Final[str] = "/static/siteforge.css"
@@ -316,7 +317,11 @@ def create_app(store: Store) -> FastAPI:
 
     @app.post("/api/pairs", response_model=schemas.PairScore)
     def pair(request: schemas.PairRequest) -> dict[str, Any]:
-        """Return the champion's score and decision for two facility names."""
+        """Return the champion's score and decision for two facility names.
+
+        A normalized name with a title is echoed only when it is a listed hospital's
+        (ADR-015, amended 2026-12-21); the log line of the pair withholds every titled name.
+        """
         asked = pd.DataFrame([{"name_a": request.name_a, "name_b": request.name_b}], dtype="string")
         champion = store.champion
         scored = score_pairs(
@@ -336,7 +341,7 @@ def create_app(store: Store) -> FastAPI:
         return {
             **{
                 column: PERSON_NAME_PLACEHOLDER
-                if has_person_title(str(scored[column]))
+                if is_withheld(str(scored[column]), tables.titled_hospitals)
                 else str(scored[column])
                 for column in ("name_a_normalized", "name_b_normalized")
             },
