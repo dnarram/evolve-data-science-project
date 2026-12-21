@@ -1,0 +1,33 @@
+# syntax=docker/dockerfile:1
+# The online demonstration's image: the published image, with the tables of version 3's
+# full cohort in place of the sample's (ADR-019, amended 2026-12-21).
+#
+# The tables are built here from the extract of 2026-12-15 attached to the `v1.0.0`
+# release, which is checked against its SHA-256 before it is read; the build then compares
+# them with the committed manifests and stops if they differ. Two images come first:
+#
+#   docker build --target build -t siteforge-build .   # the build stage of the Dockerfile
+#   docker build -t siteforge .                        # the image that serves the sample
+#   docker build -f Dockerfile.cohort -t siteforge:cohort .
+ARG BUILD=siteforge-build
+ARG RUNTIME=siteforge
+
+FROM ${BUILD} AS cohort
+ADD --checksum=sha256:9bebc4367f97ee7cd07cf669b7fe4469fbfeb5668b1ee2cfc1dd444b7babbd1b \
+    https://github.com/dnarram/evolve-data-science-project/releases/download/v1.0.0/studies_v3.jsonl.gz \
+    /tmp/studies_v3.jsonl.gz
+RUN mkdir -p data/v3/bronze \
+    && gunzip -c /tmp/studies_v3.jsonl.gz > data/v3/bronze/studies.jsonl
+# Compares the tables with data/manifests/v3/pipeline_bronze.json and resolution_bronze.json.
+RUN uv run --no-sync python scripts/build_experience_profile.py --version 3
+RUN SITEFORGE_VERSION=3 SITEFORGE_DATA_DIR=data/v3 uv run --no-sync siteforge serve --check
+
+FROM ${RUNTIME}
+LABEL org.opencontainers.image.description="Which Spanish hospital sites have recorded participation in similar clinical trials, and in which trials. This image serves version 3 on its full cohort: the oncology trials with sites in Spain of the registry's data of 2026-12-15." \
+      org.siteforge.data.attribution="Data: ClinicalTrials.gov, a database of the U.S. National Library of Medicine, used under its Terms and Conditions (https://clinicaltrials.gov/about-site/terms-conditions). Tables derived from a dated extract of 2026-12-15, restricted to a cohort and to requested fields; no value is changed. See /app/NOTICE."
+COPY --from=cohort /app/data/v3/silver/trials.parquet /cohort/silver/
+COPY --from=cohort /app/data/v3/gold/site_names.parquet \
+                   /app/data/v3/gold/trial_conditions.parquet /cohort/gold/
+COPY --from=cohort /app/data/v3/resolved /cohort/resolved
+ENV SITEFORGE_DATASET=cohort \
+    SITEFORGE_DATA_DIR=/cohort

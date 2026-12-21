@@ -15,6 +15,13 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined, select_autoes
 
 TEMPLATES: Final[Path] = Path(__file__).resolve().parent / "templates"
 STYLESHEET: Final[Path] = Path(__file__).resolve().parent / "static" / "siteforge.css"
+# The brand's files, served beside the style sheet: the logotype, the icon and the typeface.
+STATIC: Final[Path] = STYLESHEET.parent
+BRAND_FILES: Final[tuple[tuple[str, str], ...]] = (
+    ("dnr.png", "image/png"),
+    ("favicon.png", "image/png"),
+    ("fonts/inter-latin.woff2", "font/woff2"),
+)
 # Every trial is linked to its page in the registry, and nothing else is linked outside.
 REGISTRY_STUDY: Final[str] = "https://clinicaltrials.gov/study/"
 # How many trials a row shows before "and N more"; the detail and the download hold all.

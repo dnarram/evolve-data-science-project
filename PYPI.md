@@ -1,5 +1,7 @@
 # SiteForge
 
+<img src="https://raw.githubusercontent.com/dnarram/evolve-data-science-project/main/docs/img/dnr.png" alt="DNR, the author's mark" width="140">
+
 Which Spanish hospitals have taken part in clinical trials like yours, and in which
 trials.
 

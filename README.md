@@ -1,5 +1,7 @@
 # SiteForge — Which Spanish hospitals have taken part in trials like yours, and in which trials?
 
+<img src="docs/img/dnr.png" alt="DNR, the author's mark" width="140" align="right">
+
 [![CI](https://github.com/dnarram/evolve-data-science-project/actions/workflows/ci.yml/badge.svg)](https://github.com/dnarram/evolve-data-science-project/actions/workflows/ci.yml)
 
 SiteForge reads the public trial registry, ClinicalTrials.gov, and answers one question for
@@ -508,6 +510,23 @@ docker run --rm -p 127.0.0.1:8000:8000 dnarram/siteforge   # the demonstration
   Hub, and must name the package's version. PyPI is reached by trusted publishing, with no
   stored token; Docker Hub by two repository secrets.
 
+### The online demonstration
+
+A public demonstration serves version 3 on its full cohort, so that a reader can search
+without installing anything (ADR-019, amended 2026-12-21).
+
+- **What runs.** The published image tagged `cohort`: the image above, with the cohort's
+  tables in place of the sample's. [`Dockerfile.cohort`](Dockerfile.cohort) builds those
+  tables from the extract attached to the `v1.0.0` release, checks the file's SHA-256
+  first, and compares the tables with the committed manifests.
+- **Where.** One free web service, described by [`render.yaml`](render.yaml). Nothing is
+  built on the host and it holds no secret.
+- **What it is not.** A service in operation. The free plan stops it after 15 minutes
+  without a visit, and the next visit waits about a minute while it starts. There are no
+  accounts, no orchestrator and no scheduled job.
+- **What it records.** The application logs each request's route, parameters, status and
+  duration, and nothing that identifies who made it; the host keeps its own access logs.
+
 ### The full cohort
 
 Version 3's records come from its extract of 2026-12-15, which
@@ -607,7 +626,8 @@ flowchart LR
 ```
 
 - **Where it runs.** On one machine: as a local process (`uv run siteforge serve`) or as one
-  container. It is not deployed anywhere.
+  container. A public demonstration runs the image tagged `cohort` on a free host
+  ([below](#the-online-demonstration)), with no service commitment.
 - **Inference is batch and online.** In batch, the sites of the whole cohort are resolved
   once, and `predict_pairs.py` scores a file of pairs. Online, `POST /api/pairs` scores one
   pair on request.
@@ -788,6 +808,9 @@ SiteForge was conceived, designed and directed by **David Naranjo Ramírez**, as
 project of the MSc in Data Science & AI at Evolve Academy. Before data science he spent five
 years working operationally in clinical research: clinical trial support for Pfizer,
 Medidata and Novo Nordisk. He is trained in ICH Good Clinical Practice.
+
+DNR is his personal mark. Its logotype, its palette and its typeface, Inter, are those of the
+application, the presentation and these documents.
 
 To cite the project, see [`CITATION.cff`](CITATION.cff).
 

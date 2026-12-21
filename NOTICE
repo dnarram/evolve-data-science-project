@@ -21,3 +21,14 @@ Conditions: https://clinicaltrials.gov/about-site/terms-conditions
 A container image of SiteForge holds, as a demonstration, only the tables derived from a
 sample of 25 trials of the registry, 24 of them in the product's cohort. It holds no study
 record as extracted and no other registry data.
+
+The image tagged `cohort`, which the online demonstration runs, holds instead the tables
+derived from the full cohort of the extract of 2026-12-15. It holds no study record as
+extracted either.
+
+The pages are set in Inter, by Rasmus Andersson and the Inter Project Authors, used under
+the SIL Open Font License 1.1 (https://openfontlicense.org). The Latin subset is served
+unchanged from src/siteforge/api/static/fonts/.
+
+The DNR logotype and icon are the author's own mark. The MIT licence covers the code; it
+grants no right to use that mark apart from this software.

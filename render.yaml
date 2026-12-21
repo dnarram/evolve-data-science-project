@@ -1,0 +1,16 @@
+# The online demonstration (ADR-019, amended 2026-12-21): one free web service that runs the
+# published image tagged `cohort`. Nothing is built on the host and no secret is needed.
+# The free plan stops the service after 15 minutes without a visit; the next visit starts
+# it again, which takes about a minute.
+services:
+  - type: web
+    name: siteforge
+    runtime: image
+    image:
+      url: docker.io/dnarram/siteforge:cohort
+    plan: free
+    region: frankfurt
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: "8000"

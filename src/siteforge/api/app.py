@@ -47,6 +47,7 @@ LARGEST_BODY: Final[int] = 16 * 1024
 SECURITY_HEADERS: Final[dict[str, str]] = {
     "Content-Security-Policy": (
         "default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
+        "font-src 'self'; "
         "form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
     ),
     "X-Content-Type-Options": "nosniff",
@@ -241,6 +242,19 @@ def create_app(store: Store) -> FastAPI:
     def style() -> Response:
         """Return the style sheet of the pages."""
         return Response(stylesheet, media_type="text/css")
+
+    def brand_file(name: str, media_type: str) -> None:
+        body = (pages.STATIC / name).read_bytes()
+
+        @app.get(f"/static/{name}", include_in_schema=False)
+        def served() -> Response:
+            """Return one of the brand's files: the logotype, the icon or the typeface."""
+            return Response(
+                body, media_type=media_type, headers={"Cache-Control": "public, max-age=86400"}
+            )
+
+    for name, media_type in pages.BRAND_FILES:
+        brand_file(name, media_type)
 
     @app.api_route("/", methods=READ, response_class=HTMLResponse, include_in_schema=False)
     def search_page(indicacion: Term = None, fase: str | None = None, incluir: Added = None) -> str:

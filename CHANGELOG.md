@@ -5,6 +5,29 @@ not package versions: each tag freezes the code, the records and the documents o
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); each `#NN` is
 the pull request that made the change.
 
+## [1.0.1] — 2026-12-21
+
+The author's identity, DNR, and a public demonstration. No figure, record or model changes.
+
+### Added
+
+- The DNR identity on what a reader sees: the logotype and the icon in the application,
+  Inter served from the application itself, the midnight blue of the logotype for headings
+  and the copper for the one call to action; the logotype in the README, the package's page,
+  the final summary and the presentation, which is rebuilt with the brand's typeface; the
+  two captures taken again.
+- An online demonstration on the full cohort (ADR-013 and ADR-019, amended 2026-12-21): the
+  image tagged `cohort`, built by `Dockerfile.cohort` from the extract attached to `v1.0.0`
+  and published with the release, and `render.yaml`, the blueprint of the free web service
+  that runs it.
+- Every page says what the application records of a request.
+
+### Changed
+
+- The documents no longer say that nothing is deployed: a demonstration is, on a free host
+  and with no service commitment. The rubric's dimension of operation stays outside the
+  count, for the reason the checklist gives.
+
 ## [1.0.0] — 2026-12-21
 
 Version 3 of the system: the head of the lists corrected, and evaluated once on new names
@@ -222,6 +245,7 @@ Data and preparation, and the entity-resolution toolkit.
   (#23); the evaluation's validity, before any model was trained (#25); seven inaccuracies
   of the data document (#28).
 
+[1.0.1]: https://github.com/dnarram/evolve-data-science-project/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/dnarram/evolve-data-science-project/compare/rehearsal-1...v1.0.0
 [rehearsal-1]: https://github.com/dnarram/evolve-data-science-project/compare/entrega-04...rehearsal-1
 [entrega-04]: https://github.com/dnarram/evolve-data-science-project/compare/entrega-03...entrega-04

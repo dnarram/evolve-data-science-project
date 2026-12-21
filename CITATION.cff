@@ -12,7 +12,7 @@ authors:
     given-names: "David"
 repository-code: "https://github.com/dnarram/evolve-data-science-project"
 license: MIT
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-21"
 keywords:
   - clinical trials

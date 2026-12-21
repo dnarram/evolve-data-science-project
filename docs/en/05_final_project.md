@@ -1,5 +1,7 @@
 # Final project — A functional, integrated MVP
 
+<img src="../img/dnr.png" alt="DNR" width="140" align="right">
+
 | Field | Detail |
 |---|---|
 | Author | David Naranjo Ramírez |
@@ -98,7 +100,7 @@ To try it, search for «Carcinoma, Non-Small-Cell Lung», open a site and downlo
 
 The project is diagnosed with the course's MLOps maturity rubric: an item counts if it is met and can be verified in the repository ([item-by-item detail](../plan/rubric-checklist.md)).
 
-**What applies.** The professional base, the model's life cycle and observability: 72 items. The rubric lists 40 for the professional base and its count table says 39; here the 40 are counted. LLMOps does not apply, because the product calls no language model at run time, nor does operation, because nothing is deployed; when asked, the professor left the decision to the author. It would be 6 more items.
+**What applies.** The professional base, the model's life cycle and observability: 72 items. The rubric lists 40 for the professional base and its count table says 39; here the 40 are counted. LLMOps does not apply, because the product calls no language model at run time, nor does operation: what is deployed is only a demonstration; when asked, the professor left the decision to the author. It would be 6 more items.
 
 | Block | Met | Main evidence |
 |---|---|---|

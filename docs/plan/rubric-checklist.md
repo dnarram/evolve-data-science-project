@@ -23,7 +23,7 @@ repeated on it. On 2026-12-20 the "Evidence" column was corrected where it named
 |---|---|---|---|
 | Professional base | 40 | Yes | |
 | Model lifecycle | 26 | Yes | |
-| Operation (conditional) | 6 | No | Nothing is deployed beyond a container run locally: no orchestrator, no scheduled job (ADR-013) |
+| Operation (conditional) | 6 | No | A public demonstration runs on a free host, with no service commitment: no orchestrator, no scheduled job (ADR-019, amended 2026-12-21) |
 | Observability | 6 | Yes | |
 | LLMOps (conditional) | 5 | No | The product calls no language model at run time. The repository itself was written with an AI coding assistant, which the README states under "How it was built" |
 
@@ -34,8 +34,9 @@ coverage, item 8 here. It is met either way.
 
 **Why operation does not apply.** The rubric scores its conditional dimensions only for a
 project that has them, and its own item on architecture admits a service that runs only
-locally. Nothing here is deployed: there is no orchestrator and no scheduled job. The
-repository does hold a Compose file and a health check, so an evaluator could read it
+locally. What is deployed here is a demonstration on a free host, which stops when idle:
+there is no orchestrator and no scheduled job. The repository does hold a Compose file, a
+health check and that demonstration's blueprint, so an evaluator could read it
 otherwise, and the count would then be over 78 lines. Asked on 2026-12-15, the professor
 left the choice to the author; it stays not applicable.
 
@@ -52,7 +53,7 @@ order and accounts. At the close all 72 are planned to be met.
 | 1 | A professional layout | met | met | `src/siteforge/` | — |
 | 2 | `pyproject.toml` | met | met | `pyproject.toml` | — |
 | 3 | Project name documented | met | met | `pyproject.toml`, `README.md` | 185 |
-| 4 | Version documented | met | met | `pyproject.toml`: 1.0.0, the version the tag `v1.0.0` names; `/health` returns it | 190 |
+| 4 | Version documented | met | met | `pyproject.toml` holds the version, which a release tag must name; `/health` returns it | 190 |
 | 5 | Entry points defined | met | met | `[project.scripts]`: `siteforge` | — |
 | 6 | Runnable tests | met | met | `tests/`, CI | — |
 | 7 | Where the tests live and how they run | met | met | `README.md`, `CONTRIBUTING.md` | — |

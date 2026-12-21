@@ -600,10 +600,13 @@ def test_the_palette_is_the_figures_and_lives_in_tokens_only() -> None:
         "rule": figures.GRID_INK,
         "accent": figures.ACCENT,
         "measure": figures.SECOND,
+        "structure": "#162B43",  # the brand's midnight blue: headings and the wordmark
     }
     outside = CSS.split("}", 1)[1]  # everything after :root
     assert not re.search(r"#[0-9A-Fa-f]{3,8}\b|rgb|hsl", outside)
-    assert "url(" not in CSS and "@import" not in CSS  # nothing is fetched
+    # Nothing is fetched from another site: the one file is the typeface, served from here.
+    assert re.findall(r"url\(([^)]*)\)", CSS) == ['"/static/fonts/inter-latin.woff2"']
+    assert "@import" not in CSS
 
 
 def test_text_reaches_aa_contrast_on_the_paper() -> None:
@@ -611,18 +614,19 @@ def test_text_reaches_aa_contrast_on_the_paper() -> None:
     # every background text sits on, is one of these pairs.
     text = set(re.findall(r"(?<![-\w])color:\s*var\(--(\w+)\)", CSS))
     backgrounds = set(re.findall(r"background:\s*var\(--(\w+)\)", CSS))
-    assert text == {"ink", "muted", "accent", "paper"}
-    assert backgrounds == {"paper", "ink", "measure"}
+    assert text == {"ink", "muted", "accent", "paper", "structure"}
+    assert backgrounds == {"paper", "accent", "measure"}
+    assert _contrast(TOKENS["structure"], TOKENS["paper"]) >= 4.5
     for colour in ("ink", "muted", "accent"):
         assert _contrast(TOKENS[colour], TOKENS["paper"]) >= 4.5, colour
-    assert _contrast(TOKENS["paper"], TOKENS["ink"]) >= 4.5  # the button's label
+    assert _contrast(TOKENS["paper"], TOKENS["accent"]) >= 4.5  # the button's label
     # The blue is not a text colour: it draws the bar and the focus ring, which need 3.
     assert _contrast(TOKENS["measure"], TOKENS["paper"]) < 4.5
     assert _contrast(TOKENS["measure"], TOKENS["paper"]) >= 3
     assert "outline: 3px solid var(--measure)" in CSS and ":focus-visible" in CSS
     # Paper-coloured text is set once, on ink: the button's label.
     light = [rule for rule in re.findall(r"\{[^}]*\}", CSS) if "color: var(--paper)" in rule]
-    assert len(light) == 1 and "background: var(--ink)" in light[0]
+    assert len(light) == 1 and "background: var(--accent)" in light[0]
     assert re.search(r"\.bar span \{[^}]*background: var\(--measure\)", CSS)
 
 
