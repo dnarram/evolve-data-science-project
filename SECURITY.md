@@ -14,9 +14,12 @@ no details, and you will be given a private channel. Then send the version or co
 steps to reproduce it, and what an attacker could gain. A fix, when one is needed, comes in a
 new release whose notes say what changed.
 
-Personal data counts as a vulnerability too. If a generated report, a page, an API
-response or a log line shows a facility name that carries a physician's title, or anything
-else that names a person, report it the same way.
+Personal data counts as a vulnerability too. If a generated report or a log line shows a
+facility name that carries a physician's title, or a page or an API response shows one that
+is not the official name of a hospital in
+[the list](data/curation/titled_hospital_names.csv) taken from the Ministry of Health's
+catalogue (ADR-015, amended 2026-12-21), or anything else names a person, report it the same
+way.
 
 ## What SiteForge is built for
 

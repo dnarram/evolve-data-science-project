@@ -94,8 +94,12 @@ These rules hold for every change. The plan in `docs/plan/` cites them by name.
 - **No personal data.** Extraction requests only the allowlisted fields of ADR-015 and
   never a field that names a person. A facility name that carries a physician's title is
   an institution's name as the registry publishes it: it is kept as published, never
-  linked to any other source, withheld from generated reports, and reviewed by eye before
-  any file that contains it is committed.
+  linked to any source about a person, withheld from generated reports and from the logs,
+  and reviewed by eye before any file that contains it is committed. The application shows
+  it only when it is the official name of a hospital in the Ministry of Health's Catálogo
+  Nacional de Hospitales, as `data/curation/titled_hospital_names.csv` lists them (ADR-015,
+  amended 2026-12-21); that catalogue of institutions is the one source such a name is
+  compared with.
 - **The test side of the annotation never trains or tunes anything.** The annotation is
   split by site; only the train side may fit a model, a weight or a threshold, and the test
   side is evaluated once (ADR-006).

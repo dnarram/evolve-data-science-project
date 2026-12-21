@@ -211,7 +211,9 @@ empty code. The product never merges or splits by municipality; it only shows th
 
 Each version 3 site's names as the registry gives them: what a feasibility lead reads to judge a
 row (phase 335, domain review of 2026-12-17). Titled names are kept as published and withheld
-wherever a page shows names (ADR-015); names that are only a person's name are in no table.
+wherever a page shows names, unless they are the official name of a hospital in the national
+catalogue's list (ADR-015, amended 2026-12-21); names that are only a person's name are in no
+table.
 
 | Column | Type | Meaning |
 |---|---|---|
