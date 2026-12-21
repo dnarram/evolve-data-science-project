@@ -15,8 +15,8 @@ and ADR-007 for the exceptions.
 | `sample_run/` | Silver and Gold built from the sample by `siteforge pipeline --source sample`, and the sample's resolved tables, built by `build_experience_profile.py --source sample` | No |
 | `manifests/` | Extraction metadata (API version and data timestamp, search, filters, funnel, counts, content fingerprints), the pipeline's manifests, and `resolution_bronze.json` and `resolution_sample.json`, which pin the resolved tables of the cohort and of the sample. No records. `manifests/entrega-NN/` holds the manifests as they stood at a deliverable's tag (ADR-007) | Yes |
 | `sample/` | A seeded sample of whole cohort records, untouched, so the pipeline runs on real data from a clean clone. Under 1 MB | Yes |
-| `annotations/` | The annotations used to train and evaluate site identification (ADR-006) | Yes |
-| `curation/` | The curated lists version 3 reads, each reviewed before it is committed: route E's descriptors, the oncology words, the organising headings, the known-mismapped descriptors, the terms never offered, the condition-text table with its transfer check, the reviewed exclusion list, whose rows say who decided, the placeholder patterns version 3 adds to version 2's list (at phase 310, and before the draw), the digests of facility names that are only a person's name (never the names; see the note below the table), the units of a shared name that the domain review judged a registry error, and the names two sites share, frozen by `scripts/province.py` (ADR-004, ADR-007 and ADR-016, amended 2026-12-16) | Yes |
+| `annotations/` | The annotations used to train and evaluate site identification (ADR-006). `annotations/test_v3_labelling/` holds what the proposal of the test labels was assembled from: the two automated annotators' files, the adjudication and the renamed identifiers, committed on 2026-12-21 | Yes |
+| `curation/` | The curated lists version 3 reads, each reviewed before it is committed: route E's descriptors, the oncology words, the organising headings, the known-mismapped descriptors, the terms never offered, the condition-text table with its transfer check, the reviewed exclusion list, whose rows say who decided, the placeholder patterns version 3 adds to version 2's list (at phase 310, and before the draw), the digests of facility names that are only a person's name (never the names; see the note below the table), the units of a shared name that the domain review judged a registry error, the names two sites share, frozen by `scripts/province.py` (ADR-004, ADR-007 and ADR-016, amended 2026-12-16), and `titled_hospital_names.csv`, the hospitals whose official name carries a physician's title, which the application shows by name (ADR-015, amended 2026-12-21; see the note below the table) | Yes |
 | `ine/` | The INE's register of municipalities of 1 January 2026, `diccionario26.xlsx`, downloaded from the address `manifests/ine.json` pins with its SHA-256. Needed only to rebuild the municipality table | No |
 | `mesh/` | The two MeSH 2025 files of the U.S. National Library of Medicine, `desc2025.gz` and `supp2025.gz`, downloaded from the addresses `manifests/mesh.json` pins with their SHA-256. Needed only to rebuild the reference table | No |
 | `reference/` | `mesh_2025_trees.csv`: for each MeSH identifier version 3's extract and its sample carry, its name, kind and tree numbers, and the descriptors a supplementary concept maps to, with those descriptors and their ancestors. Built by `scripts/build_mesh_reference.py`. MeSH 2025, courtesy of the U.S. National Library of Medicine. `ine_municipalities_2026.csv`: each municipality's province code, code and name, from the INE's register of 1 January 2026, built by `scripts/build_ine_reference.py` under the INE's conditions of reuse (below). `ine_provinces.csv`: the INE's names of the 52 provinces, transcribed from its list of province codes with the same credit. `place_names.csv`: the short table of ADR-004, English names, names of an island, and former official names of a province or a municipality, each with its province and a public source | Yes |
@@ -29,6 +29,33 @@ a person's name, so that the code can leave those rows out without the repositor
 the names. The registry's facility names are public: anyone who hashes them all recovers
 which ones the file marks. The file therefore keeps the names out of the repository's text
 and of its search results; it does not hide them from someone who looks for them.
+
+**The list of titled hospital names comes from the Ministry of Health's catalogue.**
+`curation/titled_hospital_names.csv` holds one row per hospital of the Catálogo Nacional de
+Hospitales whose official name carries «Doctor», «Doctora», «Dr.» or «Dra.»: 13 rows.
+
+- *The edition.* The catalogue of `2025`, updated to 31 December 2024, the current edition
+  on the Ministry's site when it was read, on 2026-12-21: the sheet `DIRECTORIO DE
+  HOSPITALES` of
+  <https://www.sanidad.gob.es/estadEstudios/estadisticas/sisInfSanSNS/ofertaRecursos/hospitales/docs/CNH_2025.xlsx>.
+  Each row was checked there and in the edition's PDF.
+- *The columns.* `official_name`, `municipality` and `province` are copied as the catalogue
+  writes them. `cnh_code` is the catalogue's CCN, the code the annotation also uses
+  (ADR-006). `name_phrase` is the run of folded words the application matches, with the
+  title written in full: `doctor peset`. Where the surname alone is a common one, the phrase
+  takes the institution's word with it.
+- *What it is for.* The application shows a facility name that carries a title only when it
+  holds an institution word and every title in it belongs to one of these phrases
+  (`siteforge.api.titled`). The records, the reports and the logs read no such list: they
+  withhold every titled name.
+- *Reuse.* The Ministry's legal notice (<https://www.sanidad.gob.es/avisoLegal/home.htm>,
+  read on 2026-12-21) allows the reuse of the site's information, quoted in Spanish as
+  published: "quedando autorizada su reproducción total o parcial, modificación, distribución
+  y comunicación, para usos comerciales y no comerciales", on condition of not altering its
+  meaning ("Queda prohibida en cualquier circunstancia la desnaturalización del contenido de
+  la información"), of citing the source and of giving the date of its last update, which the
+  `source` column does. The Ministry has no part in this project.
+- *Approval.* An automated domain review, by the author's delegation.
 
 ## Where the data comes from
 

@@ -75,7 +75,7 @@ every record of versions 1 and 2                             → reproduces
   - a catalogue that offers oncology terms only;
   - supplementary concepts read through their mapped descriptor.
 - **The condition-text table** (`data/curation/condition_text.csv`) is built, then validated
-  on the indexed trials and by the pharma expert's transfer check, both with the thresholds
+  on the indexed trials and by the automated domain review's transfer check, both with the thresholds
   ADR-002 fixes. If it fails, the fallback is declared.
   - It reads the title, the conditions and the keywords, as route T does.
   - It has entries for the acronyms route T's words admit: NSCLC, SCLC, GIST, AML, CLL/SLL,
@@ -84,7 +84,7 @@ every record of versions 1 and 2                             → reproduces
 - **Flags R1 and R2** run after the oncology rule. Every flagged trial reaches the author with
   its evidence (`data/curation/excluded_trials.csv`), and a flagged trial without a decision
   stops the record.
-- **The pharma expert reads** the oncology rule's output, the exclusion list, the table and the
+- **The automated domain review reads** the oncology rule's output, the exclusion list, the table and the
   organising headings before they are recorded.
 - **The record** gives each route's count; the trials the rule and the list leave out, with
   their reasons; the table's checks; and the first screen.

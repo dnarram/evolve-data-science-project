@@ -52,7 +52,7 @@ tests/ingestion/test_extraction_v3.py    (new: synthetic records)
 
 ### T302.2 — The extraction (on the author's order)
 
-Once. Then the counts are read against the domain expert's measurements of 2026-12-16 (63
+Once. Then the counts are read against the automated domain review's measurements of 2026-12-16 (63
 trials by route E; 432 with no MeSH term before route T's filter). A large difference is
 reported before phase 305 starts.
 

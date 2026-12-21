@@ -61,7 +61,9 @@ def test_no_cohort_data_and_no_annotation_enters_the_image() -> None:
     # The image itself takes what the build made from the sample, and nothing else; and
     # version 3's committed lists that mask a pair's names: patterns, and persons by digest;
     # and what its pages read (phase 335): the single evaluation's record, which holds
-    # figures and no name, and the MeSH reference and the lists of the first screen's rule.
+    # figures and no name, and the MeSH reference and the lists of the first screen's rule;
+    # and the official names of the catalogue's hospitals that carry a title (ADR-015, amended
+    # 2026-12-21), which the application reads to show them.
     made = (
         "/app/.venv",
         "/app/data/sample_run/",
@@ -70,6 +72,7 @@ def test_no_cohort_data_and_no_annotation_enters_the_image() -> None:
         "/app/models/",
         "/app/data/curation/placeholder_patterns_v3",
         "/app/data/curation/person_names_v3.csv",
+        "/app/data/curation/titled_hospital_names.csv",
         "/app/reports/er_evaluation_v3.json",
         "/app/data/reference/mesh_2025_trees.csv",
         "/app/data/curation/oncology_extra_descriptors.csv",
@@ -84,6 +87,11 @@ def test_no_cohort_data_and_no_annotation_enters_the_image() -> None:
             assert source.startswith(made), source
         assert "annotations" not in copy and "name_pairs" not in copy, copy
     assert "SITEFORGE_DATASET=sample" in RUN and "SITEFORGE_VERSION=3" in RUN
+    # The list of titled hospital names sits where the application is told to read its lists.
+    assert "/app/data/curation/titled_hospital_names.csv ./curation/" in RUN
+    # A setting and a path, not a secret.
+    # pragma: allowlist nextline secret
+    assert "SITEFORGE_CURATION_DIR=/app/curation" in RUN
     assert "SITEFORGE_REPORTS_DIR=/app/reports" in RUN
     assert "SITEFORGE_REFERENCE_DIR=/app/reference" in RUN
 

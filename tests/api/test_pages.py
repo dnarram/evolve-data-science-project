@@ -375,6 +375,11 @@ def test_a_withheld_site_shows_no_name_no_identifier_and_no_link() -> None:
     html = _search("Breast Neoplasms")
     assert "Nombre con «Dr.» o «Doctor», no mostrado" in html
     assert "Hospital Dr. Ficticio" not in html and "hospital-dr-ficticio" not in html
+    # The page says which titled names it does show (ADR-015, amended 2026-12-21).
+    assert (
+        "Un nombre que lleva «Dr.» o «Doctor» no se muestra, salvo que sea el nombre oficial "
+        "de un hospital en el Catálogo Nacional de Hospitales del Ministerio de Sanidad."
+    ) in html
     # Every other site of the page is linked to its detail: by its name, and by "and N more".
     assert len(re.findall(r'<a href="centro-[a-z0-9-]+\.html">', html)) == 4
     # A site with no detail page, as in a mockup that renders one, is named and not linked.

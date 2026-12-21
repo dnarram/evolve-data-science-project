@@ -344,6 +344,13 @@ def test_the_application_serves_version_3_with_each_sites_composition(sample_sto
     assert {"purpose", "tier", "names"} <= set(detail["trials"][0])
     scored = client.post("/api/pairs", json={"name_a": "Research Site", "name_b": "Hospital X"})
     assert scored.json()["status"] == "masked" and scored.json()["model_version"] == 3
+    # Version 3 reads the list of titled hospital names with its other lists, and shows a
+    # listed hospital's name under version 3's normalization (ADR-015, amended 2026-12-21).
+    assert len(store.tables.titled_hospitals) == 13
+    names = {"name_a": "Hospital Universitario Dr. Peset", "name_b": "Dr. Ficticio Inventado"}
+    echoed = client.post("/api/pairs", json=names).json()
+    assert echoed["name_a_normalized"] == "hospital universitario dr. peset"
+    assert echoed["name_b_normalized"] == "[name with a personal title, withheld]"
 
 
 def test_an_unknown_version_is_refused(tmp_path: Path) -> None:

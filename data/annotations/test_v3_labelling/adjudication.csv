@@ -1,0 +1,17 @@
+name,site_id,note
+Centre Hospitalari de Manresa,centre-hospitalari-manresa,"Althaia's intermediate-care Centre Hospitalari at Bases de Manresa 6-8 (08242), a centre apart from its Hospital Sant Joan de Déu (08243): own site, policy (a). Source: Althaia 2024 report, 'Els nostres centres'"
+Hospital Materno-Infantil de Málaga,materno-infantil-malaga,"Separate CNH hospital at Calle Arroyo de los Ángeles s/n (29009), away from the HRU Málaga's General (29010); the Junta lists three hospitals at different locations: own site, policy (a). Source: CNH 2025"
+Fundación Althaia Manresa,althaia,"Althaia's acute hospital, the development site; registry postcode 08243 confirms. Source: name and city"
+Hosp. Gral. Univ. de Toledo,toledo,"Hospital Universitario de Toledo, main hospital of the Toledo complex; postcode 45007 is its CNH address: development value. Source: name and city, CNH 2025"
+Complejo Hospitalario Regional de Málaga,regional-malaga,"The complex's own name, naming no member, keeps the development value of its main hospital, policy (a). Source: name and city, guide rule 4"
+Asociación Española Contra el Cáncer en la provincia de Santa cruz de Tenerife.,aecc-santa-cruz-de-tenerife,"Provincial seat of a cancer association that gives patients support care, sole location of its trial; name and city identify it: own site, not MASKED, policy (b). Source: registry location fields"
+Complejo Hospitalario de Althaia; Servicio de Oncologia,althaia,"Althaia's oncology service, at its acute hospital (registry postcode 08243): development value. Source: name and city"
+University Hospital of Toledo,toledo,English form of Hospital Universitario de Toledo (postcode 45007): development value. Source: name and city
+Althaia Xarxa Assistencial Universitària de Manresa,althaia,"Althaia's full network name, naming no member: development value of its acute hospital, policy (a). Source: name and city"
+University of Oviedo,AMBIGUOUS,"A university with several campuses in Oviedo; name and city do not say which, and postcode 33006 cannot pick one, policies (b) and (c). Source: registry location fields"
+Xarxa Assistencial Universitària de Manresa,althaia,Althaia's network name; the registry city Barcelona is wrong and the name places it in Manresa: development value. Source: name
+Hospital Regional Universitario de Malaga ? Hospital General; Servicio de Neurologia,regional-malaga,"Names the HRU Málaga's Hospital General, the development site. Source: name and city"
+University of Santiago de Compostela,AMBIGUOUS,"A university with faculties on several campuses (Santiago and Lugo) and staff in its university hospital; name and city do not say which, policy (b). Source: registry location fields"
+Hospital General Universitario de Toledo /ID# 222887,toledo,Hospital Universitario de Toledo with a sponsor's site code; postcode 45007: development value. Source: name and city
+Hospital General Universitario de Málaga,regional-malaga,"The HRU Málaga's Hospital General (the city's other public hospital, Virgen de la Victoria, is its clinical hospital): development value. Source: name and city, CNH 2025"
+"lnstituto de Estudios de Mastocitosis de Castilla la Mancha, Hospital Virgen del Valle - Complejo Hospitalario de Toledo",virgen-del-valle,"Names the Hospital Geriátrico Virgen del Valle, a CNH hospital on Carretera de Cobisa apart from the Hospital Universitario de Toledo: own site, policy (a). Source: CNH 2025"

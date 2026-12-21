@@ -1,13 +1,15 @@
 # Annotation guide for version 3's test sample (HUMAN-03)
 
-> **Status: drawn 2026-12-16; labelled by automated proposal, reviewed by the author.** On
+> **Status: drawn 2026-12-16; labelled by automated proposal, accepted by the author.** On
 > 2026-12-16, after the draw, the author decided that the labels are an automated proposal
 > that he reviews (ADR-006, amended after the draw). Two independent automated annotators
 > follow this guide; a third resolves their disagreements. The result is
 > `test_v3_proposal.csv`. The author then accepts or corrects every label in
-> `test_v3_annotated.csv`: on 2026-12-16 he reviewed all 375 and changed none
-> ([review](../../reports/test_v3_review.md)). The sections below on working without
-> proposals and on timing describe the design that this decision replaced.
+> `test_v3_annotated.csv`: on 2026-12-16 he accepted all 375 after a review of under an hour,
+> and changed none ([review](../../reports/test_v3_review.md)). It is an acceptance of an
+> automated proposal, not an independent annotation, and the evaluation therefore measures
+> agreement with automated labels (ADR-006, amended 2026-12-21). The sections below on
+> working without proposals and on timing describe the design that this decision replaced.
 
 You decide, for each facility name drawn from version 3's extract, **which physical site it
 refers to**. These labels are the ground truth of version 3's single evaluation (phase 330).
@@ -46,6 +48,7 @@ Nothing proposes a label: the template holds only what the registry gives.
 | `test_v3_annotated.csv` | Your copy of the template, with your labels | You |
 | `test_v3_seen.csv` | The names left out of the draw because they were seen during design | The script |
 | `test_v3_proposal.csv` | The automated proposal, with each label's source | The annotators, once |
+| `test_v3_labelling/` | What the proposal was assembled from, committed on 2026-12-21: each automated annotator's labels with a confidence, a source and a note (`annotator_a_labels.csv`, `annotator_b_labels.csv`), the third's decision on the 16 names they read differently (`adjudication.csv`), and the one identifier given to each new site the two had named differently (`slugs.csv`). `scripts/propose_test_labels.py` reads them and reproduces the proposal and the agreement | The annotators, once. Never edit them |
 | `site_gold_standard.csv` | The 476 development names, whose `site_id` values you reuse | Nobody: it is frozen |
 
 Create your copy once, without overwriting an existing one:

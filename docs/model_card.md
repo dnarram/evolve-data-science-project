@@ -100,10 +100,14 @@ the test.
 
 **Where the test labels come from.** An automated proposal: two independent automated
 annotators labelled the 375 names, each blind to the other and to every output of versions 2
-and 3; a third settled the 16 they read differently and gave each new site one identifier; the
-author reviewed all 375 labels and changed none. Their agreement (95.7 %; Cohen's kappa 0.96 on
-the kind of label) is agreement between automated annotators, not between people. The
-intervals do not include label error: the resampling takes every label as true.
+and 3; a third settled the 16 they read differently and gave each new site one identifier. The
+author accepted all 375 labels after a review of under an hour, and changed none. It is an
+acceptance of an automated proposal, not an independent annotation, and the evaluation
+therefore measures agreement with automated labels. The annotators' agreement (95.7 %; Cohen's
+kappa 0.96 on the kind of label) is agreement between automated annotators, not between
+people. The intervals do not include label error: the resampling takes every label as true. A
+review of the labels by hand, with the evaluation run again, which ADR-006 allows, is future
+work.
 
 **Beside the system, descriptive figures.** ADR-021 reads one difference, version 3 minus
 version 2 on all pairs. Everything else in the record is reported without a reading: it
@@ -343,21 +347,46 @@ under Limitations.
 - **Not performance.** Participation in trials says where a site has worked, not how many
   patients it will recruit.
 
+## How it was built
+
+The repository, this card included, was written with an AI coding assistant, a large
+language model, directed by the author, who gave the instructions and merged every change.
+The reviews these documents call "automated", the assisted proposal of the 476 development
+labels, and the two annotators and the adjudicator of the 375 test labels were made with
+that assistant, each review by an instance with no access to the others' output. The
+question, the domain knowledge, the scope, the decisions not marked "by the author's
+delegation" and the acceptance of the labels are the author's; the classifier and the
+product call no language model, and no figure here was written by hand
+([README](../README.md#how-it-was-built)).
+
 ## Ethics and data
 
 The extraction requests no field that names a person (ADR-015). Facility names that carry a
 physician's title are institutions' names as the registry publishes them; they are withheld
-from every generated report, and the names that are only a person's name are listed by digest
-and never written. That list is a pointer, not anonymisation: the digests are unsalted and
-the registry's names are public, so hashing them recovers which names it marks. The data are
-used under the ClinicalTrials.gov Terms and Conditions.
+from every generated report and from the logs, and the names that are only a person's name
+are listed by digest and never written. That list is a pointer, not anonymisation: the
+digests are unsalted and the registry's names are public, so hashing them recovers which
+names it marks.
+
+The application shows a titled name in one case (ADR-015, amended 2026-12-21): when it holds
+an institution word and every title in it belongs to one of the 13 hospitals that the
+Ministry of Health's Catálogo Nacional de Hospitales lists under a title
+([list](../data/curation/titled_hospital_names.csv)). It withholds every other titled name.
+The rule matches words, so it would also show a name that set a listed physician's name
+beside another institution. An automated review read the names of version 3's cohort that
+the rule shows and found only hospitals' names; no record holds that reading.
+
+The data are used under the ClinicalTrials.gov Terms and Conditions.
 
 ## Reproduce
 
 - **From the repository alone.** `scripts/register_version_3.py` reproduces the training of
   registry version 3 from the committed files, and writes nothing. The image (`Dockerfile`)
   retrains version 3 the same way and fails if the model does not carry the registry's
-  training fingerprint, family and threshold.
+  training fingerprint, family and threshold. `scripts/propose_test_labels.py` assembles the
+  proposal of the test labels again and recomputes the annotators' agreement of 95.7 % from
+  their files, committed on 2026-12-21 in
+  [`data/annotations/test_v3_labelling/`](../data/annotations/test_v3_labelling/).
 - **Only with version 3's extract.** `scripts/select_version_3.py` reproduces the choice on
   development data and `scripts/run_er_evaluation_v3.py --verify` the single evaluation; each
   writes nothing. Both read the extract of 2026-12-15, which is not yet published: it will
@@ -365,9 +394,9 @@ used under the ClinicalTrials.gov Terms and Conditions.
   version 2's extract, which is attached to the `entrega-03` release.
 - **Not from the repository.** The list of names seen during design scans the author's local
   reviews as well as the tracked files, and the exploration that motivated the candidates
-  was never committed. The proposal of the test labels is assembled from the annotators'
-  files and the adjudication, which are not versioned, so the agreement of 95.7 % cannot be
-  recomputed. None of the three can be rerun by a reader.
+  was never committed. The annotators' own work on the test labels cannot be rerun either:
+  their files are committed, not the runs that wrote them. None of the three can be rerun by
+  a reader.
 
 ## History: versions 1 and 2
 

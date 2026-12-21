@@ -3,6 +3,8 @@
 A log line is read by a machine first: the metric of ``siteforge.monitoring`` is derived
 from these lines. ADR-015 applies to them as to anything generated: a facility name, or a
 text typed into the search, that carries a physician's title is written as the placeholder.
+The pages show a titled name that is a listed hospital's (ADR-015, amended 2026-12-21); the
+logs do not: a log is kept, and it withholds every titled name.
 """
 
 import json

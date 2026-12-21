@@ -17,6 +17,7 @@ from typing import Any, Final
 import pandas as pd
 
 from siteforge.api import views
+from siteforge.api.titled import TITLED_HOSPITALS, read_titled_hospitals
 from siteforge.datasets.experience import RESOLUTION_KEYS
 from siteforge.datasets.io import read_table, table_fingerprint
 from siteforge.datasets.masked import is_masked
@@ -175,7 +176,9 @@ def load_store(
             ``v3`` folders of ``manifests_dir`` and ``models_dir`` (phase 335).
         curation_dir: The folder of version 3's placeholder lists and persons' names, which
             mask the names of a pair, and of the lists of the first screen's rule; read for
-            version 3 only.
+            version 3 only. It also holds the list of the hospitals whose official name
+            carries a title, which are shown (ADR-015, amended 2026-12-21): version 3
+            requires it, and version 2 reads it when it is there.
         reports_dir: The folder of the committed records, ``reports`` by default: the single
             evaluation's record gives the served version's figures on new names, which
             version 3 requires and version 2 reads when it is there.
@@ -225,7 +228,32 @@ def load_store(
         if version == 3
         else None
     )
-    return replace(store, facts={"evaluation": evaluation, "first_screen": first_screen})
+    listed = titled_hospitals(curation_dir or Path("data/curation"), required=version == 3)
+    tables = replace(store.tables, titled_hospitals=listed)
+    facts = {"evaluation": evaluation, "first_screen": first_screen}
+    return replace(store, tables=tables, facts=facts)
+
+
+def titled_hospitals(curation_dir: Path, required: bool) -> frozenset[tuple[str, ...]]:
+    """Return the phrases of the hospitals whose official name carries a title.
+
+    Args:
+        curation_dir: The folder of the curated lists.
+        required: Whether the list must be there; without it every titled name is withheld.
+
+    Returns:
+        The phrases, or none when the list is not there and is not required.
+
+    Raises:
+        StoreError: if the list is required and missing, or cannot be read.
+    """
+    path = curation_dir / TITLED_HOSPITALS
+    if not path.exists() and not required:
+        return frozenset()
+    try:
+        return read_titled_hospitals(path)
+    except (OSError, ValueError) as error:
+        raise StoreError(f"the list of titled hospital names cannot be read: {error}") from error
 
 
 def served_evaluation(reports_dir: Path, version: int) -> dict[str, Any] | None:
@@ -382,7 +410,16 @@ def _verified(
         )
     model = PairModel(scorer if isinstance(scorer, PairClassifier) else None)
     return Store(
-        tables=views.Tables(**frames),
+        tables=views.Tables(
+            sites=frames["sites"],
+            site_links=frames["site_links"],
+            site_experience=frames["site_experience"],
+            trial_conditions=frames["trial_conditions"],
+            trials=frames["trials"],
+            site_names=frames["site_names"],
+            site_municipalities=frames.get("site_municipalities"),
+            site_registered_names=frames.get("site_registered_names"),
+        ),
         pipeline_manifest=pipeline,
         resolution_manifest=resolution,
         champion=Champion(model, int(entry["version"])),

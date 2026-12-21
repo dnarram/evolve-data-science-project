@@ -25,7 +25,7 @@ repeated on it. On 2026-12-20 the "Evidence" column was corrected where it named
 | Model lifecycle | 26 | Yes | |
 | Operation (conditional) | 6 | No | Nothing is deployed beyond a container run locally: no orchestrator, no scheduled job (ADR-013) |
 | Observability | 6 | Yes | |
-| LLMOps (conditional) | 5 | No | The project calls no language model |
+| LLMOps (conditional) | 5 | No | The product calls no language model at run time. The repository itself was written with an AI coding assistant, which the README states under "How it was built" |
 
 The rubric's own summary counts 39 items for the professional base, and its list has 40
 lines. Every line is listed here, so the applicable total reads 72; with the rubric's

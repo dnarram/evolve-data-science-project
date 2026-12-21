@@ -43,7 +43,9 @@ class Municipality(BaseModel):
 
 
 class RegistryName(BaseModel):
-    """A name the registry gives a site, withheld when it carries a title (version 3).
+    """A name the registry gives a site (version 3).
+
+    ``name`` is withheld when it carries a title and is not a listed hospital's.
 
     ``trials_in_search`` is given when the site is opened from a search.
     """
@@ -120,7 +122,10 @@ class Sites(BaseModel):
 
 
 class Spelling(BaseModel):
-    """One way the registry writes a site; ``name`` is withheld when it carries a title."""
+    """One way the registry writes a site.
+
+    ``name`` is withheld when it carries a title and is not a listed hospital's.
+    """
 
     name: str | None
     occurrences: int
@@ -216,7 +221,8 @@ class PairScore(BaseModel):
 
     ``probability`` and ``same_site`` are given only when ``status`` is ``scored``: a
     sponsor placeholder is ``masked`` and a name that normalizes to nothing is ``blank``.
-    A normalized name that carries a physician's title is withheld (ADR-015).
+    A normalized name that carries a physician's title is withheld, unless it is the
+    official name of a hospital in the national catalogue (ADR-015, amended 2026-12-21).
     """
 
     name_a_normalized: str

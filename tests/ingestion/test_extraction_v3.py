@@ -251,7 +251,7 @@ def test_the_committed_lists_load_and_the_words_find_what_they_should() -> None:
     extra = read_list(curation / EXTRA_DESCRIPTORS, "mesh_id", MESH_ID)
     assert len(extra.values) == 16 and "D009190" in extra.values
     words = word_pattern(read_list(curation / ONCOLOGY_WORDS, "fragment"))
-    # What the domain expert measured on the registry's no-MeSH trials, 2026-12-16.
+    # What the automated domain review measured on the registry's no-MeSH trials, 2026-12-16.
     for found in (
         "Squamous Cell Non-small Cell Lung Cancer",  # CheckMate 017
         "cáncer de mama",

@@ -70,10 +70,13 @@ design were left out of the test (25 frequent, 577 middle and 1,682 rare). Of th
 
 **Where the test labels come from.** Two independent automated annotators labelled the 375
 names, each blind to the other and to every output of versions 2 and 3. A third settled the
-16 names they read differently, and the author reviewed all 375 labels and changed none
-([labels](reports/test_v3_labels.md), [review](reports/test_v3_review.md)). The two
-annotators gave the same label to 95.7 % of the names (Cohen's kappa 0.96 on the kind of
-label): agreement between automated annotators, not between people.
+16 names they read differently. The author accepted all 375 labels after a review of under
+an hour, and changed none ([labels](reports/test_v3_labels.md),
+[review](reports/test_v3_review.md)). It is an acceptance of an automated proposal, not an
+independent annotation, and the evaluation therefore measures agreement with automated
+labels. The two annotators gave the same label to 95.7 % of the names (Cohen's kappa 0.96 on
+the kind of label): agreement between automated annotators, not between people. A review of
+the labels by hand, with the evaluation run again, which ADR-006 allows, is future work.
 
 **What the list is for.** It is a starting point for feasibility: the registry's trials under
 the names each row gathers, to be checked against the registry and with the site. It selects
@@ -275,6 +278,16 @@ whole system is not distinguished from classifier v3 alone, pairwise (above).
   that can identify a site (70.2 %; [pipeline manifest](data/manifests/v3/pipeline_bronze.json)).
   The rest carry a sponsor's placeholder, such as "Research Site", or no name; they are
   counted, never guessed.
+- **A name with a physician's title is shown only for a listed hospital.** A facility name
+  that carries "Dr." or "Doctor" was withheld everywhere, which hid public hospitals named
+  after a physician. The pages, the downloads and the JSON interface now show such a name
+  when it holds an institution word, such as "hospital", and every title in it belongs to
+  one of the 13 hospitals that the Ministry of Health's Catálogo Nacional de Hospitales lists
+  under a title ([list](data/curation/titled_hospital_names.csv); ADR-015, amended
+  2026-12-21). Every other titled name stays withheld, and so does a listed hospital written
+  without one of the rule's institution words, as "Hosp." or "H.U."; a site whose main name is
+  withheld is a row with no name and no page. The rule matches words, not hospitals: it
+  would also show a name that set a listed physician's name beside another institution.
 - **Rows registered as "Seville" show no municipality.** The registry writes the city in
   English, and the short table of place names gives it a province and no municipality. So
   the municipalities of a row, which the pages offer as the check against a wrong merge, are
@@ -319,6 +332,9 @@ Left out of the MVP, so that one decision is demonstrated properly
 - **A classifier of trials stopped for insufficient recruitment.**
 - **Choosing a set of sites under count, budget and geographic constraints.**
 - **Tests with users**, a search by a site's name, and Spanish synonyms of the indications.
+- **A review of the test labels by hand**, with the evaluation run again on the corrected
+  labels, as ADR-006 allows. Today the labels are an automated proposal that the author
+  accepted.
 - **A network rule anchored on the municipality**, to keep apart the centres of one network in
   different towns, such as the Institut Català d'Oncologia's in Badalona, L'Hospitalet de
   Llobregat and Girona. Version 3 is fixed, so it would be a later version, measured again.
@@ -537,7 +553,10 @@ reproduces registry version 2.
 
 - **From a clean clone, today.** The pipeline on the committed samples; the selection,
   training and promotion of registry version 2 and the training of registry version 3, each
-  compared with its record; the demonstration image; and the test suite.
+  compared with its record; the automated proposal of the test labels and the annotators'
+  agreement, which `propose_test_labels.py` assembles again from the annotators' files in
+  [`data/annotations/test_v3_labelling/`](data/annotations/test_v3_labelling/), committed on
+  2026-12-21; the demonstration image; and the test suite.
 - **With version 2's extract, published.** Every record of versions 1 and 2: the single
   evaluation of 2026-12-13, its two post-evaluation analyses, the choice of the site key and
   the resolution.
@@ -552,10 +571,8 @@ reproduces registry version 2.
   tracked files and also the author's local reviews and notes, which are kept outside the
   repository; and the exploration of 2026-12-15 that motivated the candidates of version 3
   was never committed (ADR-021). The list itself is committed; what cannot be rerun is its
-  construction. The same holds for the automated proposal of the test labels: the proposal
-  and its record are committed, but `propose_test_labels.py` assembles it from the two
-  annotators' files and the adjudication, which are not versioned, so the agreement figures
-  cannot be recomputed by a reader.
+  construction. Nor can the annotators' own work on the test labels be rerun: their files
+  are committed, with a source and a note for each name, but not the runs that wrote them.
 
 ### Architecture
 
@@ -615,7 +632,8 @@ application, so there is no real traffic to observe ([ADR-020](docs/plan/decisio
 - **Logs.** The service writes one JSON object per line on standard output: one per request
   (route, method, status, duration, data set) and one per scored pair (status, score,
   decision, model version). A name, or a text typed into the search, that carries a
-  physician's title is written as a placeholder, never in clear.
+  physician's title is written as a placeholder, never in clear. The logs make no exception:
+  a listed hospital's name, which the pages show, is a placeholder there too.
 - **A metric from the logs.** `scripts/log_metrics.py` reads those lines and gives the
   requests by route and status, the scored pairs by status, and the histogram of the scores.
 - **Simulated traffic.** `scripts/replay_requests.py` sends to a running service the searches
@@ -648,9 +666,8 @@ uv run pytest -q              # tests
 
 The scripts under `scripts/` are entry points. A script that writes a record writes it once,
 with `--record`; without it, it computes again and says whether the record is reproduced.
-Three exceptions: `list_seen_names.py` needs the author's local reviews,
-`propose_test_labels.py` needs the annotators' files, and version 3's steps on the cohort
-need its extract ([above](#what-can-be-reproduced-and-what-cannot)).
+Two exceptions: `list_seen_names.py` needs the author's local reviews, and version 3's steps
+on the cohort need its extract ([above](#what-can-be-reproduced-and-what-cannot)).
 
 | Script | What it does |
 |---|---|
@@ -731,12 +748,35 @@ describe version 3.
 
 ---
 
+## How it was built
+
+The repository was written with an AI coding assistant, a large language model, directed by
+the author. The assistant wrote the code, the tests and the documents under his
+instructions, and he merged them, one pull request at a time.
+
+- **The reviews the repository calls "automated" were made with that assistant**, each by
+  an instance with no access to the others' output: the domain reviews, the code and
+  methodology reviews, and the final audit.
+- **The proposals of labels were made with it too**: the assisted proposal of the 476
+  development names, and the two annotators and the adjudicator of the 375 test names.
+- **What is the author's**: the question, the domain knowledge from his work in
+  clinical-trial operations, the scope, the decisions he did not delegate, the acceptance
+  of the labels, and every merge.
+- **Decisions the records mark "by the author's delegation" were taken by an automated
+  review.**
+- **No figure was written by hand.** Each comes from a record that the code generates and
+  the tests check.
+
+The product itself calls no language model at run time.
+
+---
+
 ## Author
 
 SiteForge was conceived, designed and directed by **David Naranjo Ramírez**, as the final
 project of the MSc in Data Science & AI at Evolve Academy. Before data science he spent five
 years working operationally in clinical research: clinical trial support for Pfizer,
-Medidata and Novo Nordisk. He is certified in ICH GCP E6(R2).
+Medidata and Novo Nordisk. He is trained in ICH Good Clinical Practice.
 
 To cite the project, see [`CITATION.cff`](CITATION.cff).
 

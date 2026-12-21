@@ -76,8 +76,8 @@ MESH: Final[str] = "mesh"
 ANCESTOR: Final[str] = "ancestor"
 CONDITION_TEXT: Final[str] = "condition_text"
 COUNTED, ON_SELECTION, NEVER = PURPOSE_TIERS
-# The pharma expert's tiers (ADR-013, amended 2026-12-16), by the registry's values. A trial
-# with no purpose stated is counted by default; any other value stops the build.
+# The automated domain review's tiers (ADR-013, amended 2026-12-16), by the registry's values.
+# A trial with no purpose stated is counted by default; any other value stops the build.
 TIER_OF_PURPOSE: Final[dict[str, str]] = {
     "TREATMENT": COUNTED,
     "BASIC_SCIENCE": COUNTED,

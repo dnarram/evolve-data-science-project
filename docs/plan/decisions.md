@@ -197,7 +197,7 @@ amended on 2026-12-16).
     and E, without the excluded trials). A phrase is kept when at least 95 % of at least 20
     trials carry its descriptor, or a descendant of it, among their own terms. A rarer phrase
     falls back to a broader validated phrase, or to the root.
-  - *Transfer check.* The pharma expert reads 40 admitted trials, drawn with seed 42 and
+  - *Transfer check.* The automated domain review reads 40 admitted trials, drawn with seed 42 and
     shown with their title, conditions and assigned terms but no location. 38 correct or
     more passes.
   - *Fallback.* If either check fails, route T's trials are counted and listed but never
@@ -220,7 +220,7 @@ amended on 2026-12-16).
   Exostoses, Multiple Hereditary.
 
   A supplementary concept counts through the descriptor NLM maps it to. A trial is oncology
-  when one of its own terms qualifies. On the extract of 2026-12-09, the domain expert
+  when one of its own terms qualifies. On the extract of 2026-12-09, the automated domain review
   measured that the rule removes 37 trials more than the amendment of 2026-12-15: 29 benign
   or cystic, and 8 precancerous.
 - **Mis-indexed trials: a reviewed exclusion list** (`data/curation/excluded_trials.csv`).
@@ -237,13 +237,13 @@ amended on 2026-12-16).
 
     Both lists are versioned beside the file. A flagged trial without a decision stops the
     phase that records the cohort.
-  - *Measured on the extract of 2026-12-09.* The domain expert found 24 mis-indexed trials.
+  - *Measured on the extract of 2026-12-09.* The automated domain review found 24 mis-indexed trials.
     The two flags together pick about 54 trials, 1.7 % of the cohort.
 - **Where the rules act.** Resolution covers every trial the search admits, whatever its
   route, status, purpose or exclusion, so no list ever changes a cluster. The rules act
   when experience is built, as the rule on withdrawn trials does.
 - **Measured while writing phase 302: what route T and the table read.**
-  - The pharma expert verified route T's word list on the registry's trials with no MeSH
+  - The automated domain review verified route T's word list on the registry's trials with no MeSH
     term. The list now catches all 446 no-MeSH oncology trials of the earlier measurement,
     and the version of 2026-12-15 missed 14 of them.
   - In two of those trials the disease is named only in the title. So the condition-text
@@ -339,7 +339,7 @@ hand in `data/annotations/campus_dictionary.csv` (HUMAN-01), which clustering ap
 - **HUMAN-01 comes before the draw**, and works from raw names and cities, never from version
   2's pages. Any name it looks up joins the names seen during design.
 - **The migration record** gives, for each row, the names it moves under version 2 and under
-  version 3, as counts by province. The pharma expert reads it.
+  version 3, as counts by province. The automated domain review reads it.
 - **The signals.** Version 3's signals are written for names that move alone; version 2's
   assume whole clusters.
 - **As built** (2026-12-16, for HUMAN-01). The file's columns are `rule`, `target`,
@@ -460,7 +460,7 @@ work, ADR-013).
 
 - **The tie-break replaces "the postal code holds".** When a row's postal code and its city
   give different provinces, the row's province is unknown. On the extract of 2026-12-09, the
-  domain expert found, among named rows: the city right in 27, the postal code right in 7,
+  automated domain review found, among named rows: the city right in 27, the postal code right in 7,
   and 3 that could not be told. A city whose folded name matches municipalities in two
   provinces gives an unknown province too.
 - **The official basis of step 1**, which the amendment of 2026-12-15 did not find, is
@@ -476,8 +476,8 @@ work, ADR-013).
     merged, and each joins sites only through name scores, as any name does. Rows of that
     name with no province, or in a province with fewer than two of its rows, go into no unit
     and are counted.
-  - *The list.* The list of such names is frozen on the extract and read by the pharma
-    expert before the draw.
+  - *The list.* The list of such names is frozen on the extract and read by the automated
+    domain review before the draw.
   - *On the extract of 2026-12-09*, it holds names of four institutions: Clínica
     Universidad de Navarra (Pamplona and Madrid), Hospital Arnau de Vilanova (Lleida and
     Valencia), Hospital Infanta Cristina (Badajoz and Parla) and the Institut Català
@@ -898,6 +898,36 @@ drawn for its test** (ADR-021).
   names.
 - **What stays.** The draw, the template, the pairs, the strata, the intervals and the single
   evaluation.
+
+**Amended 2026-12-21 — what the author's review of the test labels was, and the annotators'
+files** (the final audit of 2026-12-20, findings B2 and C14; the author's decision).
+
+- **What the review was.** The amendment above says that the author "reads every label and
+  accepts or corrects it", and the documents said that he "reviewed all 375 labels and changed
+  none". The history gives its measure: the proposal was committed on 2026-12-16 at 22:13,
+  and the record of the review, with all 375 labels kept, at 23:04.
+- **What the documents say now.** The author accepted all 375 labels after a review of under
+  an hour, and changed none. It is an acceptance of an automated proposal, not an independent
+  annotation, and the evaluation therefore measures agreement with automated labels.
+- **What is unchanged.** The labels, the evaluation and the records. The text of
+  `reports/test_v3_labels.md`, `reports/test_v3_review.md` and `reports/er_evaluation_v3.md`
+  stands as it was written.
+- **Future work.** A review of the test labels by hand, with the evaluation run again on the
+  corrected labels. This ADR allows it: a labelling error found after the freeze may be
+  corrected, the phases that read the label are then rerun, and the report states the
+  correction and its reason. It would be a second evaluation, and reported as one.
+- **The annotators' files are committed.** `data/annotations/test_v3_labelling/` holds, as
+  they were written on 2026-12-16, each automated annotator's labels with a confidence, a
+  source and a note, the third's adjudication of the 16 names they read differently, and the
+  one identifier given to each new site the two had named differently.
+  - *Why.* `scripts/propose_test_labels.py` now assembles the proposal again from the
+    repository and recomputes the agreement; until now those files were kept outside it.
+  - *The check before committing them* (ADR-015, amended 2026-12-21). It printed counts and
+    no text. Every note that carries a personal title names a hospital of the list of titled
+    hospital names, and no source carries a title. The names are those of
+    `test_v3_template.csv`, already committed, in the same order.
+  - *The seen list* does not read them: they were written after the draw
+    (`scripts/list_seen_names.py`).
 
 ---
 
@@ -1549,7 +1579,7 @@ abandoning before the run: once run, the result is published.
 on 2026-12-16).
 
 Version 3 reads each trial's primary purpose (ADR-015, amended 2026-12-16), in three tiers
-that the pharma expert chose:
+that the automated domain review chose:
 
 | Tier | Purposes | How it is used |
 |---|---|---|
@@ -1748,6 +1778,51 @@ any other source, and reviewed before any sample is committed (ADR-007).
   - The product of version 3 withholds them as it withholds titled names (phase 335).
 - *What is unchanged.* Phase 310's records read names as they were recorded; this list
   changes none of them.
+
+**Amended 2026-12-21 — the application shows a titled name that is a catalogue hospital's**
+(the final audit of 2026-12-20, findings A2 and C15; the author's decision).
+
+- *What the audit found.* The application withheld every name that carries a personal title.
+  So the hospitals whose official name is a physician's left the lists: each was a row with
+  no name and no page, and a list of sites that lacks a city's public hospital is not
+  trusted.
+- *The decision.* The application shows a titled name when it is the official name of a
+  hospital in the Ministry of Health's Catálogo Nacional de Hospitales. It keeps withholding
+  every other titled name.
+- *The list.* `data/curation/titled_hospital_names.csv` holds one row per hospital of the
+  catalogue whose official name carries «Doctor», «Doctora», «Dr.» or «Dra.»: 13 rows.
+  - It comes from the edition of 2025, updated to 31 December 2024, the current one on the
+    Ministry's site on 2026-12-21. Each row was checked in the edition's spreadsheet and in
+    its PDF, and carries the address it was read from.
+  - It was approved by an automated domain review, by the author's delegation.
+- *The rule*, in the application only (`siteforge.api.titled`). A titled name is shown when
+  it holds an institution word and one of the list's phrases.
+  - The institution words are: hospital, hospitalario, clínica, complejo, complex, institut,
+    instituto, fundación, centro, consorci and consorcio.
+  - A phrase is matched as whole consecutive words, folded, with the title read in full, so
+    that «Dr.» and «Doctor» are one.
+  - Two readings were fixed while writing it, both towards withholding. Every title in the
+    name must belong to a listed phrase: a second title is somebody's. And where a surname
+    alone is a common one, the phrase carries the institution's word with it.
+- *Where it applies.* The pages, the download, the JSON interface and the answer of
+  `/api/pairs`. A site is withheld when its main name, its canonical name or its identifier
+  is.
+- *Where it does not.* `has_person_title` is unchanged. The records, the generated reports,
+  the test sample and the seen list withhold as before. So do the logs: a log line writes
+  every titled name as the placeholder, a listed hospital's too.
+- *What it does not cover, declared.*
+  - A listed hospital written without one of the rule's institution words, as «Hosp.» or
+    «H.U.», stays withheld.
+  - Two rows of the list name a sanatorium and a group of care centres, whose own names
+    hold none of the rule's institution words; the rule shows them only inside a longer name
+    that does.
+  - The rule matches words, not hospitals. A name that set a listed physician's name beside
+    another institution would be shown. The automated review that applied this amendment
+    read every name of version 3's cohort that the rule shows and found only hospitals'
+    names; no record holds that reading.
+- *The consequence above*, that these names are "never linked to any other source", now
+  reads: never linked to any source about a person. The catalogue lists institutions, and it
+  is the one source a titled name is compared with.
 
 ---
 
@@ -2113,15 +2188,15 @@ as amended on 2026-12-16).
 - **The first screen** offers the eight terms that most trials carry as their own, among
   descriptors that qualify as oncology (ADR-002, amended 2026-12-16) and are not organising
   headings. The organising headings are C04, C04.588, C04.557 and the 45 headings listed in
-  `data/curation/organising_headings.csv`, which the pharma expert read. A supplementary
+  `data/curation/organising_headings.csv`, which the automated domain review read. A supplementary
   concept is never offered first.
-  - *Measured by the domain expert on the extract of 2026-12-09.* 242 terms qualify, and the
+  - *Measured by the automated domain review on the extract of 2026-12-09.* 242 terms qualify, and the
     first eight do not change. Myelodysplastic syndromes, myeloproliferative disorders,
     primary myelofibrosis, Langerhans-cell histiocytosis and cancer of unknown primary come
     in.
 - **The catalogue** offers only terms that qualify as oncology, so the registry's mapping
   errors leave it. One of them: "Parkinson Disease 4, Autosomal Dominant Lewy Body" on PD-1
-  trials. By the domain expert's list of drugs, 69 of its 71 titles name PD-1, PD-L1 or a
+  trials. By the automated domain review's list of drugs, 69 of its 71 titles name PD-1, PD-L1 or a
   drug against them, not 63. A supplementary concept is found through its mapped
   descriptor: a search for oesophageal cancer finds the trials indexed only as
   "Adenocarcinoma Of Esophagus".
@@ -2449,9 +2524,10 @@ to correct them in a third version, evaluated on names that no version was built
 - **How they were taken.**
   - A domain review of this plan, on 2026-12-16, found errors in its rules that had to be
     fixed before anything was recorded.
-  - The author delegated four decisions under one rule. The pharma and clinical-trials
-    expert's criterion prevails. A data-science and programming expert serves it: how to
-    implement each choice, its risks, and what would invalidate the evaluation.
+  - The author delegated four decisions under one rule. The criterion of the automated
+    domain review, on pharma and clinical trials, prevails. An automated review of data
+    science and programming serves it: how to implement each choice, its risks, and what
+    would invalidate the evaluation.
   - The author keeps both reviews outside the repository.
 - **The decisions.**
   1. **The cohort: a new, pinned extract** (ADR-002, ADR-014 and ADR-015, amended 2026-12-16).
@@ -2572,3 +2648,38 @@ declares.
   in both directions; the rule's distinctions inside the noise; the bootstrap's limits and
   the width of ±0.10 that was not reached; the largest site of 463 names; the
   word-frequency table counted on test names too; and the secondary figures as descriptive.
+
+**Amended 2026-12-21 — how the repository was built, said in public, and one name per
+reviewer** (the final audit of 2026-12-20, finding B1; the author's decisions).
+
+- **The sentence that was too wide.** The rubric's checklist and the final summary said that
+  the project calls no language model, and ADR-013 says "It calls no language model" of the
+  project. That is true of the product, and it read as a statement about how the repository
+  was made. The documents now say: the product calls no language model at run time.
+- **What the README states**, under "How it was built", and the model card and the final
+  summary in short.
+  - The repository was written with an AI coding assistant, a large language model, directed
+    by the author: the code, the tests and the documents, under his instructions and merged
+    by him, one pull request at a time.
+  - The reviews this file calls automated were made with that assistant, each by an instance
+    with no access to the others' output: the domain reviews, the code and methodology
+    reviews, and the final audit.
+  - So were the proposals of labels: the assisted proposal of the 476 development names, and
+    the two annotators and the adjudicator of the 375 test names (ADR-006).
+  - The author's are the question, the domain knowledge from his work in clinical-trial
+    operations, the scope, the decisions he did not delegate, the acceptance of the labels,
+    and every merge.
+  - A decision that a record or a list marks "by the author's delegation" was taken by an
+    automated review.
+  - No figure was written by hand: each comes from a record that the code generates and the
+    tests check.
+- **One name per reviewer.** This file and the plan's phase files called one gate by three
+  names: "the pharma expert", "the domain expert" and "the automated domain review". It is
+  one: an automated domain review. Their prose now uses that name only, and the delegation
+  of 2026-12-16 above reads accordingly: an automated domain review, on pharma and clinical
+  trials, whose criterion prevails, served by an automated review of data science and
+  programming.
+- **What is not edited.** The curated lists and the records keep the words they were written
+  with. Where a `source`, `approved_by`, `decided_by` or `read_by` column says "pharma
+  expert", "automated review" or "independent automated domain review", it names an
+  automated review of the kind above.
