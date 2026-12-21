@@ -5,13 +5,18 @@ not package versions: each tag freezes the code, the records and the documents o
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); each `#NN` is
 the pull request that made the change.
 
-## [Unreleased]
+## [1.0.0] — 2026-12-21
 
 Version 3 of the system: the head of the lists corrected, and evaluated once on new names
 (ADR-021).
 
 ### Added
 
+- Package version 1.0.0, published to PyPI and, as an image, to Docker Hub from the tag
+  `v1.0.0`; version 3's extract of 2026-12-15 attached to the release as
+  `studies_v3.jsonl.gz`, with its checksums. The README's steps for the full cohort were run
+  on a clean clone that held only that file, and now include the command that saves version
+  3's model.
 - Version 3's extract of the registry, pinned to its data timestamp of 2026-12-15, with a
   broad search, three routes and three more fields (#91, #92).
 - Version 3's cohort: rules on the MeSH tree, a reviewed list of mis-indexed trials, and a
@@ -77,7 +82,7 @@ Version 3 of the system: the head of the lists corrected, and evaluated once on 
   - the record does give intervals for precision, and the documents now quote them; the
     interval of the precision difference was not recorded;
   - the project is no longer described as reproducible end to end: version 3's records need
-    its extract of 2026-12-15, to be attached to the final release, and the list of names
+    its extract of 2026-12-15, attached to this release, and the list of names
     seen during design and the first exploration cannot be rerun from the repository;
   - the mark △ was withdrawn because it could not be tested on development data, not
     because it "never caught a mixture" (ADR-013, amended 2026-12-20);
@@ -217,7 +222,7 @@ Data and preparation, and the entity-resolution toolkit.
   (#23); the evaluation's validity, before any model was trained (#25); seven inaccuracies
   of the data document (#28).
 
-[Unreleased]: https://github.com/dnarram/evolve-data-science-project/compare/rehearsal-1...HEAD
+[1.0.0]: https://github.com/dnarram/evolve-data-science-project/compare/rehearsal-1...v1.0.0
 [rehearsal-1]: https://github.com/dnarram/evolve-data-science-project/compare/entrega-04...rehearsal-1
 [entrega-04]: https://github.com/dnarram/evolve-data-science-project/compare/entrega-03...entrega-04
 [entrega-03]: https://github.com/dnarram/evolve-data-science-project/compare/entrega-02...entrega-03

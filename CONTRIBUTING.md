@@ -36,8 +36,7 @@ local extract carry the `data` marker and are deselected by default. They compar
 pinned manifests, so they need the frozen extracts, placed as the README shows; then run
 `uv run pytest -m data`. Version 2's extract is attached to the
 [`entrega-03` release](https://github.com/dnarram/evolve-data-science-project/releases/tag/entrega-03).
-Version 3's, of 2026-12-15, is not yet published and will be attached to the final release;
-until then the `data` tests of version 3 run only on the author's machine. A fresh extraction
+Version 3's, of 2026-12-15, is attached to the [`v1.0.0` release](https://github.com/dnarram/evolve-data-science-project/releases/tag/v1.0.0). A fresh extraction
 gives other counts, and those tests fail.
 
 ## Before opening a pull request

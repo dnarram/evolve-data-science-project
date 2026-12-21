@@ -78,7 +78,7 @@ curl -s localhost:8000/health              # which data are served, of which dat
 
 To try it, search for «Carcinoma, Non-Small-Cell Lung», open a site and download the list.
 
-**With the full cohort.** Version 3's extract, of 2026-12-15, is not yet published: it will be attached to the final release, and until then its records cannot be reproduced. With it, the README gives the commands. Version 2 is rebuilt from its extract, attached to `entrega-03`. Two things cannot be reproduced from the repository: the list of names seen during design, which also read the author's local reviews, and the exploration that motivated the candidates.
+**With the full cohort.** Version 3's extract, of 2026-12-15, is attached to the `v1.0.0` release, with its fingerprint. With it, the README gives the commands. Version 2 is rebuilt from its extract, attached to `entrega-03`. Two things cannot be reproduced from the repository: the list of names seen during design, which also read the author's local reviews, and the exploration that motivated the candidates.
 
 ## 4. What changed since Deliverable 4
 
@@ -104,16 +104,16 @@ The project is diagnosed with the course's MLOps maturity rubric: an item counts
 |---|---|---|
 | Project structure | 14 of 14 | Package, tests, data, notebooks and scripts |
 | Documentation | 13 of 13 | README and model card |
-| Reproducibility | 5 of 5 | Pinned dependencies and manifests; version 3's records reproduce with its extract, not yet published |
+| Reproducibility | 5 of 5 | Pinned dependencies and manifests; version 3's records reproduce with its extract, attached to `v1.0.0` |
 | Docker packaging | 5 of 5 | CI builds the image and reads `/health` |
-| Publication | 1 of 3 | Public repository. PyPI and Docker Hub wait for the author's order; rehearsed on TestPyPI |
+| Publication | 3 of 3 | Public repository; the package on PyPI and the image on Docker Hub, from the tag `v1.0.0` |
 | Experiment tracking | 5 of 5 | MLflow; the first version is a baseline |
 | Management and promotion | 5 of 5 | Champion and challenger aliases; a written rule |
 | Consumable inference | 6 of 6 | A typed, tested API |
 | CI with quality controls | 10 of 10 | Every control fails the run |
 | Observability | 6 of 6 | Logs, a metric, an alert, drift and manual retraining |
 
-**Count.** 70 of the 72 items are met: 9.7 out of 10. The two publications are missing.
+**Count.** 72 of the 72 items are met: 10.0 out of 10, with the two publications.
 
 **Who counted it.** An automated review audited the repository on 2026-12-15, before version 3, and a clean clone on Linux followed the README: 69 met and one doubtful, which was corrected. It pointed out that the main branch was not protected; since then it requires the two CI checks.
 

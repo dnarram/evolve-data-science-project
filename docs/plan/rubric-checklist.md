@@ -52,7 +52,7 @@ order and accounts. At the close all 72 are planned to be met.
 | 1 | A professional layout | met | met | `src/siteforge/` | — |
 | 2 | `pyproject.toml` | met | met | `pyproject.toml` | — |
 | 3 | Project name documented | met | met | `pyproject.toml`, `README.md` | 185 |
-| 4 | Version documented | met | met | `pyproject.toml`: 0.1.0 today, 1.0.0 at the final tag; `/health` returns it | 190 |
+| 4 | Version documented | met | met | `pyproject.toml`: 1.0.0, the version the tag `v1.0.0` names; `/health` returns it | 190 |
 | 5 | Entry points defined | met | met | `[project.scripts]`: `siteforge` | — |
 | 6 | Runnable tests | met | met | `tests/`, CI | — |
 | 7 | Where the tests live and how they run | met | met | `README.md`, `CONTRIBUTING.md` | — |
@@ -87,7 +87,7 @@ order and accounts. At the close all 72 are planned to be met.
 | # | Item | Today | At the close | Evidence | Phase |
 |---|---|---|---|---|---|
 | 28 | Pinned dependencies | met | met | `pyproject.toml`, `uv.lock` | — |
-| 29 | Data versioned and recoverable | met | met | Manifests with fingerprints. Version 2's extract is attached to the `entrega-03` release. Version 3's extract of 2026-12-15, the product's, is pinned by `data/manifests/v3/bronze.json` and not yet published: the item holds for the product only once it is attached to the final release | 190 |
+| 29 | Data versioned and recoverable | met | met | Manifests with fingerprints. Version 2's extract is attached to the `entrega-03` release. Version 3's extract of 2026-12-15, the product's, is pinned by `data/manifests/v3/bronze.json` and attached to the `v1.0.0` release | 190 |
 | 30 | Training references the data version | met | met | `reports/training.json` for registry version 2 and `models/v3/registry.json` for registry version 3: snapshot and fingerprints | — |
 | 31 | Data tests | met | met | Table contracts, manifest and fingerprint tests | — |
 | 32 | The environment rebuilds from the README | met | met | Every CI run is a fresh checkout and `uv sync --locked`; the audit's clean clone | 190 |
@@ -107,8 +107,8 @@ order and accounts. At the close all 72 are planned to be met.
 | # | Item | Today | At the close | Evidence | Phase |
 |---|---|---|---|---|---|
 | 38 | Published on GitHub | met | met | The public repository | — |
-| 39 | The package on PyPI | not met | met, on the author's order | The package's page | 185 |
-| 40 | The image on Docker Hub | not met | met, on the author's order | The image's page | 185 |
+| 39 | The package on PyPI | met | met | `siteforge-trials` 1.0.0, published from the tag `v1.0.0` | 185 |
+| 40 | The image on Docker Hub | met | met | `dnarram/siteforge`, published from the tag `v1.0.0` | 185 |
 
 ## Model lifecycle
 
@@ -178,7 +178,8 @@ LLMOps, for the reasons above.
 
 - **39 and 40, the publications.** They need the author's accounts and the author's order.
   The package's name is chosen, `siteforge-trials`; the image's namespace is the author's
-  Docker Hub account. Without them the count is 70 of 72.
+  Docker Hub account. Without them the count is 70 of 72. Both were published from the tag
+  `v1.0.0`, on the author's order, so the count is 72 of 72.
 - **69, 70 and 71.** The rubric asks for evidence in the repository, and the evidence here
   comes from simulated traffic: a replay of the sample, and a later extract of the registry
   (ADR-020). It is real code and a real record, declared as a simulation. Whether a
@@ -186,10 +187,9 @@ LLMOps, for the reasons above.
 - **71** also needs a later extract of the registry, which is a real run on the author's
   order.
 
-- **29, for the product.** Version 3's extract is published only with the final release, on
-  the author's order. Until then its data are pinned and not recoverable by a reader, and
-  the item is met for versions 1 and 2 only. An evaluator who reads the item for the
-  product alone, before that release, counts one item fewer.
+- **29, for the product.** Version 3's extract is attached to the `v1.0.0` release,
+  published on the author's order. Before that release its data were pinned and not
+  recoverable by a reader, and the item was met for versions 1 and 2 only.
 
 **Nothing else is expected to stay unmet.** If the audit of phase 190 finds an item that
 cannot be met with evidence that runs, it is listed here with its reason, not claimed.

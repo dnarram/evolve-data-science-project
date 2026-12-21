@@ -389,8 +389,8 @@ The data are used under the ClinicalTrials.gov Terms and Conditions.
   [`data/annotations/test_v3_labelling/`](../data/annotations/test_v3_labelling/).
 - **Only with version 3's extract.** `scripts/select_version_3.py` reproduces the choice on
   development data and `scripts/run_er_evaluation_v3.py --verify` the single evaluation; each
-  writes nothing. Both read the extract of 2026-12-15, which is not yet published: it will
-  be attached to the final release. The evaluation also reads version 2's tables, built from
+  writes nothing. Both read the extract of 2026-12-15, which is attached to the `v1.0.0`
+  release. The evaluation also reads version 2's tables, built from
   version 2's extract, which is attached to the `entrega-03` release.
 - **Not from the repository.** The list of names seen during design scans the author's local
   reviews as well as the tracked files, and the exploration that motivated the candidates

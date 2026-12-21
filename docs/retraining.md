@@ -81,8 +81,8 @@ which decides which names may train.
 - **A record is written once.** A step that would change a recorded figure removes the old
   record in its own commit first (ADR-007).
 - **What a reader can rerun.** Version 2's steps run on its published extract. Version 3's
-  need its extract of 2026-12-15, which is not yet published and will be attached to the
-  final release; `scripts/register_version_3.py`, without `--record`, reproduces registry
+  need its extract of 2026-12-15, attached to the `v1.0.0` release;
+  `scripts/register_version_3.py`, without `--record`, reproduces registry
   version 3 from the committed files alone.
 
 ## Who

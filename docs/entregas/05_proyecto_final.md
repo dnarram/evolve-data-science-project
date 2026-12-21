@@ -78,7 +78,7 @@ curl -s localhost:8000/health              # qué datos se sirven, de qué fecha
 
 Para probarla, busque «Carcinoma, Non-Small-Cell Lung», abra un centro y descargue la lista.
 
-**Con la cohorte completa.** El extracto de la versión 3, de 2026-12-15, aún no está publicado: se adjuntará a la versión final, y hasta entonces sus registros no se pueden reproducir. Con él, el README da los comandos. La versión 2 se reconstruye desde su extracto, adjunto a `entrega-03`. No se pueden reproducir desde el repositorio la lista de nombres vistos durante el diseño, que también leyó revisiones locales del autor, ni la exploración que motivó los candidatos.
+**Con la cohorte completa.** El extracto de la versión 3, de 2026-12-15, está adjunto a la versión `v1.0.0`, con su huella. Con él, el README da los comandos. La versión 2 se reconstruye desde su extracto, adjunto a `entrega-03`. No se pueden reproducir desde el repositorio la lista de nombres vistos durante el diseño, que también leyó revisiones locales del autor, ni la exploración que motivó los candidatos.
 
 ## 4. Qué cambió desde la Entrega 4
 
@@ -104,16 +104,16 @@ El proyecto se diagnostica con la rúbrica de madurez MLOps del curso: un ítem 
 |---|---|---|
 | Estructura del proyecto | 14 de 14 | Paquete, pruebas, datos, cuadernos y scripts |
 | Documentación | 13 de 13 | README y ficha del modelo |
-| Reproducibilidad | 5 de 5 | Dependencias y manifiestos fijados; los registros de la versión 3 se reproducen con su extracto, aún no publicado |
+| Reproducibilidad | 5 de 5 | Dependencias y manifiestos fijados; los registros de la versión 3 se reproducen con su extracto, adjunto a `v1.0.0` |
 | Empaquetado con Docker | 5 de 5 | La CI construye la imagen y lee `/health` |
-| Publicación | 1 de 3 | Repositorio público. PyPI y Docker Hub esperan la orden del autor; se ensayó en TestPyPI |
+| Publicación | 3 de 3 | Repositorio público; el paquete en PyPI y la imagen en Docker Hub, desde la etiqueta `v1.0.0` |
 | Seguimiento de experimentos | 5 de 5 | MLflow; la primera versión es una línea base |
 | Gestión y promoción | 5 de 5 | Alias de campeón y aspirante; una regla escrita |
 | Inferencia consumible | 6 de 6 | API tipada y probada |
 | CI con controles de calidad | 10 de 10 | Cada control hace fallar la ejecución |
 | Observabilidad | 6 de 6 | Logs, métrica, alerta, deriva y reentrenamiento manual |
 
-**Recuento.** Se cumplen 70 de los 72 ítems: 9,7 sobre 10. Faltan las dos publicaciones.
+**Recuento.** Se cumplen 72 de los 72 ítems: 10,0 sobre 10, con las dos publicaciones.
 
 **Quién lo ha contado.** Una revisión automatizada auditó el repositorio el 2026-12-15, antes de la versión 3, y un clon limpio en Linux siguió el README: 69 cumplidos y uno dudoso, que se corrigió. Señaló que la rama principal no estaba protegida; desde entonces exige las dos comprobaciones de la CI.
 

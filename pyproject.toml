@@ -2,7 +2,7 @@
 # The distribution's name on PyPI; `siteforge` is taken there. The import name and the
 # command stay `siteforge` (ADR-019).
 name = "siteforge-trials"
-version = "0.1.0"
+version = "1.0.0"
 description = "Clinical trial site identification and profiling from ClinicalTrials.gov data."
 # The package's page: a short description with absolute links. The repository's README
 # links to files that a package index cannot resolve.

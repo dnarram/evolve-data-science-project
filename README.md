@@ -488,7 +488,7 @@ Or, with Compose: `docker compose up --build`.
 [releases](https://github.com/dnarram/evolve-data-science-project/releases) say whether that
 tag exists; until it does, neither is published. The rehearsal published version `0.1.0` to
 [TestPyPI](https://test.pypi.org/project/siteforge-trials/), and the workflow installed it from
-there and ran it. From a release on:
+there and ran it. The release tag is `v1.0.0`, for version 1.0.0. From that release on:
 
 ```bash
 pip install siteforge-trials            # the code; the command and the import are `siteforge`
@@ -512,12 +512,22 @@ docker run --rm -p 127.0.0.1:8000:8000 dnarram/siteforge   # the demonstration
 
 Version 3's records come from its extract of 2026-12-15, which
 [`data/manifests/v3/bronze.json`](data/manifests/v3/bronze.json) pins by its data timestamp and
-fingerprint. **That extract is not yet published. It will be attached to the final release**,
-with its checksum, as version 2's was to `entrega-03` (ADR-014); this README gives no download
-for it until then. With that extract in `data/v3/bronze`, two commands build the product and
-serve it; the first compares the result with the committed manifests:
+fingerprint. **That extract is attached to the [`v1.0.0` release](https://github.com/dnarram/evolve-data-science-project/releases/tag/v1.0.0)** as
+`studies_v3.jsonl.gz` (9 MB), with its attribution and checksums, as version 2's is to
+`entrega-03` (ADR-014). One download places it; the fingerprint printed must be the
+manifest's:
 
 ```bash
+curl -L -O https://github.com/dnarram/evolve-data-science-project/releases/download/v1.0.0/studies_v3.jsonl.gz
+mkdir -p data/v3/bronze && gunzip -c studies_v3.jsonl.gz > data/v3/bronze/studies.jsonl
+shasum -a 256 data/v3/bronze/studies.jsonl   # 41b1f3ac038db2b95d01d79d8192f75cb74ae5dbdac4f51bf00f5bf9068e8cb7
+```
+
+With the extract in place, three commands train version 3's model, build the product and
+serve it. The first two compare what they compute with the committed registry and manifests:
+
+```bash
+uv run python scripts/register_version_3.py --save-model models/v3/pair_classifier.joblib
 uv run python scripts/build_experience_profile.py --version 3
 SITEFORGE_VERSION=3 SITEFORGE_DATA_DIR=data/v3 uv run siteforge serve
 ```
@@ -560,12 +570,13 @@ reproduces registry version 2.
 - **With version 2's extract, published.** Every record of versions 1 and 2: the single
   evaluation of 2026-12-13, its two post-evaluation analyses, the choice of the site key and
   the resolution.
-- **Only with version 3's extract, not yet published.** Every record of version 3 on the
-  cohort: the cohort and its provinces, the record of the campus rules, the draw of the test
-  sample, the choice among the 36 systems, the single evaluation, the head of the lists and
-  the product's tables. Until the final release attaches the extract of 2026-12-15, only the
-  author can rerun them; the committed records pin its fingerprint, so a reader can check
-  afterwards that the published file is the one they were computed on.
+- **With version 3's extract, published with release `v1.0.0`.** Every record of version 3
+  on the cohort: the cohort and its provinces, the record of the campus rules, the draw of
+  the test sample, the choice among the 36 systems, the single evaluation, the head of the
+  lists and the product's tables. The records were computed before the extract was
+  published; they pin its fingerprint, so a reader can check that the published file is the
+  one they were computed on. A clean clone that held only that file rebuilt the product's
+  tables and reproduced both manifests on 2026-12-21.
 - **Not from the repository, with or without the extract.** The list of names seen during
   design, which decided which names could be drawn for the test, was built by scanning the
   tracked files and also the author's local reviews and notes, which are kept outside the
