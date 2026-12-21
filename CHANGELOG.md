@@ -21,8 +21,8 @@ Version 3 of the system: the head of the lists corrected, and evaluated once on 
 - Campus rules bounded to a name, each with a public source and approved by an automated
   review that the author delegated, and their record (#95, #96).
 - A new test sample of 375 names never seen during design, drawn once (#97, #98). Its labels:
-  an automated proposal by two independent annotators and a third, reviewed by the author
-  (#99, #100, #101).
+  an automated proposal by two independent annotators and a third, accepted by the author
+  after a review of under an hour (#99, #100, #101).
 - 36 candidate systems, measured out of fold on the 476 annotated names, and the choice by a
   rule fixed in advance; registry version 3, champion of its own MLflow store (#102, #103).
 - Version 3's single evaluation on the new names, and the head of the lists of versions 2 and
@@ -38,6 +38,16 @@ Version 3 of the system: the head of the lists corrected, and evaluated once on 
   checked by a test (#77).
 - The project's presentation, in Spanish, with speaker notes on every slide (#82).
 - `CHANGELOG.md`, `CITATION.cff` and `SECURITY.md`.
+- "How it was built", in the README: the repository was written with an AI coding assistant
+  directed by the author, which also made the automated reviews and the proposals of labels;
+  what is the author's; and that the product calls no language model at run time. The model
+  card and the final summary say it in short (ADR-021, amended 2026-12-21).
+- The list of the hospitals whose official name carries a physician's title,
+  `data/curation/titled_hospital_names.csv`, from the Ministry of Health's Catálogo Nacional
+  de Hospitales (ADR-015, amended 2026-12-21).
+- The two annotators' files, the adjudication and the renamed identifiers behind the
+  proposal of the test labels, in `data/annotations/test_v3_labelling/`:
+  `propose_test_labels.py` reproduces the proposal and the agreement from the repository.
 
 ### Changed
 
@@ -47,6 +57,16 @@ Version 3 of the system: the head of the lists corrected, and evaluated once on 
   each step retrains. The rubric's checklist is dated and names version 3's evidence.
 - `CONTRIBUTING.md` explains why version 3 lives in `*_v3` modules, and the README has a
   glossary of six terms.
+- The application shows a name with a physician's title when it is the official name of a
+  hospital in the national catalogue's list, on the pages, in the download, in the JSON
+  interface and in the answer of `/api/pairs`; it withholds every other titled name, and the
+  logs withhold them all. Until now such a hospital was a row with no name and no page.
+- The documents say what the author's review of the test labels was: an acceptance of an
+  automated proposal after a review of under an hour, not an independent annotation, so the
+  evaluation measures agreement with automated labels (ADR-006, amended 2026-12-21).
+- The plan's prose uses one name, "automated domain review", for the reviewer it also called
+  the pharma expert and the domain expert.
+- The author's training in Good Clinical Practice is stated without a version.
 
 ### Fixed
 

@@ -21,7 +21,7 @@ This deliverable turns the design of [Deliverable 4](04_frontend_design_ux.md) i
 
 **What it does.** Given an indication and, optionally, a phase, it lists the Spanish sites with recorded participation in similar trials: each with its trials, linked to the registry, the names it gathers and the municipalities they were registered in. The list can be downloaded, and a JSON API gives the same answers and scores whether two names are the same site.
 
-![The results under version 3: the cautions and the sites of an indication](../entregas/img/05_resultados.png)
+![The results of a search under version 3](../entregas/img/05_resultados.png)
 
 **What the list is for.** It is a starting point for feasibility, to be checked against the registry and with each site. It selects no site and does not show that a site or its investigators are suitable: each Member State concerned assesses that on the sponsor's documents, which include each investigator's curriculum vitae and a statement on each site's suitability, by its management or another responsible person (Regulation (EU) No 536/2014, Articles 7, 49 and 50 and Annex I, points 64, 65 and 67; ICH E6(R3), Annex 1, section 3.7.1).
 
@@ -53,7 +53,7 @@ The gain is in recall; precision falls from 0.849 to 0.702. Version 3 joins more
 
 The figures count pairs of names, not trials, and nobody has audited the top rows by hand. The most frequent names, those of the hospitals with the most trials, are barely measured: 19 positive pairs, with an F1 interval from 0.000 to 1.000.
 
-**Where the labels come from.** The development labels are those of Deliverable 3: an assisted proposal, with a note for each name, that the author reviewed and accepted. The test labels are an automated proposal: two independent automated annotators labelled the 375 names and a third settled the 16 they read differently; the author reviewed the 375 labels and changed none. Their agreement (95.7 %; Cohen's kappa 0.96) is between automated annotators, not between people.
+**Where the labels come from.** The development labels are those of Deliverable 3: an assisted proposal that the author reviewed and accepted. The test labels are an automated proposal: two independent automated annotators labelled the 375 names and a third settled the 16 they read differently. The author accepted all 375 labels after a review of under an hour, and changed none: it is an acceptance of an automated proposal, not an independent annotation, and the evaluation therefore measures agreement with automated labels. The annotators' agreement (95.7 %; Cohen's kappa 0.96) is between automated annotators, not between people.
 
 **How it shows its uncertainty.**
 
@@ -62,9 +62,9 @@ The figures count pairs of names, not trials, and nobody has audited the top row
 - The mark ≈ lists other sites of the province with a similar name, without adding their trials.
 - The mark △ is no longer shown: it could not be tested on development data, where the chosen system made no false merge and there was no mixture to find.
 
-![A site's detail: its municipalities, its registry names and its trials](../entregas/img/05_detalle_de_centro.png)
+![A site's detail](../entregas/img/05_detalle_de_centro.png)
 
-**What is checked automatically.** When the image is built, that the retrained models of versions 2 and 3 are those of their registries. At start, that each table is the one its manifest pins, and that the training fingerprint, the family and the threshold the model declares are the registry's; its coefficients are not checked. On every change, CI. Besides, the container runs without privileges and without cohort data; a name that carries a physician's title is not shown on the pages, in the API or in the logs; and a test checks every figure of this document against its record.
+**What is checked automatically.** When the image is built, that the retrained models of versions 2 and 3 are those of their registries. At start, that each table is the one its manifest pins, and that the training fingerprint, the family and the threshold the model declares are the registry's; its coefficients are not checked. On every change, CI. The container runs without privileges and without cohort data; a name that carries a physician's title is shown only when it is the official name of a hospital in the Catálogo Nacional de Hospitales, and never in the logs; and a test checks every figure of this document against its record.
 
 ## 3. How to run it, and what to try
 
@@ -78,11 +78,11 @@ curl -s localhost:8000/health              # which data are served, of which dat
 
 To try it, search for «Carcinoma, Non-Small-Cell Lung», open a site and download the list.
 
-**With the full cohort.** Version 3's extract, of 2026-12-15, is not yet published: it will be attached to the final release, and until then its records cannot be reproduced. With it, the README gives the commands that build the product and serve it. Version 2 is rebuilt from its extract, attached to the `entrega-03` release. Two things cannot be reproduced from the repository in any case: the list of names seen during design, which also read the author's local reviews, and the exploration that motivated the candidates.
+**With the full cohort.** Version 3's extract, of 2026-12-15, is not yet published: it will be attached to the final release, and until then its records cannot be reproduced. With it, the README gives the commands. Version 2 is rebuilt from its extract, attached to `entrega-03`. Two things cannot be reproduced from the repository: the list of names seen during design, which also read the author's local reviews, and the exploration that motivated the candidates.
 
 ## 4. What changed since Deliverable 4
 
-**From the mockup to the application.** The same templates, with more cautions and the data's provenance in the footer.
+**From the mockup to the application.** The same templates, with more cautions and the provenance in the footer.
 
 **Withdrawn trials no longer count as experience.** A withdrawn trial was cancelled before recruiting anyone. The rule reads the status the registry publishes, not the number of patients: a trial terminated early did recruit, and it still counts. In version 2's cohort, 24 withdrawn trials with an identified site are left out; in version 3's, 30. In Deliverable 4's example, non-small-cell lung cancer, the count goes from 264 sites in 279 trials to 262 sites in 276 trials. 16 sites change their figure, none by more than 2 trials, and 2 of them drop out of the example ([file](../../reports/withdrawn_effect.json)).
 
@@ -92,13 +92,13 @@ To try it, search for «Carcinoma, Non-Small-Cell Lung», open a site and downlo
 - **The province of every row**, from its postal code, the INE register or a short table: it can keep two names apart, never join them.
 - **18 campus rules** with a public source, approved by an automated review that the author delegated, and **a test sample** of 375 new names.
 
-*An illustration, not a result* ([record](../../reports/head_of_lists.md)). In the top 15 rows of the five indications with the most trials, no version 3 row has 5 % or more of its rows outside its main province; version 2 had 8 of 75. That holds by construction: version 3 does not merge names of different provinces. Merges within one province remain. The row that stands second to fourth, which the product shows as Hospital Universitari Germans Trias i Pujol and the record lists under the normalized name of Hospital Duran i Reynals, joins the Institut Català d'Oncologia's centres at Hospital Duran i Reynals (L'Hospitalet) and Hospital Universitari Germans Trias i Pujol (Badalona), two separate sites; version 2 kept the second as its own row. That of La Paz gathers 46 rows registered in Alcorcón. Vall d'Hebron, the case that motivated version 3, ends in three rows. The error is the grouping's, not the hospitals'.
+*An illustration, not a result* ([record](../../reports/head_of_lists.md)). In the top 15 rows of the five indications with the most trials, no version 3 row has 5 % or more of its rows outside its main province; version 2 had 8 of 75. That holds by construction: version 3 does not merge names of different provinces. The row that stands second to fourth joins two separate centres of the Institut Català d'Oncologia: the one at Hospital Universitari Germans Trias i Pujol (Badalona), the name the product shows it under, and the one at Hospital Duran i Reynals (L'Hospitalet), the normalized name the record lists it under; version 2 kept the first as its own row. That of La Paz gathers 46 rows registered in Alcorcón. Vall d'Hebron, the case that motivated version 3, ends in three rows. The error is the grouping's, not the hospitals'.
 
 ## 5. The MLOps rubric, with its evidence
 
 The project is diagnosed with the course's MLOps maturity rubric: an item counts if it is met and can be verified in the repository ([item-by-item detail](../plan/rubric-checklist.md)).
 
-**What applies.** The professional base, the model's life cycle and observability: 72 items. The rubric lists 40 for the professional base and its count table says 39; here the 40 are counted. LLMOps does not apply, because the project uses no language model, nor does operation, because nothing is deployed; when asked, the professor left the decision to the author. It would be 6 more items.
+**What applies.** The professional base, the model's life cycle and observability: 72 items. The rubric lists 40 for the professional base and its count table says 39; here the 40 are counted. LLMOps does not apply, because the product calls no language model at run time, nor does operation, because nothing is deployed; when asked, the professor left the decision to the author. It would be 6 more items.
 
 | Block | Met | Main evidence |
 |---|---|---|
@@ -115,16 +115,18 @@ The project is diagnosed with the course's MLOps maturity rubric: an item counts
 
 **Count.** 70 of the 72 items are met: 9.7 out of 10. The two publications are missing.
 
-**Who counted it.** An automated review audited the repository item by item on 2026-12-15, before version 3, and a clean clone on Linux followed the README: 69 met and one doubtful, which was corrected. It pointed out that the main branch was not protected; since then it requires the two CI checks.
+**Who counted it.** An automated review audited the repository on 2026-12-15, before version 3, and a clean clone on Linux followed the README: 69 met and one doubtful, which was corrected. It pointed out that the main branch was not protected; since then it requires the two CI checks.
 
 **Two warnings about the evidence.**
 
 - **The traffic is simulated.** Nobody has used the application: the metric comes from replaying the sample's searches and pairs.
-- **The first drift measurement says little.** An extract five days after version 2's brings 3 new names: 2,492 pairs, against the cohort's 782,683. The index was 0.025 and the alert, at 0.25, did not fire ([report](../../reports/drift.md)): that does not prove the model stable.
+- **The first drift measurement says little.** An extract five days after version 2's brings 3 new names. The index was 0.025 and the alert, at 0.25, did not fire ([report](../../reports/drift.md)): that does not prove the model stable.
 
 ## 6. Limits and future work
 
 **It has not been tested with users.** The design comes from the author's experience in clinical-trial operations.
+
+**How it was built.** The repository was written with an AI coding assistant, a large language model, which also made the automated reviews and the proposals of labels; the author directed it, and the question, the scope, the decisions he did not delegate, the acceptance of the labels and every merge are his ([README](../../README.md#how-it-was-built)).
 
 **What the evaluation does not establish** ([model card](../model_card.md)).
 
@@ -136,13 +138,11 @@ The project is diagnosed with the course's MLOps maturity rubric: an item counts
 - **The word-frequency table** was also counted on the test's names; the secondary figures are descriptive.
 - **The campus rules showed no effect**: without them, version 3 gives the same figures (F1 0.720; difference interval from −0.008 to 0.004).
 
-**Limits of the product.** Rows registered as «Seville» show no municipality. Organising headings are missing from their list, and the oncology rule keeps benign pituitary tumours. Each row lacks the sponsor, the EU trial number, the age group and recent activity.
+**Limits of the product.** Rows registered as «Seville» show no municipality. Organising headings are missing from their list, and the oncology rule keeps benign pituitary tumours. Each row lacks the sponsor, the EU trial number, the age group and recent activity. The indications are in English.
 
-**The earlier versions.** Version 2's clustering was chosen with a rule set when Deliverable 3's results were already known, so it is not a pre-registration, and its figures on the test data already seen are a post-evaluation analysis and not a second evaluation. With 64 test sites, the whole system with the trained model cannot be told apart from the same system fed by baseline B3 (difference 0.049, interval from −0.036 to 0.134): what the model adds to the whole system is not shown. It is a post-evaluation analysis on test data already seen. With B3, precision was 0.932 and recall 0.419, against 0.857 and 0.495. Version 3 has no such comparison with an untrained score, and its whole system is not distinguished from classifier v3 pairwise (interval from −0.111 to 0.187).
+**The earlier versions.** Version 2's clustering was chosen with a rule set when Deliverable 3's results were already known, so it is not a pre-registration, and its figures on the test data already seen are a post-evaluation analysis and not a second evaluation. With 64 test sites, the whole system with the trained model cannot be told apart from the same system fed by baseline B3 (difference 0.049, interval from −0.036 to 0.134): what the model adds to the whole system is not shown. It is a post-evaluation analysis on test data already seen. Version 3 has no such comparison with an untrained score, and its whole system is not distinguished from classifier v3 pairwise (interval from −0.111 to 0.187).
 
-**It is not deployed**: it runs on one machine, as a process or a container. **In the interface**, the indications are in English, as the registry publishes them.
-
-**Future work.** A network rule anchored on the municipality, searching for a site by its name, Spanish synonyms for the indications, tests with users and, outside this MVP, recruitment prediction.
+**Future work.** A review of the test labels by hand, a network rule anchored on the municipality, searching for a site by its name, Spanish synonyms for the indications, tests with users and, outside this MVP, recruitment prediction.
 
 ---
 
