@@ -68,7 +68,7 @@ every record of versions 1 and 2                              → reproduces
   amended 2026-12-16).
 - **The shared names.** The phase computes the list of names that two sites share, after
   placeholders and under the tie-break, under both normalizations, v2 and v3. The list is
-  frozen in `data/curation/shared_names.csv`, and the pharma expert reads it before the
+  frozen in `data/curation/shared_names.csv`, and the automated domain review reads it before the
   draw. A test asserts that each system's split equals it.
 
 ## Amended 2026-12-16, at the end of the phase — what was built

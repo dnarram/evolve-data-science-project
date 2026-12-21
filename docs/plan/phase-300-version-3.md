@@ -76,15 +76,15 @@ before the draw. Where this section differs from the order above, it prevails.
 |---|---|---|
 | 302 | Version 3's extract: the broad search, routes N, E and T, and three more fields | The order to extract |
 | 305 | On that extract: the MeSH reference with mapped descriptors; the corrected oncology rule; the first screen and the catalogue; the condition-text table and its two checks; flags R1 and R2 and the exclusion list | The author's decision on each flagged trial and on the table's phrases |
-| 310 | Provinces under the tie-break; the shared names, read by the pharma expert | Merge |
-| HUMAN-01 | The campus rules, with their migration record, read by the pharma expert | The author's own work |
+| 310 | Provinces under the tie-break; the shared names, read by the automated domain review | Merge |
+| HUMAN-01 | The campus rules, with their migration record, read by the automated domain review | The author's own work |
 | — | ADR-021's candidates closed | — |
 | 315 | The seen list, the size simulation, then the draw with its record of digests; the template and the guide | The order to draw |
 | HUMAN-03 | The annotation, without proposals, with the first 30 timed | The author's own work |
 | 320, 325 | Alongside HUMAN-03 | Merge; the order to run |
 | 330, 335, 340 | As above | As above |
 
-- **Every domain list is read by the pharma expert before it is recorded:** the oncology rule's
+- **Every domain list is read by the automated domain review before it is recorded:** the oncology rule's
   output, the exclusion list, the condition-text table, the organising headings, the shared
   names and the campus rules.
 - **Every input of the frame is pinned before the draw**, and the draw record holds its
