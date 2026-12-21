@@ -365,7 +365,9 @@ used under the ClinicalTrials.gov Terms and Conditions.
   version 2's extract, which is attached to the `entrega-03` release.
 - **Not from the repository.** The list of names seen during design scans the author's local
   reviews as well as the tracked files, and the exploration that motivated the candidates
-  was never committed. Neither can be rerun by a reader.
+  was never committed. The proposal of the test labels is assembled from the annotators'
+  files and the adjudication, which are not versioned, so the agreement of 95.7 % cannot be
+  recomputed. None of the three can be rerun by a reader.
 
 ## History: versions 1 and 2
 

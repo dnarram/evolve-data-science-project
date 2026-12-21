@@ -552,7 +552,10 @@ reproduces registry version 2.
   tracked files and also the author's local reviews and notes, which are kept outside the
   repository; and the exploration of 2026-12-15 that motivated the candidates of version 3
   was never committed (ADR-021). The list itself is committed; what cannot be rerun is its
-  construction.
+  construction. The same holds for the automated proposal of the test labels: the proposal
+  and its record are committed, but `propose_test_labels.py` assembles it from the two
+  annotators' files and the adjudication, which are not versioned, so the agreement figures
+  cannot be recomputed by a reader.
 
 ### Architecture
 
@@ -645,8 +648,9 @@ uv run pytest -q              # tests
 
 The scripts under `scripts/` are entry points. A script that writes a record writes it once,
 with `--record`; without it, it computes again and says whether the record is reproduced.
-Two exceptions: `list_seen_names.py` needs the author's local reviews, and version 3's steps
-on the cohort need its extract ([above](#what-can-be-reproduced-and-what-cannot)).
+Three exceptions: `list_seen_names.py` needs the author's local reviews,
+`propose_test_labels.py` needs the annotators' files, and version 3's steps on the cohort
+need its extract ([above](#what-can-be-reproduced-and-what-cannot)).
 
 | Script | What it does |
 |---|---|
