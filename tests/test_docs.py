@@ -157,6 +157,7 @@ MANIFESTS = {
 RECORDED_ELSEWHERE = {
     "2023",  # the date of the registry's terms of use (ADR-014)
     "476",  # the size of the annotation sample (ADR-006); the manifest splits it by status
+    "1.0.0",  # the package's version, in pyproject.toml, and the release tag that names it
 }
 
 
@@ -657,7 +658,7 @@ def test_the_final_document_declares_what_it_must() -> None:
         "no es un prerregistro",
         "un análisis posterior a la evaluación y no una segunda evaluación",
         "No se ha probado con usuarios",
-        "esperan la orden del autor",
+        "desde la etiqueta `v1.0.0`",
         "Una revisión automatizada auditó el repositorio",
         "la rama principal no estaba protegida",
         "No selecciona centros ni demuestra que un centro o sus investigadores sean idóneos",
@@ -667,11 +668,11 @@ def test_the_final_document_declares_what_it_must() -> None:
         "*Una ilustración, no un resultado*",
         "Las reglas de campus no mostraron efecto",
         # The final audit of 2026-12-20 (phase 340): the precision difference has no
-        # recorded interval; version 3's extract is not yet published; △ could not be
+        # recorded interval; version 3's extract is attached to the release; △ could not be
         # tested; the head-of-lists count holds by construction; the rule is no strict
         # pre-registration; and what the model adds to version 2, in ADR-013's sentence.
         "El intervalo de la diferencia de precisión no se registró",
-        "aún no está publicado",
+        "está adjunto a la versión `v1.0.0`",
         "no se pudo probar en los datos de desarrollo",
         "Es así por construcción",
         "No es un prerregistro en sentido estricto",

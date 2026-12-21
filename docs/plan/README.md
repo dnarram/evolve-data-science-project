@@ -95,8 +95,8 @@ demo of `future/phase-170-ui.md` is superseded and is not executed.
 | 30 | `phase-160-api.md` | The application: the pages and a JSON interface from the same views, online scoring of a pair, a health endpoint | Done: `siteforge serve`, tested on synthetic tables and tried on the cohort |
 | 31 | `phase-165-observability.md` | Structured logs, a metric from them, drift against a baseline with a tested alert, a retraining strategy | Done: `reports/drift.md`. On an extract five days after the cohort, 3 new names, an index of 0.025, no alert |
 | 32 | `phase-180-reproducibility.md` | The image, self-sufficient with the sample; the checked path to the cohort; the README | Done: the image builds and is healthy; from a clean clone and the release's extract, every step of the path to the cohort reproduced its record |
-| 33 | `phase-185-publication.md` | The package to PyPI and the image to Docker Hub, rehearsed first and published on the author's order | Rehearsed: on 2026-12-15 the tag `rehearsal-1` published version 0.1.0 to TestPyPI, and the workflow installed it from there and ran it. Both real publications wait for the author's order |
-| 34 | `phase-190-final-project.md` | The final document, the audit against the rubric and from a clean clone, and the tag | In progress: the count of sites that change is recorded, the document is drafted, and the audit is done and its findings fixed ([checklist](rubric-checklist.md)). Pending, each on the author's order: version 1.0.0, the tag and the publications |
+| 33 | `phase-185-publication.md` | The package to PyPI and the image to Docker Hub, rehearsed first and published on the author's order | Rehearsed: on 2026-12-15 the tag `rehearsal-1` published version 0.1.0 to TestPyPI, and the workflow installed it from there and ran it. Both real publications were made from the tag `v1.0.0`, on the author's order |
+| 34 | `phase-190-final-project.md` | The final document, the audit against the rubric and from a clean clone, and the tag | In progress: the count of sites that change is recorded, the document is drafted, and the audit is done and its findings fixed ([checklist](rubric-checklist.md)). Closed on the author's order: version 1.0.0, the tag `v1.0.0`, the release with version 3's extract, and the publications |
 | 35 | `phase-195-thesis.md` | What the professor asked for on 2026-12-15, and what of it is in the repository: the presentation | The presentation describes version 3. The thesis and the video's script are the author's, kept outside the repository and delivered to the board by a private channel |
 | 36 | `phase-200-baseline-clustering.md` | What the trained model adds to the whole system: key C2 fed by baseline B3 beside key C2 fed by the champion; read as ADR-013 fixed before the run | Run once on 2026-12-16 and reproduced: not distinguished, F1 0.627 against 0.579 (difference 0.049, interval from −0.036 to 0.134); [record](../../reports/baseline_clustering.md). The README, the model card, the summary 05 and the thesis quote it |
 | 37 | `phase-300-version-3.md` | Version 3 (ADR-021): the order of its phases, the author's gates, and what every phase keeps true | Decided; nothing is built or run |
@@ -166,7 +166,7 @@ step waits for the author's order.
 - the count of what leaving withdrawn trials out changed (phase 190);
 - the rehearsal on TestPyPI (phase 185).
 
-Still waiting: version 1.0.0, the final tag and the two publications (phases 185 and 190).
+Version 1.0.0, the tag `v1.0.0` and the two publications close the list (phases 185 and 190).
 
 Nothing is published and nothing is tagged without that order. The final document stays a
 draft until the author confirms its format and its date with the professor.

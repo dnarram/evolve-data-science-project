@@ -12,7 +12,8 @@ authors:
     given-names: "David"
 repository-code: "https://github.com/dnarram/evolve-data-science-project"
 license: MIT
-version: "0.1.0"
+version: "1.0.0"
+date-released: "2026-12-21"
 keywords:
   - clinical trials
   - ClinicalTrials.gov
@@ -24,6 +25,9 @@ identifiers:
   - type: url
     value: "https://github.com/dnarram/evolve-data-science-project/releases/tag/entrega-03"
     description: "The frozen registry extract that the figures of versions 1 and 2 come from, with its checksums"
+  - type: url
+    value: "https://github.com/dnarram/evolve-data-science-project/releases/tag/v1.0.0"
+    description: "The frozen registry extract that the figures of version 3 come from, with its checksums"
 references:
   - type: database
     title: "ClinicalTrials.gov"

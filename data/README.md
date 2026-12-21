@@ -20,7 +20,7 @@ and ADR-007 for the exceptions.
 | `ine/` | The INE's register of municipalities of 1 January 2026, `diccionario26.xlsx`, downloaded from the address `manifests/ine.json` pins with its SHA-256. Needed only to rebuild the municipality table | No |
 | `mesh/` | The two MeSH 2025 files of the U.S. National Library of Medicine, `desc2025.gz` and `supp2025.gz`, downloaded from the addresses `manifests/mesh.json` pins with their SHA-256. Needed only to rebuild the reference table | No |
 | `reference/` | `mesh_2025_trees.csv`: for each MeSH identifier version 3's extract and its sample carry, its name, kind and tree numbers, and the descriptors a supplementary concept maps to, with those descriptors and their ancestors. Built by `scripts/build_mesh_reference.py`. MeSH 2025, courtesy of the U.S. National Library of Medicine. `ine_municipalities_2026.csv`: each municipality's province code, code and name, from the INE's register of 1 January 2026, built by `scripts/build_ine_reference.py` under the INE's conditions of reuse (below). `ine_provinces.csv`: the INE's names of the 52 provinces, transcribed from its list of province codes with the same credit. `place_names.csv`: the short table of ADR-004, English names, names of an island, and former official names of a province or a municipality, each with its province and a public source | Yes |
-| `v3/` | Version 3's extract of 2026-12-15, `v3/bronze/studies.jsonl`, written once by `scripts/extract_bronze_v3.py`, and the tables built from it. Every figure of the product and of version 3's evaluation comes from it. It is pinned by `manifests/v3/bronze.json` and **not yet published**: it will be attached to the final release with its SHA-256 (ADR-014). Until then version 3's records cannot be reproduced outside the author's machine | No |
+| `v3/` | Version 3's extract of 2026-12-15, `v3/bronze/studies.jsonl`, written once by `scripts/extract_bronze_v3.py`, and the tables built from it. Every figure of the product and of version 3's evaluation comes from it. It is pinned by `manifests/v3/bronze.json` and attached to the `v1.0.0` release as `studies_v3.jsonl.gz`, with its SHA-256 (ADR-014) | No |
 | `sample_v3/` | A sample of version 3's extract, drawn as `sample/` was | Yes |
 
 **The digests of person names are a pointer, not anonymisation.**
@@ -78,7 +78,7 @@ States Government database. Data are used under the ClinicalTrials.gov
   fields; no value is changed. Nothing else is altered.
 - **Currency:** these files are a dated snapshot kept for reproducibility, and so are the
   two frozen Bronze extracts: version 2's, attached to the `entrega-03` release, and version
-  3's, to be attached to the final release. The registry is updated daily;
+  3's, attached to the `v1.0.0` release. The registry is updated daily;
   `uv run python scripts/extract_bronze.py` and `scripts/extract_bronze_v3.py` extract current
   data, which runs the product but does not reproduce a recorded figure.
 - **Licence:** the repository's MIT licence covers the code only. No proprietary right is
