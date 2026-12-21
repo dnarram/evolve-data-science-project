@@ -6,7 +6,8 @@ Usage:
 
 ADR-006, amended after the draw: two independent automated annotators labelled every drawn
 name; a third resolved their disagreements and gave each new site one identifier. Their files
-stay outside the repository, under ``data/reviews/human-03/``. Where the two agree, the
+are ``data/annotations/test_v3_labelling/``, committed on 2026-12-21 so that the agreement
+can be recomputed (the final audit, phase 340). Where the two agree, the
 proposal takes their label, with the new sites' identifiers made one; elsewhere it takes the
 third's. The proposal, ``data/annotations/test_v3_proposal.csv``, is the template with a
 proposed ``site_id`` and a note on its source. The record, ``reports/test_v3_labels.{json,md}``,
@@ -34,14 +35,15 @@ from siteforge.test_sample import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-WORK = ROOT / "data" / "reviews" / "human-03"
+WORK = ROOT / "data" / "annotations" / "test_v3_labelling"
 TEMPLATE = ROOT / "data" / "annotations" / "test_v3_template.csv"
 PROPOSAL = ROOT / "data" / "annotations" / "test_v3_proposal.csv"
 RECORD = ROOT / "reports" / "test_v3_labels.json"
-# The annotators' files, which are not versioned.
+# The two annotators' labels, the third's adjudication of their disagreements, and the one
+# identifier it gave to each new site that the two had named differently.
 LOCAL = (
-    WORK / "annotator_a" / "labels.csv",
-    WORK / "annotator_b" / "labels.csv",
+    WORK / "annotator_a_labels.csv",
+    WORK / "annotator_b_labels.csv",
     WORK / "adjudication.csv",
     WORK / "slugs.csv",
 )
@@ -62,8 +64,8 @@ def main() -> None:
     for path in LOCAL:
         if not path.exists():
             sys.exit(
-                f"Blocked: {path} not found; the annotators' files are kept outside the "
-                "repository, and without them the proposal cannot be assembled again"
+                f"Blocked: {path} not found; without the annotators' files the proposal "
+                "cannot be assembled again"
             )
     template = _read(TEMPLATE)
     first, second, adjudication, renamed = (_read(path) for path in LOCAL)

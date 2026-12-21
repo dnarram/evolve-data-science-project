@@ -1,0 +1,376 @@
+name,site_id,confidence,source,note
+Hospital U. Infanta Leonor,infanta-leonor,high,name and city,"Hospital Universitario Infanta Leonor, Madrid"
+Clínica Quirón de Valencia,quironsalud-valencia,high,name and city,Hospital Quirónsalud Valencia (formerly Clínica / Hospital Quirón Valencia)
+Complexo Hospitalario Universitario de Pontevedra,chup,high,name and city,Complexo Hospitalario Universitario de Pontevedra
+Hospital Universitario Materno Infantil de Gran Canaria; Servicio de Oncologia,insular-gran-canaria,medium,"https://clinicaltrials.gov/api/v2/studies/NCT01307397?fields=LocationFacility,LocationCity,LocationZip,LocationCountry","Complejo Hospitalario Universitario Insular-Materno Infantil, Las Palmas; Materno-Infantil building on the Insular campus (postcode 35016)"
+H. del Mar (Fundació Institut Mar d´Investigacions Mèdiques - FIMIM),del-mar,high,name and city,"Hospital del Mar, Barcelona (with its research institute IMIM)"
+CAP Centelles ( Site 0027),cap-centelles,high,name and city,"CAP Centelles, primary care centre, Centelles"
+Instituto Catalan de Oncologia Hospital Duran i Reynals,duran-i-reynals,high,name and city,Institut Català d'Oncologia L'Hospitalet - Hospital Duran i Reynals
+Pediatric Hematology-Oncology; Hospital Infantil Universitario La Paz,la-paz,high,name and city,"Hospital Universitario La Paz, Madrid (its children's hospital is on the same campus)"
+Hospital General Universitario Gregorio Marañon Pabellón de Oncología,gregorio-maranon,high,name and city,"Hospital General Universitario Gregorio Marañón, Madrid"
+University Hospital P. Vall d'Hebron,vall-d-hebron,high,name and city,"Hospital Universitari Vall d'Hebron, Barcelona"
+Hospital Clinicl universitario virgen de la Arrixaca,virgen-de-la-arrixaca,high,name and city,"Hospital Clínico Universitario Virgen de la Arrixaca, Murcia"
+Instituto Catalá de Oncologia (ICO),AMBIGUOUS,high,name and city,ICO network name; the city Barcelona does not identify which ICO site
+Hospital Universitari de Lleida Arnau de Vilanova,arnau-de-vilanova-lleida,high,name and city,Hospital Universitari Arnau de Vilanova de Lleida
+Parc Tauli Hospital Universitari,parc-tauli,high,name and city,"Hospital Universitari Parc Taulí, Sabadell"
+Hospital Universitario Reina Sofa,reina-sofia-cordoba,high,name and city,"Hospital Universitario Reina Sofía, Córdoba"
+University and Polytechnic Hospital La Fe,la-fe,high,name and city,"Hospital Universitari i Politècnic La Fe, Valencia"
+Hospital Universitario de Gran Canaria Doctor Nergrin,doctor-negrin,high,name and city,"Hospital Universitario de Gran Canaria Doctor Negrín, Las Palmas de Gran Canaria"
+Hospital Fundación de Alcorcón,fundacion-alcorcon,high,name and city,Hospital Universitario Fundación Alcorcón
+Doctor Peset University Hospital Medical Centre,doctor-peset,high,name and city,"Hospital Universitario Doctor Peset, Valencia"
+Parc Taulí Sabadell Hospital Universitari,parc-tauli,high,name and city,"Hospital Universitari Parc Taulí, Sabadell"
+"University Clinical Hospital of Salamanca, Department of Hematology",salamanca,high,name and city,Complejo Asistencial Universitario de Salamanca (Hospital Universitario de Salamanca)
+Hospital Universitario de Vall d'Hebron,vall-d-hebron,high,name and city,"Hospital Universitari Vall d'Hebron, Barcelona"
+Centre Hospitalari de Manresa,althaia,low,"https://clinicaltrials.gov/api/v2/studies/NCT02391662?fields=LocationFacility,LocationCity,LocationZip,LocationCountry","Centre Hospitalari de Manresa, an Althaia facility in a separate building from Hospital Sant Joan de Déu de Manresa"
+H. Universitario Virgen de Rocío,virgen-del-rocio,high,name and city,"Hospital Universitario Virgen del Rocío, Sevilla"
+Centro Onoclógico de Galicia,centro-oncologico-galicia,high,name and city,"Centro Oncológico de Galicia, A Coruña"
+H. Ruber Juan Bravo,ruber-juan-bravo,high,name and city,"Hospital Ruber Juan Bravo (Quirónsalud), Madrid"
+Onkologikoa - Instituto Oncologico de San Sebastian ( Site 2454),onkologikoa,high,name and city,Onkologikoa (Instituto Oncológico de San Sebastián)
+Hospital Materno-Infantil de Málaga,regional-malaga,medium,"https://clinicaltrials.gov/api/v2/studies/NCT02763475?fields=LocationFacility,LocationCity,LocationZip,LocationCountry","Hospital Regional Universitario de Málaga, its Materno-Infantil hospital"
+Hospital de Gran Canaria Dr. Negrin; Servicio de Oncologia,doctor-negrin,high,name and city,"Hospital Universitario de Gran Canaria Doctor Negrín, Las Palmas de Gran Canaria"
+Institut Català d'Oncologia (ICO) de L'Hospitalet,duran-i-reynals,high,name and city,Institut Català d'Oncologia L'Hospitalet - Hospital Duran i Reynals
+Complejo Hospitalario Universitario de Canarias,canarias,high,name and city,"Hospital Universitario de Canarias (Complejo Hospitalario Universitario de Canarias), La Laguna"
+Universitari i Politècnic la Fe de Valencia Consulta Externa de Hematología,la-fe,high,name and city,"Hospital Universitari i Politècnic La Fe, Valencia"
+Institut Catala d'Oncologia (ICO BADALONA),germans-trias-i-pujol,high,name and city,"Hospital Universitari Germans Trias i Pujol, Badalona (ICO Badalona on its campus)"
+Complejo Hospitalario de Jaen (University Hospital Ciudad De Jaen),jaen,high,name and city,Hospital Universitario de Jaén (Complejo Hospitalario de Jaén)
+Complejo Asistencial Universitario de Salamanca - Hospital Clinico,salamanca,high,name and city,Complejo Asistencial Universitario de Salamanca (Hospital Universitario de Salamanca)
+H. Clínico de Santiago,chus,high,name and city,Complexo Hospitalario Universitario de Santiago de Compostela (Hospital Clínico)
+Hospital Infantil Universitario Nino Jesus - PIN,nino-jesus,high,name and city,"Hospital Infantil Universitario Niño Jesús, Madrid"
+"Institut Català d'Oncologia (ICO), L'Hospitalet- Hospital Duran I Reynals",duran-i-reynals,high,name and city,Institut Català d'Oncologia L'Hospitalet - Hospital Duran i Reynals
+"ICO Girona, Hospital Josep Trueta",josep-trueta,high,name and city,Hospital Universitari de Girona Doctor Josep Trueta (ICO Girona on its campus)
+Hospital Germans Trias i Pujol. ICO de Badalona ( Site 0381),germans-trias-i-pujol,high,name and city,"Hospital Universitari Germans Trias i Pujol, Badalona (ICO Badalona on its campus)"
+University Hospital Son Espases,son-espases,high,name and city,"Hospital Universitario Son Espases, Palma"
+Hospital Universitari de Girona Doctor Josep Trueta - Institut Català d'Oncologia,josep-trueta,high,name and city,Hospital Universitari de Girona Doctor Josep Trueta (ICO Girona on its campus)
+Hospital de la Princesa,la-princesa,high,name and city,"Hospital Universitario de La Princesa, Madrid"
+"""Hospital Universitario Marqués de Valdecilla oncología medica""",marques-de-valdecilla,high,name and city,"Hospital Universitario Marqués de Valdecilla, Santander"
+University General Hospital of Alicante,general-alicante,high,name and city,"Hospital General Universitario Dr. Balmis, Alicante"
+Hospital Clínico Lozano Blesa,lozano-blesa,high,name and city,"Hospital Clínico Universitario Lozano Blesa, Zaragoza"
+Instituto Catlan de Oncologia (ICO) - Hospital Germans Trias I Pujol,germans-trias-i-pujol,high,name and city,"Hospital Universitari Germans Trias i Pujol, Badalona (ICO Badalona on its campus)"
+Hospital Clinic Barcelona Main,clinic-barcelona,high,name and city,Hospital Clínic de Barcelona
+"Department of Gastroenterology, Hospital General Universitario Gregorio Marañón",gregorio-maranon,high,name and city,"Hospital General Universitario Gregorio Marañón, Madrid"
+"Hospital Universitario Miguel Servet, Zaragoza, Spain",miguel-servet,high,name and city,"Hospital Universitario Miguel Servet, Zaragoza"
+Hospital Reina Sofía Cordoba,reina-sofia-cordoba,high,name and city,"Hospital Universitario Reina Sofía, Córdoba"
+Institut Catala d' Oncologia. Hospital Universitari Germans Trias i Pujol,germans-trias-i-pujol,high,name and city,"Hospital Universitari Germans Trias i Pujol, Badalona (ICO Badalona on its campus)"
+Hospital Universitario Donostia - San Sebastian,donostia,high,name and city,"Hospital Universitario Donostia, San Sebastián"
+Hospital Principe de Asturias,principe-de-asturias,high,name and city,"Hospital Universitario Príncipe de Asturias, Alcalá de Henares"
+Parc Tauli Hospital Universitari | Oncologia,parc-tauli,high,name and city,"Hospital Universitari Parc Taulí, Sabadell"
+Cetir Centre Medic,cetir,medium,"https://clinicaltrials.gov/api/v2/studies/NCT04569032?fields=LocationFacility,LocationCity,LocationZip,LocationCountry","CETIR Centre Mèdic, Barcelona (nuclear medicine centre, postcode 08029 in every row)"
+Institut Català d'Oncologia Hospitalet (Hospital Duran i Reynals),duran-i-reynals,high,name and city,Institut Català d'Oncologia L'Hospitalet - Hospital Duran i Reynals
+Hosp. Gral. Univ. Valencia,general-valencia,high,name and city,Consorcio Hospital General Universitario de Valencia
+University Hospital Ramon y Cajal,ramon-y-cajal,high,name and city,"Hospital Universitario Ramón y Cajal, Madrid"
+"Madrid, MD Anderson, Oncología",md-anderson-madrid,high,name and city,MD Anderson Cancer Center Madrid
+Universitat Autonomaa de Barcelona (UAB) - Hospital de la Santa Creu i de Sant Pau,sant-pau,high,name and city,"Hospital de la Santa Creu i Sant Pau, Barcelona"
+Hospital Ruber Juan Bravo,ruber-juan-bravo,high,name and city,"Hospital Ruber Juan Bravo (Quirónsalud), Madrid"
+Ramon y Cajal University Hospital,ramon-y-cajal,high,name and city,"Hospital Universitario Ramón y Cajal, Madrid"
+Hospital Clínico Universitario Santiago de Compostela,chus,high,name and city,Complexo Hospitalario Universitario de Santiago de Compostela (Hospital Clínico)
+Hospital Clinico Universitario De Santiago De Compostela,chus,high,name and city,Complexo Hospitalario Universitario de Santiago de Compostela (Hospital Clínico)
+H.U.N. Sra. Valme,virgen-de-valme,high,name and city,"Hospital Universitario Virgen de Valme, Sevilla"
+"Department of Gastroenterology, Hospital Universitario La Paz",la-paz,high,name and city,"Hospital Universitario La Paz, Madrid"
+Alicante University Hospital ISABIAL,general-alicante,medium,name and city,"Hospital General Universitario Dr. Balmis, Alicante (seat of the ISABIAL research institute)"
+Hospital Universitatio HM Sanchinarro,hm-sanchinarro,high,name and city,"Hospital Universitario HM Sanchinarro, Madrid"
+Fundación Althaia Manresa,althaia,high,name and city,Althaia Xarxa Assistencial Universitària de Manresa (Hospital Sant Joan de Déu de Manresa)
+Hosp Universitario Salamanca,salamanca,high,name and city,Complejo Asistencial Universitario de Salamanca (Hospital Universitario de Salamanca)
+Hospital Universitario Puerta de Hierro - Maiadahonda,puerta-de-hierro,high,name and city,Hospital Universitario Puerta de Hierro Majadahonda
+"Servicio de Oncología Médica, Hospital Universitario Quirón Dexeus",dexeus,high,name and city,"Hospital Universitari Dexeus (Quirónsalud), Barcelona"
+Hosp. Gral. Univ. de Toledo,toledo,high,name and city,Complejo Hospitalario Universitario de Toledo (Hospital Universitario de Toledo)
+Hospital General Universitario Santa Lucía,santa-lucia,high,name and city,"Hospital General Universitario Santa Lucía, Cartagena"
+Hospital Universitario de Gran Canaria Dr. Negrín,doctor-negrin,high,name and city,"Hospital Universitario de Gran Canaria Doctor Negrín, Las Palmas de Gran Canaria"
+Hospital Sant Joan Despí Moises Broggi,moises-broggi,high,name and city,Hospital de Sant Joan Despí Moisès Broggi
+HOSPITAL UNIVERSITARIO QUIRONSALUD MADRID-ONCOLOGIA MEDICA ( Site 1323),quironsalud-madrid,high,name and city,"Hospital Universitario Quirónsalud Madrid, Pozuelo de Alarcón"
+Hosp. Univ. de La Paz,la-paz,high,name and city,"Hospital Universitario La Paz, Madrid"
+Hospital de Badalona Germans Trias i Pujol,germans-trias-i-pujol,high,name and city,"Hospital Universitari Germans Trias i Pujol, Badalona"
+Complejo Hospitalario Regional de Málaga,regional-malaga,high,name and city,Hospital Regional Universitario de Málaga (former Complejo Hospitalario Carlos Haya)
+HU Puerta de Hierro Majadahonda,puerta-de-hierro,high,name and city,Hospital Universitario Puerta de Hierro Majadahonda
+Hospital Quirón de Barcelona,quironsalud-barcelona,high,name and city,Hospital Quirónsalud Barcelona
+Institut de Malalties Digestives,clinic-barcelona,high,https://www.clinicbarcelona.org/en/institute/institute-of-digestive-and-metabolic-diseases,"Hospital Clínic de Barcelona, its Institute of Digestive and Metabolic Diseases (postcode 08036)"
+Site 64 - Hospital Clinic de Barcelona (Hospital Clinic i Provincial),clinic-barcelona,high,name and city,Hospital Clínic de Barcelona
+NEXT Barcelona,quironsalud-barcelona,high,https://www.quironsalud.com/es/comunicacion/actualidad/quironsalud-pone-marcha-dos-nuevas-unidades-ensayos-clinico,"Hospital Quirónsalud Barcelona, which hosts the only NEXT Oncology unit in Barcelona (postcode 08023)"
+Next Oncology Hospital Universitario Quironsalud Madrid,quironsalud-madrid,high,name and city,"Hospital Universitario Quirónsalud Madrid, Pozuelo de Alarcón (NEXT Oncology unit inside)"
+Hospital Universitario Materno Infantil Virgen de las Nieves,virgen-de-las-nieves,high,name and city,"Hospital Universitario Virgen de las Nieves, Granada (its Materno-Infantil hospital)"
+Hospital de Manacor,manacor,high,name and city,Hospital de Manacor
+Hospital Universitario Lucus Augusti | Oncologia,lucus-augusti,high,name and city,"Hospital Universitario Lucus Augusti, Lugo"
+Hosp. Gral. Univ. J.M. Morales Meseguer,morales-meseguer,high,name and city,"Hospital General Universitario José María Morales Meseguer, Murcia"
+"Catalan Institute of Oncology, Hospital Duran i Reynals",duran-i-reynals,high,name and city,Institut Català d'Oncologia L'Hospitalet - Hospital Duran i Reynals
+Institut Catala Oncologia (ICO) L´Hospitalet,duran-i-reynals,high,name and city,Institut Català d'Oncologia L'Hospitalet - Hospital Duran i Reynals
+Asociación Española Contra el Cáncer en la provincia de Santa cruz de Tenerife.,aecc-santa-cruz-de-tenerife,low,"https://clinicaltrials.gov/api/v2/studies/NCT06432998?fields=LocationFacility,LocationCity,LocationZip,LocationCountry","Asociación Española Contra el Cáncer, Santa Cruz de Tenerife office; the single-site study treated patients there"
+"Institut Catala d' Oncologia de Girona, S. de Hematologia Clinica, Site #734",josep-trueta,high,name and city,Hospital Universitari de Girona Doctor Josep Trueta (ICO Girona on its campus)
+Complejo Hospitalario Universitario de Santiago de Compostel,chus,high,name and city,Complexo Hospitalario Universitario de Santiago de Compostela
+Fundacio Hospital de L'Esperit Sant,esperit-sant,high,name and city,"Hospital de l'Esperit Sant, Santa Coloma de Gramenet"
+Hospital Álvaro Cunqueiro (Vigo),chuvi,high,name and city,Complexo Hospitalario Universitario de Vigo (Hospital Álvaro Cunqueiro)
+Centro de Salud Casa de Campo,centro-de-salud-casa-de-campo,high,name and city,"Centro de Salud Casa de Campo, primary care centre, Madrid"
+Hospital Infantil Universitario Niño Jesús,nino-jesus,high,name and city,"Hospital Infantil Universitario Niño Jesús, Madrid"
+Hosp. de Cabuenes,cabuenes,high,name and city,"Hospital Universitario de Cabueñes, Gijón"
+Institut Català d'Oncologia (ICO) - Badalona ( Site 0222),germans-trias-i-pujol,high,name and city,"Hospital Universitari Germans Trias i Pujol, Badalona (ICO Badalona on its campus)"
+Complejo Hospitalario de Pontevedra,chup,high,name and city,Complexo Hospitalario Universitario de Pontevedra
+Gutmotion,gutmotion,medium,"https://clinicaltrials.gov/api/v2/studies/NCT06230679?fields=LocationFacility,LocationCity,LocationZip,LocationCountry","Gutmotion, physiotherapy clinic in Santa Maria del Camí (only site of a treatment study)"
+Complejo Hospitalario de Althaia; Servicio de Oncologia,althaia,high,name and city,Althaia Xarxa Assistencial Universitària de Manresa (Hospital Sant Joan de Déu de Manresa)
+Hospital Clinic Provincial,clinic-barcelona,high,name and city,Hospital Clínic de Barcelona (Hospital Clínic i Provincial)
+Hospital Universitario General de Valencia,general-valencia,high,name and city,Consorcio Hospital General Universitario de Valencia
+Complejo Asistencial Universitario de Salamanca - Hospital Clínico,salamanca,high,name and city,Complejo Asistencial Universitario de Salamanca (Hospital Universitario de Salamanca)
+Catalan institute of Oncology Badalona,germans-trias-i-pujol,high,name and city,"Hospital Universitari Germans Trias i Pujol, Badalona (ICO Badalona on its campus)"
+"Hospital Clínico Universitario de Zaragoza ""Lozano Blesa""",lozano-blesa,high,name and city,"Hospital Clínico Universitario Lozano Blesa, Zaragoza"
+Clinica Universidad de Navarra - Clinica Universitaria De Navarra,AMBIGUOUS,high,"https://clinicaltrials.gov/api/v2/studies/NCT04127110?fields=LocationFacility,LocationCity,LocationZip,LocationCountry","Name registered for both Clínica Universidad de Navarra sites, Pamplona and Madrid"
+Hospital Insular de Gran Canarias,insular-gran-canaria,high,name and city,Hospital Universitario Insular de Gran Canaria (Complejo Insular-Materno Infantil)
+Hosptial Dr. Negrin de Las Palmas de Gran Canaria,doctor-negrin,high,name and city,"Hospital Universitario de Gran Canaria Doctor Negrín, Las Palmas de Gran Canaria"
+"Hospital Puerta de Hierro Majadahonda, Oncologia Médica",puerta-de-hierro,high,name and city,Hospital Universitario Puerta de Hierro Majadahonda
+Institut Catalan d'Oncologia - ICO Badalona,germans-trias-i-pujol,high,name and city,"Hospital Universitari Germans Trias i Pujol, Badalona (ICO Badalona on its campus)"
+Complexo Hospitalario Universitario De Vigo Álvaro Cunqueiro,chuvi,high,name and city,Complexo Hospitalario Universitario de Vigo (Hospital Álvaro Cunqueiro)
+"Hospital Quironsalud Barcelona, NEXT Oncology",quironsalud-barcelona,high,name and city,Hospital Quirónsalud Barcelona (NEXT Oncology unit inside)
+Clinic Universidad de Navarra,cun-pamplona,high,name and city,"Clínica Universidad de Navarra, Pamplona"
+Md Anderson Cancer Centre Madrid,md-anderson-madrid,high,name and city,MD Anderson Cancer Center Madrid
+Institut Català d&#39;Oncologia Girona (ICO Girona),josep-trueta,high,name and city,Hospital Universitari de Girona Doctor Josep Trueta (ICO Girona on its campus)
+H.U.V.Arrixaca - Oncología,virgen-de-la-arrixaca,high,name and city,"Hospital Clínico Universitario Virgen de la Arrixaca, Murcia"
+University Hospital of Toledo,toledo,high,name and city,Complejo Hospitalario Universitario de Toledo (Hospital Universitario de Toledo)
+Centro de Salud Cortes,centro-de-salud-cortes,high,name and city,"Centro de Salud Cortes, primary care centre, Madrid"
+Complejo Hospitalario Zamora- H. Virgen de la Concha; Servicio de Hematología,virgen-de-la-concha,high,name and city,Hospital Virgen de la Concha (Complejo Asistencial de Zamora)
+Althaia Xarxa Assistencial Universitària de Manresa,althaia,high,name and city,Althaia Xarxa Assistencial Universitària de Manresa (Hospital Sant Joan de Déu de Manresa)
+Hospital Lucus Agustí,lucus-augusti,high,name and city,"Hospital Universitario Lucus Augusti, Lugo"
+Institut Catala D'oncologia ICO-Badalona,germans-trias-i-pujol,high,name and city,"Hospital Universitari Germans Trias i Pujol, Badalona (ICO Badalona on its campus)"
+Hospital Universitario 12 Octubre Avda. de Córdoba s/n,12-de-octubre,high,name and city,"Hospital Universitario 12 de Octubre, Madrid"
+Hosp. Univ. Pta. de Hierro Majadahonda,puerta-de-hierro,high,name and city,Hospital Universitario Puerta de Hierro Majadahonda
+Institut Català d'Oncolgia de Girona,josep-trueta,high,name and city,Hospital Universitari de Girona Doctor Josep Trueta (ICO Girona on its campus)
+Hospital de la Santa Creu y Sand Pau,sant-pau,high,name and city,"Hospital de la Santa Creu i Sant Pau, Barcelona"
+Institut Catala d Oncologia Badalona Hospital Universitari Germans Trias i Pujol,germans-trias-i-pujol,high,name and city,"Hospital Universitari Germans Trias i Pujol, Badalona (ICO Badalona on its campus)"
+Son Espases University Hospital,son-espases,high,name and city,"Hospital Universitario Son Espases, Palma"
+Instituto de Investigación Sanitaria Fundación Jimenez Díaz,fundacion-jimenez-diaz,high,"https://clinicaltrials.gov/api/v2/studies/NCT03997474?fields=LocationFacility,LocationCity,LocationZip,LocationCountry","Hospital Universitario Fundación Jiménez Díaz, Madrid (its research institute; postcode 28040)"
+HU Arnau de Vilanova Lleida,arnau-de-vilanova-lleida,high,name and city,Hospital Universitari Arnau de Vilanova de Lleida
+Corporació Sanitaria Parc Taulí de Barcelona,parc-tauli,high,name and city,"Hospital Universitari Parc Taulí, Sabadell (Corporació Sanitària Parc Taulí)"
+Hospital de Valme,virgen-de-valme,high,name and city,"Hospital Universitario Virgen de Valme, Sevilla"
+University Clinical Hospital of Valencia,clinico-valencia,high,name and city,Hospital Clínico Universitario de Valencia
+Hospital Universitario Virgen de la Macarena - Oncología Médica,virgen-macarena,high,name and city,"Hospital Universitario Virgen Macarena, Sevilla"
+Hospital Universitari de Girona DrJosep Trueta,josep-trueta,high,name and city,Hospital Universitari de Girona Doctor Josep Trueta (ICO Girona on its campus)
+Hospital Universitario Virgen De La Victoria | Urologia,virgen-de-la-victoria,high,name and city,"Hospital Universitario Virgen de la Victoria, Málaga"
+"Instituto Clinico Navarra, Pamplona",cun-pamplona,low,"https://clinicaltrials.gov/api/v2/studies/NCT02138786?fields=LocationFacility,LocationCity,LocationZip,LocationCountry","No institute of this name exists; most likely Clínica Universidad de Navarra, Pamplona (postcode 31008)"
+Hospital de Girona Dr. Josep Trueta ( Site 1806),josep-trueta,high,name and city,Hospital Universitari de Girona Doctor Josep Trueta (ICO Girona on its campus)
+Complejo Hospitalario Universitario Ourense /ID# 222876,chuo,high,name and city,Complexo Hospitalario Universitario de Ourense
+ICO Girona - Hospital Doctor Josep Trueta - Servicio de Oncologia Medica,josep-trueta,high,name and city,Hospital Universitari de Girona Doctor Josep Trueta (ICO Girona on its campus)
+"Donostia University Hospital (HU Donostia, OSI Donostialdea)",donostia,high,name and city,"Hospital Universitario Donostia, San Sebastián"
+Institut Catala d Oncologica,AMBIGUOUS,high,name and city,ICO network name; the city Barcelona does not identify which ICO site
+Institut Català d'Oncologia-Hospital Germans Trias i Pujol,germans-trias-i-pujol,high,name and city,"Hospital Universitari Germans Trias i Pujol, Badalona (ICO Badalona on its campus)"
+Hospital de Santa Creu i Sant Pau,sant-pau,high,name and city,"Hospital de la Santa Creu i Sant Pau, Barcelona"
+Hospital Universario Son Espaces,son-espases,high,name and city,"Hospital Universitario Son Espases, Palma"
+ICO-Hospital Duran i Reynals,duran-i-reynals,high,name and city,Institut Català d'Oncologia L'Hospitalet - Hospital Duran i Reynals
+Hosptial Clinico Universitario de Santiago de Compostela,chus,high,name and city,Complexo Hospitalario Universitario de Santiago de Compostela (Hospital Clínico)
+Hospital Santa Bárbara,santa-barbara-soria,high,name and city,Hospital Santa Bárbara (Complejo Asistencial de Soria)
+Complejo Hospitalario U. de Ourense,chuo,high,name and city,Complexo Hospitalario Universitario de Ourense
+Granvia de L´Hospitalet 199-203,duran-i-reynals,medium,"https://clinicaltrials.gov/api/v2/studies/NCT04034355?fields=LocationFacility,LocationCity,LocationZip,LocationCountry",The name is the street address of Institut Català d'Oncologia L'Hospitalet - Hospital Duran i Reynals
+Hospital Universitario La Pa<,la-paz,high,name and city,"Hospital Universitario La Paz, Madrid"
+Hosp. Univ. I Politecni La Fe,la-fe,high,name and city,"Hospital Universitari i Politècnic La Fe, Valencia"
+Hospitla Universitari Germans Trias i Pujol - ICO,germans-trias-i-pujol,high,name and city,"Hospital Universitari Germans Trias i Pujol, Badalona (ICO Badalona on its campus)"
+Clinica MD Anderson International,md-anderson-madrid,high,name and city,MD Anderson Cancer Center Madrid
+Complejo Hospitalario Universitario Reina Sofía,reina-sofia-cordoba,high,name and city,"Hospital Universitario Reina Sofía, Córdoba"
+Hospital Universitario La Moraleja,la-moraleja,high,name and city,"Hospital Universitario Sanitas La Moraleja, Madrid"
+Hospital de la Santa Creu I Sant Pau Oncología Medica,sant-pau,high,name and city,"Hospital de la Santa Creu i Sant Pau, Barcelona"
+Hospital Universitario de Torrejon,torrejon,high,name and city,"Hospital Universitario de Torrejón, Torrejón de Ardoz"
+Institut Català d'Oncologia (ICO) - Badalona,germans-trias-i-pujol,high,name and city,"Hospital Universitari Germans Trias i Pujol, Badalona (ICO Badalona on its campus)"
+Virgen de la Victoria University Hospital,virgen-de-la-victoria,high,name and city,"Hospital Universitario Virgen de la Victoria, Málaga"
+ICO-Badalona Hospital Germans Trias i Pujol,germans-trias-i-pujol,high,name and city,"Hospital Universitari Germans Trias i Pujol, Badalona (ICO Badalona on its campus)"
+Hospital Nuestra Senora de Sonsoles(Complejo Asistencial de Avila),nuestra-senora-de-sonsoles,high,name and city,Hospital Nuestra Señora de Sonsoles (Complejo Asistencial de Ávila)
+Hospital Universitario Nuestra Señora de Valme,virgen-de-valme,high,name and city,"Hospital Universitario Virgen de Valme, Sevilla"
+Hospital de Cabueñes; Servicio de Hematología y Hemoterapia,cabuenes,high,name and city,"Hospital Universitario de Cabueñes, Gijón"
+Hospital Universitario Álvaro Cunqueiro,chuvi,high,name and city,Complexo Hospitalario Universitario de Vigo (Hospital Álvaro Cunqueiro)
+Hospital Sant Joan de Déu Barcelona,sant-joan-de-deu-barcelona,high,name and city,"Hospital Sant Joan de Déu Barcelona, Esplugues de Llobregat"
+Hospital Universitario Miguel Servet Edif. de maternidad planta 8. Servicio de Oncología Médical,miguel-servet,high,name and city,"Hospital Universitario Miguel Servet, Zaragoza"
+Hospital Dr. Moliner,doctor-moliner,high,name and city,"Hospital Doctor Moliner, Serra (Valencia)"
+Hospital Unifersitario Fundacion Jimenez Diaz,fundacion-jimenez-diaz,high,name and city,"Hospital Universitario Fundación Jiménez Díaz, Madrid"
+Hospital Universitario de Valme,virgen-de-valme,high,name and city,"Hospital Universitario Virgen de Valme, Sevilla"
+Sercosa - Clinica de las Nieves,clinica-de-las-nieves,high,name and city,"Clínica de las Nieves (Sercosa), Jaén"
+Clínica Universidad de Navarra CUN,cun-pamplona,high,name and city,"Clínica Universidad de Navarra, Pamplona"
+HOSPITAL UNIVERSITARIO QUIRONSALUD MADRID-ONCOLOGIA MEDICA ( Site 2504),quironsalud-madrid,high,name and city,"Hospital Universitario Quirónsalud Madrid, Pozuelo de Alarcón"
+Hospital Germans Trias i Pujol. ICO de Badalona ( Site 0658),germans-trias-i-pujol,high,name and city,"Hospital Universitari Germans Trias i Pujol, Badalona (ICO Badalona on its campus)"
+Hospital General de Ciudad Real,ciudad-real,high,name and city,Hospital General Universitario de Ciudad Real
+12 de Octubre University Hospital,12-de-octubre,high,name and city,"Hospital Universitario 12 de Octubre, Madrid"
+Fundación Hospital Manacor,manacor,high,name and city,Hospital de Manacor (formerly run by the Fundació Hospital de Manacor)
+Hospital University Puerta de Hierro,puerta-de-hierro,high,name and city,Hospital Universitario Puerta de Hierro Majadahonda
+MD Anderson Cancer Center Unidad de Investigación Clínica,md-anderson-madrid,high,name and city,MD Anderson Cancer Center Madrid
+Instituto Oncologico Dr Rosell Hospital Universitari Quiron Dexeus Location,dexeus,high,name and city,"Hospital Universitari Dexeus (Quirónsalud), Barcelona; the named oncology institute works there"
+Hospital Santa María Nai,chuo,high,"https://clinicaltrials.gov/api/v2/studies/NCT04776447?fields=LocationFacility,LocationCity,LocationZip,LocationCountry","Hospital Santa María Nai, part of the Complexo Hospitalario Universitario de Ourense at the same address"
+Hospital Arnau Vilanova Valencia,arnau-de-vilanova-valencia,high,name and city,"Hospital Arnau de Vilanova, Valencia"
+Hospital Insular de Gran Canaria-Oncology ( Site 1102),insular-gran-canaria,high,name and city,Hospital Universitario Insular de Gran Canaria (Complejo Insular-Materno Infantil)
+HGU Gregorio Marañón,gregorio-maranon,high,name and city,"Hospital General Universitario Gregorio Marañón, Madrid"
+"H.U. Quirón Dexeus, Hospital Universitario",dexeus,high,name and city,"Hospital Universitari Dexeus (Quirónsalud), Barcelona"
+"# 5002, South Texas Accelerated Research Therapeutics",AMBIGUOUS,medium,"https://clinicaltrials.gov/api/v2/studies/NCT04731467?fields=LocationFacility,LocationCity,LocationZip,LocationCountry",START network name; START has two Madrid units (HM Sanchinarro-CIOCC and Fundación Jiménez Díaz)
+NEXT Oncology Barcelona,quironsalud-barcelona,high,https://www.quironsalud.com/es/comunicacion/actualidad/quironsalud-pone-marcha-dos-nuevas-unidades-ensayos-clinico,"Hospital Quirónsalud Barcelona, which hosts the only NEXT Oncology unit in Barcelona (postcode 08023)"
+Hospital Quiron de Madrid,quironsalud-madrid,high,name and city,"Hospital Universitario Quirónsalud Madrid, Pozuelo de Alarcón"
+Complejo Hospitalario Universitario De Ourense,chuo,high,name and city,Complexo Hospitalario Universitario de Ourense
+Hospital Quirónsalud Valencia,quironsalud-valencia,high,name and city,Hospital Quirónsalud Valencia
+Hospital Universitario San Cecilio; Servicio de Oncologia,san-cecilio,high,name and city,"Hospital Universitario San Cecilio, Granada"
+Hospital Universitario de Ciudad Real,ciudad-real,high,name and city,Hospital General Universitario de Ciudad Real
+Fundació de Recerca Clínic Barcelona,clinic-barcelona,high,name and city,Hospital Clínic de Barcelona (its research foundation FRCB-IDIBAPS)
+Complejo Hospitalario Universitario de Gran Canaria Dr. Negrín,doctor-negrin,high,name and city,"Hospital Universitario de Gran Canaria Doctor Negrín, Las Palmas de Gran Canaria"
+Hospital ICO Hospitalet,duran-i-reynals,high,name and city,Institut Català d'Oncologia L'Hospitalet - Hospital Duran i Reynals
+"Hospital Clínico Univeristario ""Lozano Blesa""",lozano-blesa,high,name and city,"Hospital Clínico Universitario Lozano Blesa, Zaragoza"
+Hospital Universitario de Octubre,12-de-octubre,high,name and city,"Hospital Universitario 12 de Octubre, Madrid (the number is missing from the name)"
+Institut Catala d' Oncologia de Badalona - Hospital Universitari Germans Trias i Pujos,germans-trias-i-pujol,high,name and city,"Hospital Universitari Germans Trias i Pujol, Badalona (ICO Badalona on its campus)"
+Hospital Universitario HM Madrid Sanchinarro,hm-sanchinarro,high,name and city,"Hospital Universitario HM Sanchinarro, Madrid"
+Complejo Hospitalarion de Jaen,jaen,high,name and city,Hospital Universitario de Jaén (Complejo Hospitalario de Jaén)
+Hospital Universitary Fundacion Jimenez Diaz,fundacion-jimenez-diaz,high,name and city,"Hospital Universitario Fundación Jiménez Díaz, Madrid"
+Hospital Universitario Fundacion Alcorcon (HUFA),fundacion-alcorcon,high,name and city,Hospital Universitario Fundación Alcorcón
+Centro Oncologioco MD Anderson Internacional,md-anderson-madrid,high,name and city,MD Anderson Cancer Center Madrid
+Hospital Quirón Barceloma,quironsalud-barcelona,high,name and city,Hospital Quirónsalud Barcelona
+FIVO: Instituto Valenciano de Oncología,ivo,high,name and city,"Fundación Instituto Valenciano de Oncología, Valencia"
+Hospital Bellvitge,bellvitge,high,name and city,"Hospital Universitari de Bellvitge, L'Hospitalet de Llobregat"
+"Institut Catala d'Oncologia Badalona, Hospital Germans Trias I Pujol",germans-trias-i-pujol,high,name and city,"Hospital Universitari Germans Trias i Pujol, Badalona (ICO Badalona on its campus)"
+Hospital General Univesitario de Castellón,general-castellon,high,name and city,Hospital General Universitario de Castellón
+Hospital Morales Meseguer,morales-meseguer,high,name and city,"Hospital General Universitario José María Morales Meseguer, Murcia"
+Hospital Universitario San Cecilio,san-cecilio,high,name and city,"Hospital Universitario San Cecilio, Granada"
+University Hospital Foundation Jimenez Diaz,fundacion-jimenez-diaz,high,name and city,"Hospital Universitario Fundación Jiménez Díaz, Madrid"
+Clinico de Salamanca,salamanca,high,name and city,Complejo Asistencial Universitario de Salamanca (Hospital Clínico)
+Complejo Hospitalario Universitario Granada,AMBIGUOUS,medium,"https://clinicaltrials.gov/api/v2/studies/NCT02668653?fields=LocationFacility,LocationCity,LocationZip,LocationCountry",Complejo Hospitalario Universitario de Granada grouped Virgen de las Nieves and San Cecilio
+Instituto Catalan de Oncologia - Hospital Duran i Reynals ( Site 2403),duran-i-reynals,high,name and city,Institut Català d'Oncologia L'Hospitalet - Hospital Duran i Reynals
+University of Oviedo,universidad-de-oviedo,low,"https://clinicaltrials.gov/api/v2/studies/NCT04396665?fields=LocationFacility,LocationCity,LocationZip,LocationCountry","Universidad de Oviedo; single-site study on its campus (postcode 33006), not at a hospital"
+Hospital Lozano Blesa,lozano-blesa,high,name and city,"Hospital Clínico Universitario Lozano Blesa, Zaragoza"
+Consorsio Hospital General Universitario de valencia,general-valencia,high,name and city,Consorcio Hospital General Universitario de Valencia
+Hospital Universitario 12 de Octubre (H12O),12-de-octubre,high,name and city,"Hospital Universitario 12 de Octubre, Madrid"
+Hospital de Sant Joan Despí - Moises Broggi,moises-broggi,high,name and city,Hospital de Sant Joan Despí Moisès Broggi
+Institut Catala d'Oncologia Badalona (ICO Badalona) - Hospital Universitari Germans Trias i Pujol,germans-trias-i-pujol,high,name and city,"Hospital Universitari Germans Trias i Pujol, Badalona (ICO Badalona on its campus)"
+Institut Català d'Oncologia (ICO Hospitalet),duran-i-reynals,high,name and city,Institut Català d'Oncologia L'Hospitalet - Hospital Duran i Reynals
+Hospital Universitario Principe de Asturias,principe-de-asturias,high,name and city,"Hospital Universitario Príncipe de Asturias, Alcalá de Henares"
+Hospital Teresa Herrera (C.H.U.A.C),chuac,high,name and city,Complexo Hospitalario Universitario de A Coruña (Hospital Teresa Herrera on its campus)
+H.U.Pta.del Mar,puerta-del-mar,high,name and city,"Hospital Universitario Puerta del Mar, Cádiz"
+Xarxa Assistencial Universitària de Manresa,althaia,high,name and city,Althaia Xarxa Assistencial Universitària de Manresa (Hospital Sant Joan de Déu de Manresa)
+Hospital del Mar - Institut Hospital del Mar d'Investigacions Mediques IMIM,del-mar,high,name and city,"Hospital del Mar, Barcelona (with its research institute IMIM)"
+Complejo Hospitalario Regional Reina Sofía,reina-sofia-cordoba,high,name and city,"Hospital Universitario Reina Sofía, Córdoba"
+"Hospital Quirón Barcelona, Plaza Alfonso Comín 5",quironsalud-barcelona,high,name and city,Hospital Quirónsalud Barcelona (Plaça Alfonso Comín 5)
+Hospital Quirónsalud Valencia Servicio de Oncología Médica,quironsalud-valencia,high,name and city,Hospital Quirónsalud Valencia
+Hospital Parc Tauli Sabadell,parc-tauli,high,name and city,"Hospital Universitari Parc Taulí, Sabadell"
+Hospital Universitario de Cabuenes,cabuenes,high,name and city,"Hospital Universitario de Cabueñes, Gijón"
+Parc Santari Sant Joan de Deu - Hospital general,parc-sanitari-sant-joan-de-deu,high,name and city,"Parc Sanitari Sant Joan de Déu - Hospital General, Sant Boi de Llobregat"
+lnstitut Catala d' Oncologia L' Hospitalet,duran-i-reynals,high,name and city,Institut Català d'Oncologia L'Hospitalet - Hospital Duran i Reynals
+ICO Badalona - Hospital Germans Trias i Pujol - Servicio de Oncologia Medica,germans-trias-i-pujol,high,name and city,"Hospital Universitari Germans Trias i Pujol, Badalona (ICO Badalona on its campus)"
+Hosp. Arquitecto Marcide,arquitecto-marcide,high,name and city,"Hospital Universitario Arquitecto Marcide, Ferrol"
+Hospital Universitario Hm Madrid Sanchinarro,hm-sanchinarro,high,name and city,"Hospital Universitario HM Sanchinarro, Madrid"
+'Hospital Clinico Virgen de la Victoria,virgen-de-la-victoria,high,name and city,"Hospital Universitario Virgen de la Victoria (Hospital Clínico), Málaga"
+Centro Oncológico MD Anderson Spain,md-anderson-madrid,high,name and city,MD Anderson Cancer Center Madrid
+"Servicio de Oncología Médica, Hospital Universitario Virgen del Rocío",virgen-del-rocio,high,name and city,"Hospital Universitario Virgen del Rocío, Sevilla"
+Hospital Universitari Clinic Barcelona,clinic-barcelona,high,name and city,Hospital Clínic de Barcelona
+Centro Oncologico MD Anderson,md-anderson-madrid,high,name and city,MD Anderson Cancer Center Madrid
+Institut Català d'Oncologia-Ho,germans-trias-i-pujol,high,name and city,"ICO Badalona, identified by the city: Hospital Universitari Germans Trias i Pujol"
+Clinica Universidad De Navarra (CUN),cun-pamplona,high,name and city,"Clínica Universidad de Navarra, Pamplona"
+Hospital Beata María Ana,beata-maria-ana,high,name and city,"Hospital Beata María Ana, Madrid"
+Institut Català d'Oncologia (ICO) Badalona (Catalan Institute of Oncology),germans-trias-i-pujol,high,name and city,"Hospital Universitari Germans Trias i Pujol, Badalona (ICO Badalona on its campus)"
+Hospital De Sant Pau I La Santa Creu,sant-pau,high,name and city,"Hospital de la Santa Creu i Sant Pau, Barcelona"
+Spanish National Cancer Research Centre,AMBIGUOUS,medium,"https://clinicaltrials.gov/api/v2/studies/NCT02438007?fields=LocationFacility,LocationCity,LocationZip,LocationCountry",CNIO is a research centre whose clinical units sit in different hospitals; its rows carry different postcodes
+Hospital Universitario Nuestro Senora de Valme,virgen-de-valme,high,name and city,"Hospital Universitario Virgen de Valme, Sevilla"
+Institut Catala d'Oncologia Badalona - Hospital Germans Trias i Pujol,germans-trias-i-pujol,high,name and city,"Hospital Universitari Germans Trias i Pujol, Badalona (ICO Badalona on its campus)"
+Hospital Universitario de Gran Canaria Doctor Negrín,doctor-negrin,high,name and city,"Hospital Universitario de Gran Canaria Doctor Negrín, Las Palmas de Gran Canaria"
+Instituto Valenciano de Oncología de Valencia,ivo,high,name and city,"Fundación Instituto Valenciano de Oncología, Valencia"
+Institut Catala D'Oncologia-Hospital Duran Y Reynals,duran-i-reynals,high,name and city,Institut Català d'Oncologia L'Hospitalet - Hospital Duran i Reynals
+Hospital Universitario Central de Asturias - HUCA,central-de-asturias,high,name and city,"Hospital Universitario Central de Asturias, Oviedo"
+Hospital de Sant Joan Despi Moises Broggi,moises-broggi,high,name and city,Hospital de Sant Joan Despí Moisès Broggi
+"Hospital San Carlos, Madrid",clinico-san-carlos,high,name and city,"Hospital Clínico San Carlos, Madrid"
+Instituto Dexeus,dexeus,high,name and city,"Hospital Universitari Dexeus (formerly Institut Universitari Dexeus), Barcelona"
+H.U.P Hierro-Majadahonda,puerta-de-hierro,high,name and city,Hospital Universitario Puerta de Hierro Majadahonda
+University Clinic of Navarra - Pamplona,cun-pamplona,high,name and city,"Clínica Universidad de Navarra, Pamplona"
+Complejo Hospitalario Universitario La Coruña,chuac,high,name and city,Complexo Hospitalario Universitario de A Coruña
+Fundacion Jimenez Diaz University Hospital,fundacion-jimenez-diaz,high,name and city,"Hospital Universitario Fundación Jiménez Díaz, Madrid"
+Salut Sant Joan de Reus-Baix Camp,sant-joan-de-reus,medium,"https://clinicaltrials.gov/api/v2/studies/NCT04165317?fields=LocationFacility,LocationCity,LocationZip,LocationCountry","Hospital Universitari Sant Joan de Reus, run by Salut Sant Joan de Reus-Baix Camp (postcode 43204)"
+Institud Catala d´Oncologia,AMBIGUOUS,high,name and city,ICO network name; the city Barcelona does not identify which ICO site
+Hospital Nuestra Señora de Valme,virgen-de-valme,high,name and city,"Hospital Universitario Virgen de Valme, Sevilla (one row registered Málaga by mistake)"
+Hospital Universitario Fundación Jiménez Díaz-Oncology & Hematology ( Site 0446),fundacion-jimenez-diaz,high,name and city,"Hospital Universitario Fundación Jiménez Díaz, Madrid"
+Centro Medico Quironsalud Sagrado Corazon,quironsalud-sagrado-corazon,medium,"https://clinicaltrials.gov/api/v2/studies/NCT03563716?fields=LocationFacility,LocationCity,LocationZip,LocationCountry","Hospital Quirónsalud Sagrado Corazón, Sevilla (same postcode 41013)"
+Hospital de Basurto-Osakidetza,basurto,high,name and city,"Hospital Universitario Basurto, Bilbao"
+"Hospital Universitario la Fe, Valencia",la-fe,high,name and city,"Hospital Universitari i Politècnic La Fe, Valencia"
+Hospital Quiron Salud Sagrado Corazon Sevilla,quironsalud-sagrado-corazon,high,name and city,"Hospital Quirónsalud Sagrado Corazón, Sevilla"
+Complejo Asistencial Universitario de Salamanca,salamanca,high,name and city,Complejo Asistencial Universitario de Salamanca
+Hosp. Gral. Universitari Germans Trias i Pujol ( Site 0675),germans-trias-i-pujol,high,name and city,"Hospital Universitari Germans Trias i Pujol, Badalona (ICO Badalona on its campus)"
+Parc Tauli University Hospital,parc-tauli,high,name and city,"Hospital Universitari Parc Taulí, Sabadell"
+Hospital General Universitario Alicante,general-alicante,high,name and city,"Hospital General Universitario Dr. Balmis, Alicante"
+Hospital Universitario San Juan,san-juan-de-alicante,high,name and city,"Hospital Universitario San Juan de Alicante, Sant Joan d'Alacant"
+Complejo Hospitalario Materno-Insular - Hospital Insular de Gran Canaria,insular-gran-canaria,high,name and city,Hospital Universitario Insular de Gran Canaria (Complejo Insular-Materno Infantil)
+"GenesisCare Madrid, Hospital La Milagrosa",la-milagrosa,high,name and city,"Hospital Universitario Vithas Madrid La Milagrosa (GenesisCare unit inside), Madrid"
+Hospital de Sant Joan Despí Moisés Broggi,moises-broggi,high,name and city,Hospital de Sant Joan Despí Moisès Broggi
+Chuac Hospital Teresa Herrera,chuac,high,name and city,Complexo Hospitalario Universitario de A Coruña (Hospital Teresa Herrera on its campus)
+Institut Català d'Oncologia Hospitalet,duran-i-reynals,high,name and city,Institut Català d'Oncologia L'Hospitalet - Hospital Duran i Reynals
+Hospital Universitario de la Ribera,la-ribera,high,name and city,"Hospital Universitario de La Ribera, Alzira"
+Corporacio Sanitari Parc Tauli,parc-tauli,high,name and city,"Hospital Universitari Parc Taulí, Sabadell (Corporació Sanitària Parc Taulí)"
+"Hospital Clinico Universitario Salamanca,",salamanca,high,name and city,Complejo Asistencial Universitario de Salamanca (Hospital Clínico)
+Hospital de Dia Quiron Zaragoza,hospital-de-dia-quironsalud-zaragoza,medium,"https://clinicaltrials.gov/api/v2/studies/NCT02213263?fields=LocationFacility,LocationCity,LocationZip,LocationCountry","Hospital de Día Quirónsalud Zaragoza, listed apart from Hospital Quirónsalud Zaragoza in the same trial"
+Physiotherapy and Pain Institute,physiotherapy-and-pain-institute-alcala,medium,"https://clinicaltrials.gov/api/v2/studies/NCT05604235?fields=LocationFacility,LocationCity,LocationZip,LocationCountry","Physiotherapy clinic in Alcalá de Henares (postcode 28805), site of a physiotherapy study"
+Onkologikoa - Kutxaren Institutu Onkologikoa,onkologikoa,high,name and city,Onkologikoa (Instituto Oncológico de San Sebastián)
+Hospital Universitario Virgen De La Victoria | Oncologia,virgen-de-la-victoria,high,name and city,"Hospital Universitario Virgen de la Victoria, Málaga"
+Hospital Universitario de la Arrixaca,virgen-de-la-arrixaca,high,name and city,"Hospital Clínico Universitario Virgen de la Arrixaca, Murcia"
+Hospital de l'Esperit Sant,esperit-sant,high,name and city,"Hospital de l'Esperit Sant, Santa Coloma de Gramenet"
+H. de Gerona Dr. Josep Trueta ( Site 0651),josep-trueta,high,name and city,Hospital Universitari de Girona Doctor Josep Trueta
+Institutio Catalan De Oncologia,AMBIGUOUS,high,name and city,ICO network name registered in Badalona and in Barcelona: more than one ICO site
+Complejo Hospitalario Torrecardenas; Servicio de Oncologia,torrecardenas,high,name and city,"Hospital Universitario Torrecárdenas, Almería"
+Clinica Universitaria Navarra in Pamplona,cun-pamplona,high,name and city,"Clínica Universidad de Navarra, Pamplona"
+Institut de Recerca Biomèdica de Lleida,AMBIGUOUS,medium,"https://clinicaltrials.gov/api/v2/studies/NCT03791008?fields=LocationFacility,LocationCity,LocationZip,LocationCountry","IRBLleida serves Arnau de Vilanova, Santa Maria and primary care; the name does not identify one site"
+Institute Catalan de Oncologia (ICO L'Hospitalet),duran-i-reynals,high,name and city,Institut Català d'Oncologia L'Hospitalet - Hospital Duran i Reynals
+Hospital Durán i Reynals - Instituto Catalàn de Oncologìa ICO,duran-i-reynals,high,name and city,Institut Català d'Oncologia L'Hospitalet - Hospital Duran i Reynals
+Universitat de Valencia - Hospital Universitari i Politecnic La Fe de Valencia (Hospital La Fe Bulev,la-fe,high,name and city,"Hospital Universitari i Politècnic La Fe, Valencia"
+Hospital Quirónsalud Madrid,quironsalud-madrid,high,name and city,"Hospital Universitario Quirónsalud Madrid, Pozuelo de Alarcón"
+Hospital Teresa Herrara,chuac,high,name and city,Complexo Hospitalario Universitario de A Coruña (Hospital Teresa Herrera on its campus)
+Hospital Universitario HM Monteprincipe,hm-monteprincipe,high,name and city,"Hospital Universitario HM Montepríncipe, Boadilla del Monte"
+Hospital Universitario Materno Infantil de Gran Canaria,insular-gran-canaria,medium,"https://clinicaltrials.gov/api/v2/studies/NCT03148418?fields=LocationFacility,LocationCity,LocationZip,LocationCountry","Complejo Hospitalario Universitario Insular-Materno Infantil, Las Palmas; Materno-Infantil building on the Insular campus (postcode 35016)"
+Hospital Regional Universitario de Malaga ? Hospital General; Servicio de Neurologia,regional-malaga,high,name and city,Hospital Regional Universitario de Málaga (Hospital General)
+Hospital A Coruña,chuac,medium,"https://clinicaltrials.gov/api/v2/studies/NCT01853826?fields=LocationFacility,LocationCity,LocationZip,LocationCountry","Hospital Universitario A Coruña (Complexo Hospitalario Universitario de A Coruña, postcode 15006)"
+Hospital Fund. Jiménez Dia,fundacion-jimenez-diaz,high,name and city,"Hospital Universitario Fundación Jiménez Díaz, Madrid"
+"HCU Lozano Blesa, Planta 11-Oncología-Secretaría",lozano-blesa,high,name and city,"Hospital Clínico Universitario Lozano Blesa, Zaragoza"
+University of Santiago de Compostela,universidade-de-santiago-de-compostela,low,"https://clinicaltrials.gov/api/v2/studies/NCT06053775?fields=LocationFacility,LocationCity,LocationZip,LocationCountry",Universidade de Santiago de Compostela; listed apart from hospitals in a non-drug study
+Hospital Sant Creu i Sant Pau,sant-pau,high,name and city,"Hospital de la Santa Creu i Sant Pau, Barcelona"
+Fundacion Hospital de Alcorcon; Servicio de Oncologia,fundacion-alcorcon,high,name and city,Hospital Universitario Fundación Alcorcón
+"Dr. Peset University Hospital, Dept. of Oncology",doctor-peset,high,name and city,"Hospital Universitario Doctor Peset, Valencia"
+Complejo Asistencial Universitario De Burgos,burgos,high,name and city,Hospital Universitario de Burgos (Complejo Asistencial Universitario de Burgos)
+Hospital Universitario de Cabueñes,cabuenes,high,name and city,"Hospital Universitario de Cabueñes, Gijón"
+Hospital Universitario Mutua Terrassa,mutua-terrassa,high,name and city,Hospital Universitari Mútua Terrassa
+Centro Oncologico MD Anderson Internacional España,md-anderson-madrid,high,name and city,MD Anderson Cancer Center Madrid
+University Hospital Dr. Josep Trueta of Girona,josep-trueta,high,name and city,Hospital Universitari de Girona Doctor Josep Trueta
+Hospital Virgen de la Arrixaca,virgen-de-la-arrixaca,high,name and city,"Hospital Clínico Universitario Virgen de la Arrixaca, Murcia"
+Hospital Universitari de Bellbitge-Servico de Urologia,bellvitge,high,name and city,"Hospital Universitari de Bellvitge, L'Hospitalet de Llobregat"
+Hospital de Montecelo,chup,medium,name and city,"Hospital Montecelo, main hospital of the Complexo Hospitalario Universitario de Pontevedra"
+Hospital Uni vcrsitario de Salamanca,salamanca,high,name and city,Complejo Asistencial Universitario de Salamanca (Hospital Universitario de Salamanca)
+Hospital General Universitario de Toledo /ID# 222887,toledo,high,name and city,Complejo Hospitalario Universitario de Toledo (Hospital Universitario de Toledo)
+IOR - Hospital Quiron Dexeus,dexeus,high,name and city,"Hospital Universitari Dexeus (Quirónsalud), Barcelona; the named oncology institute works there"
+Hospital Clínico de Santiago,chus,high,name and city,Complexo Hospitalario Universitario de Santiago de Compostela (Hospital Clínico)
+Institut Catala Doncologia - Hospital Duran I Reynals,duran-i-reynals,high,name and city,Institut Català d'Oncologia L'Hospitalet - Hospital Duran i Reynals
+Hospital Clinico y Provincial de Barcelona,clinic-barcelona,high,name and city,Hospital Clínic de Barcelona (Hospital Clínic i Provincial)
+"Barcelona,H.de la Sta.Creu i S.Pau,Oncología",sant-pau,high,name and city,"Hospital de la Santa Creu i Sant Pau, Barcelona"
+Clinica Universidad de Navarra - Pamplona (Main Site),cun-pamplona,high,name and city,"Clínica Universidad de Navarra, Pamplona"
+Centro Oncologico MD Anderson Internacional; Servicio de Oncologia,md-anderson-madrid,high,name and city,MD Anderson Cancer Center Madrid
+Hospital Universitario de Valdecilla,marques-de-valdecilla,high,name and city,"Hospital Universitario Marqués de Valdecilla, Santander"
+Clínica Universidad de Navarra (Madrid location),cun-madrid,high,name and city,"Clínica Universidad de Navarra, Madrid"
+724-07 - Hospital del la Santa Creu i Sant Pau,sant-pau,high,name and city,"Hospital de la Santa Creu i Sant Pau, Barcelona"
+Hosp. Ntra. Sra. de Valme,virgen-de-valme,high,name and city,"Hospital Universitario Virgen de Valme, Sevilla"
+Hospital General de Segovia,segovia,high,name and city,Hospital General de Segovia
+"Servicio de Hematología Hospital, Universitari I politècnic La Fe",la-fe,high,name and city,"Hospital Universitari i Politècnic La Fe, Valencia"
+Hospital Universitari Mutua de Terrassa,mutua-terrassa,high,name and city,Hospital Universitari Mútua Terrassa
+Hospital Lluis Alcanyis Xativa,lluis-alcanyis,high,name and city,"Hospital Lluís Alcanyís, Xàtiva"
+"Hospital Universitario La Paz, Edificio General, 6 Planta. Despacho de Hematologia",la-paz,high,name and city,"Hospital Universitario La Paz, Madrid"
+Inst. Cat. D'Oncologia-Badalona,germans-trias-i-pujol,high,name and city,"Hospital Universitari Germans Trias i Pujol, Badalona (ICO Badalona on its campus)"
+Hospital de Jaén,jaen,high,name and city,Hospital Universitario de Jaén (Complejo Hospitalario de Jaén)
+Hospital Universitario Principe de Asturias; Servicio de Hematología,principe-de-asturias,high,name and city,"Hospital Universitario Príncipe de Asturias, Alcalá de Henares"
+Hospital Universitario Puerta Hierro-Majadahonda,puerta-de-hierro,high,name and city,Hospital Universitario Puerta de Hierro Majadahonda
+Hospital Moisès Broggi,moises-broggi,high,name and city,Hospital de Sant Joan Despí Moisès Broggi
+"Cetir, Centre Mèdic, S.L",cetir,medium,"https://clinicaltrials.gov/api/v2/studies/NCT01909453?fields=LocationFacility,LocationCity,LocationZip,LocationCountry","CETIR Centre Mèdic, Barcelona (nuclear medicine centre, postcode 08029 in every row)"
+Hospital Universitari de Girona Doctor Josep Trueta,josep-trueta,high,name and city,Hospital Universitari de Girona Doctor Josep Trueta
+Hospital Universitario Infanta Sofia,infanta-sofia,high,name and city,"Hospital Universitario Infanta Sofía, San Sebastián de los Reyes"
+Hospital Universitario Torrecárdenas,torrecardenas,high,name and city,"Hospital Universitario Torrecárdenas, Almería"
+Hospital ClÃ-nico Universitario de Santiago-CHUS,chus,high,name and city,Complexo Hospitalario Universitario de Santiago de Compostela (Hospital Clínico)
+Institut Catala d'Oncologia - ICO Badalona - Hospital De Mataro,mataro,high,"https://clinicaltrials.gov/api/v2/studies/NCT03437200?fields=LocationFacility,LocationCity,LocationZip,LocationCountry","Hospital de Mataró, where ICO Badalona provides oncology (postcode 08304)"
+Institut Catalá d'Oncologia L'Hospitallet,duran-i-reynals,high,name and city,Institut Català d'Oncologia L'Hospitalet - Hospital Duran i Reynals
+Hospital ICO Bellvitge,duran-i-reynals,medium,"https://clinicaltrials.gov/api/v2/studies/NCT02606461?fields=LocationFacility,LocationCity,LocationZip,LocationCountry","ICO's hospital at Bellvitge, Hospital Duran i Reynals (postcode 08908, not Bellvitge's 08907)"
+Fundacion Instituto Valenciano de Oncologia - I.V.O,ivo,high,name and city,"Fundación Instituto Valenciano de Oncología, Valencia"
+Hospital Xeral Álvaro Cunqueiro,chuvi,high,name and city,Complexo Hospitalario Universitario de Vigo (Hospital Álvaro Cunqueiro)
+University Hospital A Coruna-Hospital Teresa Herrera,chuac,high,name and city,Complexo Hospitalario Universitario de A Coruña (Hospital Teresa Herrera on its campus)
+Hospital del Henares,henares,high,name and city,"Hospital Universitario del Henares, Coslada"
+Fundacion Instituto Valenciano Oncologia IVO /ID# 125205,ivo,high,name and city,"Fundación Instituto Valenciano de Oncología, Valencia"
+"ICO Hospitalet, Hospital Duran i Reynals",duran-i-reynals,high,name and city,Institut Català d'Oncologia L'Hospitalet - Hospital Duran i Reynals
+Hospital General Universitario de Málaga,regional-malaga,medium,"https://clinicaltrials.gov/api/v2/studies/NCT03836066?fields=LocationFacility,LocationCity,LocationZip,LocationCountry","Hospital Regional Universitario de Málaga, its Hospital General (postcode 29010)"
+Hospital Teresa Herrera C.H.U.A.C.,chuac,high,name and city,Complexo Hospitalario Universitario de A Coruña (Hospital Teresa Herrera on its campus)
+Hospital de Especialidades de Jerez de la Frontera,jerez,high,name and city,Hospital Universitario de Jerez de la Frontera
+Hospital Virgen de la Macarena,virgen-macarena,high,name and city,"Hospital Universitario Virgen Macarena, Sevilla"
+University of Salamanca,AMBIGUOUS,low,"https://clinicaltrials.gov/api/v2/studies/NCT05184088?fields=LocationFacility,LocationCity,LocationZip,LocationCountry","University of Salamanca: rows at different postcodes, one in a multicentre hospital trial; no single site"
+Hospital Universitario La Ribera,la-ribera,high,name and city,"Hospital Universitario de La Ribera, Alzira"
+Hospital Universitario Virgen de la Victoria-Phase II-III-IV Trials ( Site 2709),virgen-de-la-victoria,high,name and city,"Hospital Universitario Virgen de la Victoria, Málaga"
+ICO Girona - Hospital Universitari de Girona Dr Josep Trueta - Servicio de Oncologia Medica,josep-trueta,high,name and city,Hospital Universitari de Girona Doctor Josep Trueta (ICO Girona on its campus)
+H. Doce de Octubre,12-de-octubre,high,name and city,"Hospital Universitario 12 de Octubre, Madrid"
+Compejo Hospitalario Universitario de Albacete,albacete,high,name and city,Complejo Hospitalario Universitario de Albacete
+Hosp. Puerta Del Mar,puerta-del-mar,high,name and city,"Hospital Universitario Puerta del Mar, Cádiz"
+Complejo Hospitalano de Navarra Servicio Hematologia,navarra,high,name and city,"Hospital Universitario de Navarra (Complejo Hospitalario de Navarra), Pamplona"
+"lnstituto de Estudios de Mastocitosis de Castilla la Mancha, Hospital Virgen del Valle - Complejo Hospitalario de Toledo",toledo,low,"https://clinicaltrials.gov/api/v2/studies/NCT03580655?fields=LocationFacility,LocationCity,LocationZip,LocationCountry","CLMast, a unit of the Complejo Hospitalario Universitario de Toledo housed in the separate Hospital Virgen del Valle"
+Hospital Clínico Universitario San Carlos,clinico-san-carlos,high,name and city,"Hospital Clínico San Carlos, Madrid"
+Hospital Clinico Universitario Lozano Blesa de Zaragoza,lozano-blesa,high,name and city,"Hospital Clínico Universitario Lozano Blesa, Zaragoza"
+Consorcio Hospital General Universitario Valencia,general-valencia,high,name and city,Consorcio Hospital General Universitario de Valencia
+Hospital Nuestra Señora del Prado,nuestra-senora-del-prado,high,name and city,"Hospital General Nuestra Señora del Prado, Talavera de la Reina"
+Hospital Francesc Borja,francesc-de-borja,high,name and city,"Hospital Francesc de Borja, Gandia"

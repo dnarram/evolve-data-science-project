@@ -66,6 +66,8 @@ data/*
 !data/sample_v3/
 *.csv
 !data/annotations/*.csv
+# The annotators' files behind the proposal of the test labels (ADR-006, amended 2026-12-21).
+!data/annotations/test_v3_labelling/*.csv
 !data/sample/*.csv
 !data/reference/*.csv
 !data/curation/*.csv
