@@ -96,6 +96,9 @@ COPY --from=build /app/models/v3/pair_classifier.joblib /app/models/v3/registry.
 COPY --from=build /app/data/curation/placeholder_patterns_v3.csv \
                   /app/data/curation/placeholder_patterns_v3_draw.csv \
                   /app/data/curation/person_names_v3.csv ./curation/
+# The hospitals whose official name carries a title, which the pages show by name (ADR-015,
+# amended 2026-12-21): official names from the Ministry of Health's public catalogue.
+COPY --from=build /app/data/curation/titled_hospital_names.csv ./curation/
 # What the pages read from records and lists (phase 335): each version's rates on new names,
 # from the single evaluation, and what the first screen's rule needs (ADR-018, amended).
 COPY --from=build /app/reports/er_evaluation_v3.json ./reports/
