@@ -379,6 +379,24 @@ hand in `data/annotations/campus_dictionary.csv` (HUMAN-01), which clustering ap
   - *On the extract of 2026-12-15,* the rows move 246 names, with no conflict
     (`reports/v3/campus_rules.md`).
 
+**Amended 2026-12-20 — the rules' sources are public, not all official; and a rule that is
+missing** (the final audit of 2026-12-20).
+
+- **"Official" was too strong.** The amendment above says that each fact was checked on an
+  official source. Several sources in `data/curation/campus_rules_v3.csv` and
+  `data/curation/registry_error_units.csv` are public without being official: an operator's
+  own site, a news aggregator, inspection documents quoted for a hospital's name, the trade
+  press. The documents now say what holds for every row: each has a public source, and each
+  was approved by an automated review that the author delegated. The rows and their
+  provenance columns are not edited.
+- **No rule for the Institut Català d'Oncologia.** This ADR names it as a network whose
+  name moves only when its municipality identifies the member hospital. Version 3's file
+  holds no such row, and its product joins the institute's centres at Hospital Duran i
+  Reynals (L'Hospitalet) and Hospital Universitari Germans Trias i Pujol (Badalona) in one
+  row (ADR-021, amended 2026-12-20). A network rule anchored on the municipality is future
+  work: version 3 is fixed, and a rule added now would be a candidate thought of after the
+  evaluation.
+
 ---
 
 ## ADR-004 — AACT coordinates and `city` are blocking keys, never identity evidence
@@ -1560,6 +1578,33 @@ that the pharma expert chose:
 - **≈ stays.** Under version 3 it lists other sites of the same main province, and says so:
   «≈ N centros de la provincia con nombre parecido, sin sumar».
 
+**Amended 2026-12-20 — why △ left, corrected** (the final audit of 2026-12-20).
+
+- **The reason given on 2026-12-17 was wrong.** It read "precision 0.000" as "a mark that
+  has never caught a mixture". On the same out-of-fold clusterings the chosen system's
+  precision was 1.000 (`reports/version_3_selection.md`): it had made no false merge, so no
+  site held names of more than one labelled site and there was no mixture for the mark to
+  find. The figure could not have come out otherwise.
+- **The corrected reason.** △ was withdrawn because it could not be tested on development
+  data. On the new names, where wrong merges exist, it was never measured, and measuring it
+  now would be a new analysis of the test. An untested mark reads, where it is absent, as a
+  clearance; that part of the reason stands.
+- **Nothing else changes.** The mark stays withdrawn, `strict_groups` stays computed and
+  recorded, and the documents give this reason in place of the old one.
+
+**Amended 2026-12-20 — what the trained model adds: the sentence restored, and version 3's
+gap declared** (the final audit of 2026-12-20).
+
+- **The sentence had left the documents.** The amendment of 2026-12-15 orders its fixed
+  sentence into every document that discusses what the model adds. When the README, the
+  model card and the final summary were rewritten for version 3 (phase 335), their history
+  sections kept "the classifier beat the three baselines" and dropped the sentence. It is
+  restored in all four, with both systems' precision and recall beside it.
+- **Version 3 has no such comparison.** No system pairs key C3 with an untrained score, and
+  the whole system is not distinguished from classifier v3 alone, pairwise (difference
+  interval from −0.111 to 0.187, `reports/er_evaluation_v3.md`). The documents say so. The
+  comparison is not run now: it would be a new analysis of the test.
+
 ---
 
 ## ADR-014 — Data layers, extraction and snapshot pinning
@@ -1635,6 +1680,15 @@ and to the command that refreshes it, since a frozen copy cannot itself stay cur
   seed. `data/sample/` stays for versions 1 and 2.
 - **Drift.** Version 3 writes its own baseline on its own extract. Version 2's baseline is not
   compared with it, because the cohort changed.
+
+**Amended 2026-12-20 — version 3's extract is not yet published** (the final audit of
+2026-12-20). The amendment above says that the final release attaches the new extract with
+its SHA-256. Until that release exists, the extract of 2026-12-15 is pinned by
+`data/manifests/v3/bronze.json` and held only on the author's machine, so no reader can
+rerun version 3's records. The documents no longer say that the project reproduces end to
+end: they say which records need that extract, and that two things cannot be reproduced
+from the repository at all, the list of names seen during design, which also read local
+reviews (ADR-006), and the exploration of 2026-12-15 (ADR-021).
 
 ---
 
@@ -2481,3 +2535,40 @@ differently; the author reviewed every label and kept all 375 ([`reports/test_v3
 [`reports/er_evaluation_v3.md`](../../reports/er_evaluation_v3.md)). Their agreement, 95.7 % with
 Cohen's kappa 0.96 on the kind of label, is agreement between automated annotators. The
 documents say so wherever they give the test labels.
+
+**Amended 2026-12-20 — what the final audit found, and how the documents now read** (phase
+340). Nothing here changes a record, the choice or the product; every point corrects or
+declares.
+
+- **Precision has intervals.** The documents said the record gave intervals for F1 only.
+  `reports/er_evaluation_v3.json` holds the 95 % intervals of precision on all pairs: 0.413
+  to 0.974 for version 3 and 0.693 to 0.961 for version 2; only its Markdown rendering
+  leaves them out. The documents quote both, and say that the interval of the precision
+  difference was not recorded.
+- **Beside the fixed sentence.** The sentence of point 5 stays word for word. The documents
+  add that it is a statement about F1, which weighs both errors equally; that by the error
+  they say costs more, a wrong merge, version 3 is worse than version 2 on new names; and
+  that the precision floor of point 4 was met on development data and did not carry over.
+- **Not a pre-registration in the strict sense.** The rule of point 4, the list of
+  candidates and the sentences of point 5 were written before any candidate was measured.
+  But the candidates and the grid of k came from the exploration in this ADR's context, on
+  the same development names and outside the repository, and only the order of the commits
+  and the author's word show that no figure of the test was seen first. The documents say
+  so, in the words ADR-013 used for version 2.
+- **The merged row, named.** The row that stands second to fourth in the five indications
+  of point 6 joins two centres of the Institut Català d'Oncologia: at Hospital Duran i
+  Reynals (L'Hospitalet) and at Hospital Universitari Germans Trias i Pujol (Badalona), two
+  separate sites that version 2 kept apart. The product shows it under the second name and
+  the head-of-lists record under the normalized form of the first. It is the case the
+  amendment of 2026-12-16 declared as not correctable.
+- **"0 of 75 against 8"** holds by construction of the veto, and the documents say so.
+- **Two counts of new sites.** `reports/test_v3_labels.md` gives 44 and
+  `reports/er_evaluation_v3.json` 45. The first counts a site as new when the annotation of
+  the 476 names does not hold it. The second counts a test name's site as new when no
+  development name that enters pairs carries it, and one development site's names all leave
+  the pairs, as names two sites share. Both records stand.
+- **Limits declared, not corrected**, in the model card and the README: the different
+  designs of the development and test figures; the test as the unseen residual, with a bias
+  in both directions; the rule's distinctions inside the noise; the bootstrap's limits and
+  the width of ±0.10 that was not reached; the largest site of 463 names; the
+  word-frequency table counted on test names too; and the secondary figures as descriptive.

@@ -31,12 +31,14 @@ Tests live in `tests/`, mirroring the package layout under `src/siteforge/`. Run
 uv run pytest
 ```
 
-The suite needs no network and no data beyond the committed sample. Tests that need a full
+The suite needs no network and no data beyond the committed samples. Tests that need a full
 local extract carry the `data` marker and are deselected by default. They compare with the
-pinned manifests, so they need the frozen extract attached to the
-[`entrega-03` release](https://github.com/dnarram/evolve-data-science-project/releases/tag/entrega-03),
-placed as the README shows; then run `uv run pytest -m data`. A fresh extraction gives other
-counts, and those tests fail.
+pinned manifests, so they need the frozen extracts, placed as the README shows; then run
+`uv run pytest -m data`. Version 2's extract is attached to the
+[`entrega-03` release](https://github.com/dnarram/evolve-data-science-project/releases/tag/entrega-03).
+Version 3's, of 2026-12-15, is not yet published and will be attached to the final release;
+until then the `data` tests of version 3 run only on the author's machine. A fresh extraction
+gives other counts, and those tests fail.
 
 ## Before opening a pull request
 
@@ -71,8 +73,9 @@ These rules hold for every change. The plan in `docs/plan/` cites them by name.
 - **All SQL is parametrized.** The project currently runs no SQL. If any is added, it uses
   bound parameters, never an f-string, `.format()` or concatenation with user- or
   protocol-derived values. The same discipline applies to registry search expressions:
-  they are built only by `siteforge.ingestion.api.search_expression`, which rejects values
-  that could alter the expression's structure.
+  they are built only by `search_expression` and, for version 3's broad search,
+  `search_expression_v3`, both in `siteforge.ingestion.api`, which reject values that could
+  alter the expression's structure.
 - **Every public function has type hints and a docstring.** This applies to any function
   or method not prefixed with `_`. Docstrings describe purpose, parameters and return
   value, concisely.
@@ -84,9 +87,10 @@ These rules hold for every change. The plan in `docs/plan/` cites them by name.
   edited or renamed. A new deliverable is created there only when a phase file orders it.
 - **Registry data is never versioned.** Extracts and derived data files (CSV, Parquet,
   JSONL, archives) are never committed; only the code that downloads and builds them is.
-  The documented exceptions are small and listed in ADR-007: `data/annotations/`,
-  `data/sample/`, `data/manifests/` and `tests/fixtures/`
-  ([`data/README.md`](data/README.md)).
+  The documented exceptions are small and listed in ADR-007 with its amendments:
+  `data/annotations/`, `data/sample/` and `data/sample_v3/`, `data/manifests/`,
+  `data/curation/`, `data/reference/`, `tests/fixtures/` and the mockup's download,
+  `docs/mockup/preseleccion.csv` ([`data/README.md`](data/README.md)).
 - **No personal data.** Extraction requests only the allowlisted fields of ADR-015 and
   never a field that names a person. A facility name that carries a physician's title is
   an institution's name as the registry publishes it: it is kept as published, never
@@ -97,12 +101,33 @@ These rules hold for every change. The plan in `docs/plan/` cites them by name.
   side is evaluated once (ADR-006).
 - **Reproducibility is required.** Anyone must be able to clone the repository, follow the
   README and reproduce the results: pinned dependencies, deterministic seeds and documented
-  steps, never an ad hoc local setup.
+  steps, never an ad hoc local setup. Where the repository falls short of this rule, the
+  README says so under "What can be reproduced, and what cannot".
 - **The interface holds no business logic.** Pure functions in `siteforge.api.views` turn
   tables into plain data and the templates only render them. The other rules of the front
   end are ADR-018.
 - **Abstractions stay minimal**: no premature generalization, no unused feature flag, no
   speculative configuration for a hypothetical future requirement.
+
+## Why version 3 lives in `*_v3` modules
+
+Version 3's code sits beside version 2's instead of replacing it: `normalize_v3.py` beside
+`normalize.py`, `cluster_v3.py` beside `cluster.py`, and so on, with `version_3.py`,
+`version_3_evaluation.py` and `product_v3.py` at the package's root. It is not a copy carried
+forward by neglect. It follows from a rule (ADR-017, amended 2026-12-15, and ADR-021):
+
+- **Version 2's records must keep reproducing.** Versions 1 and 2 were evaluated once, and
+  their records are written once. Each still has a check that recomputes it and compares, so
+  the code that produced it may not change its behaviour.
+- **So version 3's code is added, never substituted**: new functions, a new key and new
+  parameters whose defaults keep version 2's behaviour. A change inside a version 2 module
+  that altered one of its outputs would break a record's check.
+- **The cost is duplication**, and it is accepted for the length of this project: two
+  normalizations, two classifiers and two clusterings live side by side. A project that
+  dropped versions 1 and 2 would fold the `*_v3` modules into the originals.
+
+When you change a version 2 module, run its checks (`scripts/run_er_evaluation.py --verify`,
+and the scripts the README lists for version 2) before opening the pull request.
 
 The scope of the project is fixed by ADR-013 in
 [`docs/plan/decisions.md`](docs/plan/decisions.md). A change that widens it starts by

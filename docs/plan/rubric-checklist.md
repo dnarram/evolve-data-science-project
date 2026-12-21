@@ -11,6 +11,12 @@ and then corrected with what an independent audit found that day (see
 [the audit](#the-audit-of-2026-12-15)). It is not the official diagnosis: that is the
 evaluator's.
 
+**Last updated 2026-12-20.** The count and the audit below are of 2026-12-15, when the
+product was version 2; version 3 came afterwards, and no item-by-item audit has been
+repeated on it. On 2026-12-20 the "Evidence" column was corrected where it named version
+2's files as the product's, and one condition was added to item 29: see
+[what changed on 2026-12-20](#what-changed-on-2026-12-20). No "met" was added or removed.
+
 ## What applies
 
 | Dimension | Lines in the rubric | Applies | Why |
@@ -56,7 +62,7 @@ order and accounts. At the close all 72 are planned to be met.
 | 11 | A notebooks folder, outside the package | met | met | `notebooks/` | — |
 | 12 | Notebooks with executed analysis | met | met | Both notebooks, executed in CI | — |
 | 13 | A folder of repeatable runs | met | met | `scripts/` | — |
-| 14 | The documented commands run without error | met | met | CI runs them on a fresh Linux checkout: install, tests, train, promote, predict, notebooks, the image. The audit's clean clone followed the README to the cohort | 190 |
+| 14 | The documented commands run without error | met | met | CI runs them on a fresh Linux checkout: install, tests, train, promote, predict, notebooks, the image. The audit's clean clone followed the README to version 2's cohort; version 3's cohort commands need its extract (item 29) | 190 |
 
 ### Documentation
 
@@ -81,8 +87,8 @@ order and accounts. At the close all 72 are planned to be met.
 | # | Item | Today | At the close | Evidence | Phase |
 |---|---|---|---|---|---|
 | 28 | Pinned dependencies | met | met | `pyproject.toml`, `uv.lock` | — |
-| 29 | Data versioned and recoverable | met | met | Manifests with fingerprints; the extract attached to the release | 190 |
-| 30 | Training references the data version | met | met | `reports/training.json`: snapshot and fingerprints | — |
+| 29 | Data versioned and recoverable | met | met | Manifests with fingerprints. Version 2's extract is attached to the `entrega-03` release. Version 3's extract of 2026-12-15, the product's, is pinned by `data/manifests/v3/bronze.json` and not yet published: the item holds for the product only once it is attached to the final release | 190 |
+| 30 | Training references the data version | met | met | `reports/training.json` for registry version 2 and `models/v3/registry.json` for registry version 3: snapshot and fingerprints | — |
 | 31 | Data tests | met | met | Table contracts, manifest and fingerprint tests | — |
 | 32 | The environment rebuilds from the README | met | met | Every CI run is a fresh checkout and `uv sync --locked`; the audit's clean clone | 190 |
 
@@ -110,20 +116,20 @@ order and accounts. At the close all 72 are planned to be met.
 
 | # | Item | Today | At the close | Evidence | Phase |
 |---|---|---|---|---|---|
-| 41 | Recoverable tracking of experiments | met | met | MLflow; `reports/model_selection.json` | — |
+| 41 | Recoverable tracking of experiments | met | met | MLflow; `reports/model_selection.json` for version 2 and `reports/version_3_selection.json` for version 3 | — |
 | 42 | Metrics comparable between runs | met | met | The same records | — |
 | 43 | Artefacts beyond the model | met | met | Reports and figures | — |
 | 44 | A registered model, the first version a baseline | met | met | `models/registry.json`: version 1 is baseline B3 | — |
-| 45 | A signature | met | met | `models/registry.json` | — |
+| 45 | A signature | met | met | `models/registry.json`, `models/v3/registry.json` | — |
 
 ### Management and promotion
 
 | # | Item | Today | At the close | Evidence | Phase |
 |---|---|---|---|---|---|
-| 46 | A challenger alias | met | met | `models/registry.json` | — |
-| 47 | A champion alias | met | met | `models/registry.json` | — |
-| 48 | A promotion mechanism | met | met | `scripts/promote_model.py` | — |
-| 49 | Promotion compares challenger and champion | met | met | `promotion_decision` | — |
+| 46 | A challenger alias | met | met | `models/registry.json`; in `models/v3/registry.json` the challenger is version 2 | — |
+| 47 | A champion alias | met | met | `models/v3/registry.json`: the champion is version 3. `models/registry.json` keeps version 2's | — |
+| 48 | A promotion mechanism | met | met | `scripts/promote_model.py` for version 2; for version 3, the rule of choice in `scripts/select_version_3.py` and the registration in `scripts/register_version_3.py` | — |
+| 49 | Promotion compares challenger and champion | met | met | `promotion_decision` for version 2. Version 3 was not promoted by that comparison: a rule chose it among 36 systems on the same folds (ADR-017, amended 2026-12-15) | — |
 | 50 | Promotion documented | met | met | ADR-017, `README.md`, `docs/retraining.md` | 165 |
 
 ### Consumable inference
@@ -132,7 +138,7 @@ order and accounts. At the close all 72 are planned to be met.
 |---|---|---|---|---|---|
 | 51 | An API with a health endpoint, or a batch script, tried on an example | met | met | `scripts/predict_pairs.py`; then `/health` and `/api/pairs` | 160 |
 | 52 | A typed interface | met | met | The batch contract; then the API's schemas | 160 |
-| 53 | The model loaded from its registry or artefact | met | met | `load_model`; the application's store | 160 |
+| 53 | The model loaded from its registry or artefact | met | met | `load_model`; the application's store, which serves version 3 from `models/v3/` | 160 |
 | 54 | A test of the API | met | met | `tests/api/test_app.py` | 160 |
 | 55 | A contract test that refuses invalid input | met | met | The batch contract's tests; then the API's | 160 |
 | 56 | A test of bounded latency | met | met | Two loose, stated guards | 160 |
@@ -160,8 +166,8 @@ order and accounts. At the close all 72 are planned to be met.
 | 68 | Inference produces logs | met | met | One line per scored pair | 165 |
 | 69 | A metric derived from the logs | met | met | `log_metric`, tested on lines the application wrote (`tests/api/test_logs.py`); `scripts/log_metrics.py` | 165 |
 | 70 | An alert with a test | met | met | `drift_alert` and its test | 165 |
-| 71 | Drift measured against a baseline | met | met | `reports/drift_baseline.json`, `reports/drift.json`; the script's tests on real tables | 165 |
-| 72 | A retraining strategy | met | met | `docs/retraining.md` | 165 |
+| 71 | Drift measured against a baseline | met | met | `reports/drift_baseline.json`, `reports/drift.json`: version 2's baseline and its one check. Version 3 has a baseline, `reports/v3/drift_baseline.json`, and no check yet; the script's tests on real tables | 165 |
+| 72 | A retraining strategy | met | met | `docs/retraining.md`, with the steps of each version | 165 |
 
 ## What will not be met, and what could fail
 
@@ -180,10 +186,29 @@ LLMOps, for the reasons above.
 - **71** also needs a later extract of the registry, which is a real run on the author's
   order.
 
+- **29, for the product.** Version 3's extract is published only with the final release, on
+  the author's order. Until then its data are pinned and not recoverable by a reader, and
+  the item is met for versions 1 and 2 only. An evaluator who reads the item for the
+  product alone, before that release, counts one item fewer.
+
 **Nothing else is expected to stay unmet.** If the audit of phase 190 finds an item that
 cannot be met with evidence that runs, it is listed here with its reason, not claimed.
 
+## What changed on 2026-12-20
+
+The final audit of the candidate release (2026-12-20) found that this file still gave
+version 2's evidence as current. Corrected, with no change to any count:
+
+- items 14, 29, 30, 41, 45 to 49, 53, 71 and 72 now name version 3's files beside version
+  2's, and say which is the product's;
+- item 29 states its condition: version 3's extract is not yet published;
+- the audit below is labelled as what it is, an audit of version 2 on 2026-12-15. It was
+  not repeated after version 3, so the count of 70 rests on that audit and on CI, not on a
+  second item-by-item reading.
+
 ## The audit of 2026-12-15
+
+This audit read the repository as it stood on 2026-12-15, with version 2 as the product.
 
 An independent reviewer read the rubric and the repository, item by item, with no script
 run and nothing written. A clean clone on Linux followed the README.
@@ -207,8 +232,8 @@ first command of the README:
 - the model selection, the training and the promotion each reproduced its record, and the
   batch prediction ran;
 - the sample was resolved and passed the application's check;
-- the frozen extract was downloaded from the release, and `prepare_cohort.py` reproduced
-  every step;
+- version 2's frozen extract was downloaded from the release, and `prepare_cohort.py`
+  reproduced every step;
 - the application served the cohort, took the simulated traffic and gave its metric;
 - the evaluation, the post-evaluation analysis, the choice of the site key and the effect
   of withdrawn trials each reproduced its record;

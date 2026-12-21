@@ -13,8 +13,8 @@ and shows the registry's trials behind every count.
 
 ![The search page under version 3: the cautions, then the Spanish sites with recorded participation in one indication, each with its registry names, its municipalities and the trials behind its count](docs/entregas/img/05_resultados.png)
 
-Activating a site has a fixed cost (the contract, the ethics approval, the training, the
-initiation visit), and it is lost when the site recruits nobody. In a study of nearly 16,000
+Activating a site has a fixed cost (the contract, the site's suitability documents, the
+training, the initiation visit), and it is lost when the site recruits nobody. In a study of nearly 16,000
 sites in 151 phase II and III trials, 11 % of the sites ready to recruit enrolled no patient
 (Getz, K. A., 2012, "Enrollment performance: weighing the 'facts'", *Applied Clinical
 Trials*, 21(5)). Where a hospital has worked before is public; SiteForge makes it countable.
@@ -23,34 +23,50 @@ Trials*, 21(5)). Where a hospital has worked before is public; SiteForge makes i
 
 ## The result, and its limits
 
-The product runs version 3, chosen on development data by a rule fixed in advance and
-evaluated once on 375 facility names that no version was built on
+The product runs version 3, chosen on development data by a rule written before any
+candidate was measured, and evaluated once on 375 facility names that no version was built on
 ([ADR-021](docs/plan/decisions.md); [record](reports/er_evaluation_v3.md)). The reading, in
 the words fixed before the run:
 
 > On new names, version 3 gives a higher end-to-end F1 than version 2 (difference 0.263,
 > interval from 0.113 to 0.416): it corrects more than it spoils.
 
-| On the new names, end to end | Precision | Recall | F1 (95 % interval) |
+That sentence is a statement about F1, which weighs a wrong merge and a missed one equally.
+By the error this README says costs more, a wrong merge, version 3 is worse than version 2
+on new names (precision 0.702 against 0.849). The selection rule's precision floor was met
+at 1.000 on development data and did not carry over.
+
+| On the new names, end to end | Precision (95 % interval) | Recall (95 % interval) | F1 (95 % interval) |
 |---|---|---|---|
-| Version 2 | 0.849 | 0.313 | 0.457 (0.381 to 0.571) |
-| Version 3, the product | 0.702 | 0.738 | 0.720 (0.526 to 0.863) |
+| Version 2 | 0.849 (0.693 to 0.961) | 0.313 (0.247 to 0.429) | 0.457 (0.381 to 0.571) |
+| Version 3, the product | 0.702 (0.413 to 0.974) | 0.738 (0.694 to 0.800) | 0.720 (0.526 to 0.863) |
 
 **The gain is in recall, and precision falls.** Version 3 joins more of each hospital's
-names, and more names of different hospitals: about 3 in 10 pairs of names it joins belong
-to different hospitals, and it leaves 1 in 4 pairs of one hospital apart. On development
-data, validated by site, its precision was 1.000 and its recall 0.871
+names than version 2, and more names of different hospitals. About 3 in 10 pairs of names it
+joins belong to different hospitals: that is a point estimate, and the 95 % interval of its
+precision runs from 0.413 to 0.974. It leaves about 1 in 4 pairs of one hospital apart. The
+two versions' precision intervals overlap, and the interval of the precision difference was
+not recorded, so the record does not say how firm the fall is. Every interval comes from
+resampling sites, and none includes label error.
+
+**Development and test are not measured the same way.** On development data, validated by
+site, version 3's precision was 1.000 and its recall 0.871
 ([record](reports/version_3_selection.md)); for names it had not seen, its precision is
-0.702. The records do not separate the causes of that fall: the development names were seen
-during design, the test left those names out, and its labels were made another way. The
-record gives intervals for F1, not for precision.
+0.702. The development figure could not see the error the test exposes: a fold reads only
+pairs of two held-out names, so a held-out name wrongly joined to a hospital the fold trained
+on is never counted, while 143,385 of the test's 209,088 pairs join a new name to a
+development name. The folds' thresholds and the mix of strata differ too, the development
+names were seen during design, and the test's labels were made another way. No record says
+how much of the fall each of these explains
+([the model card](docs/model_card.md#limits-of-the-evaluation) gives them one by one).
 
 **What the figures measure.** They count pairs of names, not trials, and no record measures
-what share of a row's trials belongs to another hospital. Most measured pairs are rare
-spellings (155,434 of the 209,088 pairs are in the tail stratum). The most frequent names,
-those of the hospitals with the most trials, are barely measured: 19 positive pairs, with an
-F1 interval from 0.000 to 1.000. The names seen during design were left out of the test (25
-frequent, 577 middle and 1,682 rare).
+what share of a row's trials belongs to another hospital; nobody has audited the top rows by
+hand. Most measured pairs are rare spellings (155,434 of the 209,088 pairs are in the tail
+stratum). The most frequent names, those of the hospitals with the most trials, are barely
+measured: 19 positive pairs, with an F1 interval from 0.000 to 1.000. The names seen during
+design were left out of the test (25 frequent, 577 middle and 1,682 rare). Of the 375 names,
+4 middle and 8 rare ones are labelled as ambiguous and enter no pair.
 
 **Where the test labels come from.** Two independent automated annotators labelled the 375
 names, each blind to the other and to every output of versions 2 and 3. A third settled the
@@ -65,10 +81,11 @@ no site. It is not evidence that a site or an investigator is suitable: under Re
 No 536/2014, each Member State concerned assesses that (Article 7(1)(e) and (f); Articles 49
 and 50), on documents the sponsor submits: the list of planned sites with their principal
 investigators, each investigator's curriculum vitae with their experience in clinical trials,
-and a statement on each site's suitability issued by the head of the institution (Annex I,
-points 64, 65 and 67). Under ICH E6(R3), the sponsor selects the investigators and
-institutions, and each investigator should be qualified by education, training and
-experience and have adequate resources and facilities (section 3.7.1).
+and a statement on each site's suitability issued by the head of the institution or another
+responsible person, according to the Member State's system (Annex I, points 64, 65 and 67).
+Under ICH E6(R3), the sponsor selects the investigators and institutions, and each
+investigator should be qualified by education, training and experience and have adequate
+resources and facilities (Annex 1, section 3.7.1).
 
 **A site can hold another hospital.** For site selection, a wrong merge costs more than a
 missed one: it credits one hospital with another's trials, raises it in the list and can
@@ -78,19 +95,68 @@ were registered in, and nothing is corrected by hand.
 **The head of the lists, as an illustration, not a result** ([record](reports/head_of_lists.md);
 ADR-021, points 6 and 7). In the top 15 rows of the five indications that most trials carry,
 no version 3 row draws 5 % or more of its located rows from outside its main province;
-version 2 had 8 such rows out of 75. Version 3 also joins rows that version 2 split, such as
-Hospital Clínic de Barcelona and Clínica Universidad de Navarra in Pamplona, and brings La Fe
-and Puerta de Hierro into the top 15 of non-small-cell lung cancer. Merges within one
-province remain. The row the product names after Hospital Duran i Reynals gathers 1,032
-located rows, registered in Badalona (373), Barcelona (348), L'Hospitalet de Llobregat (274)
-and a few other municipalities, and stands second to fourth in all five indications. The row
-of Hospital Universitario La Paz holds 46 rows registered in Alcorcón, a municipality with its
-own university hospital. The error is the product's grouping, not the hospitals'.
+version 2 had 8 such rows out of 75. That holds by construction: version 3 does not merge
+names of different provinces. The record also shows as one row hospitals that version 2
+split, such as Hospital Clínic de Barcelona and Clínica Universidad de Navarra in Pamplona.
+No label checks these rows, so that is a reading of an illustration, not a verified
+correction. The case that motivated version 3 is not improved in it: version 2 held the
+development names of Hospital Universitario Vall d'Hebron in one row, and version 3 holds
+them in three, two of them single names that ≈ does not link to the main row.
+
+**Merges within one province remain, and the second row of the lists is one.** The row that
+stands second to fourth in all five indications gathers 1,032 located rows, registered in
+Badalona (373), Barcelona (348), L'Hospitalet de Llobregat (274) and a few other
+municipalities. The product shows it as Hospital Universitari Germans Trias i Pujol, its most
+frequent registered name; the head-of-lists record lists it under its normalized name,
+`hospital duran i reynals`. It joins the Institut Català d'Oncologia's centres at Hospital
+Duran i Reynals (L'Hospitalet) and Hospital Universitari Germans Trias i Pujol (Badalona),
+two separate sites; version 2 kept the second as its own row. A network rule anchored on the
+municipality, which could keep them apart, is future work: version 3 is fixed. Other rows of
+the head hold another hospital's rows too. Hospital Universitario La Paz holds 46 rows
+registered in Alcorcón, a municipality with its own university hospital; Clínica Universidad
+de Navarra in Pamplona holds 11 rows registered in Madrid, where the institution has another
+site; Hospital del Mar holds 2 rows registered in Cádiz; and Instituto Valenciano de
+Oncología holds rows of seven other provinces. The error is the product's grouping, not the
+hospitals'. To read the record: its names are normalized, in lower case and without accents;
+"Located rows" is a row's total over all indications, repeated in each table; and the
+municipalities also count rows whose province is unknown, so they can add up to more.
 
 **The campus rules showed no effect.** Without them, version 3 gives the same figures on new
-names (F1 0.720; difference interval from −0.008 to 0.004). They stay because each is a
-sourced fact about a name; they act on a name, never on its group, so they do not keep two
-groups apart.
+names (F1 0.720; difference interval from −0.008 to 0.004). That figure is descriptive: the
+single reading is version 3 against version 2. The rules stay because each is a sourced fact
+about a name; they act on a name, never on its group, so they do not keep two groups apart.
+
+**What this evaluation does not establish.** Each point is given in full in
+[the model card](docs/model_card.md#limits-of-the-evaluation).
+
+- **The test is the unseen residual, not a sample of the product's names.** Names that any
+  text of the project showed were left out, the strata were sampled at different rates and
+  pooled unweighted, and the bias runs in both directions. Its rates are neither an upper
+  nor a lower bound for the lists a user reads.
+- **Its new names are mostly new spellings of hospitals already known**: 1,728 of the 2,758
+  positive pairs join a test name to a development name, and the pairs on new sites hold 63.
+  The labels record counts 44 new sites and the evaluation 45, because one development site
+  has no name left in the pairs and the evaluation reads it as new.
+- **The rule was written before the candidates were measured, but it is not a
+  pre-registration in the strict sense.** The candidates came from an exploration of the
+  same development names, kept outside the repository, and that no figure was seen
+  beforehand rests on the commit order and the author's word.
+- **The rule's distinctions lie inside the noise.** The choice separated development F1s of
+  0.931, 0.924 and 0.919 with no interval recorded for them, and its precision floor of
+  0.990 excluded only four of the 36 systems.
+- **The intervals have limits of their own.** They are percentile intervals over resampled
+  sites, a few sites carry most positive pairs, and the width the test was sized for, ±0.10
+  per stratum, was not reached.
+- **Version 3 has no comparison of its clustering fed by an untrained score.** Its whole
+  system is not distinguished from classifier v3 alone, pairwise (difference interval from
+  −0.111 to 0.187), so the gain cannot be attributed to learning rather than to the veto and
+  the strict-links pass.
+- **The largest site grew.** It gathers 463 names, against 183 in version 2: it is the merged
+  row of the two Institut Català d'Oncologia centres above.
+- **The word-frequency table was counted on every cohort name, test names included.** It
+  reads no label, but its weights were fitted on names later evaluated.
+- **Every figure beside the single reading is descriptive**, and none of the record's many
+  intervals is adjusted for the others.
 
 ---
 
@@ -101,11 +167,13 @@ sample, 24 trials of the product's cohort. Every page says it is a demonstration
 
 ```bash
 docker build -t siteforge .
-docker run --rm -p 8000:8000 siteforge     # then open http://localhost:8000
+docker run --rm -p 127.0.0.1:8000:8000 siteforge     # then open http://localhost:8000
 ```
 
 Search for "Carcinoma, Non-Small-Cell Lung", open a site, and download its list.
 `curl -s localhost:8000/health` says which data are served, of which date, with which model.
+The port is published on this machine only: the service has no authentication
+([`SECURITY.md`](SECURITY.md)).
 
 ---
 
@@ -119,6 +187,17 @@ Search for "Carcinoma, Non-Small-Cell Lung", open a site, and download its list.
 | Model | A pair classifier, "are these two names the same site?", trained on annotated names; then a clustering that turns pairs into sites |
 | How it is measured | Precision, recall and F1 of the pairs of annotated names, end to end, by stratum, with intervals over resampled sites |
 
+### Six terms the rest of this README uses
+
+| Term | What it is |
+|---|---|
+| Key C2 | Version 2's way of turning pairs into sites, average linkage: two groups of names merge while the mean score of the scored pairs between them reaches the classifier's threshold |
+| Key C3 | Version 3's: C2 that never merges names of different provinces, followed by one pass that joins two groups of one province linked by at least 10 strict links |
+| V1 | The province veto that key C3 uses: two groups are kept apart when the provinces their names were registered in have none in common |
+| B3 | The untrained baseline: the mean of three name similarities, with a fixed threshold of 0.85. It is registry version 1 |
+| Strict link | A pair of names that scores at or above the classifier's strict threshold (0.8 in version 3), the level from which, out of fold, at least 95 % of the pairs were one site |
+| Placeholder | A text a sponsor writes in place of a site's name, such as "Research Site". It identifies no site; it is counted and never scored. The interface's status `masked` means this, not the registry's "masking", which is blinding |
+
 ### Three versions of the system
 
 The system has three versions; the model registry numbers its own versions apart.
@@ -126,38 +205,57 @@ The system has three versions; the model registry numbers its own versions apart
 | System | What it changed | How it was measured |
 |---|---|---|
 | Version 1 (Deliverable 3) | The pair classifier, with a first clustering | Once, on its test side: the classifier beat the three baselines ([evaluation](reports/er_evaluation.md)). End to end, under version 1's key, precision was 0.050 at recall 0.974: the clustering chained hospitals |
-| Version 2 (Deliverable 4) | The site key only, average linkage (C2), chosen on the train side | On version 1's test side, already seen, as a [post-evaluation analysis](reports/er_post_evaluation.md) and not an evaluation |
+| Version 2 (Deliverable 4) | The site key only, average linkage (C2), chosen on the train side | On version 1's test side, already seen, as a [post-evaluation analysis](reports/er_post_evaluation.md) and not an evaluation: precision 0.857, recall 0.495, F1 0.627 |
 | Version 3 (the product) | A new extract and cohort rule; the province of every facility row; campus rules; and a choice among 36 candidate systems on the 476 annotated names | Once, on 375 new names: the table above |
 
 Registry version 1 is baseline B3; registry version 2 is the classifier of systems 1 and 2;
 registry version 3 is the classifier of system 3 ([snapshot](models/v3/registry.json)).
+
+**What the trained model adds.** For version 2 it was measured
+([record](reports/baseline_clustering.md); ADR-013, amended 2026-12-15): fed by baseline B3
+instead of the classifier, key C2 reaches precision 0.932, recall 0.419 and F1 0.579.
+
+> With 64 test sites, the whole system with the trained model cannot be told apart from the
+> same system fed by baseline B3 (difference 0.049, interval from −0.036 to 0.134): what the
+> model adds to the whole system is not shown. It is a post-evaluation analysis on test data
+> already seen.
+
+For version 3 it was not measured: no system pairs key C3 with an untrained score, and the
+whole system is not distinguished from classifier v3 alone, pairwise (above).
 
 ### Version 3, step by step
 
 - **The cohort.** A broad search, the registry's MeSH tree with the myelodysplastic and
   myeloproliferative neoplasms added, a reviewed list that leaves out 32 mis-indexed trials,
   and a table of condition phrases that admits 460 of the 470 trials the registry indexes with
-  no MeSH term ([record](reports/v3/cohort.md)).
+  no MeSH term ([record](reports/v3/cohort.md)). Many of those enter under a broader term
+  than their disease: 224 carry the root, Neoplasms, which no search offers, part of them
+  with no other term; and 66 enter under Lung Neoplasms against 4 under non-small-cell lung
+  cancer, so a search for non-small-cell lung cancer does not reach those 66, whatever their
+  histology. The phrase "non small cell lung cancer" itself was not kept: it was right in 430
+  of 461 indexed trials, below the 95 % the table asks for.
 - **The province of every facility row**, from its postal code, the municipality register of
   Spain's statistics institute (INE) or a short table: known for 24,779 of 24,928 rows
   ([record](reports/v3/province.md)). A province may keep two names apart; it never joins two.
-- **Campus rules.** 18 rules, each with an official source, join a research institute or a
-  former name to its hospital ([record](reports/v3/campus_rules.md), ADR-003).
+- **Campus rules.** 18 rules, each with a public source, approved by an automated review
+  that the author delegated, join a research institute or a former name to its hospital
+  ([record](reports/v3/campus_rules.md), ADR-003).
 - **A new test sample.** 375 names never seen during design, drawn once with seed 42: 5
   frequent, 138 middle and 232 rare ([record](reports/test_v3_draw.md)).
 - **The choice.** 36 candidate systems, combining four switches: normalization v3, which reads
   `vall d'hebron` and `vall d hebron` as one name; a classifier with a fourth similarity that
   weighs each word by its rarity; a province veto; and a pass that joins groups of one province
-  linked by many strong links. Each was measured out of fold, in five folds by site, on the 476
-  annotated names, and a rule fixed in advance chose
+  linked by many strict links. Each was measured out of fold, in five folds by site, on the 476
+  annotated names, and a rule written before the measurement chose
   ([record](reports/version_3_selection.md)): normalization v3, the fourth similarity, the
-  veto V1 and the pass at 10 strong links. On those development names its F1 was 0.931,
-  against version 2's recipe's 0.627, both at precision 1.000; on new names, 0.720 at
-  precision 0.702.
+  veto V1 and the pass at 10 strict links, the most permissive setting of that pass. On those
+  development names its F1 was 0.931, against version 2's recipe's 0.627, both at precision
+  1.000; on new names, 0.720 at precision 0.702. The rule is not a pre-registration in the
+  strict sense (above).
 - **The product.** On version 3's extract, the 2,993 normalized names of the cohort's facility
-  rows resolve into 522 sites, and ≈ links 59 pairs of them. In the example of non-small-cell
-  lung cancer, 167 sites hold 279 trials. Withdrawn trials never count as participation: 30
-  with an identified site are left out
+  rows resolve into 522 sites, and ≈ links 59 pairs of them. The largest site gathers 463
+  names. In the example of non-small-cell lung cancer, 167 sites hold 279 trials. Withdrawn
+  trials never count as participation: 30 with an identified site are left out
   ([resolution manifest](data/manifests/v3/resolution_bronze.json)).
 
 ### Known limitations, stated up front
@@ -166,15 +264,33 @@ registry version 3 is the classifier of system 3 ([snapshot](models/v3/registry.
   site. SiteForge reports where a site has worked and in which trials; it does not say how
   many patients the site will recruit.
 - **A site is the model's grouping of registry names, and it can hold another hospital**
-  (above). Version 2's mark △, "possible mixture", is not shown: on development data it
-  flagged 38 sites and none held names of more than one labelled site, so where it is absent
-  it would read as a clearance. The mark ≈ lists other sites of the same province with similar
-  names, whose trials are not added; on development data 12 of its 14 links joined one
-  hospital's names (precision 0.857, recall 0.414).
+  (above). Version 2's mark △, "possible mixture", is not shown, because it could not be
+  tested: on development data the chosen system made no false merge, so there was no mixture
+  for the mark to find, and the 38 sites it flagged say nothing about it. On new names, where
+  wrong merges exist, it was never measured. An untested mark would read, where it is absent,
+  as a clearance. The mark ≈ lists other sites of the same province with similar names, whose
+  trials are not added; on development data 12 of its 14 links joined one hospital's names
+  (precision 0.857, recall 0.414).
 - **Some names identify nobody.** Of the product's 24,481 facility rows, 17,195 carry a name
   that can identify a site (70.2 %; [pipeline manifest](data/manifests/v3/pipeline_bronze.json)).
-  The rest are masked by their sponsor behind placeholders such as "Research Site", or have no
-  name; they are counted, never guessed.
+  The rest carry a sponsor's placeholder, such as "Research Site", or no name; they are
+  counted, never guessed.
+- **Rows registered as "Seville" show no municipality.** The registry writes the city in
+  English, and the short table of place names gives it a province and no municipality. So
+  the municipalities of a row, which the pages offer as the check against a wrong merge, are
+  blind for Hospital Universitario Virgen del Rocío and Hospital Universitario Virgen
+  Macarena; 1,379 rows of the resolution have no recognised municipality. Correcting it would
+  change version 3's recorded provinces, so it is declared.
+- **The indications are the registry's terms, and two lists behind them are incomplete.** The
+  list of headings that only organise the tree lacks some, such as Carcinoma, Adenocarcinoma,
+  Sarcoma and Bronchial Neoplasms: they are offered as indications, although no protocol
+  targets them. And the oncology rule keeps pituitary tumours, most of them benign, so trials
+  of acromegaly or Cushing's disease, which are endocrinology, can add to a site's total; how
+  many was not measured. Correcting either would change the cohort's record.
+- **What a feasibility lead still lacks in a row.** The sponsor of each trial and its class;
+  the EU trial number, to check a row against the Spanish and European registers; the age
+  group, since paediatric units are separate sites in practice; the number of Spanish sites
+  in each trial; and a count of recent trials, not only a span of years. None is extracted.
 - **The cohort keeps trials with an actual enrollment**, so trials still recruiting are
   missing.
 - **Coordinates are municipal centroids**, not site locations. They may suggest which names
@@ -186,7 +302,9 @@ registry version 3 is the classifier of system 3 ([snapshot](models/v3/registry.
 
 Commercial platforms address site selection with proprietary curated data behind expensive
 licences. This project does not claim to outperform them. It asks how much is reachable with
-public data alone, with a method anyone can reproduce.
+public data alone, with a method whose code and records are public.
+[What can be reproduced, and what cannot](#what-can-be-reproduced-and-what-cannot) says what
+a reader can rerun today.
 
 ---
 
@@ -201,6 +319,9 @@ Left out of the MVP, so that one decision is demonstrated properly
 - **A classifier of trials stopped for insufficient recruitment.**
 - **Choosing a set of sites under count, budget and geographic constraints.**
 - **Tests with users**, a search by a site's name, and Spanish synonyms of the indications.
+- **A network rule anchored on the municipality**, to keep apart the centres of one network in
+  different towns, such as the Institut Català d'Oncologia's in Badalona, L'Hospitalet de
+  Llobregat and Girona. Version 3 is fixed, so it would be a later version, measured again.
 
 ---
 
@@ -247,9 +368,11 @@ Inference is **batch and online**. Online, the application scores one pair on re
 (`POST /api/pairs`, below). In batch, `predict_pairs.py` reads a CSV of `name_a` and
 `name_b`, loads the registered model (version 3 with `--version 3`; version 2 by default) and
 writes, for each pair, both normalized names, a `status`, the score (`probability`), the
-decision (`same_site`) and the model version. A pair with a sponsor placeholder gets the
-status `masked`, and one with a name that normalizes to nothing gets `blank`; neither is
-scored. An invalid input stops it with exit code 2 and nothing written.
+decision (`same_site`) and the model version. The column is named `probability`, but it is a
+score, not a calibrated probability: under version 2, two names that normalize to the same
+text score about 0.8, not 1. A pair with a sponsor placeholder gets the status `masked`, and
+one with a name that normalizes to nothing gets `blank`; neither is scored. An invalid input
+stops it with exit code 2 and nothing written.
 
 A run leaves, unversioned, the trained models and two MLflow stores: `mlflow.db`, the
 registry of versions 1 and 2 (artifacts in `mlartifacts/`), and `mlflow_v3.db`, version 3's
@@ -278,18 +401,31 @@ uv run python scripts/build_experience_profile.py --version 3 --source sample
 SITEFORGE_VERSION=3 SITEFORGE_DATASET=sample SITEFORGE_DATA_DIR=data/sample_v3_run uv run siteforge serve
 ```
 
-Open `http://127.0.0.1:8000`. Without `SITEFORGE_VERSION=3`, and without `--version 3`, the
-same commands serve version 2. With no data setting, `uv run siteforge serve` serves the full
-cohort from the tables under `data/`, once [it is prepared](#the-full-cohort); until then it
-refuses to start and names the table it lacks.
+Open `http://127.0.0.1:8000`. Version 2 is served from its own sample tables, with two other
+commands:
+
+```bash
+uv run python scripts/build_experience_profile.py --source sample
+SITEFORGE_DATASET=sample SITEFORGE_DATA_DIR=data/sample_run uv run siteforge serve
+```
+
+With no data setting, `uv run siteforge serve` serves version 2's full cohort from the tables
+under `data/`, once [it is prepared](#the-full-cohort); until then it refuses to start and
+names the table it lacks.
 
 Before it serves anything, the application checks every table against the committed
-manifests and the model against the registry snapshot. If one does not match, it does not
-start. Its pages and its health endpoint say which data it serves: the full cohort or the
-sample, with the date of the data and the manifest's fingerprint. It is configured by
-`SITEFORGE_VERSION` (2 by default, 3 in the image), `SITEFORGE_DATASET`, `SITEFORGE_DATA_DIR`,
-`SITEFORGE_MANIFESTS_DIR`, `SITEFORGE_MODELS_DIR`, `SITEFORGE_CURATION_DIR`, `SITEFORGE_HOST` and
-`SITEFORGE_PORT`.
+manifests: a table that is not the one its manifest pins stops it. It also checks the model
+file against the registry snapshot, and here the check is narrower than it sounds. It
+compares three things the model file declares about itself, its training fingerprint, its
+family and its threshold, with the snapshot's entry for the champion. It does not compare
+the coefficients, so it catches a model of another version or training set, and it does not
+detect a file whose coefficients were altered while those three values were kept. Its pages
+and its health endpoint say which data it serves: the full cohort or the sample, with the
+date of the data and the manifest's fingerprint. It is configured by `SITEFORGE_VERSION` (2
+by default, 3 in the image), `SITEFORGE_DATASET`, `SITEFORGE_DATA_DIR`,
+`SITEFORGE_MANIFESTS_DIR`, `SITEFORGE_MODELS_DIR`, `SITEFORGE_CURATION_DIR`,
+`SITEFORGE_REPORTS_DIR` and `SITEFORGE_REFERENCE_DIR` (version 3 reads its evaluation record
+and its reference tables from these two), `SITEFORGE_HOST` and `SITEFORGE_PORT`.
 
 | Route | Method | Input | Output |
 |---|---|---|---|
@@ -319,7 +455,8 @@ Or, with Compose: `docker compose up --build`.
 - **What the build does.** It installs the locked dependencies and runs the product's own
   steps on the sample: the pipeline, the training of versions 2 and 3 from the committed files
   and the resolution of the sites, then the check the application makes before serving. **If a
-  trained model is not the registry's, the build fails.**
+  trained model is not the registry's, the build fails**: the model it has just trained must
+  carry the registry's training fingerprint, family and threshold.
 - **What the image holds.** The code, the sample's tables, the models, the manifests, the
   licence and a notice with the registry's attribution. It holds no cohort data and no
   annotation: those stay in the build stage ([ADR-007](docs/plan/decisions.md),
@@ -330,14 +467,16 @@ Or, with Compose: `docker compose up --build`.
 
 ### The package and the published image
 
-**Neither is published yet.** Both are published from the final tag, on the author's order,
-by [`publish.yml`](.github/workflows/publish.yml). The rehearsal published version `0.1.0` to
+**Both are published only from a release tag `v*`**, on the author's order, by
+[`publish.yml`](.github/workflows/publish.yml). The repository's
+[releases](https://github.com/dnarram/evolve-data-science-project/releases) say whether that
+tag exists; until it does, neither is published. The rehearsal published version `0.1.0` to
 [TestPyPI](https://test.pypi.org/project/siteforge-trials/), and the workflow installed it from
-there and ran it. Once published:
+there and ran it. From a release on:
 
 ```bash
 pip install siteforge-trials            # the code; the command and the import are `siteforge`
-docker run --rm -p 8000:8000 dnarram/siteforge   # the demonstration
+docker run --rm -p 127.0.0.1:8000:8000 dnarram/siteforge   # the demonstration
 ```
 
 - **The package alone does not serve anything.** The wheel and the source archive carry the
@@ -357,8 +496,10 @@ docker run --rm -p 8000:8000 dnarram/siteforge   # the demonstration
 
 Version 3's records come from its extract of 2026-12-15, which
 [`data/manifests/v3/bronze.json`](data/manifests/v3/bronze.json) pins by its data timestamp and
-fingerprint. With that extract in `data/v3/bronze`, two commands build the product and serve
-it; the first compares the result with the committed manifests:
+fingerprint. **That extract is not yet published. It will be attached to the final release**,
+with its checksum, as version 2's was to `entrega-03` (ADR-014); this README gives no download
+for it until then. With that extract in `data/v3/bronze`, two commands build the product and
+serve it; the first compares the result with the committed manifests:
 
 ```bash
 uv run python scripts/build_experience_profile.py --version 3
@@ -373,7 +514,8 @@ docker compose -f docker-compose.yml -f docker-compose.cohort.yml up
 ```
 
 The registry is updated daily, so a fresh extraction (`scripts/extract_bronze_v3.py`) gives
-slightly different data, and the steps that compare with a record then say so.
+slightly different data, and the steps that compare with a record then say so. A fresh
+extraction therefore runs the product, but it does not reproduce version 3's records.
 
 Version 2's figures come from the extract of 2026-12-09, attached to the
 [`entrega-03` release](https://github.com/dnarram/evolve-data-science-project/releases/tag/entrega-03)
@@ -390,6 +532,30 @@ anything. Then it runs the pipeline, the training, the promotion and the resolut
 check the application makes before serving; it compares the result of each stage with its
 committed manifest or record and stops at the first that differs. It trains nothing new: it
 reproduces registry version 2.
+
+### What can be reproduced, and what cannot
+
+- **From a clean clone, today.** The pipeline on the committed samples; the selection,
+  training and promotion of registry version 2 and the training of registry version 3, each
+  compared with its record; the demonstration image; and the test suite.
+- **With version 2's extract, published.** Every record of versions 1 and 2: the single
+  evaluation of 2026-12-13, its two post-evaluation analyses, the choice of the site key and
+  the resolution.
+- **Only with version 3's extract, not yet published.** Every record of version 3 on the
+  cohort: the cohort and its provinces, the record of the campus rules, the draw of the test
+  sample, the choice among the 36 systems, the single evaluation, the head of the lists and
+  the product's tables. Until the final release attaches the extract of 2026-12-15, only the
+  author can rerun them; the committed records pin its fingerprint, so a reader can check
+  afterwards that the published file is the one they were computed on.
+- **Not from the repository, with or without the extract.** The list of names seen during
+  design, which decided which names could be drawn for the test, was built by scanning the
+  tracked files and also the author's local reviews and notes, which are kept outside the
+  repository; and the exploration of 2026-12-15 that motivated the candidates of version 3
+  was never committed (ADR-021). The list itself is committed; what cannot be rerun is its
+  construction. The same holds for the automated proposal of the test labels: the proposal
+  and its record are committed, but `propose_test_labels.py` assembles it from the two
+  annotators' files and the adjudication, which are not versioned, so the agreement figures
+  cannot be recomputed by a reader.
 
 ### Architecture
 
@@ -417,8 +583,9 @@ flowchart LR
 - **Inference is batch and online.** In batch, the sites of the whole cohort are resolved
   once, and `predict_pairs.py` scores a file of pairs. Online, `POST /api/pairs` scores one
   pair on request.
-- **What the service trusts.** Nothing it has not checked: the tables against the manifests,
-  the model against the registry snapshot.
+- **What the service checks.** The tables against the manifests, by fingerprint; and the
+  fingerprint, family and threshold the model file declares against the registry snapshot.
+  It does not verify the model's coefficients.
 
 ### What each step leaves
 
@@ -464,9 +631,10 @@ application, so there is no real traffic to observe ([ADR-020](docs/plan/decisio
 
 ```bash
 # With the sample, set SITEFORGE_DATASET and SITEFORGE_DATA_DIR as shown above.
-uv run siteforge serve > app.log &
-uv run python scripts/replay_requests.py      # simulated traffic, from the sample
-uv run python scripts/log_metrics.py app.log  # the metric, from the log
+# The log holds facility names: data/ is ignored by git, the repository's root is not.
+uv run siteforge serve > data/app.log &
+uv run python scripts/replay_requests.py           # simulated traffic, from the sample
+uv run python scripts/log_metrics.py data/app.log  # the metric, from the log
 ```
 
 ### Development
@@ -478,9 +646,11 @@ uv run mypy src               # type checking
 uv run pytest -q              # tests
 ```
 
-The scripts under `scripts/` are thin entry points; all logic is in the package. A script
-that writes a record writes it once, with `--record`; without it, it computes again and says
-whether the record is reproduced.
+The scripts under `scripts/` are entry points. A script that writes a record writes it once,
+with `--record`; without it, it computes again and says whether the record is reproduced.
+Three exceptions: `list_seen_names.py` needs the author's local reviews,
+`propose_test_labels.py` needs the annotators' files, and version 3's steps on the cohort
+need its extract ([above](#what-can-be-reproduced-and-what-cannot)).
 
 | Script | What it does |
 |---|---|
@@ -546,10 +716,10 @@ written in Spanish, as the programme requires; English versions are provided alo
 |---|---|---|---|---|
 | 1 | Initial product ideas | Submitted | [`docs/entregas/01_ideas_producto.md`](docs/entregas/01_ideas_producto.md) | [`docs/en/01_product_ideas.md`](docs/en/01_product_ideas.md) |
 | 2 | Data and preparation | Submitted | [`docs/entregas/02_datos_y_preparacion.md`](docs/entregas/02_datos_y_preparacion.md) | [`docs/en/02_data_and_preparation.md`](docs/en/02_data_and_preparation.md) |
-| 3 | Machine learning | Ready for submission | [`docs/entregas/03_machine_learning.md`](docs/entregas/03_machine_learning.md) | [`docs/en/03_machine_learning.md`](docs/en/03_machine_learning.md) |
-| 4 | Front-end design and user experience | Ready for submission (tag `entrega-04`) | [`docs/entregas/04_diseno_frontal_ux.md`](docs/entregas/04_diseno_frontal_ux.md) | [`docs/en/04_frontend_design_ux.md`](docs/en/04_frontend_design_ux.md) |
-| 5 | Final project: a short summary and the MLOps rubric's diagnosis | Ready for submission | [`docs/entregas/05_proyecto_final.md`](docs/entregas/05_proyecto_final.md) | [`docs/en/05_final_project.md`](docs/en/05_final_project.md) |
-| 6 | The presentation, with speaker notes on every slide | Written | [`docs/entregas/06_presentacion.pptx`](docs/entregas/06_presentacion.pptx) | — |
+| 3 | Machine learning | Frozen at the tag `entrega-03` | [`docs/entregas/03_machine_learning.md`](docs/entregas/03_machine_learning.md) | [`docs/en/03_machine_learning.md`](docs/en/03_machine_learning.md) |
+| 4 | Front-end design and user experience | Frozen at the tag `entrega-04` | [`docs/entregas/04_diseno_frontal_ux.md`](docs/entregas/04_diseno_frontal_ux.md) | [`docs/en/04_frontend_design_ux.md`](docs/en/04_frontend_design_ux.md) |
+| 5 | Final project: a short summary and the MLOps rubric's diagnosis | Describes version 3; frozen by the final release's tag | [`docs/entregas/05_proyecto_final.md`](docs/entregas/05_proyecto_final.md) | [`docs/en/05_final_project.md`](docs/en/05_final_project.md) |
+| 6 | The presentation, with speaker notes on every slide | Describes version 3; frozen by the final release's tag | [`docs/entregas/06_presentacion.pptx`](docs/entregas/06_presentacion.pptx) | — |
 
 The rubric, item by item with its evidence: [`docs/plan/rubric-checklist.md`](docs/plan/rubric-checklist.md).
 

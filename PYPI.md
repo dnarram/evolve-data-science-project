@@ -63,7 +63,7 @@ A container image serves version 3 on a demonstration sample of 24 trials, and s
 every page:
 
 ```bash
-docker run --rm -p 8000:8000 dnarram/siteforge   # then open http://localhost:8000
+docker run --rm -p 127.0.0.1:8000:8000 dnarram/siteforge   # then open http://localhost:8000
 ```
 
 The pages are in Spanish. The image can also be built from the repository alone.

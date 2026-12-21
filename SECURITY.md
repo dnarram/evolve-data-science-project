@@ -37,9 +37,14 @@ What the project does to limit risk:
   keeps its interactive documentation pages off, because they would load scripts from
   another site. Its logs record a route's template rather than the address a request used,
   and write a searched text that carries a physician's title as a placeholder.
-- **Nothing unchecked is served.** Before it starts, the service compares every table with
-  the committed manifests and the model with the registry snapshot, and refuses to start on
-  a mismatch.
+- **The tables are checked before they are served.** Before it starts, the service compares
+  the fingerprint of every table with the committed manifests, and refuses to start on a
+  mismatch.
+- **The model check is narrower.** The service compares three things the model file declares
+  about itself, its training fingerprint, its family and its threshold, with the registry
+  snapshot's entry for the champion, and refuses to start if they differ. That catches a
+  model of another version or trained on other pairs. It does not detect altered
+  coefficients: a file that keeps those three values and changes its weights is served.
 - **Personal data** is never extracted: the extraction requests an allowlist of fields that
   names no person (ADR-015).
 
@@ -47,6 +52,14 @@ What the project does to limit risk:
 
 The trained model is a joblib file, and loading a joblib file can run code
 ([Python's warning on pickle](https://docs.python.org/3/library/pickle.html)). SiteForge
-compares the model with the registry snapshot after it has loaded it, so that comparison
-does not protect against a malicious file. Only point `SITEFORGE_MODELS_DIR` at a model
-that this repository's own steps built.
+compares the model's declared fingerprint, family and threshold with the registry snapshot
+after it has loaded the file, so that comparison does not protect against a malicious file,
+and it does not verify the model's coefficients either. Only point `SITEFORGE_MODELS_DIR` at
+a model that this repository's own steps built.
+
+## A known limit: the list of person names
+
+`data/curation/person_names_v3.csv` lists, as SHA-256 digests, the facility names that are
+only a person's name. The digests are unsalted and the registry's names are public, so
+hashing every facility name of the registry recovers them: the file is a pointer to those
+rows, not anonymisation.

@@ -18,5 +18,6 @@ Conditions: https://clinicaltrials.gov/about-site/terms-conditions
 - No proprietary right is claimed over the data, and ClinicalTrials.gov does not endorse
   this software.
 
-A container image of SiteForge holds a sample of 25 trials and the tables derived from
-them, as a demonstration. It holds no other registry data.
+A container image of SiteForge holds, as a demonstration, only the tables derived from a
+sample of 25 trials of the registry, 24 of them in the product's cohort. It holds no study
+record as extracted and no other registry data.
