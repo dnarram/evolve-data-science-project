@@ -70,6 +70,8 @@ Las cifras cuentan pares de nombres, no ensayos, y nadie ha auditado a mano las 
 
 ## 3. Cómo ejecutarlo y qué probar
 
+**En línea:** <https://siteforge-hjlf.onrender.com>.
+
 **Con Docker, sin nada más.** La imagen se construye solo con el repositorio y sirve la versión 3 sobre su muestra de 24 ensayos, y lo avisa en sus páginas:
 
 ```bash

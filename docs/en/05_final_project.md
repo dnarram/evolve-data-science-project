@@ -70,6 +70,8 @@ The figures count pairs of names, not trials, and nobody has audited the top row
 
 ## 3. How to run it, and what to try
 
+**Online:** <https://siteforge-hjlf.onrender.com>.
+
 **With Docker, and nothing else.** The image is built from the repository alone and serves version 3 on its sample of 24 trials, and says so on its pages:
 
 ```bash

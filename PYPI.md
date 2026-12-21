@@ -68,6 +68,9 @@ every page:
 docker run --rm -p 127.0.0.1:8000:8000 dnarram/siteforge   # then open http://localhost:8000
 ```
 
+Or try it online, on the full cohort: <https://siteforge-hjlf.onrender.com> (a free service; the first visit
+waits about a minute).
+
 The pages are in Spanish. The image can also be built from the repository alone.
 
 ## What it is not
