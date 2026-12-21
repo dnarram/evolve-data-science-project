@@ -247,10 +247,13 @@ def test_the_wheel_holds_the_code_the_templates_and_the_style_sheet(
     for path in in_wheel:
         assert path.startswith(("siteforge/", information)), path
     code = [path for path in in_wheel if path.startswith("siteforge/")]
-    endings = (".py", ".html.j2", ".csv.j2", ".txt.j2", ".css")
+    endings = (".py", ".html.j2", ".csv.j2", ".txt.j2", ".css", ".png", ".woff2")
     assert all(path.endswith(endings) for path in code), code
     for needed in (
         "siteforge/api/static/siteforge.css",
+        "siteforge/api/static/dnr.png",
+        "siteforge/api/static/favicon.png",
+        "siteforge/api/static/fonts/inter-latin.woff2",
         "siteforge/api/templates/base.html.j2",
         "siteforge/api/templates/shortlist.csv.j2",
         "siteforge/__main__.py",
@@ -275,7 +278,7 @@ def test_no_published_archive_holds_data_or_annotation(
         inside = path.removeprefix(root)
         assert path.startswith(root) and (inside.startswith("src/siteforge/") or inside in about)
     assert not [path for path in in_source if _holds_data(path.removeprefix(root))]
-    assert len(in_wheel) < 80 and len(in_source) < 80
+    assert len(in_wheel) < 90 and len(in_source) < 90
 
 
 def test_the_distribution_is_named_as_the_author_chose(

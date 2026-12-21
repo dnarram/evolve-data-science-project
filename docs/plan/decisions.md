@@ -1635,6 +1635,21 @@ gap declared** (the final audit of 2026-12-20).
   interval from −0.111 to 0.187, `reports/er_evaluation_v3.md`). The documents say so. The
   comparison is not run now: it would be a new analysis of the test.
 
+**Amended 2026-12-21 — a public demonstration, and the author's identity** (the author's
+order of 2026-12-21, after the release of version 1.0.0).
+
+- **What changes.** The MVP said that nothing is deployed and that the demo UI was future
+  work. A public demonstration of the application is now deployed, on the full cohort, so
+  that a reader can search without installing anything (ADR-019, amended 2026-12-21).
+- **What does not.** The question, the cohort, the model, the grouping, the figures and
+  the records. The demonstration serves the tables that the committed manifests pin. It is
+  not a service in operation, and no user has tested the design.
+- **The identity.** What a reader sees carries DNR, the author's personal mark: the
+  application, the README, the package's page, the final summary and the presentation.
+  The palette was already the brand's light palette; the logotype, the icon, the midnight
+  blue of the headings and the typeface, Inter, are added. Deliverables 1 to 4 and their
+  figures are frozen and keep their look.
+
 ---
 
 ## ADR-014 — Data layers, extraction and snapshot pinning
@@ -2285,6 +2300,28 @@ performance.
 **Consequences.** The image anyone pulls shows a demonstration on 25 trials and says so.
 Showing the cohort takes a download and one command, and the application proves which of
 the two it is serving.
+
+**Amended 2026-12-21 — the online demonstration** (the author's order of 2026-12-21).
+
+- **The image.** `Dockerfile.cohort` takes the published image and replaces the sample's
+  tables by those of version 3's full cohort. It builds them from the extract attached to
+  the `v1.0.0` release, whose SHA-256 it checks before reading it, and the build compares
+  them with the committed manifests. The publication workflow builds it on a version tag,
+  checks that it serves the cohort and pushes it as `cohort` and `<version>-cohort`.
+- **The host.** One free web service that runs that image, described by `render.yaml`.
+  Nothing is built there and no secret is stored there. The application needed about
+  330 MB of memory on the cohort, measured locally, against the plan's 512 MB.
+- **What it is not.** The plan stops the service after 15 minutes without a visit and
+  starts it on the next one, in about a minute. There is no orchestrator, no scheduled job,
+  no account and no service commitment, so the rubric's dimension of operation stays
+  outside the count (see the checklist).
+- **What it records.** The application's log lines: route, parameters, status and duration
+  of each request, with titled names withheld (ADR-015), and nothing that identifies the
+  visitor. The host keeps its own access logs. Every page says so.
+- **The brand's files** are served by the application itself: the logotype, the icon and
+  the Latin subset of Inter, under the SIL Open Font License. The pages still load nothing
+  from another site, and the content security policy allows fonts from the application
+  only.
 
 ---
 

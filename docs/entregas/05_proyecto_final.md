@@ -1,5 +1,7 @@
 # Proyecto de Data Science / IA
 
+<img src="../img/dnr.png" alt="DNR" width="140" align="right">
+
 ## Proyecto final — MVP funcional e integrado
 
 | **Campo** | **Detalle** |
@@ -98,7 +100,7 @@ Para probarla, busque «Carcinoma, Non-Small-Cell Lung», abra un centro y desca
 
 El proyecto se diagnostica con la rúbrica de madurez MLOps del curso: un ítem vale si se cumple y se puede verificar en el repositorio ([detalle ítem a ítem](../plan/rubric-checklist.md)).
 
-**Qué aplica.** La base profesional, el ciclo de vida del modelo y la observabilidad: 72 ítems. La rúbrica lista 40 de base profesional y su tabla de recuento dice 39; aquí se cuentan los 40. LLMOps no aplica, porque el producto no llama a ningún modelo de lenguaje al ejecutarse, ni la operación, porque no hay nada desplegado; consultado, el profesor dejó la decisión al autor. Serían 6 ítems más.
+**Qué aplica.** La base profesional, el ciclo de vida del modelo y la observabilidad: 72 ítems. La rúbrica lista 40 de base profesional y su tabla de recuento dice 39; aquí se cuentan los 40. LLMOps no aplica, porque el producto no llama a ningún modelo de lenguaje al ejecutarse, ni la operación: lo desplegado es solo una demostración; consultado, el profesor dejó la decisión al autor. Serían 6 ítems más.
 
 | Bloque | Cumplidos | Evidencia principal |
 |---|---|---|

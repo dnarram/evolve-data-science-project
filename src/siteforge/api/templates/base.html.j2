@@ -9,11 +9,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}{% endblock %}: SiteForge</title>
 <link rel="stylesheet" href="{{ links.stylesheet }}">
+<link rel="icon" type="image/png" href="/static/favicon.png">
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="masthead">
-<a class="wordmark" href="{{ links.home }}">SiteForge</a>
+<a class="brand" href="{{ links.home }}"><img src="/static/dnr.png" alt="DNR" width="59" height="32"><span class="wordmark">SiteForge</span></a>
 <p>Participación registrada de centros españoles en ensayos clínicos de oncología, con los ensayos del registro en que figura cada centro.</p>
 </header>
 <main id="contenido">
@@ -116,6 +117,7 @@
 <p>Datos servidos: {% if provenance.dataset == "sample" %}muestra de {{ provenance.trials | thousands }} ensayos{% else %}todos los ensayos analizados, {{ provenance.trials | thousands }}{% endif %}, del {{ provenance.snapshot_id | day }}. Huella del manifiesto: <span class="fingerprint">{{ provenance.manifest_sha256[:12] }}</span>.</p>
 {% endif %}
 <p>Centros agrupados automáticamente con la versión {{ provenance.champion_version }} del modelo de SiteForge. Prototipo: diseño aún no probado con usuarios.</p>
+<p>SiteForge es un proyecto de David Naranjo Ramírez (DNR). La aplicación anota de cada consulta la ruta, los parámetros y la duración, y nada que identifique a quien la hace.</p>
 </footer>
 </body>
 </html>
