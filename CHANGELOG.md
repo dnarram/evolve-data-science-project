@@ -7,6 +7,9 @@ the pull request that made the change.
 
 ## [Unreleased]
 
+- The presentation tells the work in another order: the product is shown in the fourth
+  slide, before the method, and again in the tenth, after the results, as the two parts of a
+  live demonstration. The speaker notes are the text of the video, slide by slide.
 - The presentation redesigned in the DNR identity: charts and diagrams drawn as shapes, so that
   Keynote and PowerPoint show the same thing; larger captures of the product, taken at a
   narrower width; far less text on each slide; and a code that opens the online demonstration
