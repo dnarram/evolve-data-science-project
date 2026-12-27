@@ -50,7 +50,14 @@ jobs:
       - name: Dependency audit
         run: |
           uv export --frozen --no-emit-project --format requirements.txt -o requirements-audit.txt
-          uvx pip-audit==2.10.1 --disable-pip --require-hashes -r requirements-audit.txt
+          # One advisory is set aside, with its reason and the day it was read (2026-12-27):
+          # GHSA-rr9w-vmjp-9cg9 (CVE-2026-137940), Pillow's ImageMath division by -1 on a
+          # crafted image, which stops the process. Every release up to 13.0.0, the latest, is
+          # affected, so no version can be pinned instead. SiteForge never imports Pillow and
+          # reads no image: Pillow comes with matplotlib, which only writes the figures.
+          # Remove the exception as soon as a release of Pillow fixes it.
+          uvx pip-audit==2.10.1 --disable-pip --require-hashes -r requirements-audit.txt \
+            --ignore-vuln GHSA-rr9w-vmjp-9cg9 --ignore-vuln CVE-2026-137940
 
       - name: Secret scan
         # The pinned tool name reads as a keyword to the scan itself, hence the pragma.

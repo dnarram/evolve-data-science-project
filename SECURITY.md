@@ -31,6 +31,12 @@ What the project does to limit risk:
 
 - **Dependencies** are locked in `uv.lock` and audited with `pip-audit` on every pull
   request. Every tracked file is scanned for secrets with `detect-secrets`.
+- **One advisory is set aside in that audit**, since 2026-12-27: GHSA-rr9w-vmjp-9cg9
+  (CVE-2026-137940), in Pillow's `ImageMath`, which a crafted image can use to stop the
+  process. Every release of Pillow up to the latest, 13.0.0, is affected, so there is no
+  fixed version to move to. SiteForge does not import Pillow and reads no image: it comes
+  with matplotlib, which only writes the figures. The exception is removed when a release
+  fixes it.
 - **No credentials in code.** Settings come from environment variables. PyPI is reached
   by trusted publishing, with no stored token; Docker Hub through two repository secrets
   that only the release workflow reads.
