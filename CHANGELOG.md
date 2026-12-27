@@ -7,6 +7,9 @@ the pull request that made the change.
 
 ## [Unreleased]
 
+- The dependency audit sets aside one advisory of Pillow, GHSA-rr9w-vmjp-9cg9, which has no
+  fixed release yet and which the project cannot reach: it never imports Pillow.
+  `SECURITY.md` says so, and when the exception ends.
 - The presentation tells the work in another order: the product is shown in the fourth
   slide, before the method, and again in the tenth, after the results, as the two parts of a
   live demonstration. The speaker notes are the text of the video, slide by slide.
