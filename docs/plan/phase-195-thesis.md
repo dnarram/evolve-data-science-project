@@ -46,8 +46,8 @@ repository's history; they describe version 2.
 - **It is built outside the repository**, with a slide library, and committed as a file. It
   could not be rendered faithfully where it was built: its file is validated and its text
   and figures are tested, and the author opens it before presenting.
-- **The video is the author's to record.** Its link enters the README when the author gives
-  it.
+- **The video is the author's to record.** He recorded it and sends it to the evaluator by a
+  private channel: no file of the repository links it.
 - **Deliverable 5 stays** as the short summary and the rubric's diagnosis.
 
 ## Acceptance criteria
