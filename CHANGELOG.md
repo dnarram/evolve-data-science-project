@@ -7,6 +7,8 @@ the pull request that made the change.
 
 ## [Unreleased]
 
+- The README's author section gives a way to contact the author, his LinkedIn profile, and
+  `CITATION.cff` gives the same address.
 - The dependency audit sets aside one advisory of Pillow, GHSA-rr9w-vmjp-9cg9, which has no
   fixed release yet and which the project cannot reach: it never imports Pillow.
   `SECURITY.md` says so, and when the exception ends.

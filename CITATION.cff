@@ -10,6 +10,7 @@ abstract: >-
 authors:
   - family-names: "Naranjo Ramírez"
     given-names: "David"
+    website: "https://www.linkedin.com/in/davidnaranjoramirez"
 repository-code: "https://github.com/dnarram/evolve-data-science-project"
 license: MIT
 version: "1.0.1"

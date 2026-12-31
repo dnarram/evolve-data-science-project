@@ -814,6 +814,8 @@ project of the MSc in Data Science & AI at Evolve Academy. Before data science h
 years working operationally in clinical research: clinical trial support for Pfizer,
 Medidata and Novo Nordisk. He is trained in ICH Good Clinical Practice.
 
+Contact: [linkedin.com/in/davidnaranjoramirez](https://www.linkedin.com/in/davidnaranjoramirez).
+
 DNR is his personal mark. Its logotype, its palette and its typeface, Inter, are those of the
 application, the presentation and these documents.
 
